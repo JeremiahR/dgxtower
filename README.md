@@ -4,8 +4,16 @@
 
 > **Website & Printable Plans:** **[dgxtower.com](https://dgxtower.com)**
 
+### ▶ Watch the Launch Video (`1080p @ 24fps`)
+
+https://github.com/JeremiahR/dgxtower/raw/main/media/videos/dgxtower_launch_1080p.mp4
+
+> **[▶ Stream / Download 1080p Launch Video (`media/videos/dgxtower_launch_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/media/videos/dgxtower_launch_1080p.mp4)** &nbsp;|&nbsp; **[Full High-Bitrate Master (GitHub Release `v3.2`)](https://github.com/JeremiahR/dgxtower/releases/latest)** &nbsp;|&nbsp; **[3-Column 750W Thermal Saturation Demo (`media/videos/06_VIDEO_SATURATION_THERMAL_SOAK_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/media/videos/06_VIDEO_SATURATION_THERMAL_SOAK_1080p.mp4)**
+
 <p align="center">
-  <img src="media/posters/01_FEATURE_POSTER.jpg" alt="DGX Tower Feature Poster" width="100%">
+  <a href="https://dgxtower.com">
+    <img src="media/posters/01_FEATURE_POSTER.jpg" alt="DGX Tower Feature Poster — Click to Watch on dgxtower.com" width="100%">
+  </a>
 </p>
 
 ---
