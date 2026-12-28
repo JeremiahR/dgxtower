@@ -89,11 +89,11 @@ Print in **matte-black / dark charcoal ASA** (`Tg = 100°C`, recommended) or **P
 
 | Front 12U Monolith | Rear Architecture & Closed QSFP Ring |
 | :---: | :---: |
-| <img src="media/renders/16_12u_cluster_minimalist_clear_acrylic_front_34.jpg" width="100%"> | <img src="media/renders/23_12u_cabled_architecture_rear_ports.jpg" width="100%"> |
+| <img src="media/renders/16_12u_cluster_minimalist_clear_acrylic_front_34.jpg" width="100%"> | <img src="media/renders/23_12u_cluster_all_cabled_architecture.jpg" width="100%"> |
 
 | Volumetric 12U Airflow | Top-Down GB10 Clamshell & Bottom Plenum |
 | :---: | :---: |
-| <img src="media/renders/12_12u_cluster_8h_volumetric_airflow_side.jpg" width="100%"> | <img src="media/renders/22_cross_section_heatflow_top_clamshell.jpg" width="100%"> |
+| <img src="media/renders/12_12u_cluster_8h_volumetric_airflow_side.jpg" width="100%"> | <img src="media/renders/22_internal_cross_section_heatflow_top_iso.jpg" width="100%"> |
 
 ---
 
