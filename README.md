@@ -38,6 +38,10 @@ Real 3D finite-volume Conjugate Heat Transfer (CHT) soak to full thermal saturat
 
 ## 2. Optional Rev 3.2 `40 PPI` Dust Filter Retrofit (Zero Shroud Changes!)
 
+<p align="center">
+  <img src="media/renders/25_optional_behindfan_40ppi_dust_filter_retrofit.jpg" alt="Optional Behind-the-Fan 40 PPI Dust Filter Retrofit" width="100%">
+</p>
+
 Want dust protection without reprinting your GB10 or MS-A2 shroud bodies? Swap **only the front plate** to add cut-to-fit washable **`40 PPI` open-cell reticulated polyurethane foam** (`24.5 × 12 × 0.37 in / 9.4 mm` commodity sheet — 1 ~$23 sheet yields **21+ pads / 2+ full 12U racks**).
 
 Verified via coupled ARCTIC P8 P–Q curve + Darcy-Forchheimer porous-media & CUDA 3D CHT simulation (`0.0000 mm³` collision across all 5 bays, including MS-A2's internal plenum splitter):
