@@ -1,0 +1,55 @@
+{
+  "gb10_smooth_baseline": {
+    "mass_g": 530.4,
+    "mean_Ixx_mid_mm4": 2797689.0,
+    "mean_Izz_lateral_mm4": 10730457.0,
+    "tip_deflection_1g_mm": 0.005,
+    "tip_deflection_5g_mm": 0.02,
+    "peak_von_mises_1g_mpa": 0.05,
+    "peak_von_mises_5g_mpa": 0.25,
+    "safety_factor_1g": 703.9,
+    "safety_factor_5g_drop": 140.8
+  },
+  "gb10_biomimetic_ribbed": {
+    "mass_g": 537.1,
+    "mean_Ixx_mid_mm4": 2825939.0,
+    "mean_Izz_lateral_mm4": 11017419.0,
+    "tip_deflection_1g_mm": 0.005,
+    "tip_deflection_5g_mm": 0.02,
+    "peak_von_mises_1g_mpa": 0.05,
+    "peak_von_mises_5g_mpa": 0.25,
+    "safety_factor_1g": 700.5,
+    "safety_factor_5g_drop": 140.1
+  },
+  "msa2_smooth_baseline": {
+    "mass_g": 609.1,
+    "mean_Ixx_mid_mm4": 3696936.0,
+    "mean_Izz_lateral_mm4": 13171611.0,
+    "tip_deflection_1g_mm": 0.006,
+    "tip_deflection_5g_mm": 0.03,
+    "peak_von_mises_1g_mpa": 0.06,
+    "peak_von_mises_5g_mpa": 0.29,
+    "safety_factor_1g": 600.1,
+    "safety_factor_5g_drop": 120.0
+  },
+  "msa2_biomimetic_ribbed": {
+    "mass_g": 614.8,
+    "mean_Ixx_mid_mm4": 3719008.0,
+    "mean_Izz_lateral_mm4": 13471639.0,
+    "tip_deflection_1g_mm": 0.006,
+    "tip_deflection_5g_mm": 0.03,
+    "peak_von_mises_1g_mpa": 0.06,
+    "peak_von_mises_5g_mpa": 0.29,
+    "safety_factor_1g": 597.8,
+    "safety_factor_5g_drop": 119.6
+  },
+  "design_edition": "Rev 3.0 Braun / Dieter Rams Minimalist Monolith (Linear Slots + Shadow-Line Flutes + Hidden Tubercles)",
+  "coupled_8h_thermal_with_staggered_tubercles": {
+    "gb10_8h_temp_c": 61.6,
+    "msa2_8h_temp_c": 57.5,
+    "msa2_nvme_8h_temp_c": 47.5,
+    "tubercle_gain_c": -0.9,
+    "linear_slot_gain_vs_honeycomb_c": -0.2,
+    "thermal_throttling_pct": 0.0
+  }
+}

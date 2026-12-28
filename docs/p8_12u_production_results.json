@@ -1,0 +1,2900 @@
+{
+  "HYB-X": {
+    "slug": "P8_CASED_HYBX",
+    "display_name": "HYB-X HYBRID-TUBE-JET 12U (ARCTIC P8)",
+    "audit": {
+      "fid": "HYB-X",
+      "body_stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/HYB-X_Body_25mm.stl",
+      "lockplate_stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/V4_UNIVERSAL_LockPlate.stl",
+      "rear_lock_stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/V4_REAR_LOCK_BAR_25mm_HYB-X.stl",
+      "cad": {
+        "stl_path": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/HYB-X_Body_25mm.stl",
+        "cutaway_stl": null,
+        "watertight": true,
+        "connected_islands": 1,
+        "bounds_mm": [
+          254.0,
+          234.0,
+          88.0
+        ],
+        "mass_body_g": 658.2,
+        "dev_y0_mm": 48.5,
+        "dev_y1_mm": 198.5,
+        "dev_z0_mm": 15.5,
+        "nac_y1_mm": 32.5,
+        "rear_y_mm": 212.5,
+        "clear_gb10_height_mm": 56.5,
+        "gb10_multi_model_fit": {
+          "Acer Veriton GN100 / NVIDIA Spark": {
+            "height_mm": 50.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 6.0
+          },
+          "ASUS Ascent GX10 (w/ feet)": {
+            "height_mm": 53.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 3.5
+          },
+          "MSI EdgeXpert": {
+            "height_mm": 52.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 4.5
+          },
+          "HP ZGX Nano G1n (w/ tall feet)": {
+            "height_mm": 54.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 2.0
+          },
+          "Tall Universal Envelope (56.0mm)": {
+            "height_mm": 56.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 0.5
+          }
+        }
+      },
+      "rear_lock": {
+        "stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/V4_REAR_LOCK_BAR_25mm_HYB-X.stl",
+        "y0": 199.0,
+        "mass_g": 9.8,
+        "port_block_mm3": 0.0,
+        "exhaust_block_mm3": 0.0
+      },
+      "mechanical_audit": {
+        "single_connected_solid": true,
+        "t2_rail_collision_mm3": 0.0,
+        "t2_inner_rail_clear_L_mm": 9.0,
+        "t2_inner_rail_clear_R_mm": 9.0,
+        "arctic_p8_25mm_collision_mm3": 0.0,
+        "rear_lock_port_block_mm3": 0.0,
+        "rear_lock_exhaust_block_mm3": 0.0,
+        "rear_thumbscrew_clearance_to_t2_mm": 35.5,
+        "vertical_2u_stack_gap_mm": 1.0,
+        "hybrid_side_wall_collision_mm3": 0.0,
+        "gb10_all_5_models_verified": true
+      },
+      "bom_p8_usd": {
+        "mass_1bay_total_g": 738.5,
+        "print_hours_hobby_fdm": 27.4,
+        "diy_1bay_usd": 46.38,
+        "shop_1bay_usd": 170.45,
+        "full_12u_diy_usd": 234.0,
+        "full_12u_shop_usd": 810.0
+      }
+    },
+    "at_75pct_full": {
+      "slug": "P8_CASED_HYBX",
+      "shroud_id": "HYB-X",
+      "display_name": "HYB-X HYBRID-TUBE-JET 12U (ARCTIC P8)",
+      "subtitle": "100% 3D-Printed ASA + 8x ARCTIC P8 PWM PST (25mm, 23 dBA!) + Front/Rear Locks",
+      "material_stack": "100% ASA Shrouds + Front LockPlate + Rear Zero-Port LockBar + Hybrid ASA Sides",
+      "airflow": {
+        "pwm_pct": 75.0,
+        "rpm": 2250,
+        "cfm_per_bay": 31.0,
+        "cfm_per_fan": 15.51,
+        "total_cluster_cfm": 124.1,
+        "v_fan_face_ms": 1.61,
+        "capture_eff_pct": 99.6
+      },
+      "total_heat_load_w": 750.1,
+      "shroud_tg_c": 100.0,
+      "bom_cluster_usd": {
+        "mass_1bay_total_g": 738.5,
+        "print_hours_hobby_fdm": 27.4,
+        "diy_1bay_usd": 46.38,
+        "shop_1bay_usd": 170.45,
+        "full_12u_diy_usd": 234.0,
+        "full_12u_shop_usd": 810.0
+      },
+      "at_1h": {
+        "t_sec": 3600,
+        "t_min": 60.0,
+        "t_amb_c": 25.82,
+        "gb10_chassis_c": [
+          42.07,
+          41.9,
+          41.9,
+          41.89
+        ],
+        "gb10_chassis_peak_c": [
+          42.86,
+          42.7,
+          42.7,
+          42.69
+        ],
+        "gb10_die_c": [
+          59.57,
+          59.4,
+          59.4,
+          59.39
+        ],
+        "gb10_exhaust_c": [
+          61.68,
+          61.64,
+          61.64,
+          61.63
+        ],
+        "gb10_top_die_c": 59.39,
+        "gb10_bot_die_c": 59.57,
+        "stack_gradient_c": -0.18,
+        "msa2_chassis_c": 44.23,
+        "msa2_die_c": 71.73,
+        "msa2_exhaust_c": 59.35,
+        "sg108_case_c": 30.55,
+        "shroud_max_c": 60.88,
+        "shroud_p95_c": 32.32,
+        "side_wall_max_c": 60.88,
+        "t2_frame_mean_c": 26.99,
+        "exhaust_plume_peak_c": 69.35
+      },
+      "at_8h": {
+        "t_sec": 28800,
+        "t_min": 480.0,
+        "t_amb_c": 27.25,
+        "gb10_chassis_c": [
+          44.36,
+          44.0,
+          44.0,
+          44.0
+        ],
+        "gb10_chassis_peak_c": [
+          45.17,
+          44.8,
+          44.8,
+          44.8
+        ],
+        "gb10_die_c": [
+          61.86,
+          61.5,
+          61.5,
+          61.5
+        ],
+        "gb10_exhaust_c": [
+          63.9,
+          63.67,
+          63.66,
+          63.66
+        ],
+        "gb10_top_die_c": 61.5,
+        "gb10_bot_die_c": 61.86,
+        "stack_gradient_c": -0.36,
+        "msa2_chassis_c": 51.06,
+        "msa2_die_c": 78.56,
+        "msa2_exhaust_c": 64.49,
+        "sg108_case_c": 36.38,
+        "shroud_max_c": 68.12,
+        "shroud_p95_c": 34.31,
+        "side_wall_max_c": 68.12,
+        "t2_frame_mean_c": 29.57,
+        "exhaust_plume_peak_c": 75.17
+      },
+      "margin_to_tg_8h_c": 31.88,
+      "margin_to_gb10_throttle_8h_c": 23.5,
+      "drift_1h_to_8h_top_die_c": 2.11,
+      "history": [
+        {
+          "t_sec": 0,
+          "t_min": 0.0,
+          "t_amb_c": 24.0,
+          "gb10_chassis_c": [
+            24.0,
+            24.0,
+            24.0,
+            24.0
+          ],
+          "gb10_chassis_peak_c": [
+            24.0,
+            24.0,
+            24.0,
+            24.0
+          ],
+          "gb10_die_c": [
+            41.5,
+            41.5,
+            41.5,
+            41.5
+          ],
+          "gb10_exhaust_c": [
+            24.0,
+            24.0,
+            24.0,
+            24.0
+          ],
+          "gb10_top_die_c": 41.5,
+          "gb10_bot_die_c": 41.5,
+          "stack_gradient_c": 0.0,
+          "msa2_chassis_c": 24.0,
+          "msa2_die_c": 51.5,
+          "msa2_exhaust_c": 24.0,
+          "sg108_case_c": 24.0,
+          "shroud_max_c": 24.0,
+          "shroud_p95_c": 24.0,
+          "side_wall_max_c": 24.0,
+          "t2_frame_mean_c": 24.0,
+          "exhaust_plume_peak_c": 24.0
+        },
+        {
+          "t_sec": 60,
+          "t_min": 1.0,
+          "t_amb_c": 24.04,
+          "gb10_chassis_c": [
+            25.35,
+            25.35,
+            25.35,
+            25.35
+          ],
+          "gb10_chassis_peak_c": [
+            25.85,
+            25.86,
+            25.86,
+            25.86
+          ],
+          "gb10_die_c": [
+            42.85,
+            42.85,
+            42.85,
+            42.85
+          ],
+          "gb10_exhaust_c": [
+            46.78,
+            46.88,
+            46.88,
+            46.87
+          ],
+          "gb10_top_die_c": 42.85,
+          "gb10_bot_die_c": 42.85,
+          "stack_gradient_c": 0.0,
+          "msa2_chassis_c": 24.71,
+          "msa2_die_c": 52.21,
+          "msa2_exhaust_c": 44.66,
+          "sg108_case_c": 24.15,
+          "shroud_max_c": 26.65,
+          "shroud_p95_c": 24.11,
+          "side_wall_max_c": 26.65,
+          "t2_frame_mean_c": 24.02,
+          "exhaust_plume_peak_c": 53.17
+        },
+        {
+          "t_sec": 180,
+          "t_min": 3.0,
+          "t_amb_c": 24.13,
+          "gb10_chassis_c": [
+            27.66,
+            27.66,
+            27.66,
+            27.65
+          ],
+          "gb10_chassis_peak_c": [
+            28.28,
+            28.28,
+            28.28,
+            28.28
+          ],
+          "gb10_die_c": [
+            45.16,
+            45.16,
+            45.16,
+            45.15
+          ],
+          "gb10_exhaust_c": [
+            48.63,
+            48.71,
+            48.71,
+            48.71
+          ],
+          "gb10_top_die_c": 45.15,
+          "gb10_bot_die_c": 45.16,
+          "stack_gradient_c": -0.01,
+          "msa2_chassis_c": 26.03,
+          "msa2_die_c": 53.53,
+          "msa2_exhaust_c": 44.5,
+          "sg108_case_c": 24.44,
+          "shroud_max_c": 31.53,
+          "shroud_p95_c": 24.56,
+          "side_wall_max_c": 31.53,
+          "t2_frame_mean_c": 24.08,
+          "exhaust_plume_peak_c": 55.67
+        },
+        {
+          "t_sec": 300,
+          "t_min": 5.0,
+          "t_amb_c": 24.21,
+          "gb10_chassis_c": [
+            29.64,
+            29.63,
+            29.63,
+            29.63
+          ],
+          "gb10_chassis_peak_c": [
+            30.3,
+            30.29,
+            30.29,
+            30.29
+          ],
+          "gb10_die_c": [
+            47.14,
+            47.13,
+            47.13,
+            47.13
+          ],
+          "gb10_exhaust_c": [
+            50.45,
+            50.53,
+            50.53,
+            50.52
+          ],
+          "gb10_top_die_c": 47.13,
+          "gb10_bot_die_c": 47.14,
+          "stack_gradient_c": -0.01,
+          "msa2_chassis_c": 27.29,
+          "msa2_die_c": 54.79,
+          "msa2_exhaust_c": 45.83,
+          "sg108_case_c": 24.72,
+          "shroud_max_c": 35.35,
+          "shroud_p95_c": 25.14,
+          "side_wall_max_c": 35.35,
+          "t2_frame_mean_c": 24.18,
+          "exhaust_plume_peak_c": 57.59
+        },
+        {
+          "t_sec": 600,
+          "t_min": 10.0,
+          "t_amb_c": 24.41,
+          "gb10_chassis_c": [
+            33.16,
+            33.12,
+            33.12,
+            33.12
+          ],
+          "gb10_chassis_peak_c": [
+            33.86,
+            33.83,
+            33.83,
+            33.82
+          ],
+          "gb10_die_c": [
+            50.66,
+            50.62,
+            50.62,
+            50.62
+          ],
+          "gb10_exhaust_c": [
+            53.61,
+            53.68,
+            53.68,
+            53.67
+          ],
+          "gb10_top_die_c": 50.62,
+          "gb10_bot_die_c": 50.66,
+          "stack_gradient_c": -0.04,
+          "msa2_chassis_c": 30.06,
+          "msa2_die_c": 57.56,
+          "msa2_exhaust_c": 48.14,
+          "sg108_case_c": 25.4,
+          "shroud_max_c": 41.6,
+          "shroud_p95_c": 26.65,
+          "side_wall_max_c": 41.6,
+          "t2_frame_mean_c": 24.46,
+          "exhaust_plume_peak_c": 60.92
+        },
+        {
+          "t_sec": 900,
+          "t_min": 15.0,
+          "t_amb_c": 24.6,
+          "gb10_chassis_c": [
+            35.67,
+            35.61,
+            35.61,
+            35.6
+          ],
+          "gb10_chassis_peak_c": [
+            36.4,
+            36.35,
+            36.35,
+            36.34
+          ],
+          "gb10_die_c": [
+            53.17,
+            53.11,
+            53.11,
+            53.1
+          ],
+          "gb10_exhaust_c": [
+            55.84,
+            55.9,
+            55.9,
+            55.88
+          ],
+          "gb10_top_die_c": 53.1,
+          "gb10_bot_die_c": 53.17,
+          "stack_gradient_c": -0.07,
+          "msa2_chassis_c": 32.5,
+          "msa2_die_c": 60.0,
+          "msa2_exhaust_c": 50.1,
+          "sg108_case_c": 26.05,
+          "shroud_max_c": 46.02,
+          "shroud_p95_c": 27.97,
+          "side_wall_max_c": 46.02,
+          "t2_frame_mean_c": 24.76,
+          "exhaust_plume_peak_c": 63.27
+        },
+        {
+          "t_sec": 1200,
+          "t_min": 20.0,
+          "t_amb_c": 24.78,
+          "gb10_chassis_c": [
+            37.47,
+            37.4,
+            37.4,
+            37.39
+          ],
+          "gb10_chassis_peak_c": [
+            38.22,
+            38.15,
+            38.15,
+            38.14
+          ],
+          "gb10_die_c": [
+            54.97,
+            54.9,
+            54.9,
+            54.89
+          ],
+          "gb10_exhaust_c": [
+            57.46,
+            57.51,
+            57.51,
+            57.49
+          ],
+          "gb10_top_die_c": 54.89,
+          "gb10_bot_die_c": 54.97,
+          "stack_gradient_c": -0.08,
+          "msa2_chassis_c": 34.65,
+          "msa2_die_c": 62.15,
+          "msa2_exhaust_c": 51.8,
+          "sg108_case_c": 26.67,
+          "shroud_max_c": 49.32,
+          "shroud_p95_c": 29.04,
+          "side_wall_max_c": 49.32,
+          "t2_frame_mean_c": 25.07,
+          "exhaust_plume_peak_c": 64.97
+        },
+        {
+          "t_sec": 1800,
+          "t_min": 30.0,
+          "t_amb_c": 25.09,
+          "gb10_chassis_c": [
+            39.56,
+            39.48,
+            39.48,
+            39.47
+          ],
+          "gb10_chassis_peak_c": [
+            40.33,
+            40.26,
+            40.26,
+            40.25
+          ],
+          "gb10_die_c": [
+            57.06,
+            56.98,
+            56.98,
+            56.97
+          ],
+          "gb10_exhaust_c": [
+            59.36,
+            59.41,
+            59.41,
+            59.39
+          ],
+          "gb10_top_die_c": 56.97,
+          "gb10_bot_die_c": 57.06,
+          "stack_gradient_c": -0.09,
+          "msa2_chassis_c": 38.04,
+          "msa2_die_c": 65.54,
+          "msa2_exhaust_c": 54.58,
+          "sg108_case_c": 27.81,
+          "shroud_max_c": 53.75,
+          "shroud_p95_c": 30.43,
+          "side_wall_max_c": 53.75,
+          "t2_frame_mean_c": 25.47,
+          "exhaust_plume_peak_c": 66.96
+        },
+        {
+          "t_sec": 2700,
+          "t_min": 45.0,
+          "t_amb_c": 25.49,
+          "gb10_chassis_c": [
+            41.17,
+            41.04,
+            41.04,
+            41.03
+          ],
+          "gb10_chassis_peak_c": [
+            41.95,
+            41.83,
+            41.83,
+            41.82
+          ],
+          "gb10_die_c": [
+            58.67,
+            58.54,
+            58.54,
+            58.53
+          ],
+          "gb10_exhaust_c": [
+            60.84,
+            60.84,
+            60.84,
+            60.83
+          ],
+          "gb10_top_die_c": 58.53,
+          "gb10_bot_die_c": 58.67,
+          "stack_gradient_c": -0.14,
+          "msa2_chassis_c": 41.66,
+          "msa2_die_c": 69.16,
+          "msa2_exhaust_c": 57.41,
+          "sg108_case_c": 29.28,
+          "shroud_max_c": 58.01,
+          "shroud_p95_c": 31.6,
+          "side_wall_max_c": 58.01,
+          "t2_frame_mean_c": 26.31,
+          "exhaust_plume_peak_c": 68.49
+        },
+        {
+          "t_sec": 3600,
+          "t_min": 60.0,
+          "t_amb_c": 25.82,
+          "gb10_chassis_c": [
+            42.07,
+            41.9,
+            41.9,
+            41.89
+          ],
+          "gb10_chassis_peak_c": [
+            42.86,
+            42.7,
+            42.7,
+            42.69
+          ],
+          "gb10_die_c": [
+            59.57,
+            59.4,
+            59.4,
+            59.39
+          ],
+          "gb10_exhaust_c": [
+            61.68,
+            61.64,
+            61.64,
+            61.63
+          ],
+          "gb10_top_die_c": 59.39,
+          "gb10_bot_die_c": 59.57,
+          "stack_gradient_c": -0.18,
+          "msa2_chassis_c": 44.23,
+          "msa2_die_c": 71.73,
+          "msa2_exhaust_c": 59.35,
+          "sg108_case_c": 30.55,
+          "shroud_max_c": 60.88,
+          "shroud_p95_c": 32.32,
+          "side_wall_max_c": 60.88,
+          "t2_frame_mean_c": 26.99,
+          "exhaust_plume_peak_c": 69.35
+        },
+        {
+          "t_sec": 5400,
+          "t_min": 90.0,
+          "t_amb_c": 26.3,
+          "gb10_chassis_c": [
+            42.95,
+            42.73,
+            42.73,
+            42.72
+          ],
+          "gb10_chassis_peak_c": [
+            43.75,
+            43.53,
+            43.53,
+            43.52
+          ],
+          "gb10_die_c": [
+            60.45,
+            60.23,
+            60.23,
+            60.22
+          ],
+          "gb10_exhaust_c": [
+            62.52,
+            62.44,
+            62.44,
+            62.43
+          ],
+          "gb10_top_die_c": 60.22,
+          "gb10_bot_die_c": 60.45,
+          "stack_gradient_c": -0.23,
+          "msa2_chassis_c": 47.15,
+          "msa2_die_c": 74.65,
+          "msa2_exhaust_c": 61.66,
+          "sg108_case_c": 32.38,
+          "shroud_max_c": 64.03,
+          "shroud_p95_c": 33.07,
+          "side_wall_max_c": 64.03,
+          "t2_frame_mean_c": 27.88,
+          "exhaust_plume_peak_c": 71.43
+        },
+        {
+          "t_sec": 7200,
+          "t_min": 120.0,
+          "t_amb_c": 26.62,
+          "gb10_chassis_c": [
+            43.45,
+            43.19,
+            43.19,
+            43.19
+          ],
+          "gb10_chassis_peak_c": [
+            44.25,
+            44.0,
+            43.99,
+            43.99
+          ],
+          "gb10_die_c": [
+            60.95,
+            60.69,
+            60.69,
+            60.69
+          ],
+          "gb10_exhaust_c": [
+            63.01,
+            62.88,
+            62.88,
+            62.87
+          ],
+          "gb10_top_die_c": 60.69,
+          "gb10_bot_die_c": 60.95,
+          "stack_gradient_c": -0.26,
+          "msa2_chassis_c": 48.79,
+          "msa2_die_c": 76.29,
+          "msa2_exhaust_c": 62.83,
+          "sg108_case_c": 33.68,
+          "shroud_max_c": 65.76,
+          "shroud_p95_c": 33.51,
+          "side_wall_max_c": 65.76,
+          "t2_frame_mean_c": 28.47,
+          "exhaust_plume_peak_c": 73.0
+        },
+        {
+          "t_sec": 10800,
+          "t_min": 180.0,
+          "t_amb_c": 26.97,
+          "gb10_chassis_c": [
+            43.95,
+            43.64,
+            43.64,
+            43.64
+          ],
+          "gb10_chassis_peak_c": [
+            44.75,
+            44.45,
+            44.45,
+            44.44
+          ],
+          "gb10_die_c": [
+            61.45,
+            61.14,
+            61.14,
+            61.14
+          ],
+          "gb10_exhaust_c": [
+            63.5,
+            63.32,
+            63.32,
+            63.31
+          ],
+          "gb10_top_die_c": 61.14,
+          "gb10_bot_die_c": 61.45,
+          "stack_gradient_c": -0.31,
+          "msa2_chassis_c": 50.15,
+          "msa2_die_c": 77.65,
+          "msa2_exhaust_c": 63.89,
+          "sg108_case_c": 35.05,
+          "shroud_max_c": 67.19,
+          "shroud_p95_c": 33.95,
+          "side_wall_max_c": 67.19,
+          "t2_frame_mean_c": 29.04,
+          "exhaust_plume_peak_c": 74.32
+        },
+        {
+          "t_sec": 14400,
+          "t_min": 240.0,
+          "t_amb_c": 27.13,
+          "gb10_chassis_c": [
+            43.97,
+            43.66,
+            43.66,
+            43.65
+          ],
+          "gb10_chassis_peak_c": [
+            44.77,
+            44.46,
+            44.46,
+            44.45
+          ],
+          "gb10_die_c": [
+            61.47,
+            61.16,
+            61.16,
+            61.15
+          ],
+          "gb10_exhaust_c": [
+            63.54,
+            63.35,
+            63.35,
+            63.34
+          ],
+          "gb10_top_die_c": 61.15,
+          "gb10_bot_die_c": 61.47,
+          "stack_gradient_c": -0.32,
+          "msa2_chassis_c": 50.59,
+          "msa2_die_c": 78.09,
+          "msa2_exhaust_c": 64.13,
+          "sg108_case_c": 35.76,
+          "shroud_max_c": 67.66,
+          "shroud_p95_c": 34.08,
+          "side_wall_max_c": 67.66,
+          "t2_frame_mean_c": 29.97,
+          "exhaust_plume_peak_c": 74.72
+        },
+        {
+          "t_sec": 18000,
+          "t_min": 300.0,
+          "t_amb_c": 27.2,
+          "gb10_chassis_c": [
+            44.25,
+            43.9,
+            43.9,
+            43.9
+          ],
+          "gb10_chassis_peak_c": [
+            45.05,
+            44.71,
+            44.71,
+            44.7
+          ],
+          "gb10_die_c": [
+            61.75,
+            61.4,
+            61.4,
+            61.4
+          ],
+          "gb10_exhaust_c": [
+            63.8,
+            63.58,
+            63.58,
+            63.57
+          ],
+          "gb10_top_die_c": 61.4,
+          "gb10_bot_die_c": 61.75,
+          "stack_gradient_c": -0.35,
+          "msa2_chassis_c": 50.88,
+          "msa2_die_c": 78.38,
+          "msa2_exhaust_c": 64.39,
+          "sg108_case_c": 36.1,
+          "shroud_max_c": 67.94,
+          "shroud_p95_c": 34.22,
+          "side_wall_max_c": 67.94,
+          "t2_frame_mean_c": 29.62,
+          "exhaust_plume_peak_c": 75.0
+        },
+        {
+          "t_sec": 21600,
+          "t_min": 360.0,
+          "t_amb_c": 27.23,
+          "gb10_chassis_c": [
+            44.32,
+            43.97,
+            43.97,
+            43.96
+          ],
+          "gb10_chassis_peak_c": [
+            45.13,
+            44.77,
+            44.77,
+            44.77
+          ],
+          "gb10_die_c": [
+            61.82,
+            61.47,
+            61.47,
+            61.46
+          ],
+          "gb10_exhaust_c": [
+            63.87,
+            63.64,
+            63.64,
+            63.63
+          ],
+          "gb10_top_die_c": 61.46,
+          "gb10_bot_die_c": 61.82,
+          "stack_gradient_c": -0.36,
+          "msa2_chassis_c": 50.99,
+          "msa2_die_c": 78.49,
+          "msa2_exhaust_c": 64.45,
+          "sg108_case_c": 36.26,
+          "shroud_max_c": 68.05,
+          "shroud_p95_c": 34.28,
+          "side_wall_max_c": 68.05,
+          "t2_frame_mean_c": 29.56,
+          "exhaust_plume_peak_c": 75.11
+        },
+        {
+          "t_sec": 25200,
+          "t_min": 420.0,
+          "t_amb_c": 27.24,
+          "gb10_chassis_c": [
+            44.35,
+            43.99,
+            43.99,
+            43.99
+          ],
+          "gb10_chassis_peak_c": [
+            45.16,
+            44.79,
+            44.79,
+            44.79
+          ],
+          "gb10_die_c": [
+            61.85,
+            61.49,
+            61.49,
+            61.49
+          ],
+          "gb10_exhaust_c": [
+            63.89,
+            63.66,
+            63.66,
+            63.65
+          ],
+          "gb10_top_die_c": 61.49,
+          "gb10_bot_die_c": 61.85,
+          "stack_gradient_c": -0.36,
+          "msa2_chassis_c": 51.04,
+          "msa2_die_c": 78.54,
+          "msa2_exhaust_c": 64.48,
+          "sg108_case_c": 36.34,
+          "shroud_max_c": 68.1,
+          "shroud_p95_c": 34.3,
+          "side_wall_max_c": 68.1,
+          "t2_frame_mean_c": 29.56,
+          "exhaust_plume_peak_c": 75.15
+        },
+        {
+          "t_sec": 28800,
+          "t_min": 480.0,
+          "t_amb_c": 27.25,
+          "gb10_chassis_c": [
+            44.36,
+            44.0,
+            44.0,
+            44.0
+          ],
+          "gb10_chassis_peak_c": [
+            45.17,
+            44.8,
+            44.8,
+            44.8
+          ],
+          "gb10_die_c": [
+            61.86,
+            61.5,
+            61.5,
+            61.5
+          ],
+          "gb10_exhaust_c": [
+            63.9,
+            63.67,
+            63.66,
+            63.66
+          ],
+          "gb10_top_die_c": 61.5,
+          "gb10_bot_die_c": 61.86,
+          "stack_gradient_c": -0.36,
+          "msa2_chassis_c": 51.06,
+          "msa2_die_c": 78.56,
+          "msa2_exhaust_c": 64.49,
+          "sg108_case_c": 36.38,
+          "shroud_max_c": 68.12,
+          "shroud_p95_c": 34.31,
+          "side_wall_max_c": 68.12,
+          "t2_frame_mean_c": 29.57,
+          "exhaust_plume_peak_c": 75.17
+        }
+      ],
+      "solve_time_s": 18.64
+    },
+    "pwm_sweep_p8": [
+      {
+        "pwm_pct": 50,
+        "rpm": 1500,
+        "est_cluster_dba": 19.5,
+        "total_cfm": 82.7,
+        "top_die_8h_c": 67.24,
+        "msa2_8h_c": 78.47
+      },
+      {
+        "pwm_pct": 75,
+        "rpm": 2250,
+        "est_cluster_dba": 23.0,
+        "total_cfm": 124.1,
+        "top_die_8h_c": 61.5,
+        "msa2_8h_c": 78.56
+      },
+      {
+        "pwm_pct": 100,
+        "rpm": 3000,
+        "est_cluster_dba": 26.2,
+        "total_cfm": 165.5,
+        "top_die_8h_c": 58.1,
+        "msa2_8h_c": 78.44
+      }
+    ]
+  },
+  "G4-C": {
+    "slug": "P8_CASED_G4C",
+    "display_name": "G4-C FLAT-WALL 45-JET 12U (ARCTIC P8)",
+    "audit": {
+      "fid": "G4-C",
+      "body_stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/G4-C_Body_25mm.stl",
+      "lockplate_stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/V4_UNIVERSAL_LockPlate.stl",
+      "rear_lock_stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/V4_REAR_LOCK_BAR_25mm_G4-C.stl",
+      "cad": {
+        "stl_path": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/G4-C_Body_25mm.stl",
+        "cutaway_stl": null,
+        "watertight": true,
+        "connected_islands": 1,
+        "bounds_mm": [
+          254.0,
+          234.0,
+          88.0
+        ],
+        "mass_body_g": 674.2,
+        "dev_y0_mm": 46.5,
+        "dev_y1_mm": 196.5,
+        "dev_z0_mm": 15.5,
+        "nac_y1_mm": 32.5,
+        "rear_y_mm": 210.5,
+        "clear_gb10_height_mm": 56.5,
+        "gb10_multi_model_fit": {
+          "Acer Veriton GN100 / NVIDIA Spark": {
+            "height_mm": 50.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 6.0
+          },
+          "ASUS Ascent GX10 (w/ feet)": {
+            "height_mm": 53.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 3.5
+          },
+          "MSI EdgeXpert": {
+            "height_mm": 52.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 4.5
+          },
+          "HP ZGX Nano G1n (w/ tall feet)": {
+            "height_mm": 54.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 2.0
+          },
+          "Tall Universal Envelope (56.0mm)": {
+            "height_mm": 56.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 0.5
+          }
+        }
+      },
+      "rear_lock": {
+        "stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/V4_REAR_LOCK_BAR_25mm_G4-C.stl",
+        "y0": 197.0,
+        "mass_g": 9.8,
+        "port_block_mm3": 0.0,
+        "exhaust_block_mm3": 0.0
+      },
+      "mechanical_audit": {
+        "single_connected_solid": true,
+        "t2_rail_collision_mm3": 0.0,
+        "t2_inner_rail_clear_L_mm": 3.0,
+        "t2_inner_rail_clear_R_mm": 3.0,
+        "arctic_p8_25mm_collision_mm3": 0.0,
+        "rear_lock_port_block_mm3": 0.0,
+        "rear_lock_exhaust_block_mm3": 0.0,
+        "rear_thumbscrew_clearance_to_t2_mm": 37.5,
+        "vertical_2u_stack_gap_mm": 1.0,
+        "hybrid_side_wall_collision_mm3": 0.0,
+        "gb10_all_5_models_verified": true
+      },
+      "bom_p8_usd": {
+        "mass_1bay_total_g": 754.5,
+        "print_hours_hobby_fdm": 27.9,
+        "diy_1bay_usd": 46.89,
+        "shop_1bay_usd": 173.65,
+        "full_12u_diy_usd": 236.0,
+        "full_12u_shop_usd": 823.0
+      }
+    },
+    "at_75pct_full": {
+      "slug": "P8_CASED_G4C",
+      "shroud_id": "G4-C",
+      "display_name": "G4-C FLAT-WALL 45-JET 12U (ARCTIC P8)",
+      "subtitle": "100% 3D-Printed ASA + 8x ARCTIC P8 PWM PST (25mm, 23 dBA!) + Front/Rear Locks",
+      "material_stack": "100% ASA Shrouds + Front LockPlate + Rear Zero-Port LockBar + Hybrid ASA Sides",
+      "airflow": {
+        "pwm_pct": 75.0,
+        "rpm": 2250,
+        "cfm_per_bay": 30.8,
+        "cfm_per_fan": 15.42,
+        "total_cluster_cfm": 123.4,
+        "v_fan_face_ms": 1.6,
+        "capture_eff_pct": 99.0
+      },
+      "total_heat_load_w": 750.1,
+      "shroud_tg_c": 100.0,
+      "bom_cluster_usd": {
+        "mass_1bay_total_g": 754.5,
+        "print_hours_hobby_fdm": 27.9,
+        "diy_1bay_usd": 46.89,
+        "shop_1bay_usd": 173.65,
+        "full_12u_diy_usd": 236.0,
+        "full_12u_shop_usd": 823.0
+      },
+      "at_1h": {
+        "t_sec": 3600,
+        "t_min": 60.0,
+        "t_amb_c": 25.82,
+        "gb10_chassis_c": [
+          42.14,
+          41.97,
+          41.97,
+          41.96
+        ],
+        "gb10_chassis_peak_c": [
+          42.93,
+          42.76,
+          42.76,
+          42.75
+        ],
+        "gb10_die_c": [
+          60.24,
+          60.07,
+          60.07,
+          60.06
+        ],
+        "gb10_exhaust_c": [
+          61.8,
+          61.76,
+          61.76,
+          61.74
+        ],
+        "gb10_top_die_c": 60.06,
+        "gb10_bot_die_c": 60.24,
+        "stack_gradient_c": -0.18,
+        "msa2_chassis_c": 44.23,
+        "msa2_die_c": 71.73,
+        "msa2_exhaust_c": 59.35,
+        "sg108_case_c": 30.55,
+        "shroud_max_c": 60.88,
+        "shroud_p95_c": 32.35,
+        "side_wall_max_c": 60.88,
+        "t2_frame_mean_c": 27.07,
+        "exhaust_plume_peak_c": 69.49
+      },
+      "at_8h": {
+        "t_sec": 28800,
+        "t_min": 480.0,
+        "t_amb_c": 27.25,
+        "gb10_chassis_c": [
+          44.44,
+          44.08,
+          44.08,
+          44.07
+        ],
+        "gb10_chassis_peak_c": [
+          45.24,
+          44.88,
+          44.88,
+          44.88
+        ],
+        "gb10_die_c": [
+          62.54,
+          62.18,
+          62.18,
+          62.17
+        ],
+        "gb10_exhaust_c": [
+          64.03,
+          63.79,
+          63.79,
+          63.79
+        ],
+        "gb10_top_die_c": 62.17,
+        "gb10_bot_die_c": 62.54,
+        "stack_gradient_c": -0.37,
+        "msa2_chassis_c": 51.06,
+        "msa2_die_c": 78.56,
+        "msa2_exhaust_c": 64.49,
+        "sg108_case_c": 36.38,
+        "shroud_max_c": 68.12,
+        "shroud_p95_c": 34.34,
+        "side_wall_max_c": 68.12,
+        "t2_frame_mean_c": 29.58,
+        "exhaust_plume_peak_c": 75.17
+      },
+      "margin_to_tg_8h_c": 31.88,
+      "margin_to_gb10_throttle_8h_c": 22.83,
+      "drift_1h_to_8h_top_die_c": 2.11,
+      "history": [
+        {
+          "t_sec": 0,
+          "t_min": 0.0,
+          "t_amb_c": 24.0,
+          "gb10_chassis_c": [
+            24.0,
+            24.0,
+            24.0,
+            24.0
+          ],
+          "gb10_chassis_peak_c": [
+            24.0,
+            24.0,
+            24.0,
+            24.0
+          ],
+          "gb10_die_c": [
+            42.1,
+            42.1,
+            42.1,
+            42.1
+          ],
+          "gb10_exhaust_c": [
+            24.0,
+            24.0,
+            24.0,
+            24.0
+          ],
+          "gb10_top_die_c": 42.1,
+          "gb10_bot_die_c": 42.1,
+          "stack_gradient_c": 0.0,
+          "msa2_chassis_c": 24.0,
+          "msa2_die_c": 51.5,
+          "msa2_exhaust_c": 24.0,
+          "sg108_case_c": 24.0,
+          "shroud_max_c": 24.0,
+          "shroud_p95_c": 24.0,
+          "side_wall_max_c": 24.0,
+          "t2_frame_mean_c": 24.0,
+          "exhaust_plume_peak_c": 24.0
+        },
+        {
+          "t_sec": 60,
+          "t_min": 1.0,
+          "t_amb_c": 24.04,
+          "gb10_chassis_c": [
+            25.35,
+            25.35,
+            25.35,
+            25.35
+          ],
+          "gb10_chassis_peak_c": [
+            25.85,
+            25.86,
+            25.86,
+            25.86
+          ],
+          "gb10_die_c": [
+            43.45,
+            43.45,
+            43.45,
+            43.45
+          ],
+          "gb10_exhaust_c": [
+            46.84,
+            46.93,
+            46.93,
+            46.93
+          ],
+          "gb10_top_die_c": 43.45,
+          "gb10_bot_die_c": 43.45,
+          "stack_gradient_c": 0.0,
+          "msa2_chassis_c": 24.71,
+          "msa2_die_c": 52.21,
+          "msa2_exhaust_c": 44.66,
+          "sg108_case_c": 24.15,
+          "shroud_max_c": 26.65,
+          "shroud_p95_c": 24.11,
+          "side_wall_max_c": 26.65,
+          "t2_frame_mean_c": 24.02,
+          "exhaust_plume_peak_c": 53.25
+        },
+        {
+          "t_sec": 180,
+          "t_min": 3.0,
+          "t_amb_c": 24.13,
+          "gb10_chassis_c": [
+            27.66,
+            27.66,
+            27.66,
+            27.66
+          ],
+          "gb10_chassis_peak_c": [
+            28.28,
+            28.28,
+            28.28,
+            28.28
+          ],
+          "gb10_die_c": [
+            45.76,
+            45.76,
+            45.76,
+            45.76
+          ],
+          "gb10_exhaust_c": [
+            48.69,
+            48.77,
+            48.77,
+            48.77
+          ],
+          "gb10_top_die_c": 45.76,
+          "gb10_bot_die_c": 45.76,
+          "stack_gradient_c": 0.0,
+          "msa2_chassis_c": 26.03,
+          "msa2_die_c": 53.53,
+          "msa2_exhaust_c": 44.5,
+          "sg108_case_c": 24.44,
+          "shroud_max_c": 31.53,
+          "shroud_p95_c": 24.56,
+          "side_wall_max_c": 31.53,
+          "t2_frame_mean_c": 24.08,
+          "exhaust_plume_peak_c": 55.74
+        },
+        {
+          "t_sec": 300,
+          "t_min": 5.0,
+          "t_amb_c": 24.21,
+          "gb10_chassis_c": [
+            29.65,
+            29.63,
+            29.63,
+            29.63
+          ],
+          "gb10_chassis_peak_c": [
+            30.3,
+            30.3,
+            30.3,
+            30.3
+          ],
+          "gb10_die_c": [
+            47.75,
+            47.73,
+            47.73,
+            47.73
+          ],
+          "gb10_exhaust_c": [
+            50.51,
+            50.59,
+            50.59,
+            50.59
+          ],
+          "gb10_top_die_c": 47.73,
+          "gb10_bot_die_c": 47.75,
+          "stack_gradient_c": -0.02,
+          "msa2_chassis_c": 27.29,
+          "msa2_die_c": 54.79,
+          "msa2_exhaust_c": 45.83,
+          "sg108_case_c": 24.72,
+          "shroud_max_c": 35.35,
+          "shroud_p95_c": 25.14,
+          "side_wall_max_c": 35.35,
+          "t2_frame_mean_c": 24.18,
+          "exhaust_plume_peak_c": 57.67
+        },
+        {
+          "t_sec": 600,
+          "t_min": 10.0,
+          "t_amb_c": 24.41,
+          "gb10_chassis_c": [
+            33.17,
+            33.14,
+            33.14,
+            33.14
+          ],
+          "gb10_chassis_peak_c": [
+            33.87,
+            33.85,
+            33.85,
+            33.84
+          ],
+          "gb10_die_c": [
+            51.27,
+            51.24,
+            51.24,
+            51.24
+          ],
+          "gb10_exhaust_c": [
+            53.68,
+            53.75,
+            53.75,
+            53.74
+          ],
+          "gb10_top_die_c": 51.24,
+          "gb10_bot_die_c": 51.27,
+          "stack_gradient_c": -0.03,
+          "msa2_chassis_c": 30.06,
+          "msa2_die_c": 57.56,
+          "msa2_exhaust_c": 48.14,
+          "sg108_case_c": 25.4,
+          "shroud_max_c": 41.6,
+          "shroud_p95_c": 26.65,
+          "side_wall_max_c": 41.6,
+          "t2_frame_mean_c": 24.46,
+          "exhaust_plume_peak_c": 61.01
+        },
+        {
+          "t_sec": 900,
+          "t_min": 15.0,
+          "t_amb_c": 24.6,
+          "gb10_chassis_c": [
+            35.69,
+            35.64,
+            35.64,
+            35.63
+          ],
+          "gb10_chassis_peak_c": [
+            36.42,
+            36.37,
+            36.37,
+            36.36
+          ],
+          "gb10_die_c": [
+            53.79,
+            53.74,
+            53.74,
+            53.73
+          ],
+          "gb10_exhaust_c": [
+            55.92,
+            55.98,
+            55.98,
+            55.96
+          ],
+          "gb10_top_die_c": 53.73,
+          "gb10_bot_die_c": 53.79,
+          "stack_gradient_c": -0.06,
+          "msa2_chassis_c": 32.5,
+          "msa2_die_c": 60.0,
+          "msa2_exhaust_c": 50.1,
+          "sg108_case_c": 26.05,
+          "shroud_max_c": 46.02,
+          "shroud_p95_c": 27.98,
+          "side_wall_max_c": 46.02,
+          "t2_frame_mean_c": 24.76,
+          "exhaust_plume_peak_c": 63.37
+        },
+        {
+          "t_sec": 1200,
+          "t_min": 20.0,
+          "t_amb_c": 24.78,
+          "gb10_chassis_c": [
+            37.51,
+            37.44,
+            37.44,
+            37.43
+          ],
+          "gb10_chassis_peak_c": [
+            38.26,
+            38.19,
+            38.19,
+            38.18
+          ],
+          "gb10_die_c": [
+            55.61,
+            55.54,
+            55.54,
+            55.53
+          ],
+          "gb10_exhaust_c": [
+            57.55,
+            57.6,
+            57.6,
+            57.58
+          ],
+          "gb10_top_die_c": 55.53,
+          "gb10_bot_die_c": 55.61,
+          "stack_gradient_c": -0.08,
+          "msa2_chassis_c": 34.65,
+          "msa2_die_c": 62.15,
+          "msa2_exhaust_c": 51.8,
+          "sg108_case_c": 26.67,
+          "shroud_max_c": 49.32,
+          "shroud_p95_c": 29.05,
+          "side_wall_max_c": 49.32,
+          "t2_frame_mean_c": 25.07,
+          "exhaust_plume_peak_c": 65.07
+        },
+        {
+          "t_sec": 1800,
+          "t_min": 30.0,
+          "t_amb_c": 25.09,
+          "gb10_chassis_c": [
+            39.62,
+            39.51,
+            39.51,
+            39.5
+          ],
+          "gb10_chassis_peak_c": [
+            40.39,
+            40.29,
+            40.29,
+            40.27
+          ],
+          "gb10_die_c": [
+            57.72,
+            57.61,
+            57.61,
+            57.6
+          ],
+          "gb10_exhaust_c": [
+            59.47,
+            59.49,
+            59.49,
+            59.47
+          ],
+          "gb10_top_die_c": 57.6,
+          "gb10_bot_die_c": 57.72,
+          "stack_gradient_c": -0.12,
+          "msa2_chassis_c": 38.03,
+          "msa2_die_c": 65.53,
+          "msa2_exhaust_c": 54.57,
+          "sg108_case_c": 27.81,
+          "shroud_max_c": 53.75,
+          "shroud_p95_c": 30.45,
+          "side_wall_max_c": 53.75,
+          "t2_frame_mean_c": 25.67,
+          "exhaust_plume_peak_c": 67.08
+        },
+        {
+          "t_sec": 2700,
+          "t_min": 45.0,
+          "t_amb_c": 25.49,
+          "gb10_chassis_c": [
+            41.24,
+            41.1,
+            41.1,
+            41.08
+          ],
+          "gb10_chassis_peak_c": [
+            42.02,
+            41.89,
+            41.88,
+            41.87
+          ],
+          "gb10_die_c": [
+            59.34,
+            59.2,
+            59.2,
+            59.18
+          ],
+          "gb10_exhaust_c": [
+            60.95,
+            60.95,
+            60.95,
+            60.93
+          ],
+          "gb10_top_die_c": 59.18,
+          "gb10_bot_die_c": 59.34,
+          "stack_gradient_c": -0.16,
+          "msa2_chassis_c": 41.66,
+          "msa2_die_c": 69.16,
+          "msa2_exhaust_c": 57.42,
+          "sg108_case_c": 29.28,
+          "shroud_max_c": 58.01,
+          "shroud_p95_c": 31.63,
+          "side_wall_max_c": 58.01,
+          "t2_frame_mean_c": 26.44,
+          "exhaust_plume_peak_c": 68.62
+        },
+        {
+          "t_sec": 3600,
+          "t_min": 60.0,
+          "t_amb_c": 25.82,
+          "gb10_chassis_c": [
+            42.14,
+            41.97,
+            41.97,
+            41.96
+          ],
+          "gb10_chassis_peak_c": [
+            42.93,
+            42.76,
+            42.76,
+            42.75
+          ],
+          "gb10_die_c": [
+            60.24,
+            60.07,
+            60.07,
+            60.06
+          ],
+          "gb10_exhaust_c": [
+            61.8,
+            61.76,
+            61.76,
+            61.74
+          ],
+          "gb10_top_die_c": 60.06,
+          "gb10_bot_die_c": 60.24,
+          "stack_gradient_c": -0.18,
+          "msa2_chassis_c": 44.23,
+          "msa2_die_c": 71.73,
+          "msa2_exhaust_c": 59.35,
+          "sg108_case_c": 30.55,
+          "shroud_max_c": 60.88,
+          "shroud_p95_c": 32.35,
+          "side_wall_max_c": 60.88,
+          "t2_frame_mean_c": 27.07,
+          "exhaust_plume_peak_c": 69.49
+        },
+        {
+          "t_sec": 5400,
+          "t_min": 90.0,
+          "t_amb_c": 26.3,
+          "gb10_chassis_c": [
+            43.03,
+            42.81,
+            42.81,
+            42.8
+          ],
+          "gb10_chassis_peak_c": [
+            43.83,
+            43.61,
+            43.61,
+            43.6
+          ],
+          "gb10_die_c": [
+            61.13,
+            60.91,
+            60.91,
+            60.9
+          ],
+          "gb10_exhaust_c": [
+            62.65,
+            62.56,
+            62.56,
+            62.55
+          ],
+          "gb10_top_die_c": 60.9,
+          "gb10_bot_die_c": 61.13,
+          "stack_gradient_c": -0.23,
+          "msa2_chassis_c": 47.15,
+          "msa2_die_c": 74.65,
+          "msa2_exhaust_c": 61.66,
+          "sg108_case_c": 32.38,
+          "shroud_max_c": 64.03,
+          "shroud_p95_c": 33.11,
+          "side_wall_max_c": 64.03,
+          "t2_frame_mean_c": 27.9,
+          "exhaust_plume_peak_c": 71.43
+        },
+        {
+          "t_sec": 7200,
+          "t_min": 120.0,
+          "t_amb_c": 26.62,
+          "gb10_chassis_c": [
+            43.53,
+            43.27,
+            43.27,
+            43.26
+          ],
+          "gb10_chassis_peak_c": [
+            44.33,
+            44.07,
+            44.07,
+            44.06
+          ],
+          "gb10_die_c": [
+            61.63,
+            61.37,
+            61.37,
+            61.36
+          ],
+          "gb10_exhaust_c": [
+            63.14,
+            63.0,
+            63.0,
+            62.99
+          ],
+          "gb10_top_die_c": 61.36,
+          "gb10_bot_die_c": 61.63,
+          "stack_gradient_c": -0.27,
+          "msa2_chassis_c": 48.79,
+          "msa2_die_c": 76.29,
+          "msa2_exhaust_c": 62.83,
+          "sg108_case_c": 33.68,
+          "shroud_max_c": 65.76,
+          "shroud_p95_c": 33.55,
+          "side_wall_max_c": 65.76,
+          "t2_frame_mean_c": 28.48,
+          "exhaust_plume_peak_c": 73.0
+        },
+        {
+          "t_sec": 10800,
+          "t_min": 180.0,
+          "t_amb_c": 26.97,
+          "gb10_chassis_c": [
+            44.02,
+            43.72,
+            43.72,
+            43.71
+          ],
+          "gb10_chassis_peak_c": [
+            44.83,
+            44.52,
+            44.52,
+            44.52
+          ],
+          "gb10_die_c": [
+            62.12,
+            61.82,
+            61.82,
+            61.81
+          ],
+          "gb10_exhaust_c": [
+            63.62,
+            63.44,
+            63.44,
+            63.44
+          ],
+          "gb10_top_die_c": 61.81,
+          "gb10_bot_die_c": 62.12,
+          "stack_gradient_c": -0.31,
+          "msa2_chassis_c": 50.15,
+          "msa2_die_c": 77.65,
+          "msa2_exhaust_c": 63.88,
+          "sg108_case_c": 35.05,
+          "shroud_max_c": 67.18,
+          "shroud_p95_c": 33.99,
+          "side_wall_max_c": 67.18,
+          "t2_frame_mean_c": 29.07,
+          "exhaust_plume_peak_c": 74.32
+        },
+        {
+          "t_sec": 14400,
+          "t_min": 240.0,
+          "t_amb_c": 27.13,
+          "gb10_chassis_c": [
+            44.25,
+            43.92,
+            43.92,
+            43.91
+          ],
+          "gb10_chassis_peak_c": [
+            45.06,
+            44.72,
+            44.72,
+            44.72
+          ],
+          "gb10_die_c": [
+            62.35,
+            62.02,
+            62.02,
+            62.01
+          ],
+          "gb10_exhaust_c": [
+            63.85,
+            63.64,
+            63.64,
+            63.63
+          ],
+          "gb10_top_die_c": 62.01,
+          "gb10_bot_die_c": 62.35,
+          "stack_gradient_c": -0.34,
+          "msa2_chassis_c": 50.69,
+          "msa2_die_c": 78.19,
+          "msa2_exhaust_c": 64.24,
+          "sg108_case_c": 35.75,
+          "shroud_max_c": 67.74,
+          "shroud_p95_c": 34.19,
+          "side_wall_max_c": 67.74,
+          "t2_frame_mean_c": 29.36,
+          "exhaust_plume_peak_c": 74.82
+        },
+        {
+          "t_sec": 18000,
+          "t_min": 300.0,
+          "t_amb_c": 27.2,
+          "gb10_chassis_c": [
+            44.36,
+            44.01,
+            44.01,
+            44.01
+          ],
+          "gb10_chassis_peak_c": [
+            45.17,
+            44.82,
+            44.81,
+            44.81
+          ],
+          "gb10_die_c": [
+            62.46,
+            62.11,
+            62.11,
+            62.11
+          ],
+          "gb10_exhaust_c": [
+            63.95,
+            63.73,
+            63.73,
+            63.72
+          ],
+          "gb10_top_die_c": 62.11,
+          "gb10_bot_die_c": 62.46,
+          "stack_gradient_c": -0.35,
+          "msa2_chassis_c": 50.91,
+          "msa2_die_c": 78.41,
+          "msa2_exhaust_c": 64.39,
+          "sg108_case_c": 36.1,
+          "shroud_max_c": 67.97,
+          "shroud_p95_c": 34.28,
+          "side_wall_max_c": 67.97,
+          "t2_frame_mean_c": 29.48,
+          "exhaust_plume_peak_c": 75.03
+        },
+        {
+          "t_sec": 21600,
+          "t_min": 360.0,
+          "t_amb_c": 27.23,
+          "gb10_chassis_c": [
+            44.41,
+            44.05,
+            44.05,
+            44.05
+          ],
+          "gb10_chassis_peak_c": [
+            45.21,
+            44.86,
+            44.85,
+            44.85
+          ],
+          "gb10_die_c": [
+            62.51,
+            62.15,
+            62.15,
+            62.15
+          ],
+          "gb10_exhaust_c": [
+            64.0,
+            63.76,
+            63.76,
+            63.76
+          ],
+          "gb10_top_die_c": 62.15,
+          "gb10_bot_die_c": 62.51,
+          "stack_gradient_c": -0.36,
+          "msa2_chassis_c": 51.01,
+          "msa2_die_c": 78.51,
+          "msa2_exhaust_c": 64.46,
+          "sg108_case_c": 36.27,
+          "shroud_max_c": 68.06,
+          "shroud_p95_c": 34.32,
+          "side_wall_max_c": 68.06,
+          "t2_frame_mean_c": 29.54,
+          "exhaust_plume_peak_c": 75.12
+        },
+        {
+          "t_sec": 25200,
+          "t_min": 420.0,
+          "t_amb_c": 27.24,
+          "gb10_chassis_c": [
+            44.43,
+            44.07,
+            44.07,
+            44.06
+          ],
+          "gb10_chassis_peak_c": [
+            45.23,
+            44.87,
+            44.87,
+            44.87
+          ],
+          "gb10_die_c": [
+            62.53,
+            62.17,
+            62.17,
+            62.16
+          ],
+          "gb10_exhaust_c": [
+            64.02,
+            63.78,
+            63.78,
+            63.78
+          ],
+          "gb10_top_die_c": 62.16,
+          "gb10_bot_die_c": 62.53,
+          "stack_gradient_c": -0.37,
+          "msa2_chassis_c": 51.05,
+          "msa2_die_c": 78.55,
+          "msa2_exhaust_c": 64.48,
+          "sg108_case_c": 36.35,
+          "shroud_max_c": 68.1,
+          "shroud_p95_c": 34.34,
+          "side_wall_max_c": 68.1,
+          "t2_frame_mean_c": 29.57,
+          "exhaust_plume_peak_c": 75.16
+        },
+        {
+          "t_sec": 28800,
+          "t_min": 480.0,
+          "t_amb_c": 27.25,
+          "gb10_chassis_c": [
+            44.44,
+            44.08,
+            44.08,
+            44.07
+          ],
+          "gb10_chassis_peak_c": [
+            45.24,
+            44.88,
+            44.88,
+            44.88
+          ],
+          "gb10_die_c": [
+            62.54,
+            62.18,
+            62.18,
+            62.17
+          ],
+          "gb10_exhaust_c": [
+            64.03,
+            63.79,
+            63.79,
+            63.79
+          ],
+          "gb10_top_die_c": 62.17,
+          "gb10_bot_die_c": 62.54,
+          "stack_gradient_c": -0.37,
+          "msa2_chassis_c": 51.06,
+          "msa2_die_c": 78.56,
+          "msa2_exhaust_c": 64.49,
+          "sg108_case_c": 36.38,
+          "shroud_max_c": 68.12,
+          "shroud_p95_c": 34.34,
+          "side_wall_max_c": 68.12,
+          "t2_frame_mean_c": 29.58,
+          "exhaust_plume_peak_c": 75.17
+        }
+      ],
+      "solve_time_s": 12.72
+    },
+    "pwm_sweep_p8": [
+      {
+        "pwm_pct": 50,
+        "rpm": 1500,
+        "est_cluster_dba": 19.5,
+        "total_cfm": 82.2,
+        "top_die_8h_c": 67.93,
+        "msa2_8h_c": 78.47
+      },
+      {
+        "pwm_pct": 75,
+        "rpm": 2250,
+        "est_cluster_dba": 23.0,
+        "total_cfm": 123.4,
+        "top_die_8h_c": 62.17,
+        "msa2_8h_c": 78.56
+      },
+      {
+        "pwm_pct": 100,
+        "rpm": 3000,
+        "est_cluster_dba": 26.2,
+        "total_cfm": 164.5,
+        "top_die_8h_c": 58.76,
+        "msa2_8h_c": 78.44
+      }
+    ]
+  },
+  "JT-C": {
+    "slug": "P8_CASED_JTC",
+    "display_name": "JT-C FLARED JET-TUBE 12U (ARCTIC P8)",
+    "audit": {
+      "fid": "JT-C",
+      "body_stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/JT-C_Body_25mm.stl",
+      "lockplate_stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/V4_UNIVERSAL_LockPlate.stl",
+      "rear_lock_stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/V4_REAR_LOCK_BAR_25mm_JT-C.stl",
+      "cad": {
+        "stl_path": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/JT-C_Body_25mm.stl",
+        "cutaway_stl": null,
+        "watertight": true,
+        "connected_islands": 1,
+        "bounds_mm": [
+          254.0,
+          234.0,
+          88.0
+        ],
+        "mass_body_g": 522.0,
+        "dev_y0_mm": 48.5,
+        "dev_y1_mm": 198.5,
+        "dev_z0_mm": 15.5,
+        "nac_y1_mm": 32.5,
+        "rear_y_mm": 212.5,
+        "clear_gb10_height_mm": 56.5,
+        "gb10_multi_model_fit": {
+          "Acer Veriton GN100 / NVIDIA Spark": {
+            "height_mm": 50.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 6.0
+          },
+          "ASUS Ascent GX10 (w/ feet)": {
+            "height_mm": 53.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 3.5
+          },
+          "MSI EdgeXpert": {
+            "height_mm": 52.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 4.5
+          },
+          "HP ZGX Nano G1n (w/ tall feet)": {
+            "height_mm": 54.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 2.0
+          },
+          "Tall Universal Envelope (56.0mm)": {
+            "height_mm": 56.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 0.5
+          }
+        }
+      },
+      "rear_lock": {
+        "stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/V4_REAR_LOCK_BAR_25mm_JT-C.stl",
+        "y0": 199.0,
+        "mass_g": 9.8,
+        "port_block_mm3": 0.0,
+        "exhaust_block_mm3": 0.0
+      },
+      "mechanical_audit": {
+        "single_connected_solid": true,
+        "t2_rail_collision_mm3": 0.0,
+        "t2_inner_rail_clear_L_mm": 10.5,
+        "t2_inner_rail_clear_R_mm": 10.5,
+        "arctic_p8_25mm_collision_mm3": 0.0,
+        "rear_lock_port_block_mm3": 0.0,
+        "rear_lock_exhaust_block_mm3": 0.0,
+        "rear_thumbscrew_clearance_to_t2_mm": 35.5,
+        "vertical_2u_stack_gap_mm": 1.0,
+        "hybrid_side_wall_collision_mm3": 0.0,
+        "gb10_all_5_models_verified": true
+      },
+      "bom_p8_usd": {
+        "mass_1bay_total_g": 602.3,
+        "print_hours_hobby_fdm": 22.5,
+        "diy_1bay_usd": 42.02,
+        "shop_1bay_usd": 143.21,
+        "full_12u_diy_usd": 216.0,
+        "full_12u_shop_usd": 701.0
+      }
+    },
+    "at_75pct_full": {
+      "slug": "P8_CASED_JTC",
+      "shroud_id": "JT-C",
+      "display_name": "JT-C FLARED JET-TUBE 12U (ARCTIC P8)",
+      "subtitle": "100% 3D-Printed ASA + 8x ARCTIC P8 PWM PST (25mm, 23 dBA!) + Front/Rear Locks",
+      "material_stack": "100% ASA Shrouds + Front LockPlate + Rear Zero-Port LockBar + Hybrid ASA Sides",
+      "airflow": {
+        "pwm_pct": 75.0,
+        "rpm": 2250,
+        "cfm_per_bay": 31.0,
+        "cfm_per_fan": 15.5,
+        "total_cluster_cfm": 124.0,
+        "v_fan_face_ms": 1.61,
+        "capture_eff_pct": 99.5
+      },
+      "total_heat_load_w": 750.1,
+      "shroud_tg_c": 100.0,
+      "bom_cluster_usd": {
+        "mass_1bay_total_g": 602.3,
+        "print_hours_hobby_fdm": 22.5,
+        "diy_1bay_usd": 42.02,
+        "shop_1bay_usd": 143.21,
+        "full_12u_diy_usd": 216.0,
+        "full_12u_shop_usd": 701.0
+      },
+      "at_1h": {
+        "t_sec": 3600,
+        "t_min": 60.0,
+        "t_amb_c": 25.82,
+        "gb10_chassis_c": [
+          42.08,
+          41.91,
+          41.91,
+          41.9
+        ],
+        "gb10_chassis_peak_c": [
+          42.88,
+          42.71,
+          42.71,
+          42.69
+        ],
+        "gb10_die_c": [
+          60.48,
+          60.31,
+          60.31,
+          60.3
+        ],
+        "gb10_exhaust_c": [
+          61.7,
+          61.66,
+          61.66,
+          61.64
+        ],
+        "gb10_top_die_c": 60.3,
+        "gb10_bot_die_c": 60.48,
+        "stack_gradient_c": -0.18,
+        "msa2_chassis_c": 44.23,
+        "msa2_die_c": 71.73,
+        "msa2_exhaust_c": 59.35,
+        "sg108_case_c": 30.55,
+        "shroud_max_c": 60.88,
+        "shroud_p95_c": 32.33,
+        "side_wall_max_c": 60.88,
+        "t2_frame_mean_c": 27.06,
+        "exhaust_plume_peak_c": 69.38
+      },
+      "at_8h": {
+        "t_sec": 28800,
+        "t_min": 480.0,
+        "t_amb_c": 27.25,
+        "gb10_chassis_c": [
+          44.37,
+          44.01,
+          44.01,
+          44.01
+        ],
+        "gb10_chassis_peak_c": [
+          45.18,
+          44.82,
+          44.82,
+          44.81
+        ],
+        "gb10_die_c": [
+          62.77,
+          62.41,
+          62.41,
+          62.41
+        ],
+        "gb10_exhaust_c": [
+          63.92,
+          63.69,
+          63.69,
+          63.68
+        ],
+        "gb10_top_die_c": 62.41,
+        "gb10_bot_die_c": 62.77,
+        "stack_gradient_c": -0.36,
+        "msa2_chassis_c": 51.06,
+        "msa2_die_c": 78.56,
+        "msa2_exhaust_c": 64.49,
+        "sg108_case_c": 36.38,
+        "shroud_max_c": 68.12,
+        "shroud_p95_c": 34.31,
+        "side_wall_max_c": 68.12,
+        "t2_frame_mean_c": 29.57,
+        "exhaust_plume_peak_c": 75.17
+      },
+      "margin_to_tg_8h_c": 31.88,
+      "margin_to_gb10_throttle_8h_c": 22.59,
+      "drift_1h_to_8h_top_die_c": 2.11,
+      "history": [
+        {
+          "t_sec": 0,
+          "t_min": 0.0,
+          "t_amb_c": 24.0,
+          "gb10_chassis_c": [
+            24.0,
+            24.0,
+            24.0,
+            24.0
+          ],
+          "gb10_chassis_peak_c": [
+            24.0,
+            24.0,
+            24.0,
+            24.0
+          ],
+          "gb10_die_c": [
+            42.4,
+            42.4,
+            42.4,
+            42.4
+          ],
+          "gb10_exhaust_c": [
+            24.0,
+            24.0,
+            24.0,
+            24.0
+          ],
+          "gb10_top_die_c": 42.4,
+          "gb10_bot_die_c": 42.4,
+          "stack_gradient_c": 0.0,
+          "msa2_chassis_c": 24.0,
+          "msa2_die_c": 51.5,
+          "msa2_exhaust_c": 24.0,
+          "sg108_case_c": 24.0,
+          "shroud_max_c": 24.0,
+          "shroud_p95_c": 24.0,
+          "side_wall_max_c": 24.0,
+          "t2_frame_mean_c": 24.0,
+          "exhaust_plume_peak_c": 24.0
+        },
+        {
+          "t_sec": 60,
+          "t_min": 1.0,
+          "t_amb_c": 24.04,
+          "gb10_chassis_c": [
+            25.35,
+            25.35,
+            25.35,
+            25.35
+          ],
+          "gb10_chassis_peak_c": [
+            25.85,
+            25.86,
+            25.86,
+            25.86
+          ],
+          "gb10_die_c": [
+            43.75,
+            43.75,
+            43.75,
+            43.75
+          ],
+          "gb10_exhaust_c": [
+            46.79,
+            46.88,
+            46.88,
+            46.88
+          ],
+          "gb10_top_die_c": 43.75,
+          "gb10_bot_die_c": 43.75,
+          "stack_gradient_c": 0.0,
+          "msa2_chassis_c": 24.71,
+          "msa2_die_c": 52.21,
+          "msa2_exhaust_c": 44.66,
+          "sg108_case_c": 24.15,
+          "shroud_max_c": 26.65,
+          "shroud_p95_c": 24.11,
+          "side_wall_max_c": 26.65,
+          "t2_frame_mean_c": 24.02,
+          "exhaust_plume_peak_c": 53.19
+        },
+        {
+          "t_sec": 180,
+          "t_min": 3.0,
+          "t_amb_c": 24.13,
+          "gb10_chassis_c": [
+            27.66,
+            27.66,
+            27.66,
+            27.66
+          ],
+          "gb10_chassis_peak_c": [
+            28.28,
+            28.28,
+            28.28,
+            28.28
+          ],
+          "gb10_die_c": [
+            46.06,
+            46.06,
+            46.06,
+            46.06
+          ],
+          "gb10_exhaust_c": [
+            48.64,
+            48.72,
+            48.72,
+            48.72
+          ],
+          "gb10_top_die_c": 46.06,
+          "gb10_bot_die_c": 46.06,
+          "stack_gradient_c": 0.0,
+          "msa2_chassis_c": 26.03,
+          "msa2_die_c": 53.53,
+          "msa2_exhaust_c": 44.5,
+          "sg108_case_c": 24.44,
+          "shroud_max_c": 31.53,
+          "shroud_p95_c": 24.56,
+          "side_wall_max_c": 31.53,
+          "t2_frame_mean_c": 24.08,
+          "exhaust_plume_peak_c": 55.68
+        },
+        {
+          "t_sec": 300,
+          "t_min": 5.0,
+          "t_amb_c": 24.21,
+          "gb10_chassis_c": [
+            29.64,
+            29.63,
+            29.63,
+            29.63
+          ],
+          "gb10_chassis_peak_c": [
+            30.3,
+            30.29,
+            30.29,
+            30.29
+          ],
+          "gb10_die_c": [
+            48.04,
+            48.03,
+            48.03,
+            48.03
+          ],
+          "gb10_exhaust_c": [
+            50.46,
+            50.54,
+            50.54,
+            50.53
+          ],
+          "gb10_top_die_c": 48.03,
+          "gb10_bot_die_c": 48.04,
+          "stack_gradient_c": -0.01,
+          "msa2_chassis_c": 27.29,
+          "msa2_die_c": 54.79,
+          "msa2_exhaust_c": 45.83,
+          "sg108_case_c": 24.72,
+          "shroud_max_c": 35.35,
+          "shroud_p95_c": 25.14,
+          "side_wall_max_c": 35.35,
+          "t2_frame_mean_c": 24.18,
+          "exhaust_plume_peak_c": 57.6
+        },
+        {
+          "t_sec": 600,
+          "t_min": 10.0,
+          "t_amb_c": 24.41,
+          "gb10_chassis_c": [
+            33.16,
+            33.13,
+            33.13,
+            33.12
+          ],
+          "gb10_chassis_peak_c": [
+            33.86,
+            33.83,
+            33.83,
+            33.83
+          ],
+          "gb10_die_c": [
+            51.56,
+            51.53,
+            51.53,
+            51.52
+          ],
+          "gb10_exhaust_c": [
+            53.62,
+            53.69,
+            53.69,
+            53.68
+          ],
+          "gb10_top_die_c": 51.52,
+          "gb10_bot_die_c": 51.56,
+          "stack_gradient_c": -0.04,
+          "msa2_chassis_c": 30.06,
+          "msa2_die_c": 57.56,
+          "msa2_exhaust_c": 48.14,
+          "sg108_case_c": 25.4,
+          "shroud_max_c": 41.6,
+          "shroud_p95_c": 26.65,
+          "side_wall_max_c": 41.6,
+          "t2_frame_mean_c": 24.46,
+          "exhaust_plume_peak_c": 60.94
+        },
+        {
+          "t_sec": 900,
+          "t_min": 15.0,
+          "t_amb_c": 24.6,
+          "gb10_chassis_c": [
+            35.67,
+            35.62,
+            35.62,
+            35.61
+          ],
+          "gb10_chassis_peak_c": [
+            36.4,
+            36.35,
+            36.35,
+            36.34
+          ],
+          "gb10_die_c": [
+            54.07,
+            54.02,
+            54.02,
+            54.01
+          ],
+          "gb10_exhaust_c": [
+            55.85,
+            55.91,
+            55.91,
+            55.9
+          ],
+          "gb10_top_die_c": 54.01,
+          "gb10_bot_die_c": 54.07,
+          "stack_gradient_c": -0.06,
+          "msa2_chassis_c": 32.5,
+          "msa2_die_c": 60.0,
+          "msa2_exhaust_c": 50.1,
+          "sg108_case_c": 26.05,
+          "shroud_max_c": 46.02,
+          "shroud_p95_c": 27.97,
+          "side_wall_max_c": 46.02,
+          "t2_frame_mean_c": 24.76,
+          "exhaust_plume_peak_c": 63.29
+        },
+        {
+          "t_sec": 1200,
+          "t_min": 20.0,
+          "t_amb_c": 24.78,
+          "gb10_chassis_c": [
+            37.48,
+            37.41,
+            37.41,
+            37.4
+          ],
+          "gb10_chassis_peak_c": [
+            38.23,
+            38.16,
+            38.16,
+            38.15
+          ],
+          "gb10_die_c": [
+            55.88,
+            55.81,
+            55.81,
+            55.8
+          ],
+          "gb10_exhaust_c": [
+            57.48,
+            57.52,
+            57.52,
+            57.51
+          ],
+          "gb10_top_die_c": 55.8,
+          "gb10_bot_die_c": 55.88,
+          "stack_gradient_c": -0.08,
+          "msa2_chassis_c": 34.65,
+          "msa2_die_c": 62.15,
+          "msa2_exhaust_c": 51.8,
+          "sg108_case_c": 26.67,
+          "shroud_max_c": 49.32,
+          "shroud_p95_c": 29.04,
+          "side_wall_max_c": 49.32,
+          "t2_frame_mean_c": 25.07,
+          "exhaust_plume_peak_c": 64.99
+        },
+        {
+          "t_sec": 1800,
+          "t_min": 30.0,
+          "t_amb_c": 25.09,
+          "gb10_chassis_c": [
+            39.58,
+            39.47,
+            39.47,
+            39.46
+          ],
+          "gb10_chassis_peak_c": [
+            40.35,
+            40.25,
+            40.25,
+            40.23
+          ],
+          "gb10_die_c": [
+            57.98,
+            57.87,
+            57.87,
+            57.86
+          ],
+          "gb10_exhaust_c": [
+            59.38,
+            59.41,
+            59.41,
+            59.39
+          ],
+          "gb10_top_die_c": 57.86,
+          "gb10_bot_die_c": 57.98,
+          "stack_gradient_c": -0.12,
+          "msa2_chassis_c": 38.03,
+          "msa2_die_c": 65.53,
+          "msa2_exhaust_c": 54.57,
+          "sg108_case_c": 27.81,
+          "shroud_max_c": 53.75,
+          "shroud_p95_c": 30.43,
+          "side_wall_max_c": 53.75,
+          "t2_frame_mean_c": 25.67,
+          "exhaust_plume_peak_c": 66.98
+        },
+        {
+          "t_sec": 2700,
+          "t_min": 45.0,
+          "t_amb_c": 25.49,
+          "gb10_chassis_c": [
+            41.19,
+            41.04,
+            41.04,
+            41.03
+          ],
+          "gb10_chassis_peak_c": [
+            41.97,
+            41.83,
+            41.83,
+            41.82
+          ],
+          "gb10_die_c": [
+            59.59,
+            59.44,
+            59.44,
+            59.43
+          ],
+          "gb10_exhaust_c": [
+            60.86,
+            60.85,
+            60.85,
+            60.84
+          ],
+          "gb10_top_die_c": 59.43,
+          "gb10_bot_die_c": 59.59,
+          "stack_gradient_c": -0.16,
+          "msa2_chassis_c": 41.66,
+          "msa2_die_c": 69.16,
+          "msa2_exhaust_c": 57.42,
+          "sg108_case_c": 29.28,
+          "shroud_max_c": 58.01,
+          "shroud_p95_c": 31.61,
+          "side_wall_max_c": 58.01,
+          "t2_frame_mean_c": 26.44,
+          "exhaust_plume_peak_c": 68.51
+        },
+        {
+          "t_sec": 3600,
+          "t_min": 60.0,
+          "t_amb_c": 25.82,
+          "gb10_chassis_c": [
+            42.08,
+            41.91,
+            41.91,
+            41.9
+          ],
+          "gb10_chassis_peak_c": [
+            42.88,
+            42.71,
+            42.71,
+            42.69
+          ],
+          "gb10_die_c": [
+            60.48,
+            60.31,
+            60.31,
+            60.3
+          ],
+          "gb10_exhaust_c": [
+            61.7,
+            61.66,
+            61.66,
+            61.64
+          ],
+          "gb10_top_die_c": 60.3,
+          "gb10_bot_die_c": 60.48,
+          "stack_gradient_c": -0.18,
+          "msa2_chassis_c": 44.23,
+          "msa2_die_c": 71.73,
+          "msa2_exhaust_c": 59.35,
+          "sg108_case_c": 30.55,
+          "shroud_max_c": 60.88,
+          "shroud_p95_c": 32.33,
+          "side_wall_max_c": 60.88,
+          "t2_frame_mean_c": 27.06,
+          "exhaust_plume_peak_c": 69.38
+        },
+        {
+          "t_sec": 5400,
+          "t_min": 90.0,
+          "t_amb_c": 26.3,
+          "gb10_chassis_c": [
+            42.96,
+            42.74,
+            42.74,
+            42.73
+          ],
+          "gb10_chassis_peak_c": [
+            43.76,
+            43.54,
+            43.54,
+            43.53
+          ],
+          "gb10_die_c": [
+            61.36,
+            61.14,
+            61.14,
+            61.13
+          ],
+          "gb10_exhaust_c": [
+            62.54,
+            62.45,
+            62.45,
+            62.44
+          ],
+          "gb10_top_die_c": 61.13,
+          "gb10_bot_die_c": 61.36,
+          "stack_gradient_c": -0.23,
+          "msa2_chassis_c": 47.15,
+          "msa2_die_c": 74.65,
+          "msa2_exhaust_c": 61.66,
+          "sg108_case_c": 32.38,
+          "shroud_max_c": 64.03,
+          "shroud_p95_c": 33.07,
+          "side_wall_max_c": 64.03,
+          "t2_frame_mean_c": 27.92,
+          "exhaust_plume_peak_c": 71.43
+        },
+        {
+          "t_sec": 7200,
+          "t_min": 120.0,
+          "t_amb_c": 26.62,
+          "gb10_chassis_c": [
+            43.47,
+            43.21,
+            43.2,
+            43.2
+          ],
+          "gb10_chassis_peak_c": [
+            44.27,
+            44.01,
+            44.01,
+            44.0
+          ],
+          "gb10_die_c": [
+            61.87,
+            61.61,
+            61.6,
+            61.6
+          ],
+          "gb10_exhaust_c": [
+            63.03,
+            62.9,
+            62.9,
+            62.89
+          ],
+          "gb10_top_die_c": 61.6,
+          "gb10_bot_die_c": 61.87,
+          "stack_gradient_c": -0.27,
+          "msa2_chassis_c": 48.79,
+          "msa2_die_c": 76.29,
+          "msa2_exhaust_c": 62.83,
+          "sg108_case_c": 33.68,
+          "shroud_max_c": 65.76,
+          "shroud_p95_c": 33.52,
+          "side_wall_max_c": 65.76,
+          "t2_frame_mean_c": 28.48,
+          "exhaust_plume_peak_c": 73.0
+        },
+        {
+          "t_sec": 10800,
+          "t_min": 180.0,
+          "t_amb_c": 26.97,
+          "gb10_chassis_c": [
+            43.96,
+            43.65,
+            43.65,
+            43.65
+          ],
+          "gb10_chassis_peak_c": [
+            44.76,
+            44.46,
+            44.46,
+            44.45
+          ],
+          "gb10_die_c": [
+            62.36,
+            62.05,
+            62.05,
+            62.05
+          ],
+          "gb10_exhaust_c": [
+            63.52,
+            63.34,
+            63.34,
+            63.33
+          ],
+          "gb10_top_die_c": 62.05,
+          "gb10_bot_die_c": 62.36,
+          "stack_gradient_c": -0.31,
+          "msa2_chassis_c": 50.15,
+          "msa2_die_c": 77.65,
+          "msa2_exhaust_c": 63.88,
+          "sg108_case_c": 35.05,
+          "shroud_max_c": 67.18,
+          "shroud_p95_c": 33.96,
+          "side_wall_max_c": 67.18,
+          "t2_frame_mean_c": 29.06,
+          "exhaust_plume_peak_c": 74.32
+        },
+        {
+          "t_sec": 14400,
+          "t_min": 240.0,
+          "t_amb_c": 27.13,
+          "gb10_chassis_c": [
+            44.19,
+            43.86,
+            43.86,
+            43.85
+          ],
+          "gb10_chassis_peak_c": [
+            44.99,
+            44.66,
+            44.66,
+            44.66
+          ],
+          "gb10_die_c": [
+            62.59,
+            62.26,
+            62.26,
+            62.25
+          ],
+          "gb10_exhaust_c": [
+            63.74,
+            63.53,
+            63.53,
+            63.53
+          ],
+          "gb10_top_die_c": 62.25,
+          "gb10_bot_die_c": 62.59,
+          "stack_gradient_c": -0.34,
+          "msa2_chassis_c": 50.69,
+          "msa2_die_c": 78.19,
+          "msa2_exhaust_c": 64.24,
+          "sg108_case_c": 35.75,
+          "shroud_max_c": 67.74,
+          "shroud_p95_c": 34.16,
+          "side_wall_max_c": 67.74,
+          "t2_frame_mean_c": 29.34,
+          "exhaust_plume_peak_c": 74.82
+        },
+        {
+          "t_sec": 18000,
+          "t_min": 300.0,
+          "t_amb_c": 27.2,
+          "gb10_chassis_c": [
+            44.29,
+            43.95,
+            43.95,
+            43.94
+          ],
+          "gb10_chassis_peak_c": [
+            45.1,
+            44.75,
+            44.75,
+            44.75
+          ],
+          "gb10_die_c": [
+            62.69,
+            62.35,
+            62.35,
+            62.34
+          ],
+          "gb10_exhaust_c": [
+            63.85,
+            63.62,
+            63.62,
+            63.62
+          ],
+          "gb10_top_die_c": 62.34,
+          "gb10_bot_die_c": 62.69,
+          "stack_gradient_c": -0.35,
+          "msa2_chassis_c": 50.91,
+          "msa2_die_c": 78.41,
+          "msa2_exhaust_c": 64.39,
+          "sg108_case_c": 36.1,
+          "shroud_max_c": 67.97,
+          "shroud_p95_c": 34.25,
+          "side_wall_max_c": 67.97,
+          "t2_frame_mean_c": 29.47,
+          "exhaust_plume_peak_c": 75.03
+        },
+        {
+          "t_sec": 21600,
+          "t_min": 360.0,
+          "t_amb_c": 27.23,
+          "gb10_chassis_c": [
+            44.34,
+            43.99,
+            43.99,
+            43.98
+          ],
+          "gb10_chassis_peak_c": [
+            45.15,
+            44.79,
+            44.79,
+            44.79
+          ],
+          "gb10_die_c": [
+            62.74,
+            62.39,
+            62.39,
+            62.38
+          ],
+          "gb10_exhaust_c": [
+            63.89,
+            63.66,
+            63.66,
+            63.66
+          ],
+          "gb10_top_die_c": 62.38,
+          "gb10_bot_die_c": 62.74,
+          "stack_gradient_c": -0.36,
+          "msa2_chassis_c": 51.01,
+          "msa2_die_c": 78.51,
+          "msa2_exhaust_c": 64.46,
+          "sg108_case_c": 36.26,
+          "shroud_max_c": 68.06,
+          "shroud_p95_c": 34.29,
+          "side_wall_max_c": 68.06,
+          "t2_frame_mean_c": 29.53,
+          "exhaust_plume_peak_c": 75.12
+        },
+        {
+          "t_sec": 25200,
+          "t_min": 420.0,
+          "t_amb_c": 27.24,
+          "gb10_chassis_c": [
+            44.36,
+            44.0,
+            44.0,
+            44.0
+          ],
+          "gb10_chassis_peak_c": [
+            45.17,
+            44.81,
+            44.81,
+            44.8
+          ],
+          "gb10_die_c": [
+            62.76,
+            62.4,
+            62.4,
+            62.4
+          ],
+          "gb10_exhaust_c": [
+            63.91,
+            63.68,
+            63.68,
+            63.67
+          ],
+          "gb10_top_die_c": 62.4,
+          "gb10_bot_die_c": 62.76,
+          "stack_gradient_c": -0.36,
+          "msa2_chassis_c": 51.05,
+          "msa2_die_c": 78.55,
+          "msa2_exhaust_c": 64.48,
+          "sg108_case_c": 36.34,
+          "shroud_max_c": 68.1,
+          "shroud_p95_c": 34.3,
+          "side_wall_max_c": 68.1,
+          "t2_frame_mean_c": 29.56,
+          "exhaust_plume_peak_c": 75.16
+        },
+        {
+          "t_sec": 28800,
+          "t_min": 480.0,
+          "t_amb_c": 27.25,
+          "gb10_chassis_c": [
+            44.37,
+            44.01,
+            44.01,
+            44.01
+          ],
+          "gb10_chassis_peak_c": [
+            45.18,
+            44.82,
+            44.82,
+            44.81
+          ],
+          "gb10_die_c": [
+            62.77,
+            62.41,
+            62.41,
+            62.41
+          ],
+          "gb10_exhaust_c": [
+            63.92,
+            63.69,
+            63.69,
+            63.68
+          ],
+          "gb10_top_die_c": 62.41,
+          "gb10_bot_die_c": 62.77,
+          "stack_gradient_c": -0.36,
+          "msa2_chassis_c": 51.06,
+          "msa2_die_c": 78.56,
+          "msa2_exhaust_c": 64.49,
+          "sg108_case_c": 36.38,
+          "shroud_max_c": 68.12,
+          "shroud_p95_c": 34.31,
+          "side_wall_max_c": 68.12,
+          "t2_frame_mean_c": 29.57,
+          "exhaust_plume_peak_c": 75.17
+        }
+      ],
+      "solve_time_s": 11.77
+    },
+    "pwm_sweep_p8": [
+      {
+        "pwm_pct": 50,
+        "rpm": 1500,
+        "est_cluster_dba": 19.5,
+        "total_cfm": 82.7,
+        "top_die_8h_c": 68.15,
+        "msa2_8h_c": 78.47
+      },
+      {
+        "pwm_pct": 75,
+        "rpm": 2250,
+        "est_cluster_dba": 23.0,
+        "total_cfm": 124.0,
+        "top_die_8h_c": 62.41,
+        "msa2_8h_c": 78.56
+      },
+      {
+        "pwm_pct": 100,
+        "rpm": 3000,
+        "est_cluster_dba": 26.2,
+        "total_cfm": 165.3,
+        "top_die_8h_c": 59.01,
+        "msa2_8h_c": 78.46
+      }
+    ]
+  }
+}

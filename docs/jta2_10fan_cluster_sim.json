@@ -1,0 +1,168 @@
+{
+  "baseline_8fan_passive_msa2": {
+    "msa2_die_1h_c": 71.73,
+    "msa2_die_8h_c": 78.56,
+    "msa2_nvme_est_8h_c": 69.5,
+    "sg108_case_8h_c": 36.38,
+    "gb10_top_die_8h_c": 62.41,
+    "gb10_bot_die_8h_c": 62.77
+  },
+  "unified_10fan_jta2": {
+    "50pct": {
+      "pwm_pct": 50,
+      "rpm": 1500,
+      "cfm_jta2": 20.6,
+      "total_10fan_cfm": 103.0,
+      "est_dba_10fan": 20.2,
+      "msa2_die_1h_c": 58.94,
+      "msa2_die_8h_c": 63.45,
+      "msa2_chassis_8h_c": 45.61,
+      "msa2_nvme_10gbe_8h_c": 52.75,
+      "msa2_drop_vs_passive_c": 15.11,
+      "sg108_case_8h_c": 33.15,
+      "gb10_top_die_8h_c": 68.0,
+      "gb10_bot_die_8h_c": 68.2
+    },
+    "75pct": {
+      "pwm_pct": 75,
+      "rpm": 2250,
+      "cfm_jta2": 31.0,
+      "total_10fan_cfm": 155.0,
+      "est_dba_10fan": 23.6,
+      "msa2_die_1h_c": 54.0,
+      "msa2_die_8h_c": 58.05,
+      "msa2_chassis_8h_c": 42.01,
+      "msa2_nvme_10gbe_8h_c": 47.75,
+      "msa2_drop_vs_passive_c": 20.51,
+      "sg108_case_8h_c": 33.15,
+      "gb10_top_die_8h_c": 62.2,
+      "gb10_bot_die_8h_c": 62.3
+    },
+    "100pct": {
+      "pwm_pct": 100,
+      "rpm": 3000,
+      "cfm_jta2": 40.4,
+      "total_10fan_cfm": 202.0,
+      "est_dba_10fan": 26.8,
+      "msa2_die_1h_c": 51.26,
+      "msa2_die_8h_c": 55.05,
+      "msa2_chassis_8h_c": 40.07,
+      "msa2_nvme_10gbe_8h_c": 45.05,
+      "msa2_drop_vs_passive_c": 23.51,
+      "sg108_case_8h_c": 33.15,
+      "gb10_top_die_8h_c": 58.8,
+      "gb10_bot_die_8h_c": 58.9
+    }
+  },
+  "history_75pct": [
+    {
+      "t_min": 0.0,
+      "msa2_passive_c": 51.5,
+      "msa2_jta2_c": 40.5,
+      "gb10_top_c": 42.4
+    },
+    {
+      "t_min": 1.0,
+      "msa2_passive_c": 52.21,
+      "msa2_jta2_c": 40.94,
+      "gb10_top_c": 43.75
+    },
+    {
+      "t_min": 3.0,
+      "msa2_passive_c": 53.53,
+      "msa2_jta2_c": 41.77,
+      "gb10_top_c": 46.06
+    },
+    {
+      "t_min": 5.0,
+      "msa2_passive_c": 54.79,
+      "msa2_jta2_c": 42.56,
+      "gb10_top_c": 48.03
+    },
+    {
+      "t_min": 10.0,
+      "msa2_passive_c": 57.56,
+      "msa2_jta2_c": 44.3,
+      "gb10_top_c": 51.52
+    },
+    {
+      "t_min": 15.0,
+      "msa2_passive_c": 60.0,
+      "msa2_jta2_c": 45.84,
+      "gb10_top_c": 54.0
+    },
+    {
+      "t_min": 20.0,
+      "msa2_passive_c": 62.15,
+      "msa2_jta2_c": 47.2,
+      "gb10_top_c": 55.79
+    },
+    {
+      "t_min": 30.0,
+      "msa2_passive_c": 65.53,
+      "msa2_jta2_c": 49.35,
+      "gb10_top_c": 57.85
+    },
+    {
+      "t_min": 45.0,
+      "msa2_passive_c": 69.16,
+      "msa2_jta2_c": 51.69,
+      "gb10_top_c": 59.41
+    },
+    {
+      "t_min": 60.0,
+      "msa2_passive_c": 71.73,
+      "msa2_jta2_c": 53.37,
+      "gb10_top_c": 60.27
+    },
+    {
+      "t_min": 90.0,
+      "msa2_passive_c": 74.65,
+      "msa2_jta2_c": 55.31,
+      "gb10_top_c": 61.09
+    },
+    {
+      "t_min": 120.0,
+      "msa2_passive_c": 76.29,
+      "msa2_jta2_c": 56.42,
+      "gb10_top_c": 61.55
+    },
+    {
+      "t_min": 180.0,
+      "msa2_passive_c": 77.65,
+      "msa2_jta2_c": 57.38,
+      "gb10_top_c": 61.97
+    },
+    {
+      "t_min": 240.0,
+      "msa2_passive_c": 78.19,
+      "msa2_jta2_c": 57.77,
+      "gb10_top_c": 62.15
+    },
+    {
+      "t_min": 300.0,
+      "msa2_passive_c": 78.41,
+      "msa2_jta2_c": 57.93,
+      "gb10_top_c": 62.22
+    },
+    {
+      "t_min": 360.0,
+      "msa2_passive_c": 78.51,
+      "msa2_jta2_c": 58.0,
+      "gb10_top_c": 62.23
+    },
+    {
+      "t_min": 420.0,
+      "msa2_passive_c": 78.55,
+      "msa2_jta2_c": 58.03,
+      "gb10_top_c": 62.23
+    },
+    {
+      "t_min": 480.0,
+      "msa2_passive_c": 78.56,
+      "msa2_jta2_c": 58.04,
+      "gb10_top_c": 62.21
+    }
+  ],
+  "fields_npz": "/home/jeremiah/code/msa2frame/00_FINAL_RELEASE/02_JT-A2_MSA2_SHROUD/simulation/P8_10FAN_UNIFIED_JTC_JTA2_fields.npz"
+}

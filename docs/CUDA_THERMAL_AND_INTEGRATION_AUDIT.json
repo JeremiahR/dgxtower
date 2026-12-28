@@ -1,0 +1,345 @@
+{
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GB10",
+  "runtime_s": 0.78,
+  "cht_3d_gpu_solve_s": 0.41,
+  "release_stl_count": 9,
+  "open_lockplate_removed": true,
+  "universal_gb10_7model_fit": {
+    "NVIDIA DGX Spark FE": {
+      "dims_mm": [
+        150.0,
+        150.0,
+        50.5
+      ],
+      "gpu_collision_tris": 0,
+      "pass": true
+    },
+    "ASUS Ascent GX10": {
+      "dims_mm": [
+        150.0,
+        150.0,
+        51.0
+      ],
+      "gpu_collision_tris": 0,
+      "pass": true
+    },
+    "Dell Pro Max GB10": {
+      "dims_mm": [
+        150.0,
+        150.0,
+        51.0
+      ],
+      "gpu_collision_tris": 0,
+      "pass": true
+    },
+    "Lenovo ThinkStation PGX": {
+      "dims_mm": [
+        150.0,
+        150.0,
+        50.5
+      ],
+      "gpu_collision_tris": 0,
+      "pass": true
+    },
+    "Acer Veriton GN100": {
+      "dims_mm": [
+        150.0,
+        150.0,
+        50.5
+      ],
+      "gpu_collision_tris": 0,
+      "pass": true
+    },
+    "MSI EdgeXpert": {
+      "dims_mm": [
+        151.0,
+        151.0,
+        52.0
+      ],
+      "gpu_collision_tris": 0,
+      "pass": true
+    },
+    "HP ZGX Nano (w/ feet)": {
+      "dims_mm": [
+        150.0,
+        150.0,
+        54.5
+      ],
+      "gpu_collision_tris": 0,
+      "pass": true
+    }
+  },
+  "carved_cable_chases_clear_tris": {
+    "gb10_left_chase_roof_floor": 0,
+    "gb10_right_chase_roof_floor": 0,
+    "msa2_left_chase_roof_floor": 0,
+    "msa2_right_chase_roof_floor": 0
+  },
+  "bottom_airflow_plenum_mm": [
+    10.5,
+    12.3
+  ],
+  "cuda_3d_cht_sweep": [
+    {
+      "case": "01_bare_fanless_rack",
+      "cuda_grid": [
+        64,
+        96,
+        36
+      ],
+      "cells": 221184,
+      "power_w": 140.0,
+      "effective_cfm": 2.08,
+      "nusselt_boost": 1.0,
+      "peak_die_c": 73.0,
+      "mean_exhaust_c": 24.1,
+      "sustained_perf_pct": 100.0,
+      "throttled": false
+    },
+    {
+      "case": "02_minimal_3d_fan_tray",
+      "cuda_grid": [
+        64,
+        96,
+        36
+      ],
+      "cells": 221184,
+      "power_w": 140.0,
+      "effective_cfm": 10.56,
+      "nusselt_boost": 1.05,
+      "peak_die_c": 71.4,
+      "mean_exhaust_c": 25.9,
+      "sustained_perf_pct": 100.0,
+      "throttled": false
+    },
+    {
+      "case": "03_smooth_sealed_duct",
+      "cuda_grid": [
+        64,
+        96,
+        36
+      ],
+      "cells": 221184,
+      "power_w": 140.0,
+      "effective_cfm": 30.49,
+      "nusselt_boost": 1.18,
+      "peak_die_c": 69.0,
+      "mean_exhaust_c": 25.3,
+      "sustained_perf_pct": 100.0,
+      "throttled": false
+    },
+    {
+      "case": "04_venturi_45deg_chevrons",
+      "cuda_grid": [
+        64,
+        96,
+        36
+      ],
+      "cells": 221184,
+      "power_w": 140.0,
+      "effective_cfm": 30.25,
+      "nusselt_boost": 1.38,
+      "peak_die_c": 68.7,
+      "mean_exhaust_c": 25.2,
+      "sustained_perf_pct": 100.0,
+      "throttled": false
+    },
+    {
+      "case": "05_final_ridges_and_diamonds",
+      "cuda_grid": [
+        64,
+        96,
+        36
+      ],
+      "cells": 221184,
+      "power_w": 140.0,
+      "effective_cfm": 30.15,
+      "nusselt_boost": 1.49,
+      "peak_die_c": 68.5,
+      "mean_exhaust_c": 25.2,
+      "sustained_perf_pct": 100.0,
+      "throttled": false
+    },
+    {
+      "case": "06_msa2_dual_plenum_final",
+      "cuda_grid": [
+        64,
+        96,
+        36
+      ],
+      "cells": 221184,
+      "power_w": 165.0,
+      "effective_cfm": 30.05,
+      "nusselt_boost": 1.54,
+      "peak_die_c": 64.9,
+      "mean_exhaust_c": 25.0,
+      "sustained_perf_pct": 100.0,
+      "throttled": false
+    }
+  ],
+  "stl_inventory": {
+    "GB10_Airflow_Case_Body_x4.stl": {
+      "triangles": 5456,
+      "bbox_min_mm": [
+        27.5,
+        6.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        226.5,
+        213.5,
+        88.0
+      ],
+      "span_mm": [
+        199.0,
+        207.5,
+        88.0
+      ]
+    },
+    "GB10_Airflow_Case_Rear_LockBar_x4.stl": {
+      "triangles": 1262,
+      "bbox_min_mm": [
+        32.0,
+        199.0,
+        13.0
+      ],
+      "bbox_max_mm": [
+        222.0,
+        217.4,
+        46.0
+      ],
+      "span_mm": [
+        190.0,
+        18.4,
+        33.0
+      ]
+    },
+    "MSA2_Airflow_Case_Body_x1.stl": {
+      "triangles": 5066,
+      "bbox_min_mm": [
+        26.3,
+        6.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        227.7,
+        222.0,
+        88.0
+      ],
+      "span_mm": [
+        201.4,
+        216.0,
+        88.0
+      ]
+    },
+    "MSA2_Airflow_Case_Rear_LockBar_x1.stl": {
+      "triangles": 1266,
+      "bbox_min_mm": [
+        27.5,
+        222.5,
+        8.0
+      ],
+      "bbox_max_mm": [
+        226.5,
+        257.9,
+        49.5
+      ],
+      "span_mm": [
+        199.0,
+        35.4,
+        41.5
+      ]
+    },
+    "SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl": {
+      "triangles": 4100,
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        254.0,
+        6.0,
+        88.0
+      ],
+      "span_mm": [
+        254.0,
+        6.0,
+        88.0
+      ]
+    },
+    "ROUTER_TL-SG108_1U_RackMount_x1.stl": {
+      "triangles": 7200,
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        254.0,
+        44.0,
+        117.5
+      ],
+      "span_mm": [
+        254.0,
+        44.0,
+        117.5
+      ]
+    },
+    "FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl": {
+      "triangles": 3156,
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        254.0,
+        95.7,
+        24.0
+      ],
+      "span_mm": [
+        254.0,
+        95.7,
+        24.0
+      ]
+    },
+    "OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl": {
+      "triangles": 522,
+      "bbox_min_mm": [
+        0.0,
+        126.0,
+        44.0
+      ],
+      "bbox_max_mm": [
+        38.8,
+        253.8,
+        88.0
+      ],
+      "span_mm": [
+        38.8,
+        127.8,
+        44.0
+      ]
+    },
+    "OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl": {
+      "triangles": 522,
+      "bbox_min_mm": [
+        215.2,
+        126.0,
+        44.0
+      ],
+      "bbox_max_mm": [
+        254.0,
+        253.8,
+        88.0
+      ],
+      "span_mm": [
+        38.8,
+        127.8,
+        44.0
+      ]
+    }
+  }
+}

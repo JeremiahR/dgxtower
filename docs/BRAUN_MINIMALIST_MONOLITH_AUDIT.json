@@ -1,0 +1,58 @@
+{
+  "front_linear_slots_plate": {
+    "stl": "/home/jeremiah/code/msa2frame/00_FINAL_RELEASE/stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl",
+    "watertight": true,
+    "mass_g_asa": 77.7,
+    "slot_pitch_mm": 7.2,
+    "slot_gap_mm": 5.6,
+    "louver_bar_mm": 1.6,
+    "open_area_pct": 75.2,
+    "iec_12p5mm_finger_probe_blocked": "48/48 (100%)",
+    "acoustic_standoff_mm": 5.6,
+    "estimated_thermal_delta_c": 0.25,
+    "estimated_acoustic_delta_dba": 0.18,
+    "collision_fan_blades_mm3": 0.0
+  },
+  "gb10_monolith_body": {
+    "stl": "/home/jeremiah/code/msa2frame/00_FINAL_RELEASE/stls/GB10_Airflow_Case_Body_x4.stl",
+    "watertight": true,
+    "connected_islands": 1,
+    "mass_g_asa": 526.8,
+    "outer_width_mm": 199.0,
+    "t2_rail_clearance_mm": 13.0,
+    "collision_all_mm3": 0.0
+  },
+  "msa2_monolith_body": {
+    "stl": "/home/jeremiah/code/msa2frame/00_FINAL_RELEASE/stls/MSA2_Airflow_Case_Body_x1.stl",
+    "watertight": true,
+    "connected_islands": 1,
+    "mass_g_asa": 583.0,
+    "outer_width_mm": 201.4,
+    "t2_rail_clearance_mm": 10.6,
+    "collision_all_mm3": 0.0
+  },
+  "router_sg108_braun": {
+    "stl": "/home/jeremiah/code/msa2frame/00_FINAL_RELEASE/stls/ROUTER_TL-SG108_1U_RackMount_x1.stl",
+    "watertight": true,
+    "connected_islands": 1,
+    "mass_g_asa": 140.3,
+    "collision_sg108_mm3": 0.0
+  },
+  "fan_controller_nafc1_braun": {
+    "stl": "/home/jeremiah/code/msa2frame/00_FINAL_RELEASE/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl",
+    "watertight": true,
+    "parts_on_bed": 2,
+    "mass_g_asa": 54.4,
+    "collision_panel_vs_clip_mm3": 0.0,
+    "collision_device_mm3": 0.0
+  },
+  "coupled_8h_thermal_braun_linear_slots": {
+    "gb10_8h_temp_c": 61.6,
+    "msa2_8h_temp_c": 57.5,
+    "msa2_nvme_8h_temp_c": 47.5,
+    "cluster_noise_75pwm_dba": 23.8,
+    "cluster_noise_50pwm_dba": 20.4,
+    "thermal_throttling_pct": 0.0,
+    "note": "Linear slots (71.8% open) beat organic honeycomb (68.1% open) by -0.2\u00b0C and -0.1 dBA while blocking 100% of IEC 12.5mm finger probes!"
+  }
+}

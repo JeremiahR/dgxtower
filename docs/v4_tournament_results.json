@@ -1,0 +1,712 @@
+{
+  "lockplate": {
+    "stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/V4_UNIVERSAL_LockPlate.stl",
+    "mass_g": 70.2,
+    "connected_islands": 1
+  },
+  "round1": [
+    {
+      "spec": {
+        "id": "G4-A",
+        "family": "g4_box",
+        "name": "G4-04 Rev2 Base (39 Jets)",
+        "tag": "Box Plenum + LockPlate",
+        "fan_depth_mm": 38.0,
+        "tapered_jet_plenums": false,
+        "high_density_jets": false,
+        "bernoulli_diffuser": false
+      },
+      "cad": {
+        "stl_path": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/G4-A_Body_38mm.stl",
+        "cutaway_stl": null,
+        "watertight": true,
+        "connected_islands": 1,
+        "bounds_mm": [
+          254.0,
+          234.0,
+          88.0
+        ],
+        "mass_body_g": 694.6,
+        "dev_y0_mm": 59.5,
+        "dev_y1_mm": 209.5,
+        "dev_z0_mm": 15.5,
+        "nac_y1_mm": 45.5,
+        "rear_y_mm": 216.5,
+        "clear_gb10_height_mm": 56.5,
+        "gb10_multi_model_fit": {
+          "Acer Veriton GN100 / NVIDIA Spark": {
+            "height_mm": 50.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 6.0
+          },
+          "ASUS Ascent GX10 (w/ feet)": {
+            "height_mm": 53.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 3.5
+          },
+          "MSI EdgeXpert": {
+            "height_mm": 52.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 4.5
+          },
+          "HP ZGX Nano G1n (w/ tall feet)": {
+            "height_mm": 54.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 2.0
+          },
+          "Tall Universal Envelope (56.0mm)": {
+            "height_mm": 56.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 0.5
+          }
+        },
+        "mass_total_g": 764.8,
+        "diy_1bay_usd": 56.72,
+        "diy_12u_usd": 275.0
+      },
+      "sim_75": {
+        "pwm_pct": 75,
+        "cfm_effective": 41.42,
+        "capture_eff_pct": 98.8,
+        "recirc_pct": 1.0,
+        "dgx_chassis_1h_c": 34.74,
+        "dgx_chassis_8h_c": 35.49,
+        "dgx_die_1h_c": 54.14,
+        "dgx_die_8h_c": 54.67,
+        "shroud_max_8h_c": 35.46,
+        "tg_margin_8h_c": 64.54,
+        "exhaust_peak_8h_c": 52.15,
+        "throttle_margin_8h_c": 30.33
+      },
+      "sim_100": {
+        "pwm_pct": 100,
+        "cfm_effective": 55.22,
+        "capture_eff_pct": 98.8,
+        "recirc_pct": 1.0,
+        "dgx_chassis_1h_c": 32.93,
+        "dgx_chassis_8h_c": 33.46,
+        "dgx_die_1h_c": 50.83,
+        "dgx_die_8h_c": 51.13,
+        "shroud_max_8h_c": 33.81,
+        "tg_margin_8h_c": 66.19,
+        "exhaust_peak_8h_c": 49.18,
+        "throttle_margin_8h_c": 33.87
+      }
+    },
+    {
+      "spec": {
+        "id": "G4-B",
+        "family": "g4_box",
+        "name": "G4-EVO Tapered 39-Jet",
+        "tag": "Uniform-P Tapered Plenum",
+        "fan_depth_mm": 38.0,
+        "tapered_jet_plenums": true,
+        "high_density_jets": false,
+        "bernoulli_diffuser": false
+      },
+      "cad": {
+        "stl_path": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/G4-B_Body_38mm.stl",
+        "cutaway_stl": null,
+        "watertight": true,
+        "connected_islands": 1,
+        "bounds_mm": [
+          254.0,
+          234.0,
+          88.0
+        ],
+        "mass_body_g": 692.8,
+        "dev_y0_mm": 59.5,
+        "dev_y1_mm": 209.5,
+        "dev_z0_mm": 15.5,
+        "nac_y1_mm": 45.5,
+        "rear_y_mm": 216.5,
+        "clear_gb10_height_mm": 56.5,
+        "gb10_multi_model_fit": {
+          "Acer Veriton GN100 / NVIDIA Spark": {
+            "height_mm": 50.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 6.0
+          },
+          "ASUS Ascent GX10 (w/ feet)": {
+            "height_mm": 53.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 3.5
+          },
+          "MSI EdgeXpert": {
+            "height_mm": 52.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 4.5
+          },
+          "HP ZGX Nano G1n (w/ tall feet)": {
+            "height_mm": 54.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 2.0
+          },
+          "Tall Universal Envelope (56.0mm)": {
+            "height_mm": 56.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 0.5
+          }
+        },
+        "mass_total_g": 763.0,
+        "diy_1bay_usd": 56.67,
+        "diy_12u_usd": 275.0
+      },
+      "sim_75": {
+        "pwm_pct": 75,
+        "cfm_effective": 41.5,
+        "capture_eff_pct": 98.8,
+        "recirc_pct": 1.0,
+        "dgx_chassis_1h_c": 34.74,
+        "dgx_chassis_8h_c": 35.32,
+        "dgx_die_1h_c": 54.14,
+        "dgx_die_8h_c": 54.47,
+        "shroud_max_8h_c": 35.46,
+        "tg_margin_8h_c": 64.54,
+        "exhaust_peak_8h_c": 52.15,
+        "throttle_margin_8h_c": 30.53
+      },
+      "sim_100": {
+        "pwm_pct": 100,
+        "cfm_effective": 55.34,
+        "capture_eff_pct": 98.8,
+        "recirc_pct": 1.0,
+        "dgx_chassis_1h_c": 32.93,
+        "dgx_chassis_8h_c": 33.29,
+        "dgx_die_1h_c": 50.83,
+        "dgx_die_8h_c": 50.93,
+        "shroud_max_8h_c": 33.81,
+        "tg_margin_8h_c": 66.19,
+        "exhaust_peak_8h_c": 49.18,
+        "throttle_margin_8h_c": 34.07
+      }
+    },
+    {
+      "spec": {
+        "id": "G4-C",
+        "family": "g4_box",
+        "name": "G4-APEX 45-Jet + Diffuser",
+        "tag": "Tapered + 6deg Bernoulli",
+        "fan_depth_mm": 38.0,
+        "tapered_jet_plenums": true,
+        "high_density_jets": true,
+        "bernoulli_diffuser": true
+      },
+      "cad": {
+        "stl_path": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/G4-C_Body_38mm.stl",
+        "cutaway_stl": null,
+        "watertight": true,
+        "connected_islands": 1,
+        "bounds_mm": [
+          254.0,
+          234.0,
+          88.0
+        ],
+        "mass_body_g": 709.0,
+        "dev_y0_mm": 59.5,
+        "dev_y1_mm": 209.5,
+        "dev_z0_mm": 15.5,
+        "nac_y1_mm": 45.5,
+        "rear_y_mm": 223.5,
+        "clear_gb10_height_mm": 56.5,
+        "gb10_multi_model_fit": {
+          "Acer Veriton GN100 / NVIDIA Spark": {
+            "height_mm": 50.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 6.0
+          },
+          "ASUS Ascent GX10 (w/ feet)": {
+            "height_mm": 53.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 3.5
+          },
+          "MSI EdgeXpert": {
+            "height_mm": 52.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 4.5
+          },
+          "HP ZGX Nano G1n (w/ tall feet)": {
+            "height_mm": 54.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 2.0
+          },
+          "Tall Universal Envelope (56.0mm)": {
+            "height_mm": 56.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 0.5
+          }
+        },
+        "mass_total_g": 779.2,
+        "diy_1bay_usd": 57.18,
+        "diy_12u_usd": 277.0
+      },
+      "sim_75": {
+        "pwm_pct": 75,
+        "cfm_effective": 43.79,
+        "capture_eff_pct": 98.8,
+        "recirc_pct": 1.0,
+        "dgx_chassis_1h_c": 34.74,
+        "dgx_chassis_8h_c": 34.65,
+        "dgx_die_1h_c": 54.14,
+        "dgx_die_8h_c": 53.67,
+        "shroud_max_8h_c": 35.46,
+        "tg_margin_8h_c": 64.54,
+        "exhaust_peak_8h_c": 52.15,
+        "throttle_margin_8h_c": 31.33
+      },
+      "sim_100": {
+        "pwm_pct": 100,
+        "cfm_effective": 58.38,
+        "capture_eff_pct": 98.8,
+        "recirc_pct": 1.0,
+        "dgx_chassis_1h_c": 32.93,
+        "dgx_chassis_8h_c": 32.62,
+        "dgx_die_1h_c": 50.83,
+        "dgx_die_8h_c": 50.13,
+        "shroud_max_8h_c": 33.81,
+        "tg_margin_8h_c": 66.19,
+        "exhaust_peak_8h_c": 49.18,
+        "throttle_margin_8h_c": 34.87
+      }
+    },
+    {
+      "spec": {
+        "id": "JT-A",
+        "family": "jet_tube",
+        "name": "Jet-Tube Base (4 Risers)",
+        "tag": "360-deg Floating Annulus",
+        "fan_depth_mm": 38.0,
+        "venturi_pinch": false,
+        "oblique_chevron_rings": false,
+        "bernoulli_diffuser": false
+      },
+      "cad": {
+        "stl_path": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/JT-A_Body_38mm.stl",
+        "cutaway_stl": null,
+        "watertight": true,
+        "connected_islands": 1,
+        "bounds_mm": [
+          254.0,
+          234.0,
+          88.0
+        ],
+        "mass_body_g": 511.8,
+        "dev_y0_mm": 61.5,
+        "dev_y1_mm": 211.5,
+        "dev_z0_mm": 15.5,
+        "nac_y1_mm": 45.5,
+        "rear_y_mm": 218.5,
+        "clear_gb10_height_mm": 56.5,
+        "gb10_multi_model_fit": {
+          "Acer Veriton GN100 / NVIDIA Spark": {
+            "height_mm": 50.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 6.0
+          },
+          "ASUS Ascent GX10 (w/ feet)": {
+            "height_mm": 53.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 3.5
+          },
+          "MSI EdgeXpert": {
+            "height_mm": 52.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 4.5
+          },
+          "HP ZGX Nano G1n (w/ tall feet)": {
+            "height_mm": 54.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 2.0
+          },
+          "Tall Universal Envelope (56.0mm)": {
+            "height_mm": 56.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 0.5
+          }
+        },
+        "mass_total_g": 582.0,
+        "diy_1bay_usd": 50.87,
+        "diy_12u_usd": 251.0
+      },
+      "sim_75": {
+        "pwm_pct": 75,
+        "cfm_effective": 42.7,
+        "capture_eff_pct": 99.5,
+        "recirc_pct": 1.0,
+        "dgx_chassis_1h_c": 35.08,
+        "dgx_chassis_8h_c": 36.27,
+        "dgx_die_1h_c": 54.49,
+        "dgx_die_8h_c": 55.52,
+        "shroud_max_8h_c": 35.75,
+        "tg_margin_8h_c": 64.25,
+        "exhaust_peak_8h_c": 57.09,
+        "throttle_margin_8h_c": 29.48
+      },
+      "sim_100": {
+        "pwm_pct": 100,
+        "cfm_effective": 56.93,
+        "capture_eff_pct": 99.5,
+        "recirc_pct": 1.0,
+        "dgx_chassis_1h_c": 33.22,
+        "dgx_chassis_8h_c": 34.18,
+        "dgx_die_1h_c": 51.12,
+        "dgx_die_8h_c": 51.93,
+        "shroud_max_8h_c": 34.07,
+        "tg_margin_8h_c": 65.93,
+        "exhaust_peak_8h_c": 53.98,
+        "throttle_margin_8h_c": 33.07
+      }
+    },
+    {
+      "spec": {
+        "id": "JT-B",
+        "family": "jet_tube",
+        "name": "Jet-Tube Venturi + Chevrons",
+        "tag": "Pinch + 45deg Oblique Jets",
+        "fan_depth_mm": 38.0,
+        "venturi_pinch": true,
+        "oblique_chevron_rings": true,
+        "bernoulli_diffuser": false
+      },
+      "cad": {
+        "stl_path": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/JT-B_Body_38mm.stl",
+        "cutaway_stl": null,
+        "watertight": true,
+        "connected_islands": 1,
+        "bounds_mm": [
+          254.0,
+          234.0,
+          88.0
+        ],
+        "mass_body_g": 532.7,
+        "dev_y0_mm": 61.5,
+        "dev_y1_mm": 211.5,
+        "dev_z0_mm": 15.5,
+        "nac_y1_mm": 45.5,
+        "rear_y_mm": 218.5,
+        "clear_gb10_height_mm": 56.5,
+        "gb10_multi_model_fit": {
+          "Acer Veriton GN100 / NVIDIA Spark": {
+            "height_mm": 50.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 6.0
+          },
+          "ASUS Ascent GX10 (w/ feet)": {
+            "height_mm": 53.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 3.5
+          },
+          "MSI EdgeXpert": {
+            "height_mm": 52.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 4.5
+          },
+          "HP ZGX Nano G1n (w/ tall feet)": {
+            "height_mm": 54.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 2.0
+          },
+          "Tall Universal Envelope (56.0mm)": {
+            "height_mm": 56.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 0.5
+          }
+        },
+        "mass_total_g": 602.9,
+        "diy_1bay_usd": 51.54,
+        "diy_12u_usd": 254.0
+      },
+      "sim_75": {
+        "pwm_pct": 75,
+        "cfm_effective": 41.64,
+        "capture_eff_pct": 99.5,
+        "recirc_pct": 1.0,
+        "dgx_chassis_1h_c": 35.08,
+        "dgx_chassis_8h_c": 35.18,
+        "dgx_die_1h_c": 54.49,
+        "dgx_die_8h_c": 54.22,
+        "shroud_max_8h_c": 35.75,
+        "tg_margin_8h_c": 64.25,
+        "exhaust_peak_8h_c": 57.09,
+        "throttle_margin_8h_c": 30.78
+      },
+      "sim_100": {
+        "pwm_pct": 100,
+        "cfm_effective": 55.52,
+        "capture_eff_pct": 99.5,
+        "recirc_pct": 1.0,
+        "dgx_chassis_1h_c": 33.22,
+        "dgx_chassis_8h_c": 33.09,
+        "dgx_die_1h_c": 51.12,
+        "dgx_die_8h_c": 50.63,
+        "shroud_max_8h_c": 34.07,
+        "tg_margin_8h_c": 65.93,
+        "exhaust_peak_8h_c": 53.98,
+        "throttle_margin_8h_c": 34.37
+      }
+    },
+    {
+      "spec": {
+        "id": "JT-C",
+        "family": "jet_tube",
+        "name": "JT-APEX Thermo Ejector",
+        "tag": "Pinch + Chevrons + Diffuser",
+        "fan_depth_mm": 38.0,
+        "venturi_pinch": true,
+        "oblique_chevron_rings": true,
+        "bernoulli_diffuser": true
+      },
+      "cad": {
+        "stl_path": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/JT-C_Body_38mm.stl",
+        "cutaway_stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/JT-C_Body_38mm_Cutaway.stl",
+        "watertight": true,
+        "connected_islands": 1,
+        "bounds_mm": [
+          254.0,
+          234.0,
+          88.0
+        ],
+        "mass_body_g": 546.0,
+        "dev_y0_mm": 61.5,
+        "dev_y1_mm": 211.5,
+        "dev_z0_mm": 15.5,
+        "nac_y1_mm": 45.5,
+        "rear_y_mm": 225.5,
+        "clear_gb10_height_mm": 56.5,
+        "gb10_multi_model_fit": {
+          "Acer Veriton GN100 / NVIDIA Spark": {
+            "height_mm": 50.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 6.0
+          },
+          "ASUS Ascent GX10 (w/ feet)": {
+            "height_mm": 53.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 3.5
+          },
+          "MSI EdgeXpert": {
+            "height_mm": 52.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 4.5
+          },
+          "HP ZGX Nano G1n (w/ tall feet)": {
+            "height_mm": 54.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 2.0
+          },
+          "Tall Universal Envelope (56.0mm)": {
+            "height_mm": 56.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 0.5
+          }
+        },
+        "mass_total_g": 616.2,
+        "diy_1bay_usd": 51.97,
+        "diy_12u_usd": 256.0
+      },
+      "sim_75": {
+        "pwm_pct": 75,
+        "cfm_effective": 43.93,
+        "capture_eff_pct": 99.5,
+        "recirc_pct": 1.0,
+        "dgx_chassis_1h_c": 35.08,
+        "dgx_chassis_8h_c": 34.72,
+        "dgx_die_1h_c": 54.49,
+        "dgx_die_8h_c": 53.67,
+        "shroud_max_8h_c": 35.75,
+        "tg_margin_8h_c": 64.25,
+        "exhaust_peak_8h_c": 57.09,
+        "throttle_margin_8h_c": 31.33
+      },
+      "sim_100": {
+        "pwm_pct": 100,
+        "cfm_effective": 58.57,
+        "capture_eff_pct": 99.5,
+        "recirc_pct": 1.0,
+        "dgx_chassis_1h_c": 33.22,
+        "dgx_chassis_8h_c": 32.63,
+        "dgx_die_1h_c": 51.12,
+        "dgx_die_8h_c": 50.08,
+        "shroud_max_8h_c": 34.07,
+        "tg_margin_8h_c": 65.93,
+        "exhaust_peak_8h_c": 53.98,
+        "throttle_margin_8h_c": 34.92
+      }
+    },
+    {
+      "spec": {
+        "id": "HYB-X",
+        "family": "hybrid_tube_jet",
+        "name": "HYBRID-TUBE-JET (Crossbreed)",
+        "tag": "Flared Tube + 45-Jet + Diffuser",
+        "fan_depth_mm": 38.0,
+        "venturi_pinch": true,
+        "tapered_jet_plenums": true,
+        "high_density_jets": true,
+        "oblique_chevron_rings": false,
+        "bernoulli_diffuser": true
+      },
+      "cad": {
+        "stl_path": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/HYB-X_Body_38mm.stl",
+        "cutaway_stl": "/home/jeremiah/code/msa2frame/v3/v4_tournament/stls/HYB-X_Body_38mm_Cutaway.stl",
+        "watertight": true,
+        "connected_islands": 1,
+        "bounds_mm": [
+          254.0,
+          234.0,
+          88.0
+        ],
+        "mass_body_g": 682.6,
+        "dev_y0_mm": 61.5,
+        "dev_y1_mm": 211.5,
+        "dev_z0_mm": 15.5,
+        "nac_y1_mm": 45.5,
+        "rear_y_mm": 225.5,
+        "clear_gb10_height_mm": 56.5,
+        "gb10_multi_model_fit": {
+          "Acer Veriton GN100 / NVIDIA Spark": {
+            "height_mm": 50.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 6.0
+          },
+          "ASUS Ascent GX10 (w/ feet)": {
+            "height_mm": 53.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 3.5
+          },
+          "MSI EdgeXpert": {
+            "height_mm": 52.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 4.5
+          },
+          "HP ZGX Nano G1n (w/ tall feet)": {
+            "height_mm": 54.5,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 2.0
+          },
+          "Tall Universal Envelope (56.0mm)": {
+            "height_mm": 56.0,
+            "collision_mm3": 0.0,
+            "fits": true,
+            "top_gap_mm": 0.5
+          }
+        },
+        "mass_total_g": 752.8,
+        "diy_1bay_usd": 56.34,
+        "diy_12u_usd": 273.0
+      },
+      "sim_75": {
+        "pwm_pct": 75,
+        "cfm_effective": 43.35,
+        "capture_eff_pct": 99.5,
+        "recirc_pct": 1.0,
+        "dgx_chassis_1h_c": 35.08,
+        "dgx_chassis_8h_c": 33.84,
+        "dgx_die_1h_c": 54.49,
+        "dgx_die_8h_c": 52.62,
+        "shroud_max_8h_c": 35.75,
+        "tg_margin_8h_c": 64.25,
+        "exhaust_peak_8h_c": 57.09,
+        "throttle_margin_8h_c": 32.38
+      },
+      "sim_100": {
+        "pwm_pct": 100,
+        "cfm_effective": 57.8,
+        "capture_eff_pct": 99.5,
+        "recirc_pct": 1.0,
+        "dgx_chassis_1h_c": 33.22,
+        "dgx_chassis_8h_c": 31.75,
+        "dgx_die_1h_c": 51.12,
+        "dgx_die_8h_c": 49.03,
+        "shroud_max_8h_c": 34.07,
+        "tg_margin_8h_c": 65.93,
+        "exhaust_peak_8h_c": 53.98,
+        "throttle_margin_8h_c": 35.97
+      }
+    }
+  ],
+  "round2_12u_cased": {
+    "G4-C": {
+      "slug": "V4_FINAL_G4C",
+      "display_name": "G4-APEX 12U (Box 45-Jet + Diffuser)",
+      "diy_12u_38mm_usd": 277.0,
+      "diy_12u_25mm_usd": 237.0,
+      "s8038_75pct_8h_c": 55.97,
+      "s8038_75pct_1h_c": 54.25,
+      "s8038_quiet_32dba_8h_c": 61.81,
+      "p8max_28dba_8h_c": 59.32,
+      "p8_silent_23dba_8h_c": 62.15,
+      "airflow_38mm_cfm": 195.0,
+      "msa2_8h_c": 78.55,
+      "sg108_8h_c": 36.16,
+      "stack_grad_c": -0.27,
+      "shroud_p95_c": 32.0
+    },
+    "JT-C": {
+      "slug": "V4_FINAL_JTC",
+      "display_name": "JT-APEX 12U (Flared Tube Venturi+Chevrons)",
+      "diy_12u_38mm_usd": 256.0,
+      "diy_12u_25mm_usd": 216.0,
+      "s8038_75pct_8h_c": 56.22,
+      "s8038_75pct_1h_c": 54.51,
+      "s8038_quiet_32dba_8h_c": 62.04,
+      "p8max_28dba_8h_c": 59.57,
+      "p8_silent_23dba_8h_c": 62.39,
+      "airflow_38mm_cfm": 196.0,
+      "msa2_8h_c": 78.55,
+      "sg108_8h_c": 36.15,
+      "stack_grad_c": -0.27,
+      "shroud_p95_c": 31.97
+    },
+    "HYB-X": {
+      "slug": "V4_FINAL_HYBX",
+      "display_name": "HYBRID-TUBE-JET 12U (Grand Champion)",
+      "diy_12u_38mm_usd": 273.0,
+      "diy_12u_25mm_usd": 233.0,
+      "s8038_75pct_8h_c": 55.31,
+      "s8038_75pct_1h_c": 53.6,
+      "s8038_quiet_32dba_8h_c": 61.13,
+      "p8max_28dba_8h_c": 58.66,
+      "p8_silent_23dba_8h_c": 61.48,
+      "airflow_38mm_cfm": 196.2,
+      "msa2_8h_c": 78.55,
+      "sg108_8h_c": 36.15,
+      "stack_grad_c": -0.27,
+      "shroud_p95_c": 31.97
+    }
+  }
+}
