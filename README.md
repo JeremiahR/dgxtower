@@ -53,10 +53,8 @@ Verified via coupled ARCTIC P8 P–Q curve + Darcy-Forchheimer porous-media & CU
 | **Behind-the-Fan `40 PPI × 9.4 mm` (50% Dust / 6 mo)** | `18.8 CFM` | `6.5 Pa` | **`69.5°C`** | `+7.9°C` *(15.5°C headroom)* | **`23.6 dBA`** *(-0.15 dBA)* | **`97.2%`** |
 | **Behind-the-Fan `40 PPI × 9.4 mm` (`82% PWM`)** | `24.2 CFM` | `5.8 Pa` | **`65.0°C`** | `+3.4°C` *(20.0°C headroom)* | `24.6 dBA` *(+0.85 dBA)* | **`94.5%`** |
 | **Behind-the-Fan `40 PPI × 5.0 mm` (Slim Foam)** | `25.0 CFM` | `3.3 Pa` | **`64.5°C`** | `+2.9°C` *(20.5°C headroom)* | **`23.6 dBA`** *(-0.25 dBA)* | **`89.0%`** |
-| **Alt: Front Slide-Out Cassette `40 PPI × 9.4 mm`** | `22.0 CFM` | `5.0 Pa` | **`66.8°C`** | `+5.2°C` *(18.2°C headroom)* | `24.5 dBA` *(+0.70 dBA)* | **`95.0%`** |
 
-- **Why Behind-the-Fan Wins:** Shifting the ARCTIC P8 fans `10 mm` forward inside the drop-in front collar opens a sealed `10 mm` filter chamber directly behind the fans inside the unmodified shroud pocket — fan blades breathe clean laminar air and the rear foam acts as an acoustic swirl-muffler (**`-0.3 dBA` quieter than bare!**) while staying invisible behind the linear-slot front plate.
-- **Alt Front Slide-Out Cassette (`OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl`):** Included as well for builders who prefer 2-second tool-free side-pull washing without unbolting the 6-screw front plate.
+- **Why Behind-the-Fan:** Shifting the ARCTIC P8 fans `10 mm` forward inside the drop-in front collar opens a sealed `10 mm` filter chamber directly behind the fans inside the unmodified shroud pocket — fan blades breathe clean laminar air and the rear foam acts as an acoustic swirl-muffler (**`-0.3 dBA` quieter than bare!**) while staying invisible behind the linear-slot front plate.
 
 ---
 
@@ -77,7 +75,6 @@ Print in **matte-black / dark charcoal ASA** (`Tg = 100°C`, recommended) or **P
 | [`stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl`](stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl) | *Opt* | Optional rear T2 rail support bracket — Right (for mobile / 4-post builds) |
 | [`stls/OPTIONAL_Front_Plate_BehindFan_Filter_x5.stl`](stls/OPTIONAL_Front_Plate_BehindFan_Filter_x5.stl) | *Opt* | **Rev 3.2 Winner:** Drop-in behind-the-fan 40 PPI dust-filter front collar (zero shroud changes!) |
 | [`stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl`](stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl) | *Opt* | Companion snap-in rear foam retention cage (`×2` per bay, holds `75×75×9.4 mm` cut-to-fit pad) |
-| [`stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl`](stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl) | *Opt* | Alternate front-of-fan 2-second tool-free slide-out foam cassette plate (zero shroud changes!) |
 
 ---
 
