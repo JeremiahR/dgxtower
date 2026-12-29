@@ -6,7 +6,7 @@ Two architectures are included in this repository:
 1. **[12U 10-Inch Rack System (`tower/`)](#1-12u-10-inch-rack-system-tower)** — for a DeskPi RackMate T2 (`DP-0048`) holding 4× GB10 + 1× Minisforum MS-A2 + 1× TP-Link TL-SG108 + 1× Noctua NA-FC1 (`750.1 W`).
 2. **[Stackable Desktop Series (`desktop_stack/`)](#2-stackable-desktop-series-desktop_stack)** — modular `1×`, `2×`, and `4×` desktop enclosures using a single side intake fan, full rear port access, optional `40 PPI` foam filter, and interlocking stacking feet.
 
-All thermal numbers below come from 3D finite-volume Conjugate Heat Transfer (CHT) GPU simulations at `24°C` ambient.
+All thermal, airflow, and acoustic figures below are **3D finite-volume Conjugate Heat Transfer (CHT) GPU simulations at `24°C` ambient** — they have not yet been physically thermocouple-validated. See [`METHODOLOGY.md`](METHODOLOGY.md) for solver equations, calibration anchors, and limitations (community measurements via Issues/PRs are welcome). Licensed under [`MIT`](LICENSE).
 
 ---
 
@@ -19,9 +19,10 @@ https://github.com/JeremiahR/dgxtower/raw/main/tower/media/videos/dgxtower_launc
 - [Launch video (`tower/media/videos/dgxtower_launch_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/tower/media/videos/dgxtower_launch_1080p.mp4)
 - [3-column 750 W thermal soak video (`tower/media/videos/06_VIDEO_SATURATION_THERMAL_SOAK_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/tower/media/videos/06_VIDEO_SATURATION_THERMAL_SOAK_1080p.mp4)
 - [Parts list / BOM (`tower/docs/PARTS_LIST_BOM.md`)](tower/docs/PARTS_LIST_BOM.md)
+- [Engineering report (`tower/docs/ENGINEERING_REPORT.md`)](tower/docs/ENGINEERING_REPORT.md)
 
 <p align="center">
-  <img src="tower/media/posters/01_FEATURE_POSTER.jpg" alt="12U Rack System Overview" width="100%">
+  <img src="tower/media/renders/sci_01_tower_printbed_overhang_proof.jpg" alt="12U Rack Tower Calibrated 250x250mm Print-Bed Overhang Proof" width="100%">
 </p>
 
 ### Simulated `750.1 W` Thermal Soak (`10× ARCTIC P8 @ 75% PWM`, `0 → 120 min`)
@@ -33,7 +34,7 @@ https://github.com/JeremiahR/dgxtower/raw/main/tower/media/videos/dgxtower_launc
 | Sealed airflow shrouds (`tower/stls/`) | **`61.6°C`** | **`100.0%`** | **`57.5°C` / `47.5°C`** | `23.8 dBA` |
 
 <p align="center">
-  <img src="tower/media/posters/02_CLUSTER_SAFETY_AND_THERMALS.jpg" alt="12U Thermal Saturation Charts" width="100%">
+  <img src="tower/media/figures/fig1_tower_saturation_and_filter_pq.png" alt="12U Rack 750.1 W Saturation Soak and 40 PPI Filter P-Q Trade-Off" width="100%">
 </p>
 
 ### Optional `40 PPI` Dust Filter Front Plates (No Shroud Body Changes)
@@ -52,27 +53,29 @@ Uses cut-to-fit `40 PPI` open-cell reticulated polyurethane foam (`9.4 mm` thick
 | Behind-the-fan `40 PPI × 9.4 mm` (`82% PWM`) | `24.2 CFM` | `5.8 Pa` | `65.0°C` | `24.6 dBA` | `94.5%` |
 | Front slide-out cassette `40 PPI × 9.4 mm` | `22.0 CFM` | `5.0 Pa` | `66.8°C` | `24.5 dBA` | `95.0%` |
 
-### 12U Rack STLs (`tower/stls/`) & Zero-Support Print Orientation
+### 12U Rack STLs (`tower/stls/`, `13 / 13` Pre-Oriented & Zero-Support CI-Verified)
 
-Recommended print settings: **ASA** (`Tg = 100°C`) or **PETG-CF**, `0.20 mm` layer height, `3` perimeters, `15–20%` gyroid infill, **supports disabled**. Fits any `220 mm+` bed.
+Recommended print settings: **ASA** (`Tg ≈ 100°C`) or **PETG-CF** (`Tg ≈ 80°C`), `0.20 mm` layer height, `3` perimeters, `15–20%` gyroid infill, **supports disabled**. Do not use PLA.
+- **Bed fit:** Shroud bodies (`199 × 88 × 208 mm` / `201 × 88 × 216 mm`) fit `220 mm+` beds. Standard 10-inch EIA rack faceplates (`254 mm` wide) fit straight on `256 mm` beds or rotated `45°` diagonally on `250 × 250 mm` beds.
+- **Pre-oriented & CI-verified:** All `13` STLs sit flat on `Z = 0` (`+Z` print up — drag straight into your slicer without rotating) and pass the Rust `dgx-ci` `0.20 mm` layer-by-layer gate (`0` floating mid-air islands, `0` thin-air cantilevers, `<= 0.06 cm²` `> 48°`).
 
-| STL File | Qty | Place Flat On Build Plate | Notes |
+| STL File | Qty | Build-Plate Orientation (`Z = 0`, `+Z` Up) | Notes |
 | :--- | :---: | :--- | :--- |
-| [`tower/stls/GB10_Airflow_Case_Body_x4.stl`](tower/stls/GB10_Airflow_Case_Body_x4.stl) | `×4` | **Front face down** (`+Y` up) | Internal ridges, 45° chevrons & diamond mixers self-support vertically |
-| [`tower/stls/GB10_Airflow_Case_Rear_LockBar_x4.stl`](tower/stls/GB10_Airflow_Case_Rear_LockBar_x4.stl) | `×4` | **Rear face flat on bed** | Prints flat; snaps onto rear lip to enclose side cable channels |
-| [`tower/stls/MSA2_Airflow_Case_Body_x1.stl`](tower/stls/MSA2_Airflow_Case_Body_x1.stl) | `×1` | **Front face down** (`+Y` up) | Dual-plenum body for MS-A2 (U1–2 or U10–11) |
-| [`tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl`](tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl) | `×1` | **Rear face flat on bed** | Companion MS-A2 rear lockbar |
-| [`tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl`](tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl) | `×5` | **Outer louver face flat on bed** | Standard 6-bolt front plate (no filter) |
-| [`tower/stls/ROUTER_TL-SG108_1U_RackMount_x1.stl`](tower/stls/ROUTER_TL-SG108_1U_RackMount_x1.stl) | `×1` | **Front faceplate flat on bed** | 1U clip-in mount for TP-Link TL-SG108 |
-| [`tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl`](tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl) | `×1` | **Front faceplate flat on bed** | 1U clip-in mount + retention clip for Noctua NA-FC1 |
-| [`tower/stls/OPTIONAL_Front_Plate_BehindFan_Filter_x5.stl`](tower/stls/OPTIONAL_Front_Plate_BehindFan_Filter_x5.stl) | *Opt* | **Outer louver face flat on bed** | Behind-fan `40 PPI` filter front collar |
-| [`tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl`](tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl) | *Opt* | **Rear grid flat on bed** | Foam retention cage (`×2` per bay, `75×75×9.4 mm` pad) |
-| [`tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl`](tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl) | *Opt* | **Outer louver face flat on bed** | Front slide-out `40 PPI` cassette plate |
-| [`tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl`](tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl) / [`Right.stl`](tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl) | *Opt* | **Flat side on bed** | Rear rack rail brackets for 4-post mounting |
+| [`tower/stls/GB10_Airflow_Case_Body_x4.stl`](tower/stls/GB10_Airflow_Case_Body_x4.stl) | `×4` | Front face flat on bed | `199 × 88 × 208 mm`; `0.04 cm²` `> 48°`; universal 7-model GB10 fit |
+| [`tower/stls/GB10_Airflow_Case_Rear_LockBar_x4.stl`](tower/stls/GB10_Airflow_Case_Rear_LockBar_x4.stl) | `×4` | Bottom chin flat on bed | `0.00 cm²` `> 48°`; snaps onto rear lip to enclose cable chases |
+| [`tower/stls/MSA2_Airflow_Case_Body_x1.stl`](tower/stls/MSA2_Airflow_Case_Body_x1.stl) | `×1` | Front face flat on bed | `201 × 88 × 216 mm`; `0.06 cm²` `> 48°`; dual-plenum MS-A2 body |
+| [`tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl`](tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl) | `×1` | Bottom chin flat on bed | `0.00 cm²` `> 48°`; companion MS-A2 rear lockbar |
+| [`tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl`](tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl) | `×5` | Outer louver face flat on bed | `0.00 cm²` `> 48°`; standard 6-bolt front plate (`254 mm` wide) |
+| [`tower/stls/ROUTER_TL-SG108_1U_RackMount_x1.stl`](tower/stls/ROUTER_TL-SG108_1U_RackMount_x1.stl) | `×1` | Front faceplate flat on bed | `0.00 cm²` `> 48°`; 1U rear-facing mount for TP-Link TL-SG108 (`254 mm` wide) |
+| [`tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl`](tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl) | `×1` | Front faceplate flat on bed | `0.00 cm²` `> 48°`; 1U mount + retention clip for Noctua NA-FC1 (`254 mm` wide) |
+| [`tower/stls/OPTIONAL_Front_Plate_BehindFan_Base_x5.stl`](tower/stls/OPTIONAL_Front_Plate_BehindFan_Base_x5.stl) + [`Collar_x5.stl`](tower/stls/OPTIONAL_Front_Plate_BehindFan_Collar_x5.stl) | *Opt* | Both halves flat on bed | `0.00 cm²` `> 48°`; 2-piece behind-fan `40 PPI` filter plate (clamped by existing 6 M4 bolts) |
+| [`tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl`](tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl) | *Opt* | Rear grid flat on bed | `0.00 cm²` `> 48°`; foam retention cage (`×2` per bay, `75×75×9.4 mm` pad) |
+| [`tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl`](tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl) | *Opt* | Outer louver face flat on bed | `0.00 cm²` `> 48°`; bolt-on front slide-out `40 PPI` cassette bezel (mounts onto standard plate) |
+| [`tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl`](tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl) / [`Right.stl`](tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl) | *Opt* | Arm flat on bed | `0.00 cm²` `> 48°`; rear rack rail brackets for 4-post transport mounting |
 
-| Front 12U Assembly | Rear Cabling | Volumetric Airflow (Sim) | Top Cutaway |
-| :---: | :---: | :---: | :---: |
-| <img src="tower/media/renders/16_12u_cluster_minimalist_clear_acrylic_front_34.jpg" width="100%"> | <img src="tower/media/renders/23_12u_cluster_all_cabled_architecture.jpg" width="100%"> | <img src="tower/media/renders/12_12u_cluster_8h_volumetric_airflow_side.jpg" width="100%"> | <img src="tower/media/renders/22_internal_cross_section_heatflow_top_iso.jpg" width="100%"> |
+| Front 12U Assembly | Rear Cabling | Top Cutaway |
+| :---: | :---: | :---: |
+| <img src="tower/media/renders/16_12u_cluster_minimalist_clear_acrylic_front_34.jpg" width="100%"> | <img src="tower/media/renders/23_12u_cluster_all_cabled_architecture.jpg" width="100%"> | <img src="tower/media/renders/22_internal_cross_section_heatflow_top_iso.jpg" width="100%"> |
 
 ---
 
@@ -86,14 +89,19 @@ https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_st
 
 - [Desktop launch video (`desktop_stack/media/videos/dgx_stack_launch_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_stack_launch_1080p.mp4)
 - [3-column 280 W simulated thermal soak (`desktop_stack/media/videos/dgx_duo_280w_thermal_soak_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_duo_280w_thermal_soak_1080p.mp4)
+- [Parts list / BOM (`desktop_stack/docs/PARTS_LIST_BOM.md`)](desktop_stack/docs/PARTS_LIST_BOM.md)
 
-| 280 W 3-Way Glow Comparison (Sim) | Internal Chambers, Vanes & 40 PPI Filter |
-| :---: | :---: |
-| <img src="desktop_stack/media/renders/01_two_spark_280w_glow_showdown.jpg" width="100%"> | <img src="desktop_stack/media/renders/02_inner_chambers_volumetric_cutaway.jpg" width="100%"> |
+<p align="center">
+  <img src="desktop_stack/media/renders/sci_01_desktop_printbed_overhang_proof.jpg" alt="Desktop 2x Stackable Calibrated 250x250mm Print-Bed Overhang Proof" width="100%">
+</p>
 
-| 560 W `2× + 2×` Interlocked Stack (Sim) | `1×` Solo & `4×` Quad Modules |
-| :---: | :---: |
-| <img src="desktop_stack/media/renders/03_stacking_560w_interlock_glow.jpg" width="100%"> | <img src="desktop_stack/media/renders/04_family_1x_4x_pedestals.jpg" width="100%"> |
+<p align="center">
+  <img src="desktop_stack/media/renders/sci_02_desktop_ortho_cutaway_mechanics.jpg" alt="Desktop 2x Stackable Matte CAD Cutaway, Pyramidal Interlock & All-Ports Rear Cover" width="100%">
+</p>
+
+<p align="center">
+  <img src="desktop_stack/media/figures/fig2_ortho_section_dimensions.png" alt="True Orthographic Cross-Sections Sliced from Production STLs" width="100%">
+</p>
 
 ### 3D GPU Simulation Results (`24°C` Ambient)
 
@@ -102,31 +110,31 @@ Evaluated across 100 evolutionary designs (`19.86M` 3D CHT cells — full JSON d
 | Configuration | Load | Side Fan (`75%` PWM) | Simulated Peak Die | Notes | Noise |
 | :--- | :---: | :--- | :---: | :--- | :---: |
 | Bare `2×` stack (no fans) | `280 W` | None | `85.0°C` | Throttles to `74.2%` | Passive |
-| Common online side-pull duct | `280 W` | `120×25 mm` | `81.7°C` | `47.7%` ambient short-circuit leak | `23.2 dBA` |
+| Side-pull reference duct | `280 W` | `120×25 mm` | `81.7°C` | `47.7%` ambient short-circuit leak | `23.2 dBA` |
 | `2×` Co-Flow (`120×30` T30) | `280 W` | `1× 120×30 mm` | **`64.0°C`** | `-17.7°C` vs side-pull • `6.3%` leak | `24.7 dBA` |
 | `2×` Co-Flow (`140×25` A14 G2) | `280 W` | `1× 140×25 mm` | **`64.9°C`** | `-16.8°C` • `66.6°C` w/ `40 PPI` filter (`+1.7°C`) | `23.2 dBA` |
 | Stackable `1×` Solo | `140 W` | `1× 80×25 mm` P8 | **`66.2°C`** | Single-Spark desktop enclosure | `18.2 dBA` |
 | Interlocked `2× + 2×` stack | `560 W` | `2× 140×25 mm` | **`63.7 → 65.7°C`** | `+2.0°C` bottom-to-top rise (`Bare 4×: 84.7°C`) | `26.2 dBA` |
 | Stackable `4×` Quad | `560 W` | `1× 200 mm` / `2× 120 mm` | **`63.5–66.9°C`** | `+1.2°C` internal ΔZ • fits `250 mm` bed | `19.8 dBA` *(200mm)* |
 
-### How to Print Without Supports (`21 / 21` Desktop STLs Audited)
+### Zero-Support Printing (`21 / 21` Desktop STLs Pre-Oriented & Layer-Audited)
 
-Every STL in [`desktop_stack/stls/`](desktop_stack/stls/) is watertight, fits on a `250 × 250 × 250 mm` build plate (`max 249.8 mm`), and passed a 6-axis overhang audit ([`FDM_ZERO_SUPPORT_PRINT_AUDIT.json`](desktop_stack/docs/FDM_ZERO_SUPPORT_PRINT_AUDIT.json)) with **`<= 0.14 cm²` total surface area over `48°`**.
+Every STL in [`desktop_stack/stls/`](desktop_stack/stls/) is **pre-oriented flat on the build plate (`Z = 0`, `+Z` up)** — drag directly into Bambu Studio, OrcaSlicer, or PrusaSlicer and slice without rotating. All `21` files are watertight, fit straight on a `250 × 250 × 250 mm` bed (`max 249.2 mm`), and pass the Rust `dgx-ci` `0.20 mm` layer-by-layer gate ([`FDM_ZERO_SUPPORT_PRINT_AUDIT.json`](desktop_stack/docs/FDM_ZERO_SUPPORT_PRINT_AUDIT.json), independently reproducible via `cargo run --release --manifest-path engine/Cargo.toml -- verify-all --repo .`) with **`0` floating mid-air islands, `0` thin-air cantilevers, and `<= 0.08 cm²` surface area over `48°`**.
 
-**Why no supports are needed:**
-- **Bodies:** Print **standing upright on their flat front face (`+Y` pointing up)**. The side-fan wing tapers back at `45°`, internal chevrons and diamond mixers are `45°`, inter-bay dividers start directly on the build plate, M4 screw bosses/bores are `45°` diamonds/teardrops, and the interlocking stacking feet/sockets are `45°` pyramids.
-- **`40 PPI` Filter Cassettes:** Split into **two flat pieces** (`Bezel` + `Retainer`) so there is no bridged top filter slot. Both pieces print flat on the bed and clamp together around the foam using the existing 4× M4 fan screws.
-- **All-Ports Rear Covers:** Completely flat on the rear face; snap tabs and the horizontal exhaust baffle extrude straight upward (`0°` overhang).
+**Design details enabling support-free printing:**
+- **Bodies:** Exported standing upright on their flat front wall (`Z = 0`). The side-fan wing tapers at `45°` with a self-supporting `45°` arch closure, internal chevrons and diamond mixers have `45°` lead-in ramps, inter-bay dividers start on the build plate, M4 screw bosses are wall-anchored `45°` gussets with teardrop bores, and interlocking stacking feet/sockets are `45°` pyramids.
+- **`40 PPI` Filter Cassettes:** Split into **two flat pieces** (`Bezel` + `Retainer`) so there is no bridged filter slot. Both pieces print flat on `Z = 0` and clamp around the foam using the existing `4×` M4 fan screws.
+- **All-Ports Rear Covers:** Flat rear face on `Z = 0`; snap tabs and the horizontal exhaust baffle extrude vertically upward (`0°` overhang).
 
-**Slicer settings:** ASA (`Tg = 100°C`, recommended) or PETG-CF, `0.20 mm` layers, `3` walls, `18%` gyroid infill, **supports OFF** (optional `5 mm` outer brim for ASA warp prevention on tall bodies).
+**Slicer settings:** ASA (`Tg ≈ 100°C`, recommended) or PETG-CF (`Tg ≈ 80°C`), `0.20 mm` layers, `3` walls, `18%` gyroid infill, **supports OFF** (optional `5 mm` outer brim for ASA warp prevention on tall bodies).
 
-| Part Type | Build-Plate Orientation (What Touches the Bed) | Print Height | Audited `>48°` Area |
-| :--- | :--- | :---: | :---: |
-| **`*_Monolith_Body.stl`** (`1×`, `2×`, `4×`, Duo) | **Flat front wall on bed** (rear open side facing UP, `+Y` up) | `236.0 mm` | `0.00–0.09 cm²` |
-| **`*_Side_Fan_Plate_*.stl`** & **`*_Side40PPI_Bezel.stl`** | **Outer louver face flat on bed** (mounting bosses facing UP, `+X` up) | `7–13.5 mm` | `0.00–0.14 cm²` |
-| **`*_Side40PPI_Retainer.stl`** | **Inner anti-suck grid flat on bed** (`+X` up) | `7–10 mm` | `0.00 cm²` |
-| **`*_Rear_Cable_Gate.stl`** | **Flat rear port face on bed** (snap clips & baffle pointing UP, `-Y` up) | `11.2 mm` | `0.00 cm²` |
-| **`*_BehindFan_40PPI_Foam_Cage_140mm.stl`** | **Rear spider grid flat on bed** (foam rim pointing UP, `-X` up) | `9.8 mm` | `0.00 cm²` |
+| Part Type | Exported Orientation (`Z = 0` on Bed) | Print Height (`Z`) | Audited `> 48°` Area | Floating Islands (`0.20 mm` Rust CI) |
+| :--- | :--- | :---: | :---: | :---: |
+| **`*_Monolith_Body.stl`** (`1×`, `2×`, `4×`, Duo) | Flat front wall on bed (rear open side facing `+Z`) | `236.0 mm` | `0.00–0.08 cm²` | `0` |
+| **`*_Side_Fan_Plate_*.stl`** & **`*_Side40PPI_Bezel.stl`** | Outer louver face flat on bed (`+Z` up) | `9.8–13.5 mm` | `0.00–0.05 cm²` | `0` |
+| **`*_Side40PPI_Retainer.stl`** | Anti-suck grid flat on bed (`+Z` up) | `9.4–12.4 mm` | `0.00 cm²` | `0` |
+| **`*_Rear_Cable_Gate.stl`** | Flat rear port face on bed (snap clips pointing `+Z`) | `26.0 mm` | `0.00 cm²` | `0` |
+| **`*_BehindFan_40PPI_Foam_Cage_140mm.stl`** | Rear spider grid flat on bed (foam rim pointing `+Z`) | `9.8 mm` | `0.00 cm²` | `0` |
 
 ### Desktop STL Folders (`desktop_stack/stls/`)
 
@@ -139,12 +147,34 @@ Pick the folder for the build you want — each folder contains the complete pri
 | [`desktop_stack/stls/2x_duo_standalone/`](desktop_stack/stls/2x_duo_standalone/) | `9` | Flat-bottom non-stacking `2×` Body, `140mm` & `120mm` bare plates, `140mm` & `120mm` `40 PPI` cassettes, Behind-Fan cage, Rear Gate |
 | [`desktop_stack/stls/4x_quad/`](desktop_stack/stls/4x_quad/) | `4` | Stackable `4×` Body (`200mm` / Dual `120mm`), 2-piece `40 PPI` Bezel + Retainer, Rear Gate |
 
-| 100-Evolution Simulation Chart | `2× + 2×` Desktop Stack |
-| :---: | :---: |
-| <img src="desktop_stack/media/renders/06_evolution_100_pareto_chart.jpg" width="100%"> | <img src="desktop_stack/media/renders/05_sunset_desk_omarchy_hero.jpg" width="100%"> |
+<p align="center">
+  <img src="desktop_stack/media/figures/fig1_overhang_and_print_proof.png" alt="34-STL FDM Overhang-Angle Distribution and Zero-Support Printability Audit" width="100%">
+</p>
+
+<p align="center">
+  <img src="desktop_stack/media/figures/fig3_pq_filter_and_evolution.png" alt="Desktop Fan P-Q Operating Points, 40 PPI Filter Impedance and 100-Evolution CHT Convergence" width="100%">
+</p>
+
+<p align="center">
+  <img src="desktop_stack/media/figures/fig4_rust_ci_water_air_thermal_fields.png" alt="Deterministic Rust dgx-ci Voxelized Fluid Streamlines, Water Continuity and 3D CHT Temperature Fields" width="100%">
+</p>
 
 ---
 
-## 3. Simulation & Audit Data
-- **12U Rack Audits:** [`tower/docs/`](tower/docs/) (`CUDA_THERMAL_AND_INTEGRATION_AUDIT.json`, `REV32_DUST_FILTER_AUDIT.json`, `BRAUN_MINIMALIST_MONOLITH_AUDIT.json`, `PARTS_LIST_BOM.md`)
-- **Desktop Stack Audits:** [`desktop_stack/docs/`](desktop_stack/docs/) (`FDM_ZERO_SUPPORT_PRINT_AUDIT.json`, `EVOLUTION_100_GPU_CHT_RESULTS.json`, `DUST_FILTER_40PPI_AUDIT.json`, `STACKING_THERMAL_SIM.json`)
+## 3. Verifiable Rust CI Engine, Methodology & License
+
+Independently verify every STL's watertightness, SHA-256 digest, `Z = 0` pre-orientation, `0.20 mm` layer-by-layer zero-support printability (`0` floating islands, `0` cantilevers), water-analog channel continuity, and voxelized airflow/thermal behavior:
+
+```bash
+cargo test --release --locked --manifest-path engine/Cargo.toml
+cargo run --release --locked --manifest-path engine/Cargo.toml -- verify-all --repo . --out ci_report.json
+# Optional multi-node cluster execution (verified bit-for-bit identical across x86_64 and aarch64):
+cargo run --release --locked --manifest-path engine/Cargo.toml -- cluster-run --hosts spark-1,spark-4 --repo .
+```
+
+- **Rust CI Engine:** [`engine/`](engine/) (`dgx-ci` — deterministic `f64` `0.20 mm` slicer + `dx = 2.0 mm` voxelized water/air/thermal solver, automated via [`.github/workflows/ci.yml`](.github/workflows/ci.yml))
+- **Verified CI Report & Field Slices:** [`ci_report.json`](ci_report.json) (`34/34` STLs PASS, `6/6` enclosures PASS) & [`ci_artifacts/fields/`](ci_artifacts/fields/)
+- **Methodology & Limitations:** [`METHODOLOGY.md`](METHODOLOGY.md) (3D CHT solver equations, calibration anchors, Darcy–Forchheimer filter model, Rust CI checks, and physical validation status)
+- **12U Rack Docs & Data:** [`tower/docs/`](tower/docs/) ([`ENGINEERING_REPORT.md`](tower/docs/ENGINEERING_REPORT.md), [`PARTS_LIST_BOM.md`](tower/docs/PARTS_LIST_BOM.md), `CUDA_THERMAL_AND_INTEGRATION_AUDIT.json`, `REV32_DUST_FILTER_AUDIT.json`, `front_plate_and_geometry_audit.json`, `alu_vs_asa_thermal_sim.json`)
+- **Desktop Stack Docs & Data:** [`desktop_stack/docs/`](desktop_stack/docs/) ([`PARTS_LIST_BOM.md`](desktop_stack/docs/PARTS_LIST_BOM.md), `FDM_ZERO_SUPPORT_PRINT_AUDIT.json`, `EVOLUTION_100_GPU_CHT_RESULTS.json`, `DUST_FILTER_40PPI_AUDIT.json`, `STACKING_THERMAL_SIM.json`)
+- **License:** [`LICENSE`](LICENSE) (MIT — covers all STL files, Rust CI engine, simulation data, and documentation)

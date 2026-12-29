@@ -1,62 +1,81 @@
-# Complete DIY Parts List & Bill of Materials (Everything Except the 4× NVIDIA GB10s)
+# 12U 10-Inch Rack System — Bill of Materials (BOM)
 
-Everything you need to build the complete **12U Minimalist Monolith AI Cluster** around your **4× NVIDIA GB10** nodes (DGX Spark / ASUS Ascent GX10 / Acer Veriton GN100 / MSI EdgeXpert / HP ZGX Nano).
+Complete non-GB10 parts list for building the 12U DeskPi RackMate T2 cooling rack around `4×` NVIDIA GB10 systems (*DGX Spark FE, ASUS Ascent GX10, Dell Pro Max GB10, Lenovo ThinkStation PGX, Acer Veriton GN100, MSI EdgeXpert, or HP ZGX Nano*).
 
 ---
 
-## 1. Rack Enclosure & Cluster Coordination Hardware
+## 1. Rack Frame & Coordination Hardware
 
-| Qty | Item / Exact Model | Role in 12U Stack | Est. Cost | Notes |
+| Qty | Item / Model | Rack Position & Role | Est. Cost | Notes |
 | :---: | :--- | :--- | :---: | :--- |
-| **1×** | **DeskPi RackMate T2 (`DP-0048`)** — 10-inch 12U Mini Server Rack | Main aluminum frame + stock clear acrylic side panels | `$140` | Fits all 12U with `10.6–13.0 mm` rail clearance |
-| **1×** | **Minisforum MS-A2** (AMD Ryzen 9 9955HX, dual 10GbE SFP+, 3× M.2 NVMe) | **U1–U2 Cluster Coordination Computer** | `~$900–$1,100` *(barebone/kit)* | Orchestration, storage, management & high-speed fabric coordinator |
-| **1×** | **TP-Link TL-SG108** *(or 2.5GbE 8-port equivalent in `158×101×25 mm` chassis, e.g. `TL-SG108-M2` / `Zyxel MG-108`)* | **U3 Internal Management Switch** (mounted backward!) | `$20–$75` | Ports face rear so front stays 100% clean behind blind-embossed fascia |
+| `1×` | DeskPi RackMate T2 (`DP-0048`), 10-inch 12U rack | Main aluminum frame + stock clear acrylic side panels | `$140` | `212 mm` internal rail width (`10.6–13.0 mm` shroud clearance) |
+| `1×` | Minisforum MS-A2 | U1–U2 coordination host (orchestration, storage, 10GbE SFP+) | `$900–$1,100` | Fits `MSA2_Airflow_Case_Body_x1.stl` |
+| `1×` | TP-Link TL-SG108 *(or `158 × 101 × 25 mm` 8-port equivalent, e.g. TL-SG108-M2)* | U3 management switch (mounted rear-facing) | `$20–$75` | Ports face rear to keep front airflow plane clear |
 
 ---
 
-## 2. Active Cooling & PWM Control (`~$85–$100`)
+## 2. Fans, PWM Control & Optional Dust Filtration
 
-| Qty | Item / Exact Model | Role in 12U Stack | Est. Cost | Notes |
+| Qty | Item / Spec | Role | Est. Cost | Notes |
 | :---: | :--- | :--- | :---: | :--- |
-| **10×** | **ARCTIC P8 PWM PST Black (`80 × 80 × 25 mm`, `200–3,000 RPM`, `0.3 Sone`)** | 2× intake fans per bay across 4× GB10 + 1× MS-A2 | `$70` *(2× 5-packs)* | Built-in PST splitter lets L→R fans daisy-chain cleanly per bay |
-| **1×** | **Noctua NA-FC1** 4-Pin PWM Fan Controller | **Front U12 Master Speed Dial** | `$22` | Holds `61.6°C` @ `75%` (`23.8 dBA`) or `67.4°C` @ `50%` (`20.4 dBA`); drops into U12 mount with tool-free snap clip |
-| **1×** | **5-Way (or 1-to-5) 4-Pin PWM Fan Splitter Hub / Cable** + **SATA/USB-C 12V Power Adapter** | Joins all 5 front-right bay PWM leads into the U12 Noctua NA-FC1 | `$10` | Routes up cleanly behind front-right T2 post |
+| `10×` | ARCTIC P8 PWM PST Black (`80 × 80 × 25 mm`, `200–3,000 RPM`) | `2×` intake fans per bay (`4×` GB10 + `1×` MS-A2) | `$70` *(2× 5-packs)* | Built-in PST daisy-chain links each bay's left/right fan |
+| `1×` | Noctua NA-FC1 4-pin PWM fan controller | U12 front manual PWM control | `$22` | Drops into `FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl` |
+| `1×` | 1-to-5 4-pin PWM splitter hub + 12V SATA/USB-C power adapter | Connects all 5 bay fan pairs to NA-FC1 | `$10` | Route along rear of front-right rack post |
+| *(Optional)* `1×` | `40 PPI` washable open-cell reticulated polyurethane foam sheet (`24.5" × 12" × 0.37"` / `9.4 mm`) | Cut-to-fit intake dust filter media | `$23` | One sheet yields `21+` behind-fan pads (`75 × 75 mm`, `10` needed) or `11+` front-cassette strips (`168 × 80 mm`, `5` needed) |
 
 ---
 
-## 3. 3D Printing Filament (`~$75–$90` for full 12U kit)
+## 3. 3D-Printed Parts & Filament (`tower/stls/`)
 
-All 9 release STLs in [`stls/`](stls/) print flat with **zero supports** on any standard `220 × 220 mm+` hobby printer (`0.20 mm` layer height, `3` walls, `15–20%` gyroid infill):
+All `13` STL files are in [`../stls/`](../stls/), **pre-oriented flat on `Z = 0` (`+Z` print up)**, and verified at `0.20 mm` layer resolution via Rust `dgx-ci` (`0` floating islands, `0` thin-air cantilevers, `<= 0.06 cm²` `> 48°`). Print in **ASA** (`Tg ≈ 100°C`, recommended) or **PETG-CF** (`Tg ≈ 80°C`) at `0.20 mm` layer height, `3` walls, `15–20%` gyroid infill, **supports disabled**. Do not use PLA (softens at `55–60°C`).
 
-| Qty | Material | Total Filament Used | Est. Cost | Notes |
-| :---: | :--- | :---: | :---: | :--- |
-| **4× 1 kg spools** | **Dark Charcoal / Matte Black ASA** *(recommended, `Tg = 100°C`)* or **PETG-CF** (`Tg = 80°C`) | **`~3.30 kg`** total *(4× GB10 bodies `2,112 g` + 1× MS-A2 `590 g` + 5× Linear-Slot Front Plates `389 g` + 5× Rear Lock Bars `43 g` + 1U Router w/ snap-locks `140 g` + U12 Noctua `54 g`)* | `$80` | Do **not** use PLA (softens at `55–60°C` near rear exhaust) |
-| *(Optional)* | Extra `170 g` Matte Black ASA | `10×` Optional Rear Rail Brackets (`5L + 5R`) | `+$4` | Only needed for travel/shipping support; cantilevered desk use already has `~40×` front bulkhead safety |
+| STL File | Qty | Est. ASA Mass (`ea / total`) | Notes |
+| :--- | :---: | :---: | :--- |
+| [`GB10_Airflow_Case_Body_x4.stl`](../stls/GB10_Airflow_Case_Body_x4.stl) | `4×` | `539 g` / `2,154 g` | Pre-oriented flat on `Z = 0` (`199 × 88 × 208 mm`, `0.04 cm²` `> 48°`) |
+| [`MSA2_Airflow_Case_Body_x1.stl`](../stls/MSA2_Airflow_Case_Body_x1.stl) | `1×` | `549 g` / `549 g` | Pre-oriented flat on `Z = 0` (`201 × 88 × 216 mm`, `0.06 cm²` `> 48°`) |
+| [`SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl`](../stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl) | `5×` | `78 g` / `390 g` | Standard unfiltered front plate (`0.00 cm²` `> 48°`, `254 mm` wide) |
+| [`GB10_Airflow_Case_Rear_LockBar_x4.stl`](../stls/GB10_Airflow_Case_Rear_LockBar_x4.stl) | `4×` | `9.6 g` / `38 g` | Rear retention truss (`0.00 cm²` `> 48°`) |
+| [`MSA2_Airflow_Case_Rear_LockBar_x1.stl`](../stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl) | `1×` | `17.7 g` / `18 g` | Companion MS-A2 rear retention truss (`0.00 cm²` `> 48°`) |
+| [`ROUTER_TL-SG108_1U_RackMount_x1.stl`](../stls/ROUTER_TL-SG108_1U_RackMount_x1.stl) | `1×` | `148 g` / `148 g` | U3 switch mount (`0.00 cm²` `> 48°`, `254 mm` wide) |
+| [`FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl`](../stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl) | `1×` | `59 g` / `59 g` | U12 controller mount + retention clip (`0.00 cm²` `> 48°`, `254 mm` wide) |
+| *(Optional)* [`OPTIONAL_Front_Plate_BehindFan_Base_x5.stl`](../stls/OPTIONAL_Front_Plate_BehindFan_Base_x5.stl) + [`Collar_x5.stl`](../stls/OPTIONAL_Front_Plate_BehindFan_Collar_x5.stl) | `5×` pair | `50 g + 65 g` / `572 g` | 2-piece zero-support behind-fan filter plate (`0.00 cm²` `> 48°`; clamped by existing 6 M4 bolts) |
+| *(Optional)* [`OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl`](../stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl) | `10×` | `8.2 g` / `82 g` | Rear foam retention cage (`2×` per bay, `0.00 cm²` `> 48°`) |
+| *(Optional)* [`OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl`](../stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl) | `5×` | `59 g` / `296 g` | Flat-printed bolt-on front slide-out cassette bezel (`0.00 cm²` `> 48°`; bolts directly onto standard front plate) |
+| *(Optional)* [`OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl`](../stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl) / [`Right.stl`](../stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl) | `5× L + 5× R` | `15.3 g` / `153 g` | Optional 4-post rear rail support for transport (`0.00 cm²` `> 48°`) |
+
+- **Base 12U filament requirement:** `~3.36 kg` ASA (`4×` 1 kg spools, `~$80`).
+- **With optional dust filters:** `~3.62 kg` ASA (behind-fan 2-piece kit) or `~3.65 kg` ASA (bolt-on front-cassette bezels on standard plates).
 
 ---
 
-## 4. Fasteners & Hardware (All Matte-Black Oxide / Black Stainless, `~$20–$25`)
+## 4. Fasteners & Hardware (Black Oxide / Black Stainless)
 
 | Qty | Fastener Spec | Where Used | Notes |
 | :---: | :--- | :--- | :--- |
-| **40×** | **`M4 × 14 mm` Black Socket Cap Screws + `40×` M4 Black Nuts** | Mounts `10× ARCTIC P8` fans (`4` per fan) to back of the 5 Front Linear-Slot Plates | Standard 25mm fan flange mount |
-| **30×** | **`M4 × 12 mm` Black Socket Cap Bolts** | Clamps all 5 Front Linear-Slot Plates into the `12.5 mm` solid front bulkheads (`6` per bay) | Direct-tap into solid ASA OR pair with optional brass inserts below |
-| **10×** | **`M4 × 12 mm` Black Knurled Thumbscrews** | Fastens the 5 Closed-Chord Slotted Rear Lock Bars (`2` per bay) | Tool-free removal when swapping a node |
-| **46×** | **`#10-32` Black Rack Screws** *(usually included with RackMate T2!)* | Secures all 5× 2U bays (`8` each) + U3 Router (`6`) + U12 Fan Tuner (`6`) to front T2 rails | Verify included pack in DeskPi T2 box |
-| *(Optional)* **40×** | **`M4 × 6 mm × Ø6 mm` Brass Heat-Set Inserts** | Front bulkhead (`30×`) + rear lock bar bosses (`10×`) | Recommended for repeated swaps; strictly optional (direct-tap works!) |
-| *(Optional)* | `+20× M4 × 12 mm` bolts + `+20×` M4 inserts + `+20× #10-32` screws | Only if printing the optional rear telescoping rail brackets | Not required for desktop use |
+| `40×` | `M4 × 14 mm` socket head cap screws + `40×` M4 nuts | Mounts `10×` ARCTIC P8 fans (`4` per fan) to front plates | Standard `80 × 25 mm` fan flange mount |
+| `30×` | `M4 × 12 mm` socket head cap screws | Fastens `5×` front plates to front shroud bulkheads (`6` per bay) | Direct-tap into ASA or use heat-set inserts below |
+| `10×` | `M4 × 12 mm` knurled thumbscrews | Fastens `5×` rear lock bars (`2` per bay) | Allows tool-free node removal |
+| `46×` | `#10-32` rack screws | Mounts `5×` 2U bays (`8` each) + U3 switch (`6`) + U12 controller (`6`) | Check included hardware pack in DeskPi T2 box |
+| *(Optional)* `40×` | `M4 × 6 mm × Ø6 mm` brass heat-set inserts | Front bulkheads (`30×`) + rear lock-bar bosses (`10×`) | Recommended if swapping nodes frequently |
+| *(Optional)* `40×` | `M4 × 10 mm` screws | Mounts `10×` optional behind-fan foam cages to rear fan holes | Only needed for behind-fan filter option |
+| *(Optional)* `20×` | `M4 × 12 mm` screws + `20×` M4 inserts + `20×` `#10-32` screws | Optional rear rack rail brackets | Only needed for 4-post transport mounting |
 
 ---
 
-## 5. Internal Networking & Power Cabling (`~$60–$140` depending on fabric)
+## 5. Internal Networking & Power Cabling
 
 | Qty | Cable Spec | Purpose | Notes |
 | :---: | :--- | :--- | :--- |
-| **5×** | **Slim Cat6A Patch Cables (`0.3 m – 0.5 m`, matte dark blue or black)** | **2.5GbE Internal Management Network** (4× GB10 + 1× MS-A2 → backward U3 Switch) | Short `0.3–0.5 m` slim cables eliminate rear clutter |
-| **4–6×** | **High-Speed Interconnect Cables (QSFP / ConnectX-7 200GbE DAC or 10GbE SFP+ DAC, `0.3 m – 0.5 m`)** | **High-Speed NVLink / Cluster Fabric** linking all 4× GB10 nodes & MS-A2 Coordinator | Use passive copper DACs (`0.3–0.5 m`) for tight, clean C-loops |
-| **1×** | **Compact 6-Outlet PDU / Surge Strip + Velcro Cable Ties** | Consolidates the 4× GB10 USB-C/DC bricks + MS-A2 brick + switch DC adapter | Velcro-bundle down rear-left corner rail |
+| `5×` | Slim Cat6A patch cables (`0.3–0.5 m`) | Management Ethernet (`4×` GB10 + `1×` MS-A2 to U3 switch) | Short lengths prevent rear airflow obstruction |
+| `4–6×` | QSFP28 / ConnectX-7 passive copper DACs (`0.3–0.5 m`) + SFP+ DACs | High-speed cluster interconnect fabric | Tight passive DAC loops fit cleanly in rear chases |
+| `1×` | Compact 6-outlet surge strip / PDU + hook-and-loop ties | Consolidates `4×` GB10 + `1×` MS-A2 + switch power adapters | Route down rear-left corner rail |
 
 ---
 
-### Quick DIY Cooling Kit Cost Summary (Excluding Compute Nodes)
-- **Cooling + Rack + Filament + Fasteners (`DeskPi T2 + 10× ARCTIC P8 + Noctua NA-FC1 + 4kg ASA + Black M4 Hardware`):** **`~$325–$360`** *(or **`~$255`** if you already own the DeskPi RackMate T2!)*
+## Estimated Cooling & Enclosure Cost Summary (Excluding Compute Nodes & Cables)
+
+| Scope | Estimated Cost |
+| :--- | :---: |
+| Rack + Fans + Controller + Filament + Fasteners (without filters) | `~$325–$360` |
+| Cooling kit only (if you already own DeskPi RackMate T2) | `~$185–$220` |
+| Optional `40 PPI` dust filter foam sheet | `+$23` |

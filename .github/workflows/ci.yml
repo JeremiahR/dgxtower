@@ -1,0 +1,45 @@
+name: DGX Tower Rust CAD & Physics CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  verify-cad-and-physics:
+    name: Rust 0.20mm Zero-Support Slicer + 3D Fluid/Thermal CI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            engine/target/
+          key: ${{ runner.os }}-cargo-${{ hashFiles('engine/Cargo.lock') }}
+
+      - name: Run Rust unit tests (synthetic cube, floating sphere, bridge, blocked pipe)
+        working-directory: engine
+        run: cargo test --release --locked
+
+      - name: Run full 0.20mm Zero-Support Geometry + 3D Fluid/Thermal Physics CI
+        working-directory: engine
+        run: cargo run --release --locked -- verify-all --repo .. --out ../ci_report.json
+
+      - name: Upload deterministic CI report & physics field slices
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dgx-ci-artifacts
+          path: |
+            ci_report.json
+            ci_artifacts/fields/*.json

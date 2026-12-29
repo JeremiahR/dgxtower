@@ -1,0 +1,2829 @@
+{
+  "engine_version": "1.0.0",
+  "report_sha256": "e86f34389440e2b89099976b2bd5c05f577ead070397cc83dd5a64a5bea25269",
+  "all_pass": true,
+  "geometry": {
+    "engine_version": "1.0.0",
+    "layer_height_mm": 0.2,
+    "xy_res_mm": 0.25,
+    "total_stls": 34,
+    "passed_stls": 34,
+    "failed_stls": 0,
+    "desktop_stack_passed": 21,
+    "desktop_stack_total": 21,
+    "tower_passed": 13,
+    "tower_total": 13,
+    "elapsed_s": 0.24,
+    "all_pass": true,
+    "stls": [
+      {
+        "file": "desktop_stack/stls/1x_solo/DGX_Stack_1x_Monolith_Body.stl",
+        "group": "desktop_stack",
+        "sha256": "9d2dc115564531e43bdca4a1f8bb0620d5659599ebb51341db2ab20975a11f92",
+        "manifold": {
+          "triangles": 1908,
+          "unique_vertices": 944,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -116.0,
+            -43.6,
+            0.0
+          ],
+          "bbox_max_mm": [
+            116.0,
+            43.6,
+            236.0
+          ],
+          "extents_mm": [
+            232.0,
+            87.2,
+            236.0
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 1292.93,
+          "surface_area_cm2": 3347.45,
+          "est_asa_solid_mass_g": 1383.4,
+          "est_asa_fdm_mass_g": 581.0,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 1180,
+          "height_mm": 236.0,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 194.75,
+            "deg_0_30_cm2": 2938.12,
+            "deg_30_45_cm2": 162.74,
+            "deg_45_48_cm2": 51.76,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.08,
+            "overhang_gt48_cm2": 0.08,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 3347.45
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/1x_solo/DGX_Stack_1x_Rear_Cable_Gate.stl",
+        "group": "desktop_stack",
+        "sha256": "e891f8777056ba0cae3f4902e25cfd15261dd74e2bf27b502a65149faf6c5019",
+        "manifold": {
+          "triangles": 270,
+          "unique_vertices": 135,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -83.5,
+            -14.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            83.5,
+            14.0,
+            26.0
+          ],
+          "extents_mm": [
+            167.0,
+            28.0,
+            26.0
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 17.19,
+          "surface_area_cm2": 130.63,
+          "est_asa_solid_mass_g": 18.4,
+          "est_asa_fdm_mass_g": 7.7,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 130,
+          "height_mm": 26.0,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 19.19,
+            "deg_0_30_cm2": 111.44,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 130.63
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/1x_solo/DGX_Stack_1x_Side40PPI_Bezel.stl",
+        "group": "desktop_stack",
+        "sha256": "8e0212b0ba1708e13d6ef699093068eccae7d66daab7be9fe7c841ae5cc33b16",
+        "manifold": {
+          "triangles": 1232,
+          "unique_vertices": 562,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -39.7,
+            -40.6,
+            0.0
+          ],
+          "bbox_max_mm": [
+            39.7,
+            40.6,
+            13.5
+          ],
+          "extents_mm": [
+            79.4,
+            81.2,
+            13.5
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 14.84,
+          "surface_area_cm2": 162.4,
+          "est_asa_solid_mass_g": 15.9,
+          "est_asa_fdm_mass_g": 6.7,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 67,
+          "height_mm": 13.5,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 30.41,
+            "deg_0_30_cm2": 131.95,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.04,
+            "overhang_gt48_cm2": 0.04,
+            "overhang_gt48_pct": 0.02,
+            "total_area_cm2": 162.4
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/1x_solo/DGX_Stack_1x_Side40PPI_Retainer.stl",
+        "group": "desktop_stack",
+        "sha256": "1a257a024f00e164938914df966e829e8da36f159245145012585e22536130cc",
+        "manifold": {
+          "triangles": 1100,
+          "unique_vertices": 520,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -39.7,
+            -59.6,
+            0.0
+          ],
+          "bbox_max_mm": [
+            39.7,
+            59.6,
+            9.4
+          ],
+          "extents_mm": [
+            79.4,
+            119.2,
+            9.4
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 26.77,
+          "surface_area_cm2": 185.96,
+          "est_asa_solid_mass_g": 28.6,
+          "est_asa_fdm_mass_g": 12.0,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 47,
+          "height_mm": 9.4,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 55.13,
+            "deg_0_30_cm2": 130.83,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 185.96
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/2x_duo_stackable/DGX_Stack_2x_Monolith_Body.stl",
+        "group": "desktop_stack",
+        "sha256": "dace46fa151120e9ba1fd9ffe2444fea3a0927f1f38a8aec9c9bae0fd6a35cfc",
+        "manifold": {
+          "triangles": 3056,
+          "unique_vertices": 1514,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -116.0,
+            -73.6,
+            0.0
+          ],
+          "bbox_max_mm": [
+            116.0,
+            73.6,
+            236.0
+          ],
+          "extents_mm": [
+            232.0,
+            147.2,
+            236.0
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 1659.01,
+          "surface_area_cm2": 5147.07,
+          "est_asa_solid_mass_g": 1775.1,
+          "est_asa_fdm_mass_g": 745.6,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 1180,
+          "height_mm": 236.0,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 333.8,
+            "deg_0_30_cm2": 4457.07,
+            "deg_30_45_cm2": 240.37,
+            "deg_45_48_cm2": 115.75,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.08,
+            "overhang_gt48_cm2": 0.08,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 5147.07
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/2x_duo_stackable/DGX_Stack_2x_Rear_Cable_Gate.stl",
+        "group": "desktop_stack",
+        "sha256": "e71c202703289de879545a23b568c83a9686d0499fdf86a4dabcd145430af07b",
+        "manifold": {
+          "triangles": 526,
+          "unique_vertices": 259,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -83.5,
+            -48.5,
+            0.0
+          ],
+          "bbox_max_mm": [
+            83.5,
+            48.5,
+            26.0
+          ],
+          "extents_mm": [
+            167.0,
+            97.0,
+            26.0
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 35.85,
+          "surface_area_cm2": 273.75,
+          "est_asa_solid_mass_g": 38.4,
+          "est_asa_fdm_mass_g": 16.1,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 130,
+          "height_mm": 26.0,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 42.04,
+            "deg_0_30_cm2": 231.71,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 273.75
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/2x_duo_stackable/DGX_Stack_2x_Side40PPI_Bezel.stl",
+        "group": "desktop_stack",
+        "sha256": "b9ea2c5af7283172ae55a339b8d63daff448f99dae63733f79c766af65e7463d",
+        "manifold": {
+          "triangles": 1548,
+          "unique_vertices": 688,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -70.2,
+            -70.2,
+            0.0
+          ],
+          "bbox_max_mm": [
+            70.2,
+            70.2,
+            13.5
+          ],
+          "extents_mm": [
+            140.4,
+            140.4,
+            13.5
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 36.43,
+          "surface_area_cm2": 406.12,
+          "est_asa_solid_mass_g": 39.0,
+          "est_asa_fdm_mass_g": 16.4,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 67,
+          "height_mm": 13.5,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 88.98,
+            "deg_0_30_cm2": 317.14,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 406.12
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/2x_duo_stackable/DGX_Stack_2x_Side40PPI_Retainer.stl",
+        "group": "desktop_stack",
+        "sha256": "e6249979efce7a3c3692f797882224deff8e2a4f7efc045634cabdb750b84593",
+        "manifold": {
+          "triangles": 1220,
+          "unique_vertices": 564,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -70.2,
+            -87.7,
+            0.0
+          ],
+          "bbox_max_mm": [
+            70.2,
+            87.7,
+            9.4
+          ],
+          "extents_mm": [
+            140.4,
+            175.4,
+            9.4
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 67.77,
+          "surface_area_cm2": 390.94,
+          "est_asa_solid_mass_g": 72.5,
+          "est_asa_fdm_mass_g": 30.5,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 47,
+          "height_mm": 9.4,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 120.7,
+            "deg_0_30_cm2": 270.24,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 390.94
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/2x_duo_standalone/DGX_Duo_40PPI_FrontCassette_Bezel_120mm.stl",
+        "group": "desktop_stack",
+        "sha256": "352cd5530a20e8c5acd4017346c0db3753a68dc6f343ec83b9c57310dafdca78",
+        "manifold": {
+          "triangles": 1404,
+          "unique_vertices": 632,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -70.2,
+            -70.2,
+            0.0
+          ],
+          "bbox_max_mm": [
+            70.2,
+            70.2,
+            13.5
+          ],
+          "extents_mm": [
+            140.4,
+            140.4,
+            13.5
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 44.59,
+          "surface_area_cm2": 431.7,
+          "est_asa_solid_mass_g": 47.7,
+          "est_asa_fdm_mass_g": 20.0,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 67,
+          "height_mm": 13.5,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 118.43,
+            "deg_0_30_cm2": 313.27,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 431.7
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/2x_duo_standalone/DGX_Duo_40PPI_FrontCassette_Bezel_140mm.stl",
+        "group": "desktop_stack",
+        "sha256": "08d7bb9e7f2aca44c7e70564c90140304fa424de1daa4fc519edfac3eef6f586",
+        "manifold": {
+          "triangles": 1552,
+          "unique_vertices": 690,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -70.2,
+            -70.2,
+            0.0
+          ],
+          "bbox_max_mm": [
+            70.2,
+            70.2,
+            13.5
+          ],
+          "extents_mm": [
+            140.4,
+            140.4,
+            13.5
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 36.31,
+          "surface_area_cm2": 405.58,
+          "est_asa_solid_mass_g": 38.9,
+          "est_asa_fdm_mass_g": 16.3,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 67,
+          "height_mm": 13.5,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 88.88,
+            "deg_0_30_cm2": 316.69,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 405.58
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/2x_duo_standalone/DGX_Duo_40PPI_FrontCassette_Retainer_120mm.stl",
+        "group": "desktop_stack",
+        "sha256": "d1e7174472047f5590b215b1946512a08287185f8491a45434e5c45f484940cf",
+        "manifold": {
+          "triangles": 1492,
+          "unique_vertices": 700,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -70.2,
+            -87.7,
+            0.0
+          ],
+          "bbox_max_mm": [
+            70.2,
+            87.7,
+            12.4
+          ],
+          "extents_mm": [
+            140.4,
+            175.4,
+            12.4
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 130.66,
+          "surface_area_cm2": 473.38,
+          "est_asa_solid_mass_g": 139.8,
+          "est_asa_fdm_mass_g": 58.7,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 62,
+          "height_mm": 12.4,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 154.35,
+            "deg_0_30_cm2": 319.02,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 473.38
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/2x_duo_standalone/DGX_Duo_40PPI_FrontCassette_Retainer_140mm.stl",
+        "group": "desktop_stack",
+        "sha256": "7e8afdcf1c1e50d7ea60106c3d6f247841aafbeb307993139cc61d15b2e064ed",
+        "manifold": {
+          "triangles": 1220,
+          "unique_vertices": 564,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -70.2,
+            -87.7,
+            0.0
+          ],
+          "bbox_max_mm": [
+            70.2,
+            87.7,
+            9.4
+          ],
+          "extents_mm": [
+            140.4,
+            175.4,
+            9.4
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 67.68,
+          "surface_area_cm2": 390.58,
+          "est_asa_solid_mass_g": 72.4,
+          "est_asa_fdm_mass_g": 30.4,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 47,
+          "height_mm": 9.4,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 120.6,
+            "deg_0_30_cm2": 269.98,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 390.58
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/2x_duo_standalone/DGX_Duo_BehindFan_40PPI_Foam_Cage_140mm.stl",
+        "group": "desktop_stack",
+        "sha256": "f29fb71a094275e40cf13259c7d4fdd052d4e81f7d83f34742c046875249f166",
+        "manifold": {
+          "triangles": 732,
+          "unique_vertices": 360,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 5,
+          "bbox_min_mm": [
+            -65.0,
+            -65.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            65.0,
+            65.0,
+            9.8
+          ],
+          "extents_mm": [
+            130.0,
+            130.0,
+            9.8
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 15.72,
+          "surface_area_cm2": 168.45,
+          "est_asa_solid_mass_g": 16.8,
+          "est_asa_fdm_mass_g": 7.1,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 49,
+          "height_mm": 9.8,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 24.06,
+            "deg_0_30_cm2": 144.39,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 168.45
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/2x_duo_standalone/DGX_Duo_Monolith_Body.stl",
+        "group": "desktop_stack",
+        "sha256": "71d34973a4c78bfbf3ee0c3d121850265318ec1bfe3ecda7a2ae6c81aa99f3d1",
+        "manifold": {
+          "triangles": 3652,
+          "unique_vertices": 1812,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -116.0,
+            -72.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            116.0,
+            72.0,
+            236.0
+          ],
+          "extents_mm": [
+            232.0,
+            144.0,
+            236.0
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 1659.51,
+          "surface_area_cm2": 5157.67,
+          "est_asa_solid_mass_g": 1775.7,
+          "est_asa_fdm_mass_g": 745.8,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 1180,
+          "height_mm": 236.0,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 333.8,
+            "deg_0_30_cm2": 4463.7,
+            "deg_30_45_cm2": 230.67,
+            "deg_45_48_cm2": 129.51,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 5157.67
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/2x_duo_standalone/DGX_Duo_Rear_Cable_Gate.stl",
+        "group": "desktop_stack",
+        "sha256": "808c3e824cb8fc70e1d96da14287303a6394b500f00cba3e433c77e892ece9ff",
+        "manifold": {
+          "triangles": 526,
+          "unique_vertices": 259,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -83.5,
+            -48.5,
+            0.0
+          ],
+          "bbox_max_mm": [
+            83.5,
+            48.5,
+            26.0
+          ],
+          "extents_mm": [
+            167.0,
+            97.0,
+            26.0
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 35.99,
+          "surface_area_cm2": 274.7,
+          "est_asa_solid_mass_g": 38.5,
+          "est_asa_fdm_mass_g": 16.2,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 130,
+          "height_mm": 26.0,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 42.25,
+            "deg_0_30_cm2": 232.44,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 274.7
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/2x_duo_standalone/DGX_Duo_Side_Fan_Plate_120mm.stl",
+        "group": "desktop_stack",
+        "sha256": "3b86e378ab0eac45b5da2aedd0a71fc2225dc18bcc7f0b09cd6decb1157287eb",
+        "manifold": {
+          "triangles": 1814,
+          "unique_vertices": 829,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -70.2,
+            -87.7,
+            0.0
+          ],
+          "bbox_max_mm": [
+            70.2,
+            87.7,
+            12.6
+          ],
+          "extents_mm": [
+            140.4,
+            175.4,
+            12.6
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 137.02,
+          "surface_area_cm2": 538.58,
+          "est_asa_solid_mass_g": 146.6,
+          "est_asa_fdm_mass_g": 61.6,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 63,
+          "height_mm": 12.6,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 166.95,
+            "deg_0_30_cm2": 371.64,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 538.58
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/2x_duo_standalone/DGX_Duo_Side_Fan_Plate_140mm.stl",
+        "group": "desktop_stack",
+        "sha256": "207f4d4e5a67e46fe3a72f9a25a167d16914db770c34f80a063b408ea37af95b",
+        "manifold": {
+          "triangles": 1620,
+          "unique_vertices": 724,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -70.2,
+            -87.7,
+            0.0
+          ],
+          "bbox_max_mm": [
+            70.2,
+            87.7,
+            9.6
+          ],
+          "extents_mm": [
+            140.4,
+            175.4,
+            9.6
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 74.62,
+          "surface_area_cm2": 479.68,
+          "est_asa_solid_mass_g": 79.8,
+          "est_asa_fdm_mass_g": 33.5,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 48,
+          "height_mm": 9.6,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 138.02,
+            "deg_0_30_cm2": 341.66,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 479.68
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/4x_quad/DGX_Stack_4x_Monolith_Body.stl",
+        "group": "desktop_stack",
+        "sha256": "36a5a287ddf0ea1004453ea4231c4a0bb8cd264ddadccc9c8c67d7ddb05fa2f3",
+        "manifold": {
+          "triangles": 5748,
+          "unique_vertices": 2844,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -116.0,
+            -124.6,
+            0.0
+          ],
+          "bbox_max_mm": [
+            116.0,
+            124.6,
+            236.0
+          ],
+          "extents_mm": [
+            232.0,
+            249.2,
+            236.0
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 2585.65,
+          "surface_area_cm2": 8570.35,
+          "est_asa_solid_mass_g": 2766.6,
+          "est_asa_fdm_mass_g": 1162.0,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 1180,
+          "height_mm": 236.0,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 570.24,
+            "deg_0_30_cm2": 7362.59,
+            "deg_30_45_cm2": 488.62,
+            "deg_45_48_cm2": 148.82,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.08,
+            "overhang_gt48_cm2": 0.08,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 8570.35
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/4x_quad/DGX_Stack_4x_Rear_Cable_Gate.stl",
+        "group": "desktop_stack",
+        "sha256": "17c866c6cedbec75dcda248f8114d543eaf233192304b5a6d15229b9ce95fc6c",
+        "manifold": {
+          "triangles": 1014,
+          "unique_vertices": 495,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -83.5,
+            -104.45,
+            0.0
+          ],
+          "bbox_max_mm": [
+            83.5,
+            104.45,
+            26.0
+          ],
+          "extents_mm": [
+            167.0,
+            208.9,
+            26.0
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 71.77,
+          "surface_area_cm2": 548.66,
+          "est_asa_solid_mass_g": 76.8,
+          "est_asa_fdm_mass_g": 32.3,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 130,
+          "height_mm": 26.0,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 84.26,
+            "deg_0_30_cm2": 464.4,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 548.66
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/4x_quad/DGX_Stack_4x_Side40PPI_Bezel.stl",
+        "group": "desktop_stack",
+        "sha256": "7a55dfb38e64b908fd612c7e0df72b737d91819c2276a98d748eca8ffc2d8592",
+        "manifold": {
+          "triangles": 2598,
+          "unique_vertices": 1157,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -120.6,
+            -73.85,
+            0.0
+          ],
+          "bbox_max_mm": [
+            120.6,
+            73.85,
+            13.5
+          ],
+          "extents_mm": [
+            241.2,
+            147.7,
+            13.5
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 73.13,
+          "surface_area_cm2": 735.93,
+          "est_asa_solid_mass_g": 78.3,
+          "est_asa_fdm_mass_g": 32.9,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 67,
+          "height_mm": 13.5,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 199.29,
+            "deg_0_30_cm2": 536.64,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 735.93
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/4x_quad/DGX_Stack_4x_Side40PPI_Retainer.stl",
+        "group": "desktop_stack",
+        "sha256": "f8524248ce1e5989cd4da66f7fc7794f09901eda1795f20efce76a5b17bba497",
+        "manifold": {
+          "triangles": 2100,
+          "unique_vertices": 972,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -120.6,
+            -89.35,
+            0.0
+          ],
+          "bbox_max_mm": [
+            120.6,
+            89.35,
+            9.4
+          ],
+          "extents_mm": [
+            241.2,
+            178.7,
+            9.4
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 165.36,
+          "surface_area_cm2": 721.98,
+          "est_asa_solid_mass_g": 176.9,
+          "est_asa_fdm_mass_g": 74.3,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 47,
+          "height_mm": 9.4,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 248.87,
+            "deg_0_30_cm2": 473.11,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 721.98
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl",
+        "group": "tower",
+        "sha256": "546d34e240887a3b4c7ced32f0def009e3b58aaecbebf7fd1cf103054beac8d6",
+        "manifold": {
+          "triangles": 1980,
+          "unique_vertices": 970,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 2,
+          "bbox_min_mm": [
+            -127.0,
+            -45.85,
+            0.0
+          ],
+          "bbox_max_mm": [
+            127.0,
+            45.85,
+            26.5
+          ],
+          "extents_mm": [
+            254.0,
+            91.7,
+            26.5
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 62.23,
+          "surface_area_cm2": 351.95,
+          "est_asa_solid_mass_g": 66.6,
+          "est_asa_fdm_mass_g": 28.0,
+          "bed_fit": {
+            "fits_250mm_straight": false,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "45 deg diagonal on 250 mm bed (or straight on 256 mm)"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 132,
+          "height_mm": 26.5,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 81.81,
+            "deg_0_30_cm2": 228.95,
+            "deg_30_45_cm2": 18.53,
+            "deg_45_48_cm2": 22.65,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 351.95
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "tower/stls/GB10_Airflow_Case_Body_x4.stl",
+        "group": "tower",
+        "sha256": "e504ab9517bbee060edefac4f31bb31c4e9bbc44dbbcfebe45c13d55d509c3eb",
+        "manifold": {
+          "triangles": 5926,
+          "unique_vertices": 2947,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -99.5,
+            -44.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            99.5,
+            44.0,
+            207.5
+          ],
+          "extents_mm": [
+            199.0,
+            88.0,
+            207.5
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 571.94,
+          "surface_area_cm2": 2384.45,
+          "est_asa_solid_mass_g": 612.0,
+          "est_asa_fdm_mass_g": 257.0,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 1037,
+          "height_mm": 207.5,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 38.21,
+            "deg_0_30_cm2": 2186.32,
+            "deg_30_45_cm2": 156.4,
+            "deg_45_48_cm2": 3.47,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.04,
+            "overhang_gt48_cm2": 0.04,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 2384.45
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "tower/stls/GB10_Airflow_Case_Rear_LockBar_x4.stl",
+        "group": "tower",
+        "sha256": "39f098296f213bb1b12b6b5d2bd97557f95101d0bbb469a62fc70068ef7714cb",
+        "manifold": {
+          "triangles": 666,
+          "unique_vertices": 305,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -95.0,
+            -9.2,
+            0.0
+          ],
+          "bbox_max_mm": [
+            95.0,
+            9.2,
+            33.0
+          ],
+          "extents_mm": [
+            190.0,
+            18.4,
+            33.0
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 10.15,
+          "surface_area_cm2": 81.19,
+          "est_asa_solid_mass_g": 10.9,
+          "est_asa_fdm_mass_g": 4.6,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 165,
+          "height_mm": 33.0,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 10.81,
+            "deg_0_30_cm2": 65.85,
+            "deg_30_45_cm2": 4.54,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 81.19
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "tower/stls/MSA2_Airflow_Case_Body_x1.stl",
+        "group": "tower",
+        "sha256": "630b6df2e60c42f382500d15dfec09f22c6a65db0b7e6639b37ea617c10f209d",
+        "manifold": {
+          "triangles": 5046,
+          "unique_vertices": 2509,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -100.7,
+            -44.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            100.7,
+            44.0,
+            216.0
+          ],
+          "extents_mm": [
+            201.4,
+            88.0,
+            216.0
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 583.1,
+          "surface_area_cm2": 2662.81,
+          "est_asa_solid_mass_g": 623.9,
+          "est_asa_fdm_mass_g": 262.0,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 1080,
+          "height_mm": 216.0,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 38.09,
+            "deg_0_30_cm2": 2428.03,
+            "deg_30_45_cm2": 68.98,
+            "deg_45_48_cm2": 127.65,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.06,
+            "overhang_gt48_cm2": 0.06,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 2662.81
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl",
+        "group": "tower",
+        "sha256": "0db6e187beaf306a672eaedd863f5a798e0fb430aad74427dca184f0c02ec1e7",
+        "manifold": {
+          "triangles": 720,
+          "unique_vertices": 328,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -99.5,
+            -17.7,
+            0.0
+          ],
+          "bbox_max_mm": [
+            99.5,
+            17.7,
+            41.5
+          ],
+          "extents_mm": [
+            199.0,
+            35.4,
+            41.5
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 18.82,
+          "surface_area_cm2": 139.55,
+          "est_asa_solid_mass_g": 20.1,
+          "est_asa_fdm_mass_g": 8.5,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 207,
+          "height_mm": 41.5,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 14.92,
+            "deg_0_30_cm2": 113.54,
+            "deg_30_45_cm2": 11.09,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 139.55
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl",
+        "group": "tower",
+        "sha256": "4725f62dffdae3cdc9aca126fdca764c6cfef51bbc7f7d71db06b91caf14b847",
+        "manifold": {
+          "triangles": 868,
+          "unique_vertices": 412,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -39.8,
+            -39.8,
+            0.0
+          ],
+          "bbox_max_mm": [
+            39.8,
+            39.8,
+            10.0
+          ],
+          "extents_mm": [
+            79.6,
+            79.6,
+            10.0
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 8.76,
+          "surface_area_cm2": 100.89,
+          "est_asa_solid_mass_g": 9.4,
+          "est_asa_fdm_mass_g": 3.9,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 50,
+          "height_mm": 10.0,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 13.3,
+            "deg_0_30_cm2": 87.59,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 100.89
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "tower/stls/OPTIONAL_Front_Plate_BehindFan_Base_x5.stl",
+        "group": "tower",
+        "sha256": "bb06382ba62113169471c6bc8514e926879e1abfcbc9ba5285e4a48528781298",
+        "manifold": {
+          "triangles": 2476,
+          "unique_vertices": 1208,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -127.0,
+            -44.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            127.0,
+            44.0,
+            6.0
+          ],
+          "extents_mm": [
+            254.0,
+            88.0,
+            6.0
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 52.89,
+          "surface_area_cm2": 272.95,
+          "est_asa_solid_mass_g": 56.6,
+          "est_asa_fdm_mass_g": 23.8,
+          "bed_fit": {
+            "fits_250mm_straight": false,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "45 deg diagonal on 250 mm bed (or straight on 256 mm)"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 30,
+          "height_mm": 6.0,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 88.16,
+            "deg_0_30_cm2": 184.79,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 272.95
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "tower/stls/OPTIONAL_Front_Plate_BehindFan_Collar_x5.stl",
+        "group": "tower",
+        "sha256": "49f1a3d298ed9ed4993e568b6f9720aa0095b950e4cc6de5aea398e78cf74660",
+        "manifold": {
+          "triangles": 4000,
+          "unique_vertices": 1878,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -97.0,
+            -44.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            97.0,
+            44.0,
+            10.0
+          ],
+          "extents_mm": [
+            194.0,
+            88.0,
+            10.0
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 68.55,
+          "surface_area_cm2": 398.34,
+          "est_asa_solid_mass_g": 73.3,
+          "est_asa_fdm_mass_g": 30.8,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 50,
+          "height_mm": 10.0,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 100.23,
+            "deg_0_30_cm2": 298.11,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 398.34
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl",
+        "group": "tower",
+        "sha256": "2b6e806a23adb1aa51cfd39f4841cd0cd843980840df8449a105ecb6819c35c2",
+        "manifold": {
+          "triangles": 2172,
+          "unique_vertices": 978,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -97.0,
+            -44.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            97.0,
+            44.0,
+            13.5
+          ],
+          "extents_mm": [
+            194.0,
+            88.0,
+            13.5
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 62.86,
+          "surface_area_cm2": 414.42,
+          "est_asa_solid_mass_g": 67.3,
+          "est_asa_fdm_mass_g": 28.3,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 67,
+          "height_mm": 13.5,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 101.6,
+            "deg_0_30_cm2": 312.82,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 414.42
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl",
+        "group": "tower",
+        "sha256": "70ff745e242a8db20f50a0c89157e40437c716adbe40f397966a5f808ed68de6",
+        "manifold": {
+          "triangles": 428,
+          "unique_vertices": 210,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -22.0,
+            -63.5,
+            0.0
+          ],
+          "bbox_max_mm": [
+            22.0,
+            63.5,
+            27.3
+          ],
+          "extents_mm": [
+            44.0,
+            127.0,
+            27.3
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 16.24,
+          "surface_area_cm2": 95.79,
+          "est_asa_solid_mass_g": 17.4,
+          "est_asa_fdm_mass_g": 7.3,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 136,
+          "height_mm": 27.3,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 24.08,
+            "deg_0_30_cm2": 70.78,
+            "deg_30_45_cm2": 0.93,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 95.79
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl",
+        "group": "tower",
+        "sha256": "7f632f64790d7fe185a56ceb4031723b03e4868280f3dac64c212c5d0b25c8f4",
+        "manifold": {
+          "triangles": 428,
+          "unique_vertices": 210,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -22.0,
+            -63.5,
+            0.0
+          ],
+          "bbox_max_mm": [
+            22.0,
+            63.5,
+            27.3
+          ],
+          "extents_mm": [
+            44.0,
+            127.0,
+            27.3
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 16.24,
+          "surface_area_cm2": 95.79,
+          "est_asa_solid_mass_g": 17.4,
+          "est_asa_fdm_mass_g": 7.3,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 136,
+          "height_mm": 27.3,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 24.08,
+            "deg_0_30_cm2": 70.78,
+            "deg_30_45_cm2": 0.93,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 95.79
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "tower/stls/ROUTER_TL-SG108_1U_RackMount_x1.stl",
+        "group": "tower",
+        "sha256": "163a7abf35c4925a9a04662b71572c756318b90563a8a03c8756c3969b85ca66",
+        "manifold": {
+          "triangles": 2132,
+          "unique_vertices": 1024,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -127.0,
+            -22.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            127.0,
+            22.0,
+            117.5
+          ],
+          "extents_mm": [
+            254.0,
+            44.0,
+            117.5
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 157.39,
+          "surface_area_cm2": 821.16,
+          "est_asa_solid_mass_g": 168.4,
+          "est_asa_fdm_mass_g": 70.7,
+          "bed_fit": {
+            "fits_250mm_straight": false,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "45 deg diagonal on 250 mm bed (or straight on 256 mm)"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 587,
+          "height_mm": 117.5,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 75.75,
+            "deg_0_30_cm2": 684.84,
+            "deg_30_45_cm2": 41.71,
+            "deg_45_48_cm2": 18.87,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 821.16
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl",
+        "group": "tower",
+        "sha256": "c3d9fcf681795f9ab57a8771103c7bf21d3669bb13c21641253fb4b8d5a09d03",
+        "manifold": {
+          "triangles": 4820,
+          "unique_vertices": 2264,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -127.0,
+            -44.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            127.0,
+            44.0,
+            6.0
+          ],
+          "extents_mm": [
+            254.0,
+            88.0,
+            6.0
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 82.27,
+          "surface_area_cm2": 466.06,
+          "est_asa_solid_mass_g": 88.0,
+          "est_asa_fdm_mass_g": 37.0,
+          "bed_fit": {
+            "fits_250mm_straight": false,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "45 deg diagonal on 250 mm bed (or straight on 256 mm)"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 30,
+          "height_mm": 6.0,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 149.11,
+            "deg_0_30_cm2": 316.95,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "total_area_cm2": 466.06
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      }
+    ]
+  },
+  "physics": {
+    "engine_version": "1.0.0",
+    "grid_dx_mm": 2.0,
+    "total_enclosures": 6,
+    "passed_enclosures": 6,
+    "elapsed_s": 11.46,
+    "all_pass": true,
+    "enclosures": [
+      {
+        "enclosure_id": "1x_solo",
+        "label": "Desktop 1x Solo Stackable (140 W, 1x ARCTIC P8)",
+        "stl_file": "desktop_stack/stls/1x_solo/DGX_Stack_1x_Monolith_Body.stl",
+        "stl_sha256": "9d2dc115564531e43bdca4a1f8bb0620d5659599ebb51341db2ab20975a11f92",
+        "grid_dx_mm": 2.0,
+        "grid_dims": [
+          116,
+          118,
+          44
+        ],
+        "voxel_count": 602272,
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 5144,
+          "exhaust_voxels": 5638,
+          "exhaust_reached_voxels": 5624,
+          "total_interior_fluid_voxels": 250212,
+          "through_flow_fluid_voxels": 250184,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 33.66,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 17.36,
+          "enclosure_hardware_overlap_voxels": 450,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 15.87,
+          "useful_cooling_cfm": 15.87,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 2.0,
+          "filter_40ppi_clean_dp_pa": 5.16,
+          "filter_40ppi_clean_cfm": 11.25,
+          "filter_40ppi_50dust_dp_pa": 6.73,
+          "filter_40ppi_50dust_cfm": 9.54,
+          "mean_plenum_velocity_mps": 2.187,
+          "peak_velocity_mps": 8.0,
+          "velocity_uniformity_pct": 57.9,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000105,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 140.0,
+          "bay_die_temps_c": [
+            72.51
+          ],
+          "bay_chassis_temps_c": [
+            56.01
+          ],
+          "peak_die_c": 72.51,
+          "peak_die_40ppi_clean_c": 80.49,
+          "peak_die_40ppi_50dust_c": 84.97,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 47.66,
+          "margin_below_85c": 12.49,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "field_json": "ci_artifacts/fields/1x_solo.json",
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_stackable",
+        "label": "Desktop 2x Duo Stackable (280 W, 1x NF-A14x25 G2)",
+        "stl_file": "desktop_stack/stls/2x_duo_stackable/DGX_Stack_2x_Monolith_Body.stl",
+        "stl_sha256": "dace46fa151120e9ba1fd9ffe2444fea3a0927f1f38a8aec9c9bae0fd6a35cfc",
+        "grid_dx_mm": 2.0,
+        "grid_dims": [
+          116,
+          118,
+          74
+        ],
+        "voxel_count": 1012912,
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10212,
+          "exhaust_voxels": 9908,
+          "exhaust_reached_voxels": 9880,
+          "total_interior_fluid_voxels": 431476,
+          "through_flow_fluid_voxels": 431420,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.13,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 23.59,
+          "enclosure_hardware_overlap_voxels": 450,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 45.29,
+          "useful_cooling_cfm": 45.29,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.81,
+          "filter_40ppi_clean_dp_pa": 5.93,
+          "filter_40ppi_clean_cfm": 39.09,
+          "filter_40ppi_50dust_dp_pa": 8.79,
+          "filter_40ppi_50dust_cfm": 35.77,
+          "mean_plenum_velocity_mps": 3.924,
+          "peak_velocity_mps": 12.316,
+          "velocity_uniformity_pct": 60.2,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000198,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            62.91,
+            62.99
+          ],
+          "bay_chassis_temps_c": [
+            46.42,
+            46.46
+          ],
+          "peak_die_c": 62.99,
+          "peak_die_40ppi_clean_c": 65.27,
+          "peak_die_40ppi_50dust_c": 66.76,
+          "bay_to_bay_delta_t_c": 0.08,
+          "peak_exhaust_air_c": 41.42,
+          "margin_below_85c": 22.01,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "field_json": "ci_artifacts/fields/2x_duo_stackable.json",
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_standalone",
+        "label": "Desktop 2x Duo Standalone (280 W, 1x NF-A14x25 G2)",
+        "stl_file": "desktop_stack/stls/2x_duo_standalone/DGX_Duo_Monolith_Body.stl",
+        "stl_sha256": "71d34973a4c78bfbf3ee0c3d121850265318ec1bfe3ecda7a2ae6c81aa99f3d1",
+        "grid_dx_mm": 2.0,
+        "grid_dims": [
+          116,
+          118,
+          72
+        ],
+        "voxel_count": 985536,
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10208,
+          "exhaust_voxels": 10064,
+          "exhaust_reached_voxels": 10032,
+          "total_interior_fluid_voxels": 440215,
+          "through_flow_fluid_voxels": 440151,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 31.67,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 22.39,
+          "enclosure_hardware_overlap_voxels": 450,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 46.29,
+          "useful_cooling_cfm": 46.29,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.49,
+          "filter_40ppi_clean_dp_pa": 6.1,
+          "filter_40ppi_clean_cfm": 39.73,
+          "filter_40ppi_50dust_dp_pa": 9.0,
+          "filter_40ppi_50dust_cfm": 36.27,
+          "mean_plenum_velocity_mps": 3.869,
+          "peak_velocity_mps": 12.184,
+          "velocity_uniformity_pct": 59.2,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000209,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            62.43,
+            63.22
+          ],
+          "bay_chassis_temps_c": [
+            45.89,
+            46.74
+          ],
+          "peak_die_c": 63.22,
+          "peak_die_40ppi_clean_c": 65.58,
+          "peak_die_40ppi_50dust_c": 67.11,
+          "bay_to_bay_delta_t_c": 0.79,
+          "peak_exhaust_air_c": 41.73,
+          "margin_below_85c": 21.78,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "field_json": "ci_artifacts/fields/2x_duo_standalone.json",
+        "pass": true
+      },
+      {
+        "enclosure_id": "4x_quad",
+        "label": "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
+        "stl_file": "desktop_stack/stls/4x_quad/DGX_Stack_4x_Monolith_Body.stl",
+        "stl_sha256": "36a5a287ddf0ea1004453ea4231c4a0bb8cd264ddadccc9c8c67d7ddb05fa2f3",
+        "grid_dx_mm": 2.0,
+        "grid_dims": [
+          116,
+          118,
+          125
+        ],
+        "voxel_count": 1711000,
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 17464,
+          "exhaust_voxels": 17536,
+          "exhaust_reached_voxels": 17480,
+          "total_interior_fluid_voxels": 698491,
+          "through_flow_fluid_voxels": 698379,
+          "channel_continuity_pct": 99.98,
+          "hydraulic_diameter_mm": 26.82,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 24.46,
+          "enclosure_hardware_overlap_voxels": 900,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x Phanteks T30 120x30mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 75.12,
+          "useful_cooling_cfm": 75.12,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 20.48,
+          "filter_40ppi_clean_dp_pa": 7.49,
+          "filter_40ppi_clean_cfm": 65.0,
+          "filter_40ppi_50dust_dp_pa": 11.1,
+          "filter_40ppi_50dust_cfm": 59.59,
+          "mean_plenum_velocity_mps": 5.03,
+          "peak_velocity_mps": 13.871,
+          "velocity_uniformity_pct": 57.4,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.00027,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 560.0,
+          "cluster_load_w": 560.0,
+          "bay_die_temps_c": [
+            67.12,
+            68.86,
+            64.59,
+            69.44
+          ],
+          "bay_chassis_temps_c": [
+            50.56,
+            52.3,
+            48.04,
+            52.91
+          ],
+          "peak_die_c": 69.44,
+          "peak_die_40ppi_clean_c": 72.22,
+          "peak_die_40ppi_50dust_c": 74.02,
+          "bay_to_bay_delta_t_c": 4.85,
+          "peak_exhaust_air_c": 51.06,
+          "margin_below_85c": 15.56,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "field_json": "ci_artifacts/fields/4x_quad.json",
+        "pass": true
+      },
+      {
+        "enclosure_id": "tower_gb10",
+        "label": "12U Tower GB10 Shroud Bay (140 W/bay, 750 W Cluster, 2x ARCTIC P8)",
+        "stl_file": "tower/stls/GB10_Airflow_Case_Body_x4.stl",
+        "stl_sha256": "e504ab9517bbee060edefac4f31bb31c4e9bbc44dbbcfebe45c13d55d509c3eb",
+        "grid_dx_mm": 2.0,
+        "grid_dims": [
+          100,
+          104,
+          44
+        ],
+        "voxel_count": 457600,
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 6292,
+          "exhaust_voxels": 7259,
+          "exhaust_reached_voxels": 7259,
+          "total_interior_fluid_voxels": 195031,
+          "through_flow_fluid_voxels": 194875,
+          "channel_continuity_pct": 99.92,
+          "hydraulic_diameter_mm": 27.21,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 15.13,
+          "enclosure_hardware_overlap_voxels": 127,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 28.95,
+          "useful_cooling_cfm": 26.38,
+          "parasitic_leak_pct": 8.86,
+          "operating_dp_pa": 3.35,
+          "filter_40ppi_clean_dp_pa": 4.74,
+          "filter_40ppi_clean_cfm": 21.42,
+          "filter_40ppi_50dust_dp_pa": 6.34,
+          "filter_40ppi_50dust_cfm": 18.4,
+          "mean_plenum_velocity_mps": 2.974,
+          "peak_velocity_mps": 8.913,
+          "velocity_uniformity_pct": 45.4,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000204,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 750.1,
+          "bay_die_temps_c": [
+            64.3
+          ],
+          "bay_chassis_temps_c": [
+            47.75
+          ],
+          "peak_die_c": 64.3,
+          "peak_die_40ppi_clean_c": 68.94,
+          "peak_die_40ppi_50dust_c": 71.61,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 43.63,
+          "margin_below_85c": 20.7,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "field_json": "ci_artifacts/fields/tower_gb10.json",
+        "pass": true
+      },
+      {
+        "enclosure_id": "tower_msa2",
+        "label": "12U Tower MS-A2 Shroud Bay (150 W, 750 W Cluster, 2x ARCTIC P8)",
+        "stl_file": "tower/stls/MSA2_Airflow_Case_Body_x1.stl",
+        "stl_sha256": "630b6df2e60c42f382500d15dfec09f22c6a65db0b7e6639b37ea617c10f209d",
+        "grid_dx_mm": 2.0,
+        "grid_dims": [
+          101,
+          108,
+          44
+        ],
+        "voxel_count": 479952,
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 6780,
+          "exhaust_voxels": 7720,
+          "exhaust_reached_voxels": 7720,
+          "total_interior_fluid_voxels": 184595,
+          "through_flow_fluid_voxels": 184475,
+          "channel_continuity_pct": 99.93,
+          "hydraulic_diameter_mm": 23.43,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 8.17,
+          "enclosure_hardware_overlap_voxels": 3161,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 29.86,
+          "useful_cooling_cfm": 29.74,
+          "parasitic_leak_pct": 0.38,
+          "operating_dp_pa": 2.92,
+          "filter_40ppi_clean_dp_pa": 4.88,
+          "filter_40ppi_clean_cfm": 21.79,
+          "filter_40ppi_50dust_dp_pa": 6.47,
+          "filter_40ppi_50dust_cfm": 18.64,
+          "mean_plenum_velocity_mps": 2.432,
+          "peak_velocity_mps": 8.098,
+          "velocity_uniformity_pct": 63.7,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000507,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 150.0,
+          "cluster_load_w": 750.1,
+          "bay_die_temps_c": [
+            62.7
+          ],
+          "bay_chassis_temps_c": [
+            45.35
+          ],
+          "peak_die_c": 62.7,
+          "peak_die_40ppi_clean_c": 67.43,
+          "peak_die_40ppi_50dust_c": 70.14,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 44.12,
+          "margin_below_85c": 22.3,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "field_json": "ci_artifacts/fields/tower_msa2.json",
+        "pass": true
+      }
+    ]
+  }
+}

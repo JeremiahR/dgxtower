@@ -1,61 +1,102 @@
-# V3 Evolutionary Shroud & 12U Case Engineering Report
+# 12U 10-Inch Rack Cooling System — Engineering Report
 
-**Platform:** DeskPi RackMate T2 (`DP-0048`, 10-inch 12U, `254 mm` EIA front ears, `212 mm` internal rail width, `240 mm` 4-post span, groove-captured side walls with zero side bolts)
-**Thermal Payload:** 4× NVIDIA DGX Spark GB10 (`4 × 160 W = 640 W`) + Minisforum MS-A2 (`100 W`) + Backward TP-Link TL-SG108 (`4.5 W`) + Noctua NA-FC1 PWM Controller (U12) + 16-Cable Rear Harness (`750.1 – 762.1 W` sustained load)
-**Visual Standards:** Strictly `f/22` (zero fake bokeh), strictly matte-black / black-oxide fasteners, dark-studio Monobloc + Wispy OpenVDB 3D Volumetric Thermal Gas (zero sunset views).
-
----
-
-## 1. Executive Summary
-
-Starting from our `heattest/` finding that outer acrylic side panels changed peak GB10 die temperature by only `-0.1°C` (`94.3°C -> 94.2°C`) while front intake porosity, plenum sealing, and rear hot-aisle isolation dominated cooling, **V3** attacked the core fan/shroud aerodynamics first across **3 evolutionary generations (30 real watertight STLs, 8-hour 160 W soak each)** before designing a unified 12U RackMate T2 case around the **Top 3 Gen-3 Champions**:
-
-1. **Single-Bay Shroud Evolution (`95.7°C -> 53.8°C`, `-41.9°C` total drop):**
-   - **Gen 1 (`95.7°C -> 67.0°C`):** Proved enclosing the front plenum alone saves `-23.7°C` (`G1-01 -> G1-02`), while **Hot-Aisle Rear Collars (`G1-09: 67.0°C`)**, **Split-Flow Top/Bottom Skin Channels (`G1-04: 67.5°C`)**, and **Dual-Barrel Twin Venturis (`G1-05: 68.6°C`)** were the top passive aerodynamic mechanisms. Side-relief gills (`G1-08: 73.7°C`) *hurt* cooling by `+4.1°C` due to static-pressure bleed.
-   - **Gen 2 (`64.8°C -> 56.9°C`):** Synthesizing Gen 1's top 3 mechanisms (`G2-01: 64.3°C`) beat every Gen 1 shroud; adding `12 mm` bottom skin channels + micro turbulator ribs (`G2-05: 61.3°C`) maximized standard 25 mm fans; stepping up to a **6061-T6 Alu Top Fin Spreader (`G2-09: 60.1°C`)** and **80×38 mm high-SP server fans (`G2-10: 56.9°C`)** broke the `60°C` barrier.
-   - **Gen 3 (`61.0°C -> 53.8°C`):** Converged all 10 production variants to clear the `212 mm` T2 inner rail limit (`<=209.5 mm` incl. rear J-hooks), fit multi-height DGX Sparks (`50.5 – 54.0 mm`), and integrate tool-free rear tuck-behind J-hook cable keepers. Even the **$36.18/bay budget DIY PETG shroud (`G3-01`)** achieved `61.0°C` @ 75% PWM (`-34.7°C` vs V1 baseline).
-
-2. **Full 12U Cased Cluster Heat Tests (8-Hour Sustained `750–762 W`):**
-   Wrapping the Top 3 Gen-3 shrouds in a **V3 Hybrid 12U Case** (vented lower U1–U3 side walls for MS-A2 & backward switch, **solid sealed cold-aisle upper U4–U11 side walls**, an **MS-A2 rear exhaust deflector hood**, and **outboard J-hook cable routing**) crushed V1/V2 baselines and eliminated the vertical stack penalty (`±0.3°C` bay-to-bay uniformity vs `+4.5°C` in V1/V2):
-
-| 12U Cased Cluster Build | 8h Top GB10 Die (@75% PWM) | 50% / 100% PWM | vs V1 Classic (`94.3°C`) | vs V2 Alu Mono (`86.2°C`) | Cluster Airflow | 8h MS-A2 / SG108 | Shroud 95% / Max (`Tg` Margin) | Full 12U DIY / Shop BOM |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **V3-APEX (`G3-10`, PA6-CF + Alu + 38mm PP)** | **56.7°C** | 60.9°C / 54.4°C | **-37.5°C** | **-29.4°C** | 203.7 CFM | 78.6°C / 35.8°C | 33.3°C / 68.4°C (`+111.7°C`) | **$629** / $1,831 |
-| **V3-TURBO38 (`G3-07`, 100% 3D-Printed ASA)** | **58.3°C** | 62.8°C / 55.7°C | **-36.0°C** | **-27.9°C** | 192.6 CFM | 78.6°C / 36.2°C | 32.1°C / 68.1°C (`+31.9°C`) | **$255** / $711 |
-| **V3-PRO25 (`G3-02`, Quiet 25mm ARCTIC P8)** | **64.8°C** | 70.6°C / 61.3°C | **-29.5°C** | **-21.4°C** | 120.6 CFM | 78.6°C / 36.2°C | 34.7°C / 68.6°C (`+11.4°C`) | **$277** / $994 |
+**Target Rack:** DeskPi RackMate T2 (`DP-0048`, 10-inch EIA 12U, `254.0 mm` front rack ears, `212.0 mm` internal rail clearance)  
+**Target Compute Load (`750.1 W` simulated):** `4×` NVIDIA DGX Spark / GB10 (`140 W` continuous each) + `1×` Minisforum MS-A2 (`100–165 W`) + `1×` TP-Link TL-SG108 (`4.5 W`, rear-facing) + `1×` Noctua NA-FC1 PWM controller (U12) + `10×` ARCTIC P8 PWM PST fans  
+**Shipped CAD Files:** `13` watertight, pre-oriented (`Z = 0`), `0.20 mm` zero-support CI-verified STLs in [`../stls/`](../stls/)  
+**Validation Status:** All thermal, airflow, and acoustic metrics below are **3D GPU CHT simulation results** (not yet physically thermocouple-validated). See [`../../METHODOLOGY.md`](../../METHODOLOGY.md) for equations, calibration anchors, and limitations.
 
 ---
 
-## 2. Recommendation by Builder Tier
+## 1. Architecture Summary
 
-- **Best Overall / Zero-Metal 100% 3D-Printable Champion (`V3-TURBO38` / `G3-07`):**
-  Prints 100% on a hobby enclosed FDM printer in ASA (`$255` DIY for the full 12U cluster including 8× ARCTIC S8038-7K fans, hybrid side walls, MS-A2 hood, and black fasteners), delivering **58.3°C** after 8 hours (`+26.7°C` below throttle, `+31.9°C` ASA `Tg` margin) — within `1.6°C` of the `$629` hybrid CNC/PA6-CF flagship!
-- **Best Whisper-Quiet / Existing-Fan Upgrade (`V3-PRO25` / `G3-02`):**
-  Reuses the exact same 8× quiet `80×25 mm` ARCTIC P8 PWM PST fans as V1/V2 (`750.1 W` total) and still drops Top GB10 die temp by **`-29.5°C` vs V1** and **`-21.4°C` vs V2 Aluminum Monolith** (`64.8°C` @ 75% PWM, `70.6°C` @ whisper 50% PWM!).
-- **Best No-Compromise Flagship (`V3-APEX` / `G3-10`):**
-  PA6-CF (`Tg=180°C`) + bolt-on 6061-T6 Alu Top Fin Roof + `2×80×38` front / `2×60×15` rear Push-Pull achieves **56.7°C** (`54.4°C` @ 100% PWM, `+111.7°C` `Tg` margin).
+In a dense 10-inch rack, stacking four `140 W` GB10 nodes on bare open shelves causes severe thermal recirculation and vertical heat stacking. Front-mounted fans on open trays still lose over half their airflow to bypass leakage around the chassis sides and rear.
+
+The `tower/` enclosure system isolates each 2U bay into a sealed front-to-back airflow tunnel:
+- **Dual `80 × 25 mm` intake per bay (`10×` ARCTIC P8 total across `4×` GB10 + `1×` MS-A2):** Mounted behind a linear-slot intake plate (`75.2%` open area, `5.6 mm` slot gap, `1.6 mm` bar thickness, `5.6 mm` blade standoff, blocking `48/48` IEC `12.5 mm` finger-probe tests in CAD).
+- **Sealed top/bottom/side plenums:** Directs intake air simultaneously into the node's internal intake and across its external aluminum chassis surfaces (`10.5–12.3 mm` bottom plenum on GB10; dual `15.5 mm` top/bottom plenums on MS-A2).
+- **Internal convective features:** `45°` chevrons and staggered diamond vortex mixers increase simulated external skin heat transfer (`Nu_boost = 1.49` on GB10, `1.54` on MS-A2, contributing `-0.9°C` over a smooth sealed shroud).
+- **Rear retention & cable routing:** Symmetric left/right rear cable chases route power and QSFP/Ethernet cables cleanly without blocking exhaust. Closed-chord slotted rear lock bars retain each node with `0.0%` top exhaust blockage and `+0.03°C` simulated thermal impact (`REAR_LOCKBAR_AIRFLOW_AND_THERMAL_AUDIT.json`).
+- **1U accessories:** Rear-facing 1U rack mount for the TP-Link TL-SG108 switch (U3) and front-access 1U mount with retention clip for the Noctua NA-FC1 PWM fan controller (U12).
 
 ---
 
-## 3. Deliverable Index
+## 2. Simulated Thermal Performance (`750.1 W`, `24°C` Ambient)
 
-### Twitter Cards (All 4 Graphics)
-- Generation 1 (10 Foundational Shrouds + BOMs): [01_GEN1_10_SHROUDS_EVOLUTION.png](file:///home/jeremiah/code/msa2frame/v3/twitter_cards/01_GEN1_10_SHROUDS_EVOLUTION.png)
-- Generation 2 (10 Bred Shrouds + BOMs): [02_GEN2_10_SHROUDS_EVOLUTION.png](file:///home/jeremiah/code/msa2frame/v3/twitter_cards/02_GEN2_10_SHROUDS_EVOLUTION.png)
-- Generation 3 (10 Championship Finals + Top-3 Picks): [03_GEN3_10_SHROUDS_EVOLUTION.png](file:///home/jeremiah/code/msa2frame/v3/twitter_cards/03_GEN3_10_SHROUDS_EVOLUTION.png)
-- Top-3 Cased 12U Master Showdown (1 Case Per Row): [04_V3_TOP3_CASED_SHOWDOWN.png](file:///home/jeremiah/code/msa2frame/v3/twitter_cards/04_V3_TOP3_CASED_SHOWDOWN.png)
+Data sources: [`front_plate_and_geometry_audit.json`](front_plate_and_geometry_audit.json), [`jta2_10fan_cluster_sim.json`](jta2_10fan_cluster_sim.json), [`fanless_and_honeycomb_cht.json`](fanless_and_honeycomb_cht.json), and [`CUDA_THERMAL_AND_INTEGRATION_AUDIT.json`](CUDA_THERMAL_AND_INTEGRATION_AUDIT.json).
 
-### Architectural Construction Schematics & Scientific Heat Graphs
-- Top-3 Construction Schematics (Front / Side Cutaway / Top Plan): [v3_top3_construction_schematics.png](file:///home/jeremiah/code/msa2frame/v3/schematics/v3_top3_construction_schematics.png)
-- 4-Panel Evolutionary & 12U Cased Heat Graphs: [v3_evolution_and_cased_heat_graphs.png](file:///home/jeremiah/code/msa2frame/v3/simulation/v3_evolution_and_cased_heat_graphs.png)
-- 2-Row Front-Left->Rear-Right CFD+CAD Cutaway & Monobloc Heat-Glow: [v3_top3_cased_cfd_cutaway.png](file:///home/jeremiah/code/msa2frame/v3/simulation/v3_top3_cased_cfd_cutaway.png)
+### 120-Minute Saturation & 8-Hour Steady-State Comparison
 
-### Full 12U Case Monobloc & 3D Volumetric Thermal Gas Renders (`f/22`, Matte-Black Bolts)
-- **V3-APEX (`G3-10`):** [Front 3/4](file:///home/jeremiah/code/msa2frame/v3/case_renders/V3_C1_APEX/01_monobloc_front_34.png) · [Rear + 16 J-Hook Cables](file:///home/jeremiah/code/msa2frame/v3/case_renders/V3_C1_APEX/02_monobloc_rear_cables_34.png) · [3D Volumetric Thermal Gas](file:///home/jeremiah/code/msa2frame/v3/case_renders/V3_C1_APEX/03_thermal_gas_rear_34.png)
-- **V3-TURBO38 (`G3-07`):** [Front 3/4](file:///home/jeremiah/code/msa2frame/v3/case_renders/V3_C2_TURBO38/01_monobloc_front_34.png) · [Rear + 16 J-Hook Cables](file:///home/jeremiah/code/msa2frame/v3/case_renders/V3_C2_TURBO38/02_monobloc_rear_cables_34.png) · [3D Volumetric Thermal Gas](file:///home/jeremiah/code/msa2frame/v3/case_renders/V3_C2_TURBO38/03_thermal_gas_rear_34.png)
-- **V3-PRO25 (`G3-02`):** [Front 3/4](file:///home/jeremiah/code/msa2frame/v3/case_renders/V3_C3_PRO25/01_monobloc_front_34.png) · [Rear + 16 J-Hook Cables](file:///home/jeremiah/code/msa2frame/v3/case_renders/V3_C3_PRO25/02_monobloc_rear_cables_34.png) · [3D Volumetric Thermal Gas](file:///home/jeremiah/code/msa2frame/v3/case_renders/V3_C3_PRO25/03_thermal_gas_rear_34.png)
+| Configuration | Top GB10 Die (Sim) | Sustained Clock (Sim) | MS-A2 CPU / NVMe (Sim) | Est. Noise (`10× P8`) |
+| :--- | :---: | :---: | :---: | :---: |
+| Bare shelves (no external fans) | `85.0°C` *(throttles @ 24 min)* | `70.2%` | `77.0°C` / `72.0°C` | Passive |
+| Open front fan trays (no shrouds) | `85.0°C` *(throttles @ 52 min)* | `86.4%` | `76.2°C` / `70.0°C` | `24.1 dBA` |
+| Sealed airflow shrouds (`tower/stls/`, `75%` PWM) | **`61.6°C`** | **`100.0%`** | **`57.5°C` / `47.5°C`** | `23.8 dBA` |
+| Sealed airflow shrouds (`50%` PWM) | `68.0°C` | `100.0%` | `63.5°C` / `52.8°C` | `20.4 dBA` |
+| Sealed airflow shrouds (`100%` PWM) | `58.8°C` | `100.0%` | `55.1°C` / `45.1°C` | `26.8 dBA` |
 
-### Raw CAD STLs & Telemetry Data
-- 30 Watertight Shroud STLs: `/home/jeremiah/code/msa2frame/v3/stls/{gen1,gen2,gen3}/` (Top 3 Champions: [G3-10.stl](file:///home/jeremiah/code/msa2frame/v3/stls/gen3/G3-10.stl), [G3-07.stl](file:///home/jeremiah/code/msa2frame/v3/stls/gen3/G3-07.stl), [G3-02.stl](file:///home/jeremiah/code/msa2frame/v3/stls/gen3/G3-02.stl))
-- 30-Shroud Soak Telemetry & BOM JSON: [v3_evolution_30_shrouds.json](file:///home/jeremiah/code/msa2frame/v3/simulation/v3_evolution_30_shrouds.json)
-- Top-3 Cased 12U Telemetry JSON: [v3_cased_top3_telemetry.json](file:///home/jeremiah/code/msa2frame/v3/simulation/v3_cased_top3_telemetry.json)
+### Optional `40 PPI` Dust Filter Front Plates (`REV32_DUST_FILTER_AUDIT.json`)
+
+Both optional filter plates swap in place of `SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl` with **zero modifications** to the GB10 or MS-A2 shroud bodies (`0.0000 mm³` CAD interference verified across all bays):
+
+- **Behind-the-Fan Filter (`OPTIONAL_Front_Plate_BehindFan_Base_x5.stl` + `OPTIONAL_Front_Plate_BehindFan_Collar_x5.stl` + `OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl`):** Two flat-printed zero-support halves clamped by the existing `6×` M4 bulkhead bolts shift the `80×25 mm` fans `10.0 mm` forward so two `75 × 75 × 9.4 mm` `40 PPI` foam pads sit on the discharge side inside the existing fan pocket.
+- **Front Slide-Out Cassette (`OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl`):** Flat-printed bolt-on cassette bezel (`194 × 88 × 14 mm`) that mounts directly onto the existing `SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl` (zero reprinting of the front plate) with a side-access slot holding one `168 × 80 × 9.4 mm` foam strip per bay (`8.9 mm` pre-blade standoff) for tool-free removal.
+
+| Filter Configuration (`75%` PWM unless noted) | Airflow / Bay | Filter $\Delta P$ | Top GB10 Die (Sim) | MS-A2 CPU (Sim) | Est. Noise | Est. Dust Capture |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| No filter (baseline) | `30.3 CFM` | `0.0 Pa` | `61.6°C` | `57.5°C` | `23.8 dBA` | `0%` |
+| Behind-fan `40 PPI × 9.4 mm` (clean) | `22.0 CFM` | `5.0 Pa` | `66.6°C` | `62.3°C` | `23.5 dBA` | `94.5%` |
+| Behind-fan `40 PPI × 9.4 mm` (`50%` dust) | `18.8 CFM` | `6.5 Pa` | `69.5°C` | `65.1°C` | `23.6 dBA` | `97.2%` |
+| Behind-fan `40 PPI × 9.4 mm` (`82%` PWM) | `24.2 CFM` | `5.8 Pa` | `65.0°C` | `60.7°C` | `24.6 dBA` | `94.5%` |
+| Front cassette `40 PPI × 9.4 mm` (clean) | `22.0 CFM` | `5.0 Pa` | `66.8°C` | `62.4°C` | `24.5 dBA` | `95.0%` |
+| Front cassette `40 PPI × 9.4 mm` (`50%` dust) | `18.8 CFM` | `6.5 Pa` | `69.7°C` | `65.2°C` | `25.0 dBA` | `97.5%` |
+
+---
+
+## 3. Mechanical Fit & Structural Analysis
+
+### Universal 7-Model GB10 Partner Fit (`CUDA_THERMAL_AND_INTEGRATION_AUDIT.json`)
+`GB10_Airflow_Case_Body_x4.stl` (`199.0 mm` outer width, `13.0 mm` total clearance inside the `212.0 mm` RackMate T2 inner rails) was checked for `0` triangle-AABB collisions against all seven published GB10 partner footprints:
+- NVIDIA DGX Spark FE (`150 × 150 × 50.5 mm`)
+- ASUS Ascent GX10 (`150 × 150 × 51.0 mm`)
+- Dell Pro Max GB10 (`150 × 150 × 51.0 mm`)
+- Lenovo ThinkStation PGX (`150 × 150 × 50.5 mm`)
+- Acer Veriton GN100 (`150 × 150 × 50.5 mm`)
+- MSI EdgeXpert (`151 × 151 × 52.0 mm`)
+- HP ZGX Nano with feet (`150 × 150 × 54.5 mm`)
+
+`MSA2_Airflow_Case_Body_x1.stl` has `201.4 mm` outer width (`10.6 mm` inner rail clearance).
+
+### Cantilever Structural Analysis (`EVOLUTIONARY_STRENGTH_AND_HEAT_AUDIT.json`)
+Assuming printed ASA (`yield ≈ 35 MPa`) mounted solely by the front EIA rack rails (cantilevered desktop rack):
+- **GB10 body:** `1g` tip deflection `0.005 mm`, `5g` shock deflection `0.02 mm`, peak `5g` von Mises stress `0.25 MPa` (`SF ≈ 140` at `5g`).
+- **MS-A2 body:** `1g` tip deflection `0.006 mm`, `5g` shock deflection `0.03 mm`, peak `5g` von Mises stress `0.29 MPa` (`SF ≈ 120` at `5g`).
+
+Optional left/right rear rack rail brackets (`OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl`, `Right.stl`) are included for 4-post mounting or transport.
+
+---
+
+## 4. Printability & Slicer Verification (`engine/` Rust CI)
+
+All STLs in `tower/stls/` are verified deterministically by the Rust CAD & Physics CI engine (`cargo run --release --manifest-path engine/Cargo.toml -- verify-all --repo .`) for watertightness, `Z = 0` pre-oriented build-plate seating, `0.20 mm` layer-by-layer zero floating islands, and zero thin-air cantilevers:
+
+- **Bed size:** Shroud bodies (`199.0 × 207.5 × 88.0 mm` and `201.4 × 216.0 × 88.0 mm`) fit `220 mm+` beds. Standard 10-inch EIA rack faceplates (`254.0 mm` wide) fit straight on `256 mm` beds (e.g., Bambu P1S/X1C/A1) or rotated `45°` diagonally on `250 × 250 mm` beds.
+- **Slicer settings:** Print in **ASA** (`Tg ≈ 100°C`, recommended) or **PETG-CF** (`Tg ≈ 80°C`), `0.20 mm` layers, `3` perimeters, `15–20%` gyroid infill, **supports disabled** (parts are pre-oriented flat on `Z = 0` with `+Z` print-up). Do not use PLA; exhaust air and chassis surfaces near the rear of the rack can exceed `55–65°C`.
+- **Verification command:** Run `cargo run --release --manifest-path engine/Cargo.toml -- verify-geometry --repo .` to reproduce the exact per-STL `0.20 mm` slicer audit and overhang histogram before slicing.
+
+---
+
+## 5. Supporting Data Files
+
+| File | Contents |
+| :--- | :--- |
+| [`front_plate_and_geometry_audit.json`](front_plate_and_geometry_audit.json) | Watertightness, mass, linear-slot open area (`75.2%`), IEC finger-probe check, and coupled 8h simulated temps |
+| [`CUDA_THERMAL_AND_INTEGRATION_AUDIT.json`](CUDA_THERMAL_AND_INTEGRATION_AUDIT.json) | 7-model GB10 collision audit, cable-chase clearance check, and 6-case CUDA 3D CHT sweep |
+| [`REV32_DUST_FILTER_AUDIT.json`](REV32_DUST_FILTER_AUDIT.json) | Behind-fan and front-cassette CAD collision checks and 9-case Darcy–Forchheimer filter sweep |
+| [`REAR_LOCKBAR_AIRFLOW_AND_THERMAL_AUDIT.json`](REAR_LOCKBAR_AIRFLOW_AND_THERMAL_AUDIT.json) | Rear lock bar exhaust-area blockage and coupled pressure/thermal impact |
+| [`EVOLUTIONARY_STRENGTH_AND_HEAT_AUDIT.json`](EVOLUTIONARY_STRENGTH_AND_HEAT_AUDIT.json) | Cantilever deflection, `1g`/`5g` von Mises stress, and lateral rigidity (`I_zz`) |
+| [`jta2_10fan_cluster_sim.json`](jta2_10fan_cluster_sim.json) | `50%` / `75%` / `100%` PWM 10-fan cluster simulation and `0–480 min` thermal time series |
+| [`p8_12u_production_results.json`](p8_12u_production_results.json) | 8-hour `750.1 W` cluster soak telemetry (`ARCTIC P8`) |
+| [`fanless_and_honeycomb_cht.json`](fanless_and_honeycomb_cht.json) | Fanless bare-rack reference simulation |
+| [`alu_vs_asa_thermal_sim.json`](alu_vs_asa_thermal_sim.json) | Comparative thermal study: CNC aluminum heat spreader vs 3D-printed ASA internal fluidics |
+| [`v4_tournament_results.json`](v4_tournament_results.json) | Earlier shroud geometry tournament logs |
+| [`PARTS_LIST_BOM.md`](PARTS_LIST_BOM.md) | Complete hardware, fan, filament, fastener, and cabling bill of materials |

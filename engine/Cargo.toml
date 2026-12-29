@@ -1,0 +1,19 @@
+[package]
+name = "dgx-ci"
+version = "1.0.0"
+edition = "2021"
+description = "Deterministic Rust CAD zero-support slicer CI and 3D voxelized fluid/thermal physics verifier for DGX Tower & Desktop Stack"
+license = "MIT"
+repository = "https://github.com/jeremiah/dgxtower"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+rayon = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
