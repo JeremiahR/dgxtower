@@ -293,42 +293,42 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             ],
         },
         EnclosureSpec {
-            id: "2x_duo_standalone",
-            label: "Desktop 2x Duo Standalone (280 W, 1x NF-A14x25 G2)",
-            stl_rel_path: "desktop_stack/stls/2x_duo_standalone/DGX_Duo_Monolith_Body.stl",
-            rear_gate_rel_path: Some("desktop_stack/stls/2x_duo_standalone/DGX_Duo_Rear_Cable_Gate.stl"),
-            supports_gb10_partners: true,
+            id: "msa2_switch_head",
+            label: "Desktop MS-A2 + Switch/NIC Stackable Head-Unit (175 W, 1x NF-A14x25 G2)",
+            stl_rel_path: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
+            rear_gate_rel_path: Some("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl"),
+            supports_gb10_partners: false,
             intake_side: IntakeSide::LeftX,
             fan: fan_a14,
-            total_tdp_w: 280.0,
-            cluster_total_w: 280.0,
-            nu_boost: 1.46,
-            k_turn: 0.48,
+            total_tdp_w: 175.0,
+            cluster_total_w: 735.0, // 4x GB10 (560 W) + MS-A2 (150 W) + Switch (25 W)
+            nu_boost: 1.42,
+            k_turn: 0.49,
             bays: vec![
                 HardwareBaySpec {
-                    label: "Spark Bay 1 (Bottom)".to_string(),
-                    tdp_w: 140.0,
-                    size_mm: [150.0, 150.0, 50.5],
+                    label: "Bay 1: Minisforum MS-A2 + PCIe NIC (150 W)".to_string(),
+                    tdp_w: 150.0,
+                    size_mm: [189.0, 196.0, 48.0],
                     foot_height_mm: 0.0,
-                    center_rel_x: 148.0,
-                    y_start_mm: 54.0,
-                    z_start_mm: 14.5,
-                    bay_ceil_z_mm: 69.8, // 71.0 - 1.2 ceiling diamonds
-                    bay_rear_y_mm: 210.0,
-                    bay_cav_w_mm: 153.0,
+                    center_rel_x: 131.5, // cx_bay(-16.5) - X_OUT_L(-148.0) = 131.5
+                    y_start_mm: 38.0,    // y_dev_f(-168.0) - Y_FRONT(-206.0) = 38.0
+                    z_start_mm: 17.7,    // 14.5 + 3.2 foot offset
+                    bay_ceil_z_mm: 77.2, // 74.0 + 3.2
+                    bay_rear_y_mm: 234.5,
+                    bay_cav_w_mm: 191.0,
                     desktop_coords: true,
                 },
                 HardwareBaySpec {
-                    label: "Spark Bay 2 (Top)".to_string(),
-                    tdp_w: 140.0,
-                    size_mm: [150.0, 150.0, 50.5],
-                    foot_height_mm: 0.0,
-                    center_rel_x: 148.0,
-                    y_start_mm: 54.0,
-                    z_start_mm: 83.5,
-                    bay_ceil_z_mm: 138.3, // 139.5 - 1.2 ceiling diamonds
-                    bay_rear_y_mm: 210.0,
-                    bay_cav_w_mm: 153.0,
+                    label: "Bay 2: Desktop Switch / External NIC (25 W)".to_string(),
+                    tdp_w: 25.0,
+                    size_mm: [158.0, 101.0, 25.0],
+                    foot_height_mm: 2.6,
+                    center_rel_x: 131.5,
+                    y_start_mm: 128.0,
+                    z_start_mm: 88.7,    // 85.5 + 3.2 foot offset
+                    bay_ceil_z_mm: 142.7,
+                    bay_rear_y_mm: 234.5,
+                    bay_cav_w_mm: 191.0,
                     desktop_coords: true,
                 },
             ],
@@ -1444,7 +1444,14 @@ pub fn solve_physics_on_base_grid(
         }
     }
     let bay_x_start = match spec.intake_side {
-        IntakeSide::LeftX => ((71.5 / dx_mm).floor() as usize).min(nx.saturating_sub(2)),
+        IntakeSide::LeftX => {
+            let x_mm = spec
+                .bays
+                .first()
+                .map(|b| (b.center_rel_x - 0.5 * b.size_mm[0] - 1.5).max(34.0))
+                .unwrap_or(71.5);
+            ((x_mm / dx_mm).floor() as usize).min(nx.saturating_sub(2))
+        }
         IntakeSide::FrontY => 0,
     };
     let mut bay_area_sum = 0.0_f64;
@@ -1673,7 +1680,8 @@ pub fn solve_physics_on_base_grid(
             nz / 2
         };
         let x_mid = if matches!(spec.intake_side, IntakeSide::LeftX) {
-            ((148.0 / dx_mm).round() as usize).min(nx - 1)
+            let cx_mm = spec.bays.first().map(|b| b.center_rel_x).unwrap_or(148.0);
+            ((cx_mm / dx_mm).round() as usize).min(nx - 1)
         } else {
             nx / 2
         };

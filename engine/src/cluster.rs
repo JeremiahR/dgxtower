@@ -48,8 +48,8 @@ pub fn run_cluster_shards(
     let all_enclosures = [
         "1x_solo",
         "2x_duo_stackable",
-        "2x_duo_standalone",
         "4x_quad",
+        "msa2_switch_head",
         "tower_gb10",
         "tower_msa2",
     ];
@@ -172,7 +172,7 @@ pub fn run_cluster_shards(
                 let gb10_shard: Vec<&str> = enc_shard
                     .iter()
                     .copied()
-                    .filter(|&e| e != "tower_msa2")
+                    .filter(|&e| e != "tower_msa2" && e != "msa2_switch_head")
                     .collect();
                 let (part_code, part_summary) = if !gb10_shard.is_empty() {
                     let part_cmd = format!(

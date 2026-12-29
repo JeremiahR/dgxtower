@@ -4,7 +4,7 @@
 
 Two architectures are included in this repository:
 1. **[12U 10-Inch Rack System (`tower/`)](#1-12u-10-inch-rack-system-tower)** — for a DeskPi RackMate T2 (`DP-0048`) holding 4× GB10 + 1× Minisforum MS-A2 + 1× TP-Link TL-SG108 + 1× Noctua NA-FC1 (`750.1 W`).
-2. **[Stackable Desktop Series (`desktop_stack/`)](#2-stackable-desktop-series-desktop_stack)** — modular `1×`, `2×`, and `4×` desktop enclosures using a single side intake fan, full rear port access, optional `40 PPI` foam filter, and interlocking stacking feet.
+2. **[Stackable Desktop Series (`desktop_stack/`)](#2-stackable-desktop-series-desktop_stack)** — modular `1×`, `2×`, and `4×` GB10 desktop monoliths plus a stackable **`MS-A2 + Switch/NIC` top head-unit**, all sharing one `232 × 236 mm` interlocking footprint, a unified full-length horizontal louvered side fascia, full rear port access, and optional `40 PPI` foam filtration.
 
 All thermal, airflow, and acoustic figures below are **3D finite-volume Conjugate Heat Transfer (CHT) GPU simulations at `24°C` ambient** — they have not yet been physically thermocouple-validated. See [`METHODOLOGY.md`](METHODOLOGY.md) for solver equations, calibration anchors, and limitations (community measurements via Issues/PRs are welcome). Licensed under [`MIT`](LICENSE).
 
@@ -81,7 +81,11 @@ Recommended print settings: **ASA** (`Tg ≈ 100°C`) or **PETG-CF** (`Tg ≈ 80
 
 ## 2. Stackable Desktop Series (`desktop_stack/`)
 
-Desktop enclosures for **1, 2, or 4 NVIDIA DGX Sparks** using pressurized side-intake co-flow (intake on the left side, exhaust straight out the rear), 4 curved turning vanes, 45° floor chevrons/diamonds, an all-ports rear cover, optional 2-piece `40 PPI` foam filter, and interlocking stacking feet.
+Modular stackable desktop enclosures for **1, 2, or 4 NVIDIA DGX Sparks** plus a matching **2-bay `MS-A2 + Switch/NIC` top head-unit** (`Minisforum MS-A2` with internal PCIe NIC + universal desktop switch bay up to `190 × 196 × 48 mm`). Every module shares the identical `232 × 236 mm` interlocking footprint, pressurized side-intake co-flow, 4 curved turning vanes, `45°` floor chevrons/diamonds, full-length continuous horizontal louvered side fascia, optional `40 PPI` foam filter, and `45°` pyramidal stacking feet/sockets.
+
+<p align="center">
+  <img src="desktop_stack/media/renders/sci_04_quad_plus_msa2_switch_stack.jpg" alt="Unified Stackable Desktop Monolith — 4x GB10 Quad plus MS-A2 and Switch/NIC Head-Unit" width="100%">
+</p>
 
 ### Launch Video (`1080p @ 24fps`, `1m 39s`)
 
@@ -115,37 +119,43 @@ Evaluated across 100 evolutionary designs (`19.86M` 3D CHT cells — full JSON d
 | `2×` Co-Flow (`140×25` A14 G2) | `280 W` | `1× 140×25 mm` | **`64.9°C`** | `-16.8°C` • `66.6°C` w/ `40 PPI` filter (`+1.7°C`) | `23.2 dBA` |
 | Stackable `1×` Solo | `140 W` | `1× 80×25 mm` P8 | **`66.2°C`** | Single-Spark desktop enclosure | `18.2 dBA` |
 | Interlocked `2× + 2×` stack | `560 W` | `2× 140×25 mm` | **`63.7 → 65.7°C`** | `+2.0°C` bottom-to-top rise (`Bare 4×: 84.7°C`) | `26.2 dBA` |
-| Stackable `4×` Quad | `560 W` | `1× 200 mm` / `2× 120 mm` | **`63.5–66.9°C`** | `+1.2°C` internal ΔZ • fits `250 mm` bed | `19.8 dBA` *(200mm)* |
+| Stackable `4×` Quad | `560 W` | `2× 120×30 mm` T30 | **`67.7–73.0°C`** | Universal 9-SKU GB10 fit • `249.8 mm` (fits `250 mm` bed) | `24.7 dBA` |
+| Stackable `MS-A2 + Switch` Head | `175 W` | `1× 140×25 mm` A14 G2 | **`64.4°C`** *(MS-A2)* | `68.4 CFM` • `68.1°C` w/ `40 PPI` filter • stacks on `1×/2×/4×` | `23.2 dBA` |
 
-### Zero-Support Printing (`21 / 21` Desktop STLs Pre-Oriented & Layer-Audited)
+### Zero-Support Printing (`17 / 17` Desktop STLs Pre-Oriented & Layer-Audited)
 
-Every STL in [`desktop_stack/stls/`](desktop_stack/stls/) is **pre-oriented flat on the build plate (`Z = 0`, `+Z` up)** — drag directly into Bambu Studio, OrcaSlicer, or PrusaSlicer and slice without rotating. All `21` files are watertight, fit straight on a `250 × 250 × 250 mm` bed (`max 249.8 mm`), and pass the Rust `dgx-ci` `0.20 mm` layer-by-layer gate ([`FDM_ZERO_SUPPORT_PRINT_AUDIT.json`](desktop_stack/docs/FDM_ZERO_SUPPORT_PRINT_AUDIT.json), independently reproducible via `cargo run --release --manifest-path engine/Cargo.toml -- verify-all --repo .`) with **`0` floating mid-air islands, `0` thin-air cantilevers, and `<= 0.08 cm²` surface area over `48°`**.
+Every STL in [`desktop_stack/stls/`](desktop_stack/stls/) is **pre-oriented flat on the build plate (`Z = 0`, `+Z` up)** — drag directly into Bambu Studio, OrcaSlicer, or PrusaSlicer and slice without rotating. All `17` files are watertight, fit straight on a `250 × 250 × 250 mm` bed (`max 249.8 mm`), and pass the Rust `dgx-ci` `0.20 mm` layer-by-layer gate ([`FDM_ZERO_SUPPORT_PRINT_AUDIT.json`](desktop_stack/docs/FDM_ZERO_SUPPORT_PRINT_AUDIT.json), independently reproducible via `cargo run --release --manifest-path engine/Cargo.toml -- verify-all --repo .`) with **`0` floating mid-air islands, `0` thin-air cantilevers, and `<= 0.08 cm²` surface area over `48°`**.
 
 **Design details enabling support-free printing:**
-- **Bodies:** Exported standing upright on their flat front wall (`Z = 0`). The side-fan wing tapers at `45°` with a self-supporting `45°` arch closure, internal chevrons and diamond mixers have `45°` lead-in ramps, inter-bay dividers start on the build plate, M4 screw bosses are wall-anchored `45°` gussets with teardrop bores, and interlocking stacking feet/sockets are `45°` pyramids.
-- **`40 PPI` Filter Cassettes:** Split into **two flat pieces** (`Bezel` + `Retainer`) so there is no bridged filter slot. Both pieces print flat on `Z = 0` and clamp around the foam using the existing `4×` M4 fan screws.
-- **All-Ports Rear Covers:** Flat rear face on `Z = 0`; snap tabs and the horizontal exhaust baffle extrude vertically upward (`0°` overhang).
+- **Bodies:** Exported standing upright on their flat front wall (`Z = 0`). The side-fan window closes upward via a **`45°` triangular Gothic/V-arch** and matching `45°` inner divider ramp (so the `120–140 mm` fan opening closes with `0 mm` horizontal bridging and zero supports), internal chevrons and diamond mixers have `45°` lead-in ramps, inter-bay dividers start on the build plate, M4 screw bosses are wall-anchored `45°` gussets with teardrop bores, and interlocking stacking feet/sockets are `45°` pyramids.
+- **Why the printed body has a triangular cutout — and how the unified louvered fascia hides & seals it:** When sliced upright on its flat front face, a square fan opening would force a `120–140 mm` horizontal bridge into thin air. Using a `45°` V-arch lets the body print with zero supports. Once printed, the companion flat-printed **Full-Length `232 mm` Louvered Side Fascia** (`*_Side40PPI_Retainer.stl` + `*_Side40PPI_Bezel.stl`) spans the **entire left wall front-to-rear with zero step-down shelf** — open `7.2 mm` horizontal louver slats over the fan circles seamlessly continued by matching `45°` V-grooves (`0.00 cm²` overhang) across the rear half, completely hiding the V-arch and sealing it airtightly (`0.0%` side bypass leak).
+- **`40 PPI` Filter Cassettes:** Split into **two flat pieces** (`Bezel` + `Retainer`) so there is no bridged filter slot. Both pieces print flat on `Z = 0` (`0.00 cm² > 48°`) and clamp around the washable foam using the M4 side screws.
+- **All-Ports Rear Covers & Switch Tray:** Rear covers print flat rear-face-down on `Z = 0` (`0°` overhang); the ventilated `45°`-diamond switch tray prints flat (`2.6 mm` tall).
+
+<p align="center">
+  <img src="desktop_stack/media/renders/sci_03_side_arch_zero_support_seal.jpg" alt="Why the Side-Fan Window Has a 45-Degree Triangular Cutout — Zero-Support Arch and Unified Louvered Fascia" width="100%">
+</p>
 
 **Slicer settings:** ASA (`Tg ≈ 100°C`, recommended) or PETG-CF (`Tg ≈ 80°C`), `0.20 mm` layers, `3` walls, `18%` gyroid infill, **supports OFF** (optional `5 mm` outer brim for ASA warp prevention on tall bodies).
 
 | Part Type | Exported Orientation (`Z = 0` on Bed) | Print Height (`Z`) | Audited `> 48°` Area | Floating Islands (`0.20 mm` Rust CI) |
 | :--- | :--- | :---: | :---: | :---: |
-| **`*_Monolith_Body.stl`** (`1×`, `2×`, `4×`, Duo) | Flat front wall on bed (rear open side facing `+Z`) | `236.0 mm` | `0.00–0.08 cm²` | `0` |
-| **`*_Side_Fan_Plate_*.stl`** & **`*_Side40PPI_Bezel.stl`** | Outer louver face flat on bed (`+Z` up) | `9.8–13.5 mm` | `0.00–0.05 cm²` | `0` |
-| **`*_Side40PPI_Retainer.stl`** | Anti-suck grid flat on bed (`+Z` up) | `9.4–12.4 mm` | `0.00 cm²` | `0` |
-| **`*_Rear_Cable_Gate.stl`** | Flat rear port face on bed (snap clips pointing `+Z`) | `26.0 mm` | `0.00 cm²` | `0` |
-| **`*_BehindFan_40PPI_Foam_Cage_140mm.stl`** | Rear spider grid flat on bed (foam rim pointing `+Z`) | `9.8 mm` | `0.00 cm²` | `0` |
+| **`*_Monolith_Body.stl`** (`1×`, `2×`, `4×`, `MSA2Switch`) | Flat front wall on bed (rear open side facing `+Z`) | `236.0 mm` | `0.08 cm²` | `0` |
+| **`*_Side40PPI_Bezel.stl`** (Full-length `232 mm` louvered fascia) | Outer louver face flat on bed (`+Z` up) | `12.4 mm` | `0.00 cm²` | `0` |
+| **`*_Side40PPI_Retainer.stl`** (Full-length `232 mm` seal plate) | Anti-suck grid flat on bed (`+Z` up) | `9.4 mm` | `0.00 cm²` | `0` |
+| **`*_Rear_Cable_Gate.stl`** / **`*_Rear_Gate.stl`** | Flat rear port face on bed (snap clips pointing `+Z`) | `10.5–26.0 mm` | `0.00 cm²` | `0` |
+| **`DGX_Stack_MSA2Switch_Tray_Insert.stl`** | Flat ventilated diamond shelf (`+Z` up) | `2.6 mm` | `0.00 cm²` | `0` |
 
 ### Desktop STL Folders (`desktop_stack/stls/`)
 
-Pick the folder for the build you want — each folder contains the complete printable set for that size:
+Every desktop module is stackable and shares the same `232 × 236 mm` interlocking footprint and full-length louvered side design:
 
 | Folder | Files | Included Parts |
 | :--- | :---: | :--- |
-| [`desktop_stack/stls/1x_solo/`](desktop_stack/stls/1x_solo/) | `4` | Stackable `1×` Body (`80mm` fan), 2-piece `40 PPI` Bezel + Retainer, All-Ports Rear Gate |
-| [`desktop_stack/stls/2x_duo_stackable/`](desktop_stack/stls/2x_duo_stackable/) | `4` | Stackable `2×` Body (`140mm` fan, interlocking feet/sockets), 2-piece `40 PPI` Bezel + Retainer, Rear Gate |
-| [`desktop_stack/stls/2x_duo_standalone/`](desktop_stack/stls/2x_duo_standalone/) | `9` | Flat-bottom non-stacking `2×` Body, `140mm` & `120mm` bare plates, `140mm` & `120mm` `40 PPI` cassettes, Behind-Fan cage, Rear Gate |
-| [`desktop_stack/stls/4x_quad/`](desktop_stack/stls/4x_quad/) | `4` | Stackable `4×` Body (`200mm` / Dual `120mm`), 2-piece `40 PPI` Bezel + Retainer, Rear Gate |
+| [`desktop_stack/stls/1x_solo/`](desktop_stack/stls/1x_solo/) | `4` | Stackable `1×` GB10 Body (`80mm` fan), Full-Length Louvered `40 PPI` Bezel + Retainer, All-Ports Rear Gate |
+| [`desktop_stack/stls/2x_duo_stackable/`](desktop_stack/stls/2x_duo_stackable/) | `4` | Stackable `2×` GB10 Body (`140mm` fan), Full-Length Louvered `40 PPI` Bezel + Retainer, All-Ports Rear Gate |
+| [`desktop_stack/stls/4x_quad/`](desktop_stack/stls/4x_quad/) | `4` | Stackable `4×` GB10 Body (`2× 120mm` T30, `249.8 mm`), Full-Length Louvered `40 PPI` Bezel + Retainer, Rear Gate |
+| [`desktop_stack/stls/msa2_switch_head/`](desktop_stack/stls/msa2_switch_head/) | `5` | Stackable `MS-A2 + Switch/NIC` Top Head-Unit (`140mm` A14 G2), Full-Length Louvered Bezel + Retainer, Open-Port Rear Gate, Ventilated Diamond Switch Tray |
 
 <p align="center">
   <img src="desktop_stack/media/figures/fig1_overhang_and_print_proof.png" alt="34-STL FDM Overhang-Angle Distribution and Zero-Support Printability Audit" width="100%">
@@ -163,33 +173,33 @@ Pick the folder for the build you want — each folder contains the complete pri
 
 ## 3. OEM Partner Model Compatibility & Thermal Matrix (`partner_models.json`)
 
-Every GB10 enclosure in this repository (`1× Solo`, `2× Stackable`, `2× Standalone`, `4× Quad`, and `12U Tower GB10`) is continuously tested in Rust CI (`dgx-ci verify-partners`) against all **9 published NVIDIA GB10 OEM configurations** recorded in [`partner_models.json`](partner_models.json) (`45 / 45` combinations PASS):
+Every GB10 enclosure in this repository (`1× Solo`, `2× Stackable`, `4× Quad`, and `12U Tower GB10`) is continuously tested in Rust CI (`dgx-ci verify-partners`) against all **9 published NVIDIA GB10 OEM configurations** recorded in [`partner_models.json`](partner_models.json) (`36 / 36` combinations PASS), alongside the stackable `MS-A2 + Switch/NIC` head-unit (`6 / 6` total enclosures PASS):
 - **Exact STL Fit Gate:** 13-axis Separating Axis Theorem (SAT) triangle-vs-AABB interference test directly against the exported STL triangles (`0` colliding triangles across every bay, verified clearance margins against both the widest/deepest `151.0 × 151.0 × 52.0 mm` MSI EdgeXpert and tallest `150.0 × 150.0 × 54.5 mm` HP ZGX Nano with feet).
 - **Per-Partner 3D Thermal Gate (`dx = 2.0 mm`, `24°C` ambient, unvalidated physically):** Runs the full voxelized water-analog continuity, fan P–Q / Darcy–Forchheimer `40 PPI` airflow, and 3D CHT thermal solve with each partner SKU's published `(W, D, H, foot_height, TDP)` inside the STL cavity.
 
 <p align="center">
-  <img src="desktop_stack/media/figures/fig5_partner_models_fit_and_thermals.png" alt="GB10 OEM Partner Fit Cross-Sections and Per-Model 3D CHT Thermal Matrix across all 5 Enclosures and 9 Partner SKUs" width="100%">
+  <img src="desktop_stack/media/figures/fig5_partner_models_fit_and_thermals.png" alt="GB10 OEM Partner Fit Cross-Sections, MS-A2+Switch Head-Unit and Per-Model 3D CHT Thermal Matrix" width="100%">
 </p>
 
-| OEM Partner Model ([`partner_models.json`](partner_models.json)) | Published `W × D × H` (`mm`) | `1× Solo` (`85%` P8) | `2× Stack` (`75%` A14) | `2× Duo` (`75%` A14) | `4× Quad` (`75%` 2×T30) | `12U GB10` (`75%` 2×P8) | SAT Hits |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **NVIDIA DGX Spark (FE)** | `150.0 × 150.0 × 50.5` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.5°C` +F)* | `62.8°C` *(`65.2°C` +F)* | `73.0°C` *(`76.3°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
-| **ASUS Ascent GX10** | `150.0 × 150.0 × 51.0` | `70.2°C` *(`77.4°C` +F)* | `63.6°C` *(`66.1°C` +F)* | `62.8°C` *(`65.2°C` +F)* | `69.2°C` *(`72.2°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
-| **Dell Pro Max with GB10** | `150.0 × 150.0 × 51.0` | `70.2°C` *(`77.4°C` +F)* | `63.6°C` *(`66.1°C` +F)* | `62.8°C` *(`65.2°C` +F)* | `69.2°C` *(`72.2°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
-| **HP ZGX Nano G1n (bare)** | `150.0 × 150.0 × 51.0` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.6°C` +F)* | `62.8°C` *(`65.2°C` +F)* | `72.5°C` *(`75.7°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
-| **HP ZGX Nano G1n (w/ feet)** | `150.0 × 150.0 × 54.5` | `68.8°C` *(`75.7°C` +F)* | `69.4°C` *(`72.0°C` +F)* | `68.5°C` *(`71.1°C` +F)* | `68.8°C` *(`71.7°C` +F)* | `59.7°C` *(`63.8°C` +F)* | `0` |
-| **Lenovo ThinkStation PGX** | `150.0 × 150.0 × 50.5` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.5°C` +F)* | `62.8°C` *(`65.2°C` +F)* | `73.0°C` *(`76.3°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
-| **Acer Veriton GN100** | `150.0 × 150.0 × 50.5` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.5°C` +F)* | `62.8°C` *(`65.2°C` +F)* | `73.0°C` *(`76.3°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
-| **MSI EdgeXpert (MS-C931)** | `151.0 × 151.0 × 52.0` | `70.0°C` *(`77.1°C` +F)* | `63.3°C` *(`65.6°C` +F)* | `63.9°C` *(`66.3°C` +F)* | `67.7°C` *(`70.5°C` +F)* | `61.2°C` *(`65.5°C` +F)* | `0` |
-| **GIGABYTE AI TOP ATOM** | `150.0 × 150.0 × 50.5` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.5°C` +F)* | `62.8°C` *(`65.2°C` +F)* | `73.0°C` *(`76.3°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
+| OEM Partner Model ([`partner_models.json`](partner_models.json)) | Published `W × D × H` (`mm`) | `1× Solo` (`85%` P8) | `2× Stack` (`75%` A14) | `4× Quad` (`75%` 2×T30) | `12U GB10` (`75%` 2×P8) | SAT Hits |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **NVIDIA DGX Spark (FE)** | `150.0 × 150.0 × 50.5` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.5°C` +F)* | `73.0°C` *(`76.3°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
+| **ASUS Ascent GX10** | `150.0 × 150.0 × 51.0` | `70.2°C` *(`77.4°C` +F)* | `63.6°C` *(`66.1°C` +F)* | `69.2°C` *(`72.2°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
+| **Dell Pro Max with GB10** | `150.0 × 150.0 × 51.0` | `70.2°C` *(`77.4°C` +F)* | `63.6°C` *(`66.1°C` +F)* | `69.2°C` *(`72.2°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
+| **HP ZGX Nano G1n (bare)** | `150.0 × 150.0 × 51.0` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.6°C` +F)* | `72.5°C` *(`75.7°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
+| **HP ZGX Nano G1n (w/ feet)** | `150.0 × 150.0 × 54.5` | `68.8°C` *(`75.7°C` +F)* | `69.4°C` *(`72.0°C` +F)* | `68.8°C` *(`71.7°C` +F)* | `59.7°C` *(`63.8°C` +F)* | `0` |
+| **Lenovo ThinkStation PGX** | `150.0 × 150.0 × 50.5` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.5°C` +F)* | `73.0°C` *(`76.3°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
+| **Acer Veriton GN100** | `150.0 × 150.0 × 50.5` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.5°C` +F)* | `73.0°C` *(`76.3°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
+| **MSI EdgeXpert (MS-C931)** | `151.0 × 151.0 × 52.0` | `70.0°C` *(`77.1°C` +F)* | `63.3°C` *(`65.6°C` +F)* | `67.7°C` *(`70.5°C` +F)* | `61.2°C` *(`65.5°C` +F)* | `0` |
+| **GIGABYTE AI TOP ATOM** | `150.0 × 150.0 × 50.5` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.5°C` +F)* | `73.0°C` *(`76.3°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
 
-*Notes: `+F` denotes clean `40 PPI × 9.4 mm` reticulated PU foam filter (`dgx-ci` also verifies `50%` dust loading stays `< 85.0°C` on all `45/45` combinations). Worst-case clearances across all 9 SKUs: Desktop `1×/2×/4×` `ΔX >= 2.0 mm`, `ΔY >= 5.0 mm`, `ΔZ >= 0.3–9.5 mm`; 12U Tower GB10 `ΔX >= 1.0 mm`, `ΔY >= 1.5 mm`, `ΔZ >= 2.0 mm`.*
+*Notes: `+F` denotes clean `40 PPI × 9.4 mm` reticulated PU foam filter (`dgx-ci` also verifies `50%` dust loading stays `< 85.0°C` on all `36/36` combinations). Worst-case clearances across all 9 SKUs: Desktop `1×/2×/4×` `ΔX >= 2.0 mm`, `ΔY >= 5.0 mm`, `ΔZ >= 0.8–9.5 mm`; 12U Tower GB10 `ΔX >= 1.0 mm`, `ΔY >= 1.5 mm`, `ΔZ >= 2.0 mm`.*
 
 ---
 
 ## 4. Verifiable Rust CI Engine, Methodology & License
 
-Independently verify every STL's watertightness, SHA-256 digest, `Z = 0` pre-orientation, `0.20 mm` layer-by-layer zero-support printability (`0` floating islands, `0` cantilevers), water-analog channel continuity, voxelized airflow/thermal behavior, and the full 45-case OEM partner compatibility matrix:
+Independently verify every STL's watertightness, SHA-256 digest, `Z = 0` pre-orientation, `0.20 mm` layer-by-layer zero-support printability (`0` floating islands, `0` cantilevers), water-analog channel continuity, voxelized airflow/thermal behavior, and the full 36-case OEM partner compatibility matrix:
 
 ```bash
 cargo test --release --locked --manifest-path engine/Cargo.toml
@@ -202,7 +212,7 @@ cargo run --release --locked --manifest-path engine/Cargo.toml -- cluster-run --
 
 - **Partner Registry:** [`partner_models.json`](partner_models.json) (all 9 published GB10 OEM chassis envelopes & thermal specs, SHA-256-tracked in CI)
 - **Rust CI Engine:** [`engine/`](engine/) (`dgx-ci` — deterministic `f64` `0.20 mm` slicer + `dx = 2.0 mm` voxelized water/air/thermal solver + SAT partner fit checker, automated via [`.github/workflows/ci.yml`](.github/workflows/ci.yml))
-- **Verified CI Report & Field Slices:** [`ci_report.json`](ci_report.json) (`34/34` STLs PASS, `6/6` enclosures PASS, `45/45` OEM partner cases PASS) & [`ci_artifacts/fields/`](ci_artifacts/fields/)
+- **Verified CI Report & Field Slices:** [`ci_report.json`](ci_report.json) (`30/30` STLs PASS, `6/6` enclosures PASS, `36/36` OEM partner cases PASS) & [`ci_artifacts/fields/`](ci_artifacts/fields/)
 - **Methodology & Limitations:** [`METHODOLOGY.md`](METHODOLOGY.md) (3D CHT solver equations, calibration anchors, Darcy–Forchheimer filter model, Rust CI checks, and physical validation status)
 - **12U Rack Docs & Data:** [`tower/docs/`](tower/docs/) ([`ENGINEERING_REPORT.md`](tower/docs/ENGINEERING_REPORT.md), [`PARTS_LIST_BOM.md`](tower/docs/PARTS_LIST_BOM.md), `CUDA_THERMAL_AND_INTEGRATION_AUDIT.json`, `REV32_DUST_FILTER_AUDIT.json`, `front_plate_and_geometry_audit.json`, `alu_vs_asa_thermal_sim.json`)
 - **Desktop Stack Docs & Data:** [`desktop_stack/docs/`](desktop_stack/docs/) ([`PARTS_LIST_BOM.md`](desktop_stack/docs/PARTS_LIST_BOM.md), `FDM_ZERO_SUPPORT_PRINT_AUDIT.json`, `EVOLUTION_100_GPU_CHT_RESULTS.json`, `DUST_FILTER_40PPI_AUDIT.json`, `STACKING_THERMAL_SIM.json`)
