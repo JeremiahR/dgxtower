@@ -12,11 +12,11 @@ All thermal, airflow, and acoustic figures below are **3D finite-volume Conjugat
 
 ## 1. 12U 10-Inch Rack System (`tower/`)
 
-### Launch Video (`1080p @ 24fps`)
+### Technical Flyaround & 3D Thermal Video (`1080p @ 24fps`, `40s`)
 
 https://github.com/JeremiahR/dgxtower/raw/main/tower/media/videos/dgxtower_launch_1080p.mp4
 
-- [Launch video (`tower/media/videos/dgxtower_launch_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/tower/media/videos/dgxtower_launch_1080p.mp4)
+- [12U Tower technical flyaround & 3D thermal flow (`tower/media/videos/dgxtower_launch_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/tower/media/videos/dgxtower_launch_1080p.mp4)
 - [3-column 750 W thermal soak video (`tower/media/videos/06_VIDEO_SATURATION_THERMAL_SOAK_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/tower/media/videos/06_VIDEO_SATURATION_THERMAL_SOAK_1080p.mp4)
 - [Parts list / BOM (`tower/docs/PARTS_LIST_BOM.md`)](tower/docs/PARTS_LIST_BOM.md)
 - [Engineering report (`tower/docs/ENGINEERING_REPORT.md`)](tower/docs/ENGINEERING_REPORT.md)
@@ -58,15 +58,16 @@ Uses cut-to-fit `40 PPI` open-cell reticulated polyurethane foam (`9.4 mm` thick
 Recommended print settings: **ASA** (`Tg ≈ 100°C`) or **PETG-CF** (`Tg ≈ 80°C`), `0.20 mm` layer height, `3` perimeters, `15–20%` gyroid infill, **supports disabled**. Do not use PLA.
 - **Bed fit:** Shroud bodies (`199 × 88 × 210 mm` / `201 × 88 × 216 mm`) fit `220 mm+` beds. Standard 10-inch EIA rack faceplates (`254 mm` wide) fit straight on `256 mm` beds or rotated `45°` diagonally on `250 × 250 mm` beds.
 - **Pre-oriented & CI-verified:** All `13` STLs sit flat on `Z = 0` (`+Z` print up — drag straight into your slicer without rotating) and pass the Rust `dgx-ci` `0.20 mm` layer-by-layer gate (`0` floating mid-air islands, `0` thin-air cantilevers, `<= 0.06 cm²` `> 48°`).
+- **Fan PWM cable routing:** Each 2U shroud (`GB10` & `MS-A2`) includes a `45°` gothic center PST daisy-chain bridge between the dual `80 mm` fans and a `45°` right-wall exit arch (`11 × 14.5 mm`) into the side clearance channel between the `199 mm` shroud and the DeskPi RackMate T2 rail (`212 mm` opening), routing cleanly up to the 1U Noctua NA-FC1 controller and out the rear.
 
 | STL File | Qty | Build-Plate Orientation (`Z = 0`, `+Z` Up) | Notes |
 | :--- | :---: | :--- | :--- |
 | [`tower/stls/GB10_Airflow_Case_Body_x4.stl`](tower/stls/GB10_Airflow_Case_Body_x4.stl) | `×4` | Front face flat on bed | `199 × 88 × 210 mm`; `0.04 cm²` `> 48°`; universal 9-SKU GB10 fit (`152.0 × 152.5 × 56.5 mm` bay) |
 | [`tower/stls/GB10_Airflow_Case_Rear_LockBar_x4.stl`](tower/stls/GB10_Airflow_Case_Rear_LockBar_x4.stl) | `×4` | Bottom chin flat on bed | `0.00 cm²` `> 48°`; snaps onto rear lip to enclose cable chases |
 | [`tower/stls/MSA2_Airflow_Case_Body_x1.stl`](tower/stls/MSA2_Airflow_Case_Body_x1.stl) | `×1` | Front face flat on bed | `201 × 88 × 216 mm`; `0.06 cm²` `> 48°`; dual-plenum MS-A2 body |
-| [`tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl`](tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl) | `×1` | Bottom chin flat on bed | `0.00 cm²` `> 48°`; companion MS-A2 rear lockbar |
+| [`tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl`](tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl) | `×1` | Bottom chin flat on bed | `0.00 cm²` `> 48°`; `184 × 46 mm` clear rear I/O + 19V DC-IN + PCIe NIC window |
 | [`tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl`](tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl) | `×5` | Outer louver face flat on bed | `0.00 cm²` `> 48°`; standard 6-bolt front plate (`254 mm` wide) |
-| [`tower/stls/ROUTER_TL-SG108_1U_RackMount_x1.stl`](tower/stls/ROUTER_TL-SG108_1U_RackMount_x1.stl) | `×1` | Front faceplate flat on bed | `0.00 cm²` `> 48°`; 1U rear-facing mount for TP-Link TL-SG108 (`254 mm` wide) |
+| [`tower/stls/ROUTER_TL-SG108_1U_RackMount_x1.stl`](tower/stls/ROUTER_TL-SG108_1U_RackMount_x1.stl) | `×1` | Front faceplate flat on bed | `0.00 cm²` `> 48°`; 1U TL-SG108 mount w/ `30.5 mm` front DC-plug bay, side cord exit portals & open rear `8× RJ45` |
 | [`tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl`](tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl) | `×1` | Front faceplate flat on bed | `0.00 cm²` `> 48°`; 1U mount + retention clip for Noctua NA-FC1 (`254 mm` wide) |
 | [`tower/stls/OPTIONAL_Front_Plate_BehindFan_Base_x5.stl`](tower/stls/OPTIONAL_Front_Plate_BehindFan_Base_x5.stl) + [`Collar_x5.stl`](tower/stls/OPTIONAL_Front_Plate_BehindFan_Collar_x5.stl) | *Opt* | Both halves flat on bed | `0.00 cm²` `> 48°`; 2-piece behind-fan `40 PPI` filter plate (clamped by existing 6 M4 bolts) |
 | [`tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl`](tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl) | *Opt* | Rear grid flat on bed | `0.00 cm²` `> 48°`; foam retention cage (`×2` per bay, `75×75×9.4 mm` pad) |
@@ -87,11 +88,15 @@ Modular stackable desktop enclosures for **1, 2, or 4 NVIDIA DGX Sparks** plus a
   <img src="desktop_stack/media/renders/sci_04_quad_plus_msa2_switch_stack.jpg" alt="Unified Stackable Desktop Monolith — 4x GB10 Quad plus MS-A2 and Switch/NIC Head-Unit" width="100%">
 </p>
 
-### Launch Video (`1080p @ 24fps`, `1m 39s`)
+<p align="center">
+  <img src="desktop_stack/media/renders/sci_05_stacking_configurations_lineup.jpg" alt="DGX Stack Modular Family — 6 Interlocking Stacking Configurations (1x, 1+1, 2+1, 2+2, 2+MS-A2/Switch, 4+MS-A2/Switch)" width="100%">
+</p>
+
+### Technical Flyaround & 3D Thermal Video (`1080p @ 24fps`, `40s`)
 
 https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_stack_launch_1080p.mp4
 
-- [Desktop launch video (`desktop_stack/media/videos/dgx_stack_launch_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_stack_launch_1080p.mp4)
+- [Desktop Stack technical flyaround & 3D thermal flow (`desktop_stack/media/videos/dgx_stack_launch_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_stack_launch_1080p.mp4)
 - [3-column 280 W simulated thermal soak (`desktop_stack/media/videos/dgx_duo_280w_thermal_soak_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_duo_280w_thermal_soak_1080p.mp4)
 - [Parts list / BOM (`desktop_stack/docs/PARTS_LIST_BOM.md`)](desktop_stack/docs/PARTS_LIST_BOM.md)
 
@@ -130,7 +135,7 @@ Every STL in [`desktop_stack/stls/`](desktop_stack/stls/) is **pre-oriented flat
 - **Bodies:** Exported standing upright on their flat front wall (`Z = 0`). The side-fan window closes upward via a **`45°` triangular Gothic/V-arch** and matching `45°` inner divider ramp (so the `120–140 mm` fan opening closes with `0 mm` horizontal bridging and zero supports), internal chevrons and diamond mixers have `45°` lead-in ramps, inter-bay dividers start on the build plate, M4 screw bosses are wall-anchored `45°` gussets with teardrop bores, and interlocking stacking feet/sockets are `45°` pyramids.
 - **Why the printed body has a triangular cutout — and how the unified louvered fascia hides & seals it:** When sliced upright on its flat front face, a square fan opening would force a `120–140 mm` horizontal bridge into thin air. Using a `45°` V-arch lets the body print with zero supports. Once printed, the companion flat-printed **Full-Length `232 mm` Louvered Side Fascia** (`*_Side40PPI_Retainer.stl` + `*_Side40PPI_Bezel.stl`) spans the **entire left wall front-to-rear with zero step-down shelf** — open `7.2 mm` horizontal louver slats over the fan circles seamlessly continued by matching `45°` V-grooves (`0.00 cm²` overhang) across the rear half, completely hiding the V-arch and sealing it airtightly (`0.0%` side bypass leak).
 - **`40 PPI` Filter Cassettes:** Split into **two flat pieces** (`Bezel` + `Retainer`) so there is no bridged filter slot. Both pieces print flat on `Z = 0` (`0.00 cm² > 48°`) and clamp around the washable foam using the M4 side screws.
-- **All-Ports Rear Covers & Switch Tray:** Rear covers print flat rear-face-down on `Z = 0` (`0°` overhang); the ventilated `45°`-diamond switch tray prints flat (`2.6 mm` tall).
+- **All-Ports Rear Covers, Switch Tray & Fan PWM Chase:** Rear covers print flat rear-face-down on `Z = 0` (`0°` overhang); the `MS-A2 + Switch` rear gate leaves a flush `188.0 mm` opening (`0.0 mm` bottom lip) for 100% access to the MS-A2 `19V DC-IN` power jack, `2× 10G SFP+`, `2× 2.5GbE`, USB-C/HDMI/USB-A, and top PCIe NIC slot, plus tray drop-through & `140 × 6.5 mm` under-tray DC cord exit slots for opposite-side-power switches. Every monolith body includes a vertical-print `8.0 × 13.0 mm` rear-left PWM cable chase (`0.00 cm²` overhang, hidden behind the flush louvered side fascia) so 4-pin PWM fan plugs route straight out the back.
 
 <p align="center">
   <img src="desktop_stack/media/renders/sci_03_side_arch_zero_support_seal.jpg" alt="Why the Side-Fan Window Has a 45-Degree Triangular Cutout — Zero-Support Arch and Unified Louvered Fascia" width="100%">
