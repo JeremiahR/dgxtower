@@ -1,7 +1,7 @@
 {
   "enclosure_id": "2x_duo_stackable",
   "label": "Desktop 2x Duo Stackable (280 W, 1x NF-A14x25 G2)",
-  "stl_file": "desktop_stack/stls/2x_duo_stackable/DGX_Stack_2x_Monolith_Body.stl",
+  "stl_file": "desktop_stack/stls/duo/DGX_Stack_Duo_Monolith_Body.stl",
   "stl_sha256": "48822990386ee211c3e43c56096157fac188a7f9d1a7689269a9ebc19256cfa0",
   "grid_dx_mm": 2.0,
   "grid_dims": [

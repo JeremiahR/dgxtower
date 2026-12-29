@@ -9,7 +9,7 @@ Complete non-GB10 parts list for building the 12U DeskPi RackMate T2 cooling rac
 | Qty | Item / Model | Rack Position & Role | Est. Cost | Notes |
 | :---: | :--- | :--- | :---: | :--- |
 | `1×` | DeskPi RackMate T2 (`DP-0048`), 10-inch 12U rack | Main aluminum frame + stock clear acrylic side panels | `$140` | `212 mm` internal rail width (`10.6–13.0 mm` shroud clearance) |
-| `1×` | Minisforum MS-A2 | U1–U2 coordination host (orchestration, storage, 10GbE SFP+) | `$900–$1,100` | Fits `MSA2_Airflow_Case_Body_x1.stl` |
+| `1×` | Minisforum MS-A2 | U1–U2 coordination host (orchestration, storage, 10GbE SFP+) | `$900–$1,100` | Fits `MSA2_Airflow_Case_Body.stl` |
 | `1×` | TP-Link TL-SG108 *(or `158 × 101 × 25 mm` 8-port equivalent, e.g. TL-SG108-M2)* | U3 management switch (mounted rear-facing) | `$20–$75` | Ports face rear to keep front airflow plane clear |
 
 ---
@@ -19,7 +19,7 @@ Complete non-GB10 parts list for building the 12U DeskPi RackMate T2 cooling rac
 | Qty | Item / Spec | Role | Est. Cost | Notes |
 | :---: | :--- | :--- | :---: | :--- |
 | `10×` | ARCTIC P8 PWM PST Black (`80 × 80 × 25 mm`, `200–3,000 RPM`) | `2×` intake fans per bay (`4×` GB10 + `1×` MS-A2) | `$70` *(2× 5-packs)* | Built-in PST daisy-chain links each bay's left/right fan |
-| `1×` | Noctua NA-FC1 4-pin PWM fan controller | U12 front manual PWM control | `$22` | Drops into `FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl` |
+| `1×` | Noctua NA-FC1 4-pin PWM fan controller | U12 front manual PWM control | `$22` | Drops into `FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl` |
 | `1×` | 1-to-5 4-pin PWM splitter hub + 12V SATA/USB-C power adapter | Connects all 5 bay fan pairs to NA-FC1 | `$10` | Route along rear of front-right rack post |
 | *(Optional)* `1×` | `40 PPI` washable open-cell reticulated polyurethane foam sheet (`24.5" × 12" × 0.37"` / `9.4 mm`) | Cut-to-fit intake dust filter media | `$23` | One sheet yields `21+` behind-fan pads (`75 × 75 mm`, `10` needed) or `11+` front-cassette strips (`168 × 80 mm`, `5` needed) |
 
@@ -31,16 +31,16 @@ All `13` STL files are in [`../stls/`](../stls/), **pre-oriented flat on `Z = 0`
 
 | STL File | Qty | Est. ASA Mass (`ea / total`) | Notes |
 | :--- | :---: | :---: | :--- |
-| [`GB10_Airflow_Case_Body_x4.stl`](../stls/GB10_Airflow_Case_Body_x4.stl) | `4×` | `539 g` / `2,154 g` | Pre-oriented flat on `Z = 0` (`199 × 88 × 208 mm`, `0.04 cm²` `> 48°`) |
-| [`MSA2_Airflow_Case_Body_x1.stl`](../stls/MSA2_Airflow_Case_Body_x1.stl) | `1×` | `549 g` / `549 g` | Pre-oriented flat on `Z = 0` (`201 × 88 × 216 mm`, `0.06 cm²` `> 48°`) |
-| [`SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl`](../stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl) | `5×` | `78 g` / `390 g` | Standard unfiltered front plate (`0.00 cm²` `> 48°`, `254 mm` wide) |
-| [`GB10_Airflow_Case_Rear_LockBar_x4.stl`](../stls/GB10_Airflow_Case_Rear_LockBar_x4.stl) | `4×` | `9.6 g` / `38 g` | Rear retention truss (`0.00 cm²` `> 48°`) |
-| [`MSA2_Airflow_Case_Rear_LockBar_x1.stl`](../stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl) | `1×` | `17.7 g` / `18 g` | Companion MS-A2 rear retention truss (`0.00 cm²` `> 48°`) |
-| [`ROUTER_TL-SG108_1U_RackMount_x1.stl`](../stls/ROUTER_TL-SG108_1U_RackMount_x1.stl) | `1×` | `148 g` / `148 g` | U3 switch mount (`0.00 cm²` `> 48°`, `254 mm` wide) |
-| [`FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl`](../stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl) | `1×` | `59 g` / `59 g` | U12 controller mount + retention clip (`0.00 cm²` `> 48°`, `254 mm` wide) |
-| *(Optional)* [`OPTIONAL_Front_Plate_BehindFan_Base_x5.stl`](../stls/OPTIONAL_Front_Plate_BehindFan_Base_x5.stl) + [`Collar_x5.stl`](../stls/OPTIONAL_Front_Plate_BehindFan_Collar_x5.stl) | `5×` pair | `50 g + 65 g` / `572 g` | 2-piece zero-support behind-fan filter plate (`0.00 cm²` `> 48°`; clamped by existing 6 M4 bolts) |
-| *(Optional)* [`OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl`](../stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl) | `10×` | `8.2 g` / `82 g` | Rear foam retention cage (`2×` per bay, `0.00 cm²` `> 48°`) |
-| *(Optional)* [`OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl`](../stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl) | `5×` | `59 g` / `296 g` | Flat-printed bolt-on front slide-out cassette bezel (`0.00 cm²` `> 48°`; bolts directly onto standard front plate) |
+| [`GB10_Airflow_Case_Body.stl`](../stls/GB10_Airflow_Case_Body.stl) | `4×` | `539 g` / `2,154 g` | Pre-oriented flat on `Z = 0` (`199 × 88 × 208 mm`, `0.04 cm²` `> 48°`) |
+| [`MSA2_Airflow_Case_Body.stl`](../stls/MSA2_Airflow_Case_Body.stl) | `1×` | `549 g` / `549 g` | Pre-oriented flat on `Z = 0` (`201 × 88 × 216 mm`, `0.06 cm²` `> 48°`) |
+| [`SHARED_Front_Fan_LockPlate_LinearSlots.stl`](../stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl) | `5×` | `78 g` / `390 g` | Standard unfiltered front plate (`0.00 cm²` `> 48°`, `254 mm` wide) |
+| [`GB10_Airflow_Case_Rear_LockBar.stl`](../stls/GB10_Airflow_Case_Rear_LockBar.stl) | `4×` | `9.6 g` / `38 g` | Rear retention truss (`0.00 cm²` `> 48°`) |
+| [`MSA2_Airflow_Case_Rear_LockBar.stl`](../stls/MSA2_Airflow_Case_Rear_LockBar.stl) | `1×` | `17.7 g` / `18 g` | Companion MS-A2 rear retention truss (`0.00 cm²` `> 48°`) |
+| [`ROUTER_TL-SG108_1U_RackMount.stl`](../stls/ROUTER_TL-SG108_1U_RackMount.stl) | `1×` | `148 g` / `148 g` | U3 switch mount (`0.00 cm²` `> 48°`, `254 mm` wide) |
+| [`FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl`](../stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl) | `1×` | `59 g` / `59 g` | U12 controller mount + retention clip (`0.00 cm²` `> 48°`, `254 mm` wide) |
+| *(Optional)* [`OPTIONAL_Front_Plate_BehindFan_Base.stl`](../stls/OPTIONAL_Front_Plate_BehindFan_Base.stl) + [`Collar.stl`](../stls/OPTIONAL_Front_Plate_BehindFan_Collar.stl) | `5×` pair | `50 g + 65 g` / `572 g` | 2-piece zero-support behind-fan filter plate (`0.00 cm²` `> 48°`; clamped by existing 6 M4 bolts) |
+| *(Optional)* [`OPTIONAL_BehindFan_40PPI_Foam_Cage.stl`](../stls/OPTIONAL_BehindFan_40PPI_Foam_Cage.stl) | `10×` | `8.2 g` / `82 g` | Rear foam retention cage (`2×` per bay, `0.00 cm²` `> 48°`) |
+| *(Optional)* [`OPTIONAL_Front_Plate_FrontCassette_Filter.stl`](../stls/OPTIONAL_Front_Plate_FrontCassette_Filter.stl) | `5×` | `59 g` / `296 g` | Flat-printed bolt-on front slide-out cassette bezel (`0.00 cm²` `> 48°`; bolts directly onto standard front plate) |
 | *(Optional)* [`OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl`](../stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl) / [`Right.stl`](../stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl) | `5× L + 5× R` | `15.3 g` / `153 g` | Optional 4-post rear rail support for transport (`0.00 cm²` `> 48°`) |
 
 - **Base 12U filament requirement:** `~3.36 kg` ASA (`4×` 1 kg spools, `~$80`).

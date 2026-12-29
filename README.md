@@ -62,16 +62,16 @@ Recommended print settings: **ASA** (`Tg ≈ 100°C`) or **PETG-CF** (`Tg ≈ 80
 
 | STL File | Qty | Build-Plate Orientation (`Z = 0`, `+Z` Up) | Notes |
 | :--- | :---: | :--- | :--- |
-| [`tower/stls/GB10_Airflow_Case_Body_x4.stl`](tower/stls/GB10_Airflow_Case_Body_x4.stl) | `×4` | Front face flat on bed | `199 × 88 × 210 mm`; `0.04 cm²` `> 48°`; universal 9-SKU GB10 fit (`152.0 × 152.5 × 56.5 mm` bay) |
-| [`tower/stls/GB10_Airflow_Case_Rear_LockBar_x4.stl`](tower/stls/GB10_Airflow_Case_Rear_LockBar_x4.stl) | `×4` | Bottom chin flat on bed | `0.00 cm²` `> 48°`; snaps onto rear lip to enclose cable chases |
-| [`tower/stls/MSA2_Airflow_Case_Body_x1.stl`](tower/stls/MSA2_Airflow_Case_Body_x1.stl) | `×1` | Front face flat on bed | `201 × 88 × 216 mm`; `0.06 cm²` `> 48°`; dual-plenum MS-A2 body |
-| [`tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl`](tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl) | `×1` | Bottom chin flat on bed | `0.00 cm²` `> 48°`; `184 × 46 mm` clear rear I/O + 19V DC-IN + PCIe NIC window |
-| [`tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl`](tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl) | `×5` | Outer louver face flat on bed | `0.00 cm²` `> 48°`; standard 6-bolt front plate (`254 mm` wide) |
-| [`tower/stls/ROUTER_TL-SG108_1U_RackMount_x1.stl`](tower/stls/ROUTER_TL-SG108_1U_RackMount_x1.stl) | `×1` | Front faceplate flat on bed | `0.00 cm²` `> 48°`; 1U TL-SG108 mount w/ `30.5 mm` front DC-plug bay, side cord exit portals & open rear `8× RJ45` |
-| [`tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl`](tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl) | `×1` | Front faceplate flat on bed | `0.00 cm²` `> 48°`; 1U mount + retention clip for Noctua NA-FC1 (`254 mm` wide) |
-| [`tower/stls/OPTIONAL_Front_Plate_BehindFan_Base_x5.stl`](tower/stls/OPTIONAL_Front_Plate_BehindFan_Base_x5.stl) + [`Collar_x5.stl`](tower/stls/OPTIONAL_Front_Plate_BehindFan_Collar_x5.stl) | *Opt* | Both halves flat on bed | `0.00 cm²` `> 48°`; 2-piece behind-fan `40 PPI` filter plate (clamped by existing 6 M4 bolts) |
-| [`tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl`](tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl) | *Opt* | Rear grid flat on bed | `0.00 cm²` `> 48°`; foam retention cage (`×2` per bay, `75×75×9.4 mm` pad) |
-| [`tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl`](tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl) | *Opt* | Outer louver face flat on bed | `0.00 cm²` `> 48°`; bolt-on front slide-out `40 PPI` cassette bezel (mounts onto standard plate) |
+| [`tower/stls/GB10_Airflow_Case_Body.stl`](tower/stls/GB10_Airflow_Case_Body.stl) | `×4` | Front face flat on bed | `199 × 88 × 210 mm`; `0.04 cm²` `> 48°`; universal 9-SKU GB10 fit (`152.0 × 152.5 × 56.5 mm` bay) |
+| [`tower/stls/GB10_Airflow_Case_Rear_LockBar.stl`](tower/stls/GB10_Airflow_Case_Rear_LockBar.stl) | `×4` | Bottom chin flat on bed | `0.00 cm²` `> 48°`; snaps onto rear lip to enclose cable chases |
+| [`tower/stls/MSA2_Airflow_Case_Body.stl`](tower/stls/MSA2_Airflow_Case_Body.stl) | `×1` | Front face flat on bed | `201 × 88 × 216 mm`; `0.06 cm²` `> 48°`; dual-plenum MS-A2 body |
+| [`tower/stls/MSA2_Airflow_Case_Rear_LockBar.stl`](tower/stls/MSA2_Airflow_Case_Rear_LockBar.stl) | `×1` | Bottom chin flat on bed | `0.00 cm²` `> 48°`; `184 × 46 mm` clear rear I/O + 19V DC-IN + PCIe NIC window |
+| [`tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl`](tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl) | `×5` | Outer louver face flat on bed | `0.00 cm²` `> 48°`; standard 6-bolt front plate (`254 mm` wide) |
+| [`tower/stls/ROUTER_TL-SG108_1U_RackMount.stl`](tower/stls/ROUTER_TL-SG108_1U_RackMount.stl) | `×1` | Front faceplate flat on bed | `0.00 cm²` `> 48°`; 1U TL-SG108 mount w/ `30.5 mm` front DC-plug bay, side cord exit portals & open rear `8× RJ45` |
+| [`tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl`](tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl) | `×1` | Front faceplate flat on bed | `0.00 cm²` `> 48°`; 1U mount + retention clip for Noctua NA-FC1 (`254 mm` wide) |
+| [`tower/stls/OPTIONAL_Front_Plate_BehindFan_Base.stl`](tower/stls/OPTIONAL_Front_Plate_BehindFan_Base.stl) + [`Collar.stl`](tower/stls/OPTIONAL_Front_Plate_BehindFan_Collar.stl) | *Opt* | Both halves flat on bed | `0.00 cm²` `> 48°`; 2-piece behind-fan `40 PPI` filter plate (clamped by existing 6 M4 bolts) |
+| [`tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage.stl`](tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage.stl) | *Opt* | Rear grid flat on bed | `0.00 cm²` `> 48°`; foam retention cage (`×2` per bay, `75×75×9.4 mm` pad) |
+| [`tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter.stl`](tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter.stl) | *Opt* | Outer louver face flat on bed | `0.00 cm²` `> 48°`; bolt-on front slide-out `40 PPI` cassette bezel (mounts onto standard plate) |
 | [`tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl`](tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl) / [`Right.stl`](tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl) | *Opt* | Arm flat on bed | `0.00 cm²` `> 48°`; rear rack rail brackets for 4-post transport mounting |
 
 | Front 12U Assembly | Rear Cabling | Top Cutaway |
@@ -157,9 +157,9 @@ Every desktop module is stackable and shares the same `232 × 236 mm` interlocki
 
 | Folder | Files | Included Parts |
 | :--- | :---: | :--- |
-| [`desktop_stack/stls/1x_solo/`](desktop_stack/stls/1x_solo/) | `4` | Stackable `1×` GB10 Body (`80mm` fan), Full-Length Louvered `40 PPI` Bezel + Retainer, All-Ports Rear Gate |
-| [`desktop_stack/stls/2x_duo_stackable/`](desktop_stack/stls/2x_duo_stackable/) | `4` | Stackable `2×` GB10 Body (`140mm` fan), Full-Length Louvered `40 PPI` Bezel + Retainer, All-Ports Rear Gate |
-| [`desktop_stack/stls/4x_quad/`](desktop_stack/stls/4x_quad/) | `4` | Stackable `4×` GB10 Body (`2× 120mm` T30, `249.8 mm`), Full-Length Louvered `40 PPI` Bezel + Retainer, Rear Gate |
+| [`desktop_stack/stls/solo/`](desktop_stack/stls/solo/) | `4` | Stackable `1×` GB10 Body (`80mm` fan), Full-Length Louvered `40 PPI` Bezel + Retainer, All-Ports Rear Gate |
+| [`desktop_stack/stls/duo/`](desktop_stack/stls/duo/) | `4` | Stackable `2×` GB10 Body (`140mm` fan), Full-Length Louvered `40 PPI` Bezel + Retainer, All-Ports Rear Gate |
+| [`desktop_stack/stls/quad/`](desktop_stack/stls/quad/) | `4` | Stackable `4×` GB10 Body (`2× 120mm` T30, `249.8 mm`), Full-Length Louvered `40 PPI` Bezel + Retainer, Rear Gate |
 | [`desktop_stack/stls/msa2_switch_head/`](desktop_stack/stls/msa2_switch_head/) | `5` | Stackable `MS-A2 + Switch/NIC` Top Head-Unit (`140mm` A14 G2), Full-Length Louvered Bezel + Retainer, Open-Port Rear Gate, Ventilated Diamond Switch Tray |
 
 <p align="center">

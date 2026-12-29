@@ -1,7 +1,7 @@
 {
   "enclosure_id": "tower_gb10",
   "label": "12U Tower GB10 Shroud Bay (140 W/bay, 750 W Cluster, 2x ARCTIC P8)",
-  "stl_file": "tower/stls/GB10_Airflow_Case_Body_x4.stl",
+  "stl_file": "tower/stls/GB10_Airflow_Case_Body.stl",
   "stl_sha256": "31739da3f9aa5c482968867ada249135567c57eb2b1190f76f77cc1822170a3c",
   "grid_dx_mm": 2.0,
   "grid_dims": [

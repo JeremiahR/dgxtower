@@ -1,7 +1,7 @@
 {
   "enclosure_id": "4x_quad",
   "label": "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
-  "stl_file": "desktop_stack/stls/4x_quad/DGX_Stack_4x_Monolith_Body.stl",
+  "stl_file": "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
   "stl_sha256": "fe601d68c868d95de7a40b4af71be86937b86c1f869d344e6768b92bc19e78e9",
   "grid_dx_mm": 2.0,
   "grid_dims": [

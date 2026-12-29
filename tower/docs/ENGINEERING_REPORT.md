@@ -36,10 +36,10 @@ Data sources: [`front_plate_and_geometry_audit.json`](front_plate_and_geometry_a
 
 ### Optional `40 PPI` Dust Filter Front Plates (`REV32_DUST_FILTER_AUDIT.json`)
 
-Both optional filter plates swap in place of `SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl` with **zero modifications** to the GB10 or MS-A2 shroud bodies (`0.0000 mm³` CAD interference verified across all bays):
+Both optional filter plates swap in place of `SHARED_Front_Fan_LockPlate_LinearSlots.stl` with **zero modifications** to the GB10 or MS-A2 shroud bodies (`0.0000 mm³` CAD interference verified across all bays):
 
-- **Behind-the-Fan Filter (`OPTIONAL_Front_Plate_BehindFan_Base_x5.stl` + `OPTIONAL_Front_Plate_BehindFan_Collar_x5.stl` + `OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl`):** Two flat-printed zero-support halves clamped by the existing `6×` M4 bulkhead bolts shift the `80×25 mm` fans `10.0 mm` forward so two `75 × 75 × 9.4 mm` `40 PPI` foam pads sit on the discharge side inside the existing fan pocket.
-- **Front Slide-Out Cassette (`OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl`):** Flat-printed bolt-on cassette bezel (`194 × 88 × 14 mm`) that mounts directly onto the existing `SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl` (zero reprinting of the front plate) with a side-access slot holding one `168 × 80 × 9.4 mm` foam strip per bay (`8.9 mm` pre-blade standoff) for tool-free removal.
+- **Behind-the-Fan Filter (`OPTIONAL_Front_Plate_BehindFan_Base.stl` + `OPTIONAL_Front_Plate_BehindFan_Collar.stl` + `OPTIONAL_BehindFan_40PPI_Foam_Cage.stl`):** Two flat-printed zero-support halves clamped by the existing `6×` M4 bulkhead bolts shift the `80×25 mm` fans `10.0 mm` forward so two `75 × 75 × 9.4 mm` `40 PPI` foam pads sit on the discharge side inside the existing fan pocket.
+- **Front Slide-Out Cassette (`OPTIONAL_Front_Plate_FrontCassette_Filter.stl`):** Flat-printed bolt-on cassette bezel (`194 × 88 × 14 mm`) that mounts directly onto the existing `SHARED_Front_Fan_LockPlate_LinearSlots.stl` (zero reprinting of the front plate) with a side-access slot holding one `168 × 80 × 9.4 mm` foam strip per bay (`8.9 mm` pre-blade standoff) for tool-free removal.
 
 | Filter Configuration (`75%` PWM unless noted) | Airflow / Bay | Filter $\Delta P$ | Top GB10 Die (Sim) | MS-A2 CPU (Sim) | Est. Noise | Est. Dust Capture |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -55,7 +55,7 @@ Both optional filter plates swap in place of `SHARED_Front_Fan_LockPlate_LinearS
 ## 3. Mechanical Fit & Structural Analysis
 
 ### Universal 7-Model GB10 Partner Fit (`CUDA_THERMAL_AND_INTEGRATION_AUDIT.json`)
-`GB10_Airflow_Case_Body_x4.stl` (`199.0 mm` outer width, `13.0 mm` total clearance inside the `212.0 mm` RackMate T2 inner rails) was checked for `0` triangle-AABB collisions against all seven published GB10 partner footprints:
+`GB10_Airflow_Case_Body.stl` (`199.0 mm` outer width, `13.0 mm` total clearance inside the `212.0 mm` RackMate T2 inner rails) was checked for `0` triangle-AABB collisions against all seven published GB10 partner footprints:
 - NVIDIA DGX Spark FE (`150 × 150 × 50.5 mm`)
 - ASUS Ascent GX10 (`150 × 150 × 51.0 mm`)
 - Dell Pro Max GB10 (`150 × 150 × 51.0 mm`)
@@ -64,7 +64,7 @@ Both optional filter plates swap in place of `SHARED_Front_Fan_LockPlate_LinearS
 - MSI EdgeXpert (`151 × 151 × 52.0 mm`)
 - HP ZGX Nano with feet (`150 × 150 × 54.5 mm`)
 
-`MSA2_Airflow_Case_Body_x1.stl` has `201.4 mm` outer width (`10.6 mm` inner rail clearance).
+`MSA2_Airflow_Case_Body.stl` has `201.4 mm` outer width (`10.6 mm` inner rail clearance).
 
 ### Cantilever Structural Analysis (`EVOLUTIONARY_STRENGTH_AND_HEAT_AUDIT.json`)
 Assuming printed ASA (`yield ≈ 35 MPa`) mounted solely by the front EIA rack rails (cantilevered desktop rack):
