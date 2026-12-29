@@ -1,0 +1,698 @@
+{
+  "version": "v2.1",
+  "family": "DGX Stack Desktop v2.1 \u2014 100-Gen Aero + Airtight Rear Plenum + Optional Back-Mount NA-FC1 Clip + Solo 92mm Upgrade",
+  "runtime_s": 2.33,
+  "all_true_zero_support": true,
+  "interlock_stacking_collision_checks": {
+    "1x_on_1x": {
+      "z_seam_mm": 84.0,
+      "collision_mm3": 0.0,
+      "pass": true
+    },
+    "1x_92mm_on_1x_92mm": {
+      "z_seam_mm": 96.0,
+      "collision_mm3": 0.0,
+      "pass": true
+    },
+    "1x_92mm_on_2x": {
+      "z_seam_mm": 144.0,
+      "collision_mm3": 0.0,
+      "pass": true
+    },
+    "2x_on_2x": {
+      "z_seam_mm": 144.0,
+      "collision_mm3": 0.0,
+      "pass": true
+    },
+    "1x_on_2x": {
+      "z_seam_mm": 144.0,
+      "collision_mm3": 0.0,
+      "pass": true
+    },
+    "2x_on_4x": {
+      "z_seam_mm": 246.6,
+      "collision_mm3": 0.0,
+      "pass": true
+    },
+    "msa2_switch_on_4x": {
+      "z_seam_mm": 246.6,
+      "collision_mm3": 0.0,
+      "pass": true
+    },
+    "msa2_switch_on_2x": {
+      "z_seam_mm": 144.0,
+      "collision_mm3": 0.0,
+      "pass": true
+    },
+    "msa2_switch_on_1x": {
+      "z_seam_mm": 84.0,
+      "collision_mm3": 0.0,
+      "pass": true
+    },
+    "msa2_switch_on_1x_92mm": {
+      "z_seam_mm": 96.0,
+      "collision_mm3": 0.0,
+      "pass": true
+    }
+  },
+  "modules": {
+    "1x": {
+      "n_sparks": 1,
+      "solo_fan_mm": 80,
+      "z_top_mm": 84.0,
+      "bays": [
+        [
+          4.5,
+          14.5,
+          78.5
+        ]
+      ],
+      "hook_pullout_lock_mm3": 38.5,
+      "body_stl": {
+        "file": "DGX_Stack_Solo_Monolith_Body.stl",
+        "path": "desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 2818,
+        "extents_mm": [
+          232.0,
+          87.2,
+          236.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 591.7,
+        "print_orientation": "Front face flat on bed (+Y up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 236.0,
+          "bed_contact_cm2": 123.4,
+          "overhang_gt48deg_cm2": 0.08,
+          "overhang_gt60deg_cm2": 0.08,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "bezel_stl": {
+        "file": "DGX_Stack_Solo_Side40PPI_Bezel.stl",
+        "path": "desktop_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Bezel.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 2510,
+        "extents_mm": [
+          82.8,
+          236.0,
+          10.8
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 43.2,
+        "print_orientation": "Outer louver face flat on bed (+X up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 10.8,
+          "bed_contact_cm2": 114.9,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "retainer_stl": {
+        "file": "DGX_Stack_Solo_Side40PPI_Retainer.stl",
+        "path": "desktop_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Retainer.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 1260,
+        "extents_mm": [
+          82.8,
+          236.0,
+          6.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 26.4,
+        "print_orientation": "Anti-suck grid flat on bed (+X up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 6.0,
+          "bed_contact_cm2": 155.9,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "gate_stl": {
+        "file": "DGX_Stack_Solo_Rear_Cable_Gate.stl",
+        "path": "desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 582,
+        "extents_mm": [
+          167.5,
+          41.7,
+          41.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 14.5,
+        "print_orientation": "Rear face flat on bed (-Y up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 41.0,
+          "bed_contact_cm2": 41.1,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      }
+    },
+    "1x_92mm": {
+      "n_sparks": 1,
+      "solo_fan_mm": 92,
+      "z_top_mm": 96.0,
+      "bays": [
+        [
+          4.5,
+          18.5,
+          90.5
+        ]
+      ],
+      "hook_pullout_lock_mm3": 38.5,
+      "body_stl": {
+        "file": "DGX_Stack_Solo_92mm_Monolith_Body.stl",
+        "path": "desktop_stack/stls/solo_92mm/DGX_Stack_Solo_92mm_Monolith_Body.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 2870,
+        "extents_mm": [
+          232.0,
+          99.2,
+          236.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 631.4,
+        "print_orientation": "Front face flat on bed (+Y up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 236.0,
+          "bed_contact_cm2": 137.7,
+          "overhang_gt48deg_cm2": 0.08,
+          "overhang_gt60deg_cm2": 0.08,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "bezel_stl": {
+        "file": "DGX_Stack_Solo_92mm_Side40PPI_Bezel.stl",
+        "path": "desktop_stack/stls/solo_92mm/DGX_Stack_Solo_92mm_Side40PPI_Bezel.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 2520,
+        "extents_mm": [
+          94.8,
+          236.0,
+          10.8
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 45.0,
+        "print_orientation": "Outer louver face flat on bed (+X up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 10.8,
+          "bed_contact_cm2": 124.7,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "retainer_stl": {
+        "file": "DGX_Stack_Solo_92mm_Side40PPI_Retainer.stl",
+        "path": "desktop_stack/stls/solo_92mm/DGX_Stack_Solo_92mm_Side40PPI_Retainer.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 1278,
+        "extents_mm": [
+          94.8,
+          236.0,
+          6.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 28.5,
+        "print_orientation": "Anti-suck grid flat on bed (+X up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 6.0,
+          "bed_contact_cm2": 170.4,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "gate_stl": {
+        "file": "DGX_Stack_Solo_92mm_Rear_Cable_Gate.stl",
+        "path": "desktop_stack/stls/solo_92mm/DGX_Stack_Solo_92mm_Rear_Cable_Gate.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 584,
+        "extents_mm": [
+          167.5,
+          45.7,
+          41.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 15.4,
+        "print_orientation": "Rear face flat on bed (-Y up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 41.0,
+          "bed_contact_cm2": 47.8,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      }
+    },
+    "2x": {
+      "n_sparks": 2,
+      "solo_fan_mm": 80,
+      "z_top_mm": 144.0,
+      "bays": [
+        [
+          4.5,
+          14.5,
+          71.0
+        ],
+        [
+          74.5,
+          83.5,
+          139.5
+        ]
+      ],
+      "hook_pullout_lock_mm3": 77.1,
+      "body_stl": {
+        "file": "DGX_Stack_Duo_Monolith_Body.stl",
+        "path": "desktop_stack/stls/duo/DGX_Stack_Duo_Monolith_Body.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 3992,
+        "extents_mm": [
+          232.0,
+          147.2,
+          236.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 795.7,
+        "print_orientation": "Front face flat on bed (+Y up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 236.0,
+          "bed_contact_cm2": 207.8,
+          "overhang_gt48deg_cm2": 0.08,
+          "overhang_gt60deg_cm2": 0.08,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "bezel_stl": {
+        "file": "DGX_Stack_Duo_Side40PPI_Bezel.stl",
+        "path": "desktop_stack/stls/duo/DGX_Stack_Duo_Side40PPI_Bezel.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 3098,
+        "extents_mm": [
+          142.8,
+          236.0,
+          10.8
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 48.3,
+        "print_orientation": "Outer louver face flat on bed (+X up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 10.8,
+          "bed_contact_cm2": 168.4,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "retainer_stl": {
+        "file": "DGX_Stack_Duo_Side40PPI_Retainer.stl",
+        "path": "desktop_stack/stls/duo/DGX_Stack_Duo_Side40PPI_Retainer.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 1352,
+        "extents_mm": [
+          142.8,
+          236.0,
+          6.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 31.7,
+        "print_orientation": "Anti-suck grid flat on bed (+X up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 6.0,
+          "bed_contact_cm2": 211.2,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "gate_stl": {
+        "file": "DGX_Stack_Duo_Rear_Cable_Gate.stl",
+        "path": "desktop_stack/stls/duo/DGX_Stack_Duo_Rear_Cable_Gate.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 920,
+        "extents_mm": [
+          167.5,
+          110.7,
+          41.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 30.6,
+        "print_orientation": "Rear face flat on bed (-Y up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 41.0,
+          "bed_contact_cm2": 76.9,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      }
+    },
+    "4x": {
+      "n_sparks": 4,
+      "solo_fan_mm": 80,
+      "z_top_mm": 246.6,
+      "bays": [
+        [
+          3.2,
+          6.2,
+          61.5
+        ],
+        [
+          63.7,
+          66.7,
+          122.0
+        ],
+        [
+          124.2,
+          127.2,
+          182.5
+        ],
+        [
+          184.7,
+          187.7,
+          243.0
+        ]
+      ],
+      "hook_pullout_lock_mm3": 154.2,
+      "body_stl": {
+        "file": "DGX_Stack_Quad_Monolith_Body.stl",
+        "path": "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 7338,
+        "extents_mm": [
+          232.0,
+          249.8,
+          236.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 1103.5,
+        "print_orientation": "Front face flat on bed (+Y up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 236.0,
+          "bed_contact_cm2": 343.5,
+          "overhang_gt48deg_cm2": 0.09,
+          "overhang_gt60deg_cm2": 0.09,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "bezel_stl": {
+        "file": "DGX_Stack_Quad_Side40PPI_Bezel.stl",
+        "path": "desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 5454,
+        "extents_mm": [
+          245.4,
+          236.0,
+          10.8
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 109.9,
+        "print_orientation": "Outer louver face flat on bed (+X up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 10.8,
+          "bed_contact_cm2": 291.4,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "retainer_stl": {
+        "file": "DGX_Stack_Quad_Side40PPI_Retainer.stl",
+        "path": "desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Retainer.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 2374,
+        "extents_mm": [
+          245.4,
+          236.0,
+          6.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 70.5,
+        "print_orientation": "Anti-suck grid flat on bed (+X up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 6.0,
+          "bed_contact_cm2": 396.6,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "gate_stl": {
+        "file": "DGX_Stack_Quad_Rear_Cable_Gate.stl",
+        "path": "desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 1606,
+        "extents_mm": [
+          167.5,
+          214.9,
+          41.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 57.1,
+        "print_orientation": "Rear face flat on bed (-Y up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 41.0,
+          "bed_contact_cm2": 124.5,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      }
+    },
+    "msa2_switch_head": {
+      "z_top_mm": 144.0,
+      "bays": [
+        [
+          4.5,
+          14.5,
+          74.0
+        ],
+        [
+          77.5,
+          85.5,
+          139.5
+        ]
+      ],
+      "hook_pullout_lock_mm3": 67.5,
+      "body_stl": {
+        "file": "DGX_Stack_MSA2Switch_Monolith_Body.stl",
+        "path": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 3962,
+        "extents_mm": [
+          232.0,
+          147.2,
+          236.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 632.9,
+        "print_orientation": "Front face flat on bed (+Y up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 236.0,
+          "bed_contact_cm2": 207.8,
+          "overhang_gt48deg_cm2": 0.08,
+          "overhang_gt60deg_cm2": 0.08,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "bezel_stl": {
+        "file": "DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl",
+        "path": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 3022,
+        "extents_mm": [
+          142.8,
+          236.0,
+          10.8
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 62.3,
+        "print_orientation": "Outer louver face flat on bed (+X up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 10.8,
+          "bed_contact_cm2": 183.0,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "retainer_stl": {
+        "file": "DGX_Stack_MSA2Switch_Side40PPI_Retainer.stl",
+        "path": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Retainer.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 1366,
+        "extents_mm": [
+          142.8,
+          236.0,
+          6.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 42.4,
+        "print_orientation": "Anti-suck grid flat on bed (+X up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 6.0,
+          "bed_contact_cm2": 245.6,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "gate_stl": {
+        "file": "DGX_Stack_MSA2Switch_Rear_Gate.stl",
+        "path": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 236,
+        "extents_mm": [
+          200.0,
+          132.0,
+          29.0
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 36.4,
+        "print_orientation": "Rear face flat on bed (-Y up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 29.0,
+          "bed_contact_cm2": 57.2,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "tray_stl": {
+        "file": "DGX_Stack_MSA2Switch_Tray_Insert.stl",
+        "path": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 1868,
+        "extents_mm": [
+          190.2,
+          194.0,
+          2.6
+        ],
+        "fits_250mm_bed": true,
+        "est_asa_mass_g": 36.0,
+        "print_orientation": "Flat ventilated switch tray (+Z up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 2.6,
+          "bed_contact_cm2": 308.3,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      }
+    },
+    "optional_nafc1_rear_clip": {
+      "file": "DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
+      "path": "desktop_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
+      "watertight": true,
+      "pre_oriented_print_z_up": true,
+      "triangles": 156,
+      "extents_mm": [
+        22.75,
+        28.8,
+        52.0
+      ],
+      "fits_250mm_bed": true,
+      "est_asa_mass_g": 4.7,
+      "print_orientation": "Bottom shelf flat on bed (+Z up)",
+      "fdm_zero_support_audit": {
+        "height_mm": 52.0,
+        "bed_contact_cm2": 4.6,
+        "overhang_gt48deg_cm2": 0.03,
+        "overhang_gt60deg_cm2": 0.03,
+        "true_zero_support": true,
+        "floating_midair_islands": 0,
+        "thin_air_cantilever_layers": 0,
+        "max_cantilever_mm2": 0.0
+      }
+    }
+  }
+}

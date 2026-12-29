@@ -47,6 +47,7 @@ pub fn run_cluster_shards(
     // Split enclosures across hosts evenly
     let all_enclosures = [
         "1x_solo",
+        "1x_solo_92mm",
         "2x_duo_stackable",
         "4x_quad",
         "msa2_switch_head",

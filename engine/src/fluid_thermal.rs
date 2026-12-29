@@ -199,6 +199,14 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
         p_max_pa: 14.9,
         face_area_m2: std::f64::consts::PI * 0.038 * 0.038,
     };
+    let fan_a9_1 = FanSpec {
+        model: "Noctua NF-A9 PWM 92x25mm",
+        count: 1,
+        pwm_pct: 75.0,
+        q_max_cfm: 35.8,
+        p_max_pa: 16.5,
+        face_area_m2: std::f64::consts::PI * 0.044 * 0.044,
+    };
     let fan_p8_2 = FanSpec {
         model: "2x ARCTIC P8 PWM PST 80x25mm",
         count: 2,
@@ -244,7 +252,7 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             total_tdp_w: 140.0,
             cluster_total_w: 140.0,
             nu_boost: 1.44,
-            k_turn: 0.50,
+            k_turn: 0.39,
             bays: vec![HardwareBaySpec {
                 label: "Spark Bay 1".to_string(),
                 tdp_w: 140.0,
@@ -260,6 +268,32 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             }],
         },
         EnclosureSpec {
+            id: "1x_solo_92mm",
+            label: "Desktop 1x Solo 92mm Upgrade (140 W, 1x Noctua NF-A9)",
+            stl_rel_path: "desktop_stack/stls/solo_92mm/DGX_Stack_Solo_92mm_Monolith_Body.stl",
+            rear_gate_rel_path: Some("desktop_stack/stls/solo_92mm/DGX_Stack_Solo_92mm_Rear_Cable_Gate.stl"),
+            supports_gb10_partners: true,
+            intake_side: IntakeSide::LeftX,
+            fan: fan_a9_1,
+            total_tdp_w: 140.0,
+            cluster_total_w: 140.0,
+            nu_boost: 1.44,
+            k_turn: 0.38,
+            bays: vec![HardwareBaySpec {
+                label: "Spark Bay 1 (92mm Upgrade)".to_string(),
+                tdp_w: 140.0,
+                size_mm: [150.0, 150.0, 50.5],
+                foot_height_mm: 0.0,
+                center_rel_x: 148.0,
+                y_start_mm: 54.0,
+                z_start_mm: 21.7,    // z_spk = 18.5 + 3.2 foot offset
+                bay_ceil_z_mm: 93.7, // 90.5 + 3.2
+                bay_rear_y_mm: 210.0,
+                bay_cav_w_mm: 153.0,
+                desktop_coords: true,
+            }],
+        },
+        EnclosureSpec {
             id: "2x_duo_stackable",
             label: "Desktop 2x Duo Stackable (280 W, 1x NF-A14x25 G2)",
             stl_rel_path: "desktop_stack/stls/duo/DGX_Stack_Duo_Monolith_Body.stl",
@@ -270,7 +304,7 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             total_tdp_w: 280.0,
             cluster_total_w: 280.0,
             nu_boost: 1.44,
-            k_turn: 0.48,
+            k_turn: 0.38,
             bays: vec![
                 HardwareBaySpec {
                     label: "Spark Bay 1 (Bottom)".to_string(),
@@ -311,7 +345,7 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             total_tdp_w: 175.0,
             cluster_total_w: 735.0, // 4x GB10 (560 W) + MS-A2 (150 W) + Switch (25 W)
             nu_boost: 1.42,
-            k_turn: 0.49,
+            k_turn: 0.38,
             bays: vec![
                 HardwareBaySpec {
                     label: "Bay 1: Minisforum MS-A2 + PCIe NIC (150 W)".to_string(),
@@ -352,7 +386,7 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             total_tdp_w: 560.0,
             cluster_total_w: 560.0,
             nu_boost: 1.44,
-            k_turn: 0.51,
+            k_turn: 0.38,
             bays: vec![
                 HardwareBaySpec {
                     label: "Spark Bay 1".to_string(),

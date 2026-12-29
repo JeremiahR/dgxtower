@@ -1,4 +1,4 @@
-name: DGX Tower Rust CAD & Physics CI
+name: DGX Tower Rust CAD, Acoustics, Physics & DAG CI
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
 
 jobs:
   verify-cad-and-physics:
-    name: Rust 0.20mm Zero-Support Slicer + 3D Fluid/Thermal CI
+    name: Rust 0.20mm Zero-Support + 9-Assembly Mechanics + 3D CHT + Acoustics + DAG CI
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -24,23 +24,29 @@ jobs:
             ~/.cargo/registry/index/
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
-            engine/target/
-          key: ${{ runner.os }}-cargo-${{ hashFiles('engine/Cargo.lock') }}
+            target/
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
 
-      - name: Run Rust unit tests (cube, floating sphere, bridge, pipe, partner fit)
-        working-directory: engine
+      - name: Run Rust unit tests (geometry, water, partners, acoustics, 9-assembly mechanics, M4 anti-rotation & lengths, content-addressed DAG)
         run: cargo test --release --locked
 
-      - name: Run full 0.20mm Zero-Support + 3D Physics + OEM Partner Matrix CI
-        working-directory: engine
-        run: cargo run --release --locked -- verify-all --repo .. --out ../ci_report.json
+      - name: Run full 0.20mm Zero-Support + 9-Assembly Mechanics + 3D Physics + Acoustics + OEM Partner Matrix CI
+        run: cargo run --release --locked -- verify-all --repo . --layer-height 0.20 --out ci_report.json
 
-      - name: Upload deterministic CI report, partner registry & physics field slices
+      - name: Verify Content-Addressed Hardware Build DAG Plan & Cluster Shard Topology
+        run: |
+          cargo run --release --locked -- dag plan --repo . --hosts spark-1,spark-2,spark-3,spark-4
+          cargo run --release --locked -- dag graph --repo . --out ci_artifacts/hardware_dag.mmd
+
+      - name: Upload deterministic CI report, partner registry, DAG graph & physics field slices
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: dgx-ci-artifacts
           path: |
+            hardware_spec.json
+            hardware_dag.json
             partner_models.json
             ci_report.json
+            ci_artifacts/hardware_dag.mmd
             ci_artifacts/fields/*.json

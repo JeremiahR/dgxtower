@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "name": "dgx-tower-hardware-dag",
+  "description": "End-to-end deterministic, content-addressed (SHA-256) Hardware Engineering DAG: spec -> CAD STLs -> zero-support geometry, 9-assembly mechanics/M4/occlusion/wires, 3D CHT thermals, psychoacoustics, OEM partner matrix -> scientific figures -> cluster-sharded 4K SLR renders -> editorial magazines -> launch video. Run locally (`dgx-ci dag plan --repo .`) or fan out across DGX Sparks (`dgx-ci dag plan --repo . --hosts spark-1,spark-2,spark-3,spark-4` / `dgx-ci dag build --repo . --cluster`).",
+  "cluster": {
+    "default_hosts": ["spark-1", "spark-2", "spark-3", "spark-4"],
+    "remote_dir": "/tmp/dgxtower_dag_cluster"
+  },
+  "nodes": [
+    {
+      "id": "spec",
+      "stage": "spec",
+      "description": "Validate declarative hardware specification & 9-model GB10 OEM partner registry JSON",
+      "deps": [],
+      "inputs": ["hardware_spec.json", "partner_models.json"],
+      "outputs": ["hardware_spec.json", "partner_models.json"],
+      "cwd": ".",
+      "command": "python3 -c \"import json; s=json.load(open('hardware_spec.json')); p=json.load(open('partner_models.json')); assert len(p['models'])>=9 and s['schema_version']==1; print('SPEC OK:', s['project'], len(p['models']), 'OEM partners')\"",
+      "execution": {
+        "kind": "local"
+      }
+    },
+    {
+      "id": "cad:desktop",
+      "stage": "cad",
+      "description": "Generate all 22 zero-support Stackable Desktop Monolith STLs (Solo, Solo 92mm, Duo, Quad, MS-A2+Switch, NA-FC1 Clip)",
+      "deps": ["spec"],
+      "inputs": [
+        "hardware_spec.json",
+        "partner_models.json",
+        "pipeline/cad/build_stackable_family_cad.py",
+        "pipeline/cad/build_winner_cad.py"
+      ],
+      "outputs": [
+        "desktop_stack/stls/**/*.stl",
+        "desktop_stack/docs/STACKABLE_FAMILY_CAD_AUDIT.json"
+      ],
+      "cwd": ".",
+      "command": "python3 pipeline/cad/build_stackable_family_cad.py",
+      "execution": {
+        "kind": "local"
+      }
+    },
+    {
+      "id": "cad:tower",
+      "stage": "cad",
+      "description": "Generate all 13 zero-support 100%-M4 12U RackMate T2 Tower STLs (GB10, MS-A2, LockBars, Brackets, Filters, Router, NA-FC1)",
+      "deps": ["spec"],
+      "inputs": [
+        "hardware_spec.json",
+        "partner_models.json",
+        "pipeline/cad/build_tower_zero_support_ci.py"
+      ],
+      "outputs": ["tower/stls/*.stl"],
+      "cwd": ".",
+      "command": "python3 pipeline/cad/build_tower_zero_support_ci.py",
+      "execution": {
+        "kind": "local"
+      }
+    },
+    {
+      "id": "ci:geometry",
+      "stage": "ci",
+      "description": "Rust 0.20 mm zero-support slicer, watertight manifold, bed-fit & cantilever CI across all 35 STLs",
+      "deps": ["cad:desktop", "cad:tower"],
+      "inputs": [
+        "desktop_stack/stls/**/*.stl",
+        "tower/stls/*.stl",
+        "engine/Cargo.toml",
+        "engine/src/stl.rs",
+        "engine/src/slicer_ci.rs"
+      ],
+      "outputs": ["ci_artifacts/geometry_report.json"],
+      "cwd": ".",
+      "command": "cargo run --release --locked -- verify-geometry --repo . --layer-height 0.20 --out ci_artifacts/geometry_report.json",
+      "execution": {
+        "kind": "cluster_shard",
+        "shards": ["shard-0", "shard-1", "shard-2", "shard-3"],
+        "sync_in": ["Cargo.toml", "Cargo.lock", "engine", "desktop_stack/stls", "tower/stls"],
+        "sync_out": ["ci_artifacts/geometry_shard_{shard_index}.json"],
+        "shard_command": "cargo build --release --locked --quiet && ./target/release/dgx-ci verify-geometry --repo . --layer-height 0.20 --shard-index {shard_index} --shard-total {shard_total} --out ci_artifacts/geometry_shard_{shard_index}.json"
+      }
+    },
+    {
+      "id": "ci:mechanics",
+      "stage": "ci",
+      "description": "Rust 9-assembly joining, stacking interlock, rear occlusion, ISO 4032 M4 nut/bolt, NIC slide-out & cable-flow audit",
+      "deps": ["ci:geometry"],
+      "inputs": [
+        "desktop_stack/stls/**/*.stl",
+        "tower/stls/*.stl",
+        "engine/src/mechanics_ci.rs"
+      ],
+      "outputs": ["ci_artifacts/mechanics_report.json"],
+      "cwd": ".",
+      "command": "cargo run --release --locked -- verify-mechanics --repo . --out ci_artifacts/mechanics_report.json",
+      "execution": {
+        "kind": "local"
+      }
+    },
+    {
+      "id": "ci:thermals",
+      "stage": "ci",
+      "description": "Rust 3D voxelized water-analog BFS, Darcy-Forchheimer 40 PPI airflow & 3D CHT thermal solve (7 enclosures + 2D field exports)",
+      "deps": ["ci:mechanics"],
+      "inputs": [
+        "desktop_stack/stls/**/*.stl",
+        "tower/stls/*.stl",
+        "engine/src/fluid_thermal.rs"
+      ],
+      "outputs": [
+        "ci_artifacts/physics_report.json",
+        "ci_artifacts/fields/*.json"
+      ],
+      "cwd": ".",
+      "command": "cargo run --release --locked -- verify-physics --repo . --dx 2.0 --out ci_artifacts/physics_report.json",
+      "execution": {
+        "kind": "cluster_gpu",
+        "sync_in": ["Cargo.toml", "Cargo.lock", "engine", "desktop_stack/stls", "tower/stls"],
+        "sync_out": ["ci_artifacts/physics_report.json", "ci_artifacts/fields"]
+      }
+    },
+    {
+      "id": "ci:acoustics",
+      "stage": "ci",
+      "description": "Rust deterministic f64 psychoacoustic & octave-band fan-noise CI (RPM^5, P-Q shift, 40 PPI foam, BPF, <=28/30 dBA gate)",
+      "deps": ["ci:thermals"],
+      "inputs": [
+        "hardware_spec.json",
+        "ci_artifacts/physics_report.json",
+        "engine/src/acoustics.rs"
+      ],
+      "outputs": ["ci_artifacts/acoustics_report.json"],
+      "cwd": ".",
+      "command": "cargo run --release --locked -- verify-acoustics --repo . --out ci_artifacts/acoustics_report.json",
+      "execution": {
+        "kind": "local"
+      }
+    },
+    {
+      "id": "ci:partners",
+      "stage": "ci",
+      "description": "Rust GB10 OEM partner fit (0 colliding triangles) & 3D CHT matrix + unified SHA-256 ci_report.json",
+      "deps": ["ci:acoustics"],
+      "inputs": [
+        "partner_models.json",
+        "desktop_stack/stls/**/*.stl",
+        "tower/stls/*.stl",
+        "engine/src/partners.rs",
+        "engine/src/main.rs"
+      ],
+      "outputs": ["ci_report.json"],
+      "cwd": ".",
+      "command": "cargo run --release --locked -- verify-all --repo . --layer-height 0.20 --out ci_report.json",
+      "execution": {
+        "kind": "cluster_shard",
+        "shards": ["1x_solo", "1x_solo_92mm", "2x_duo_stackable", "4x_quad", "tower_gb10"],
+        "sync_in": ["Cargo.toml", "Cargo.lock", "engine", "partner_models.json", "desktop_stack/stls", "tower/stls"],
+        "sync_out": ["ci_artifacts/partners_shard_{shard_index}.json"],
+        "shard_command": "cargo build --release --locked --quiet && ./target/release/dgx-ci verify-partners --repo . --enclosures {shards_csv} --out ci_artifacts/partners_shard_{shard_index}.json"
+      }
+    },
+    {
+      "id": "sci:figures",
+      "stage": "scientific",
+      "description": "Generate publication-grade scientific engineering figures (CHT fields, P-Q curves, acoustics, partner matrix, mechanics proof)",
+      "deps": ["ci:partners"],
+      "inputs": [
+        "ci_report.json",
+        "ci_artifacts/fields/*.json",
+        "partner_models.json",
+        "pipeline/scientific/gen_scientific_figures.py"
+      ],
+      "outputs": [
+        "desktop_stack/media/figures/*.png",
+        "tower/media/figures/*.png"
+      ],
+      "cwd": ".",
+      "command": "python3 pipeline/scientific/gen_scientific_figures.py",
+      "execution": {
+        "kind": "local"
+      }
+    },
+    {
+      "id": "slr:fit_tests",
+      "stage": "slr",
+      "description": "Blender Cycles technical bright-studio fit-test & exploded assembly renders across every Desktop & Tower hardware product (12 plates fanned across 4 Sparks)",
+      "deps": ["ci:partners"],
+      "inputs": [
+        "desktop_stack/stls/**/*.stl",
+        "tower/stls/*.stl",
+        "pipeline/slr/render_fit_test_suite.py",
+        "pipeline/slr/hardware_ports_and_cables.py",
+        "pipeline/slr/cable_occlusion_validator.py",
+        "pipeline/slr/enable_gb10_optix.py"
+      ],
+      "outputs": [
+        "desktop_stack/media/fit_tests/*.jpg",
+        "tower/media/fit_tests/*.jpg"
+      ],
+      "cwd": ".",
+      "command": "blender --background --python pipeline/slr/render_fit_test_suite.py",
+      "execution": {
+        "kind": "cluster_shard",
+        "shards": [
+          "FIT_01", "FIT_02", "FIT_03", "FIT_04",
+          "FIT_05", "FIT_06", "FIT_07", "FIT_08",
+          "FIT_09", "FIT_10", "FIT_11", "FIT_12"
+        ],
+        "sync_in": ["desktop_stack/stls", "tower/stls", "pipeline/slr"],
+        "sync_out": ["desktop_stack/media/fit_tests", "tower/media/fit_tests"],
+        "shard_command": "blender --background --python pipeline/slr/render_fit_test_suite.py -- --plates {shards_csv}"
+      }
+    },
+    {
+      "id": "slr:desktop",
+      "stage": "slr",
+      "description": "Blender Cycles 4K photorealistic SLR studio renders for the Stackable Desktop Monolith family",
+      "deps": ["sci:figures"],
+      "inputs": [
+        "desktop_stack/stls/**/*.stl",
+        "pipeline/slr/render_hyperreal_4k.py",
+        "pipeline/slr/hardware_ports_and_cables.py",
+        "pipeline/slr/cable_occlusion_validator.py",
+        "pipeline/slr/enable_gb10_optix.py"
+      ],
+      "outputs": ["desktop_stack/media/renders/*.jpg"],
+      "cwd": ".",
+      "command": "blender --background --python pipeline/slr/render_hyperreal_4k.py",
+      "execution": {
+        "kind": "cluster_shard",
+        "shards": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08"],
+        "sync_in": ["desktop_stack/stls", "pipeline/slr"],
+        "sync_out": ["desktop_stack/media/renders"],
+        "shard_command": "blender --background --python pipeline/slr/render_hyperreal_4k.py -- --plates {shards_csv}"
+      }
+    },
+    {
+      "id": "slr:tower",
+      "stage": "slr",
+      "description": "Blender Cycles 4K photorealistic SLR studio renders for the 12U RackMate T2 Tower suite (8 plates fanned across 4 Sparks)",
+      "deps": ["sci:figures"],
+      "inputs": [
+        "tower/stls/*.stl",
+        "pipeline/slr/render_tower_slr.py",
+        "pipeline/slr/hardware_ports_and_cables.py",
+        "pipeline/slr/cable_occlusion_validator.py",
+        "pipeline/slr/enable_gb10_optix.py"
+      ],
+      "outputs": ["tower/media/renders/*.jpg"],
+      "cwd": ".",
+      "command": "blender --background --python pipeline/slr/render_tower_slr.py",
+      "execution": {
+        "kind": "cluster_shard",
+        "shards": ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08"],
+        "sync_in": ["tower/stls", "pipeline/slr"],
+        "sync_out": ["tower/media/renders"],
+        "shard_command": "blender --background --python pipeline/slr/render_tower_slr.py -- --plates {shards_csv}"
+      }
+    },
+    {
+      "id": "magazine:desktop",
+      "stage": "magazine",
+      "description": "Assemble Desktop Stack Dieter Rams architectural magazine catalog & Instagram carousel plates",
+      "deps": ["slr:desktop"],
+      "inputs": [
+        "ci_report.json",
+        "desktop_stack/media/renders/*.jpg",
+        "desktop_stack/media/figures/*.png",
+        "pipeline/brochure/apply_catalog_callouts.py",
+        "pipeline/brochure/build_instagram_carousel.py"
+      ],
+      "outputs": [
+        "desktop_stack/media/catalog/*.jpg",
+        "desktop_stack/media/instagram/*.jpg"
+      ],
+      "cwd": ".",
+      "command": "python3 pipeline/brochure/apply_catalog_callouts.py && python3 pipeline/brochure/build_instagram_carousel.py",
+      "execution": {
+        "kind": "local"
+      }
+    },
+    {
+      "id": "magazine:tower",
+      "stage": "magazine",
+      "description": "Assemble 12U Tower editorial engineering magazine brochure & technical spec plates",
+      "deps": ["slr:tower"],
+      "inputs": [
+        "ci_report.json",
+        "tower/media/renders/*.jpg",
+        "tower/media/figures/*.png",
+        "pipeline/brochure/build_tower_brochure.py"
+      ],
+      "outputs": ["tower/media/brochure/*.jpg"],
+      "cwd": ".",
+      "command": "python3 pipeline/brochure/build_tower_brochure.py",
+      "execution": {
+        "kind": "local"
+      }
+    },
+    {
+      "id": "video:launch",
+      "stage": "video",
+      "description": "Master end-to-end 1080p/4K launch film & technical showcase videos from verified renders and magazines",
+      "deps": ["magazine:desktop", "magazine:tower"],
+      "inputs": [
+        "ci_report.json",
+        "desktop_stack/media/catalog/*.jpg",
+        "tower/media/brochure/*.jpg",
+        "pipeline/video/render_technical_videos.py",
+        "pipeline/video/04_master_film.py"
+      ],
+      "outputs": [
+        "desktop_stack/media/videos/*.mp4",
+        "tower/media/videos/*.mp4"
+      ],
+      "cwd": ".",
+      "command": "python3 pipeline/video/render_technical_videos.py && python3 pipeline/video/04_master_film.py",
+      "execution": {
+        "kind": "cluster_gpu",
+        "sync_in": ["ci_report.json", "desktop_stack/media", "tower/media", "pipeline/video"],
+        "sync_out": ["desktop_stack/media/videos", "tower/media/videos"]
+      }
+    }
+  ]
+}

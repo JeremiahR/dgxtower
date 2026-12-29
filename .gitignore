@@ -1,0 +1,19 @@
+# Rust build artifacts & DAG content-address cache
+/target/
+engine/target/
+.dag_cache/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Blender temporary / backup files
+*.blend1
+*.blend2
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp

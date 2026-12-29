@@ -1,0 +1,411 @@
+{
+  "module": "head",
+  "gens_per_fan": 100,
+  "pop_size": 24,
+  "total_3d_cht_evals": 7200,
+  "elapsed_s": 481.23,
+  "remote_leak_study": {
+    "breach_area_cm2": 7.6,
+    "current_remote_installed": {
+      "genome": {
+        "fan": "1x_120x30_T30_75",
+        "side_plenum_mm": 36.0,
+        "front_plenum_mm": 38.0,
+        "vanes": 4,
+        "vane_camber": 0.45,
+        "vane_grad": 0.0,
+        "bay_bias_top": 0.0,
+        "chevron_h_mm": 2.4,
+        "chevron_pitch_mm": 45.0,
+        "diamonds": 1,
+        "bay_top_gap_mm": 11.5,
+        "bay_bot_gap_mm": 10.0,
+        "rear_hood_mm": 36.0,
+        "remote_hole_cm2": 0.0,
+        "pwm_chase_cm2": 1.04
+      },
+      "q_bare_cfm": 55.2,
+      "q_use_bare_cfm": 54.5,
+      "q_filt_cfm": 40.6,
+      "dp_bare_pa": 10.7,
+      "leak_pct": 1.4,
+      "bay_temps_bare": [
+        65.53,
+        37.22
+      ],
+      "bay_temps_40ppi": [
+        68.7,
+        37.78
+      ],
+      "peak_bare_c": 65.53,
+      "peak_40ppi_c": 68.7,
+      "bay_imbalance_c": 0.0,
+      "dba": 23.2,
+      "dims_mm": [
+        237.5,
+        266.0,
+        144.0
+      ],
+      "fits_250mm_bed": false,
+      "score": 83.356
+    },
+    "current_no_remote_empty_hole": {
+      "genome": {
+        "fan": "1x_120x30_T30_75",
+        "side_plenum_mm": 36.0,
+        "front_plenum_mm": 38.0,
+        "vanes": 4,
+        "vane_camber": 0.45,
+        "vane_grad": 0.0,
+        "bay_bias_top": 0.0,
+        "chevron_h_mm": 2.4,
+        "chevron_pitch_mm": 45.0,
+        "diamonds": 1,
+        "bay_top_gap_mm": 11.5,
+        "bay_bot_gap_mm": 10.0,
+        "rear_hood_mm": 36.0,
+        "remote_hole_cm2": 7.6,
+        "pwm_chase_cm2": 1.04
+      },
+      "q_bare_cfm": 57.2,
+      "q_use_bare_cfm": 47.8,
+      "q_filt_cfm": 35.1,
+      "dp_bare_pa": 9.5,
+      "leak_pct": 16.4,
+      "bay_temps_bare": [
+        66.92,
+        37.47
+      ],
+      "bay_temps_40ppi": [
+        70.36,
+        38.07
+      ],
+      "peak_bare_c": 66.92,
+      "peak_40ppi_c": 70.36,
+      "bay_imbalance_c": 0.0,
+      "dba": 23.2,
+      "dims_mm": [
+        237.5,
+        266.0,
+        144.0
+      ],
+      "fits_250mm_bed": false,
+      "score": 85.327
+    },
+    "sealed_plenum_external_clip": {
+      "genome": {
+        "fan": "1x_120x30_T30_75",
+        "side_plenum_mm": 36.0,
+        "front_plenum_mm": 38.0,
+        "vanes": 4,
+        "vane_camber": 0.45,
+        "vane_grad": 0.0,
+        "bay_bias_top": 0.0,
+        "chevron_h_mm": 2.4,
+        "chevron_pitch_mm": 45.0,
+        "diamonds": 1,
+        "bay_top_gap_mm": 11.5,
+        "bay_bot_gap_mm": 10.0,
+        "rear_hood_mm": 36.0,
+        "remote_hole_cm2": 0.0,
+        "pwm_chase_cm2": 0.32
+      },
+      "q_bare_cfm": 55.1,
+      "q_use_bare_cfm": 54.9,
+      "q_filt_cfm": 41.0,
+      "dp_bare_pa": 10.8,
+      "leak_pct": 0.4,
+      "bay_temps_bare": [
+        65.44,
+        37.2
+      ],
+      "bay_temps_40ppi": [
+        68.6,
+        37.76
+      ],
+      "peak_bare_c": 65.44,
+      "peak_40ppi_c": 68.6,
+      "bay_imbalance_c": 0.0,
+      "dba": 23.2,
+      "dims_mm": [
+        237.5,
+        266.0,
+        144.0
+      ],
+      "fits_250mm_bed": false,
+      "score": 83.231
+    }
+  },
+  "fan_shootout_100gen": {
+    "1x_120x30_T30_75": {
+      "fan_label": "1x 120x30mm Phanteks T30 @75%",
+      "winner": {
+        "genome": {
+          "fan": "1x_120x30_T30_75",
+          "side_plenum_mm": 48.0,
+          "front_plenum_mm": 32.0,
+          "vanes": 8,
+          "vane_camber": 0.9,
+          "vane_grad": 0.5,
+          "bay_bias_top": -0.3,
+          "chevron_h_mm": 0.8,
+          "chevron_pitch_mm": 47.2,
+          "diamonds": 0,
+          "bay_top_gap_mm": 13.5,
+          "bay_bot_gap_mm": 13.0,
+          "rear_hood_mm": 39.7,
+          "remote_hole_cm2": 0.0,
+          "pwm_chase_cm2": 0.32
+        },
+        "q_bare_cfm": 62.0,
+        "q_use_bare_cfm": 61.7,
+        "q_filt_cfm": 43.6,
+        "dp_bare_pa": 6.3,
+        "leak_pct": 0.4,
+        "bay_temps_bare": [
+          60.32,
+          38.92
+        ],
+        "bay_temps_40ppi": [
+          63.57,
+          39.46
+        ],
+        "peak_bare_c": 60.32,
+        "peak_40ppi_c": 63.57,
+        "bay_imbalance_c": 0.0,
+        "dba": 23.9,
+        "dims_mm": [
+          249.5,
+          260.0,
+          144.0
+        ],
+        "fits_250mm_bed": false,
+        "score": 76.35
+      },
+      "history_sample": [
+        {
+          "gen": 1,
+          "best_peak_bare_c": 60.89,
+          "best_peak_40ppi_c": 63.99,
+          "best_score": 77.067,
+          "best_cfm": 59.6
+        },
+        {
+          "gen": 10,
+          "best_peak_bare_c": 60.35,
+          "best_peak_40ppi_c": 63.59,
+          "best_score": 76.387,
+          "best_cfm": 61.5
+        },
+        {
+          "gen": 25,
+          "best_peak_bare_c": 60.32,
+          "best_peak_40ppi_c": 63.57,
+          "best_score": 76.35,
+          "best_cfm": 61.7
+        },
+        {
+          "gen": 50,
+          "best_peak_bare_c": 60.32,
+          "best_peak_40ppi_c": 63.57,
+          "best_score": 76.35,
+          "best_cfm": 61.7
+        },
+        {
+          "gen": 75,
+          "best_peak_bare_c": 60.32,
+          "best_peak_40ppi_c": 63.57,
+          "best_score": 76.35,
+          "best_cfm": 61.7
+        },
+        {
+          "gen": 100,
+          "best_peak_bare_c": 60.32,
+          "best_peak_40ppi_c": 63.57,
+          "best_score": 76.35,
+          "best_cfm": 61.7
+        }
+      ]
+    },
+    "1x_140x25_A14G2_75": {
+      "fan_label": "1x 140x25mm Noctua NF-A14x25 G2 @75%",
+      "winner": {
+        "genome": {
+          "fan": "1x_140x25_A14G2_75",
+          "side_plenum_mm": 48.0,
+          "front_plenum_mm": 44.7,
+          "vanes": 6,
+          "vane_camber": 0.846,
+          "vane_grad": 0.5,
+          "bay_bias_top": -0.3,
+          "chevron_h_mm": 0.8,
+          "chevron_pitch_mm": 50.5,
+          "diamonds": 0,
+          "bay_top_gap_mm": 13.46,
+          "bay_bot_gap_mm": 13.0,
+          "rear_hood_mm": 44.7,
+          "remote_hole_cm2": 0.0,
+          "pwm_chase_cm2": 0.32
+        },
+        "q_bare_cfm": 67.7,
+        "q_use_bare_cfm": 67.4,
+        "q_filt_cfm": 49.6,
+        "dp_bare_pa": 7.5,
+        "leak_pct": 0.4,
+        "bay_temps_bare": [
+          59.57,
+          38.76
+        ],
+        "bay_temps_40ppi": [
+          62.32,
+          39.27
+        ],
+        "peak_bare_c": 59.57,
+        "peak_40ppi_c": 62.32,
+        "bay_imbalance_c": 0.0,
+        "dba": 21.5,
+        "dims_mm": [
+          249.5,
+          272.7,
+          144.0
+        ],
+        "fits_250mm_bed": false,
+        "score": 75.163
+      },
+      "history_sample": [
+        {
+          "gen": 1,
+          "best_peak_bare_c": 59.91,
+          "best_peak_40ppi_c": 62.6,
+          "best_score": 75.601,
+          "best_cfm": 65.7
+        },
+        {
+          "gen": 10,
+          "best_peak_bare_c": 59.61,
+          "best_peak_40ppi_c": 62.35,
+          "best_score": 75.213,
+          "best_cfm": 67.2
+        },
+        {
+          "gen": 25,
+          "best_peak_bare_c": 59.57,
+          "best_peak_40ppi_c": 62.32,
+          "best_score": 75.163,
+          "best_cfm": 67.4
+        },
+        {
+          "gen": 50,
+          "best_peak_bare_c": 59.57,
+          "best_peak_40ppi_c": 62.32,
+          "best_score": 75.163,
+          "best_cfm": 67.4
+        },
+        {
+          "gen": 75,
+          "best_peak_bare_c": 59.57,
+          "best_peak_40ppi_c": 62.32,
+          "best_score": 75.163,
+          "best_cfm": 67.4
+        },
+        {
+          "gen": 100,
+          "best_peak_bare_c": 59.57,
+          "best_peak_40ppi_c": 62.32,
+          "best_score": 75.163,
+          "best_cfm": 67.4
+        }
+      ]
+    },
+    "1x_140x27_P14Max_75": {
+      "fan_label": "1x 140x27mm ARCTIC P14 Max @75%",
+      "winner": {
+        "genome": {
+          "fan": "1x_140x27_P14Max_75",
+          "side_plenum_mm": 45.5,
+          "front_plenum_mm": 34.1,
+          "vanes": 7,
+          "vane_camber": 0.9,
+          "vane_grad": 0.5,
+          "bay_bias_top": -0.3,
+          "chevron_h_mm": 0.8,
+          "chevron_pitch_mm": 52.0,
+          "diamonds": 0,
+          "bay_top_gap_mm": 13.5,
+          "bay_bot_gap_mm": 13.0,
+          "rear_hood_mm": 40.1,
+          "remote_hole_cm2": 0.0,
+          "pwm_chase_cm2": 0.32
+        },
+        "q_bare_cfm": 72.4,
+        "q_use_bare_cfm": 72.1,
+        "q_filt_cfm": 53.9,
+        "dp_bare_pa": 8.6,
+        "leak_pct": 0.4,
+        "bay_temps_bare": [
+          59.01,
+          38.65
+        ],
+        "bay_temps_40ppi": [
+          61.55,
+          39.14
+        ],
+        "peak_bare_c": 59.01,
+        "peak_40ppi_c": 61.55,
+        "bay_imbalance_c": 0.0,
+        "dba": 24.2,
+        "dims_mm": [
+          247.0,
+          262.1,
+          144.0
+        ],
+        "fits_250mm_bed": false,
+        "score": 74.334
+      },
+      "history_sample": [
+        {
+          "gen": 1,
+          "best_peak_bare_c": 59.72,
+          "best_peak_40ppi_c": 62.06,
+          "best_score": 75.222,
+          "best_cfm": 67.1
+        },
+        {
+          "gen": 10,
+          "best_peak_bare_c": 59.02,
+          "best_peak_40ppi_c": 61.55,
+          "best_score": 74.343,
+          "best_cfm": 72.1
+        },
+        {
+          "gen": 25,
+          "best_peak_bare_c": 59.01,
+          "best_peak_40ppi_c": 61.55,
+          "best_score": 74.334,
+          "best_cfm": 72.1
+        },
+        {
+          "gen": 50,
+          "best_peak_bare_c": 59.01,
+          "best_peak_40ppi_c": 61.55,
+          "best_score": 74.334,
+          "best_cfm": 72.1
+        },
+        {
+          "gen": 75,
+          "best_peak_bare_c": 59.01,
+          "best_peak_40ppi_c": 61.55,
+          "best_score": 74.334,
+          "best_cfm": 72.1
+        },
+        {
+          "gen": 100,
+          "best_peak_bare_c": 59.01,
+          "best_peak_40ppi_c": 61.55,
+          "best_score": 74.334,
+          "best_cfm": 72.1
+        }
+      ]
+    }
+  }
+}

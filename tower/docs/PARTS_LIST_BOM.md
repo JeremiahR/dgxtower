@@ -1,6 +1,8 @@
 # 12U 10-Inch Rack System — Bill of Materials (BOM)
 
-Complete non-GB10 parts list for building the 12U DeskPi RackMate T2 cooling rack around `4×` NVIDIA GB10 systems (*DGX Spark FE, ASUS Ascent GX10, Dell Pro Max GB10, Lenovo ThinkStation PGX, Acer Veriton GN100, MSI EdgeXpert, or HP ZGX Nano*).
+Complete non-GB10 parts list for building the 12U DeskPi RackMate T2 cooling rack around `4×` NVIDIA GB10 systems (*all 9 published OEM configurations in [`../../partner_models.json`](../../partner_models.json), up to `151 × 151 × 56.0 mm`*) plus `1×` Minisforum MS-A2 coordination host.
+
+**Fastener standard: 100% M4 everywhere** — **zero M3 screws, zero brass heat-set inserts, and zero direct self-tapping into plastic**. Every threaded shroud joint across both GB10 and MS-A2 bays uses standard drop-in captive steel **ISO 4032 M4 hex nuts (`7.0 mm` AF × `3.2 mm` thick)** seated inside zero-support pockets (`42°` gable-roofed side-entry slots on front bulkheads and rear lockbars; staggered open-top `+Y` drop-in slots on side rear-rail bracket bosses).
 
 ---
 
@@ -8,9 +10,9 @@ Complete non-GB10 parts list for building the 12U DeskPi RackMate T2 cooling rac
 
 | Qty | Item / Model | Rack Position & Role | Est. Cost | Notes |
 | :---: | :--- | :--- | :---: | :--- |
-| `1×` | DeskPi RackMate T2 (`DP-0048`), 10-inch 12U rack | Main aluminum frame + stock clear acrylic side panels | `$140` | `212 mm` internal rail width (`10.6–13.0 mm` shroud clearance) |
-| `1×` | Minisforum MS-A2 | U1–U2 coordination host (orchestration, storage, 10GbE SFP+) | `$900–$1,100` | Fits `MSA2_Airflow_Case_Body.stl` |
-| `1×` | TP-Link TL-SG108 *(or `158 × 101 × 25 mm` 8-port equivalent, e.g. TL-SG108-M2)* | U3 management switch (mounted rear-facing) | `$20–$75` | Ports face rear to keep front airflow plane clear |
+| `1×` | DeskPi RackMate T2 (`DP-0048`), 10-inch 12U rack | Main aluminum frame + stock clear acrylic side panels | `$140` | `212 mm` internal rail opening (`254 mm` 10" EIA faceplate width) |
+| `1×` | Minisforum MS-A2 *(with optional low-profile PCIe x16 NIC)* | U1–U2 coordination host (orchestration, storage, 10/25GbE SFP+/SFP28) | `$900–$1,100` | Fits `MSA2_Airflow_Case_Body.stl` (`52.0 mm` internal bay clears `48 mm` chassis + `1.5 mm` rubber feet + installed low-profile PCIe NIC for full rear slide-in/slide-out servicing) |
+| `1×` | TP-Link TL-SG108 *(or `158 × 101 × 25 mm` 8-port equivalent, e.g. TL-SG108-M2)* | U3 management switch (mounted rear-facing) | `$20–$75` | `30 mm` front DC barrel-plug service bay + dual side DC cord exit portals keep all 8× rear RJ45 ports and front airflow plane completely clear |
 
 ---
 
@@ -18,47 +20,59 @@ Complete non-GB10 parts list for building the 12U DeskPi RackMate T2 cooling rac
 
 | Qty | Item / Spec | Role | Est. Cost | Notes |
 | :---: | :--- | :--- | :---: | :--- |
-| `10×` | ARCTIC P8 PWM PST Black (`80 × 80 × 25 mm`, `200–3,000 RPM`) | `2×` intake fans per bay (`4×` GB10 + `1×` MS-A2) | `$70` *(2× 5-packs)* | Built-in PST daisy-chain links each bay's left/right fan |
-| `1×` | Noctua NA-FC1 4-pin PWM fan controller | U12 front manual PWM control | `$22` | Drops into `FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl` |
-| `1×` | 1-to-5 4-pin PWM splitter hub + 12V SATA/USB-C power adapter | Connects all 5 bay fan pairs to NA-FC1 | `$10` | Route along rear of front-right rack post |
-| *(Optional)* `1×` | `40 PPI` washable open-cell reticulated polyurethane foam sheet (`24.5" × 12" × 0.37"` / `9.4 mm`) | Cut-to-fit intake dust filter media | `$23` | One sheet yields `21+` behind-fan pads (`75 × 75 mm`, `10` needed) or `11+` front-cassette strips (`168 × 80 mm`, `5` needed) |
+| `10×` | ARCTIC P8 PWM PST Black (`80 × 80 × 25 mm`, `200–3,000 RPM`) | `2×` intake fans per bay (`4×` GB10 + `1×` MS-A2) | `$70` *(2× 5-packs)* | Both GB10 & MS-A2 shrouds include `42°` gothic pass-through arches sized for the bulky ARCTIC P8 PST daisy-chain dongle (`12.5 × 9.5 mm`) through the center divider and right exit wall, plus `3×` right-side upward-swept PWM cable clips (`X <= 231.3 mm` inside T2 rails) |
+| `1×` | Noctua NA-FC1 4-pin PWM fan controller | U12 front manual PWM control | `$22` | Tool-free drop-in clip inside `FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl` |
+| `1×` | 1-to-5 4-pin PWM splitter hub + 12V SATA/USB-C power adapter | Connects all 5 bay fan pairs to NA-FC1 | `$10` | Route down rear of front-right rack post |
+| *(Optional)* `1×` | `40 PPI` washable open-cell reticulated polyurethane foam sheet (`24.5" × 12" × 0.37"` / `9.4 mm`) | Cut-to-fit intake dust filter media | `$23` | One sheet yields `21+` behind-fan pads (`75 × 75 × 9.4 mm`, `10` needed) or `11+` front-cassette strips (`176 × 71 × 9.4 mm`, `5` needed) |
 
 ---
 
 ## 3. 3D-Printed Parts & Filament (`tower/stls/`)
 
-All `13` STL files are in [`../stls/`](../stls/), **pre-oriented flat on `Z = 0` (`+Z` print up)**, and verified at `0.20 mm` layer resolution via Rust `dgx-ci` (`0` floating islands, `0` thin-air cantilevers, `<= 0.06 cm²` `> 48°`). Print in **ASA** (`Tg ≈ 100°C`, recommended) or **PETG-CF** (`Tg ≈ 80°C`) at `0.20 mm` layer height, `3` walls, `15–20%` gyroid infill, **supports disabled**. Do not use PLA (softens at `55–60°C`).
+All `13` STL files are in [`../stls/`](../stls/), **pre-oriented flat on `Z = 0` (`+Z` print up)**, and verified at `0.20 mm` layer resolution via Rust `dgx-ci` (`0` floating islands, `0` thin-air cantilevers, `11/13` strictly `0.00 cm²`, max `0.06 cm² > 48°`) and **103/103** 3D Boolean collision checks (`0.0000 mm³`). Print in **ASA** (`Tg ≈ 100°C`, recommended) or **PETG-CF** (`Tg ≈ 80°C`) at `0.20 mm` layer height, `3` walls, `15–20%` gyroid infill, **supports disabled**. Do not use PLA (softens at `55–60°C`).
 
 | STL File | Qty | Est. ASA Mass (`ea / total`) | Notes |
 | :--- | :---: | :---: | :--- |
-| [`GB10_Airflow_Case_Body.stl`](../stls/GB10_Airflow_Case_Body.stl) | `4×` | `539 g` / `2,154 g` | Pre-oriented flat on `Z = 0` (`199 × 88 × 208 mm`, `0.04 cm²` `> 48°`) |
-| [`MSA2_Airflow_Case_Body.stl`](../stls/MSA2_Airflow_Case_Body.stl) | `1×` | `549 g` / `549 g` | Pre-oriented flat on `Z = 0` (`201 × 88 × 216 mm`, `0.06 cm²` `> 48°`) |
-| [`SHARED_Front_Fan_LockPlate_LinearSlots.stl`](../stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl) | `5×` | `78 g` / `390 g` | Standard unfiltered front plate (`0.00 cm²` `> 48°`, `254 mm` wide) |
-| [`GB10_Airflow_Case_Rear_LockBar.stl`](../stls/GB10_Airflow_Case_Rear_LockBar.stl) | `4×` | `9.6 g` / `38 g` | Rear retention truss (`0.00 cm²` `> 48°`) |
-| [`MSA2_Airflow_Case_Rear_LockBar.stl`](../stls/MSA2_Airflow_Case_Rear_LockBar.stl) | `1×` | `17.7 g` / `18 g` | Companion MS-A2 rear retention truss (`0.00 cm²` `> 48°`) |
-| [`ROUTER_TL-SG108_1U_RackMount.stl`](../stls/ROUTER_TL-SG108_1U_RackMount.stl) | `1×` | `148 g` / `148 g` | U3 switch mount (`0.00 cm²` `> 48°`, `254 mm` wide) |
-| [`FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl`](../stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl) | `1×` | `59 g` / `59 g` | U12 controller mount + retention clip (`0.00 cm²` `> 48°`, `254 mm` wide) |
-| *(Optional)* [`OPTIONAL_Front_Plate_BehindFan_Base.stl`](../stls/OPTIONAL_Front_Plate_BehindFan_Base.stl) + [`Collar.stl`](../stls/OPTIONAL_Front_Plate_BehindFan_Collar.stl) | `5×` pair | `50 g + 65 g` / `572 g` | 2-piece zero-support behind-fan filter plate (`0.00 cm²` `> 48°`; clamped by existing 6 M4 bolts) |
-| *(Optional)* [`OPTIONAL_BehindFan_40PPI_Foam_Cage.stl`](../stls/OPTIONAL_BehindFan_40PPI_Foam_Cage.stl) | `10×` | `8.2 g` / `82 g` | Rear foam retention cage (`2×` per bay, `0.00 cm²` `> 48°`) |
-| *(Optional)* [`OPTIONAL_Front_Plate_FrontCassette_Filter.stl`](../stls/OPTIONAL_Front_Plate_FrontCassette_Filter.stl) | `5×` | `59 g` / `296 g` | Flat-printed bolt-on front slide-out cassette bezel (`0.00 cm²` `> 48°`; bolts directly onto standard front plate) |
-| *(Optional)* [`OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl`](../stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl) / [`Right.stl`](../stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl) | `5× L + 5× R` | `15.3 g` / `153 g` | Optional 4-post rear rail support for transport (`0.00 cm²` `> 48°`) |
+| [`GB10_Airflow_Case_Body.stl`](../stls/GB10_Airflow_Case_Body.stl) | `4×` | `536.7 g` / `2,147 g` | Pre-oriented flat on `Z = 0` (`199 × 88 × 210 mm`, `0.03 cm² > 48°`); `14×` captive M4 hex-nut pockets per bay |
+| [`MSA2_Airflow_Case_Body.stl`](../stls/MSA2_Airflow_Case_Body.stl) | `1×` | `538.9 g` / `539 g` | Pre-oriented flat on `Z = 0` (`205 × 88 × 216 mm`, `0.06 cm² > 48°`); `52.0 mm` tall internal bay (`Z = 19.5–71.5 mm`) for MS-A2 + rubber feet + low-profile PCIe NIC slide-out; `14×` captive M4 hex-nut pockets |
+| [`SHARED_Front_Fan_LockPlate_LinearSlots.stl`](../stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl) | `5×` | `77.4 g` / `387 g` | Standard unfiltered front plate (`254 × 88 × 6 mm`, `0.00 cm² > 48°`; includes `6×` clamp + `2×` cassette M4 holes) |
+| [`GB10_Airflow_Case_Rear_LockBar.stl`](../stls/GB10_Airflow_Case_Rear_LockBar.stl) | `4×` | `9.6 g` / `38 g` | Rear retention truss (`190 × 18 × 33 mm`, `0.00 cm² > 48°`); `2×` M4 teardrop bores + zero rear I/O occlusion |
+| [`MSA2_Airflow_Case_Rear_LockBar.stl`](../stls/MSA2_Airflow_Case_Rear_LockBar.stl) | `1×` | `16.4 g` / `16 g` | Companion MS-A2 rear retention truss (`199 × 35 × 42 mm`, `0.00 cm² > 48°`); `184 × 49 mm` clear window for PCIe NIC, SFP28 & `19V` DC-IN |
+| [`ROUTER_TL-SG108_1U_RackMount.stl`](../stls/ROUTER_TL-SG108_1U_RackMount.stl) | `1×` | `165.9 g` / `166 g` | U3 switch mount (`254 × 44 × 148 mm`, `0.00 cm² > 48°`); `30 mm` front DC plug bay + dual side DC cord exits |
+| [`FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl`](../stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl) | `1×` | `58.6 g` / `59 g` | U12 controller mount + tool-free drop-in clip (`254 × 92 × 26 mm`, `0.00 cm² > 48°`) |
+| *(Optional)* [`OPTIONAL_Front_Plate_BehindFan_Base.stl`](../stls/OPTIONAL_Front_Plate_BehindFan_Base.stl) + [`Collar.stl`](../stls/OPTIONAL_Front_Plate_BehindFan_Collar.stl) | `5×` pair | `49.8 g + 64.5 g` / `572 g` | 2-piece zero-support behind-fan filter plate (`0.00 cm² > 48°`; clamps with `6× M4 × 25 mm` into existing bulkhead captive M4 nuts) |
+| *(Optional)* [`OPTIONAL_BehindFan_40PPI_Foam_Cage.stl`](../stls/OPTIONAL_BehindFan_40PPI_Foam_Cage.stl) | `10×` | `8.2 g` / `82 g` | Rear `40 PPI` foam retention cage (`80 × 80 × 10 mm`, `2×` per bay, `0.00 cm² > 48°`) |
+| *(Optional)* [`OPTIONAL_Front_Plate_FrontCassette_Filter.stl`](../stls/OPTIONAL_Front_Plate_FrontCassette_Filter.stl) | `5×` | `59.9 g` / `300 g` | Tool-free slide-out front cassette bezel (`194 × 88 × 14 mm`, `0.00 cm² > 48°`); bolts onto standard front plate with `5× M4 × 30 mm` (3 left + 2 right top/bottom M4 captive nuts, zero M3!) |
+| *(Optional)* [`OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl`](../stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl) / [`Right.stl`](../stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl) | `5× L + 5× R` | `14.4 g` / `144 g` | Shared telescoping 4-post rear rail brackets (`214–264 mm` depth, `0.00 cm² > 48°`); identical `Z = 78.5 mm` bolt axis on **both** GB10 & MS-A2 (strictly above the `52 mm` MS-A2 bay ceiling `Z = 71.5 mm` so MS-A2 + PCIe NIC slide out without removing brackets!) |
 
-- **Base 12U filament requirement:** `~3.36 kg` ASA (`4×` 1 kg spools, `~$80`).
+- **Base 12U filament requirement:** `~3.35 kg` ASA (`4×` 1 kg spools, `~$80`).
 - **With optional dust filters:** `~3.62 kg` ASA (behind-fan 2-piece kit) or `~3.65 kg` ASA (bolt-on front-cassette bezels on standard plates).
+- **With optional 4-post rear rail brackets:** `+0.14 kg` ASA.
 
 ---
 
-## 4. Fasteners & Hardware (Black Oxide / Black Stainless)
+## 4. Fasteners & Hardware — 100% M4 Everywhere (Zero M3, Zero Heat-Set Inserts)
 
-| Qty | Fastener Spec | Where Used | Notes |
+All metric fasteners are **black-oxide or black stainless M4** paired with standard **steel ISO 4032 M4 hex nuts (`7.0 mm` AF × `3.2 mm` thick)**. No M3 screws and no brass heat-set inserts are used anywhere in the 12U Tower.
+
+### Base 12U Build Fasteners
+
+| Qty | Fastener Spec | Where Used | Captive Nut Pocket / Stack-Up |
 | :---: | :--- | :--- | :--- |
-| `40×` | `M4 × 14 mm` socket head cap screws + `40×` M4 nuts | Mounts `10×` ARCTIC P8 fans (`4` per fan) to front plates | Standard `80 × 25 mm` fan flange mount |
-| `30×` | `M4 × 12 mm` socket head cap screws | Fastens `5×` front plates to front shroud bulkheads (`6` per bay) | Direct-tap into ASA or use heat-set inserts below |
-| `10×` | `M4 × 12 mm` knurled thumbscrews | Fastens `5×` rear lock bars (`2` per bay) | Allows tool-free node removal |
+| `40×` | `M4 × 14 mm` SHCS + `40×` ISO 4032 M4 hex nuts | Mounts `10×` ARCTIC P8 fans (`4` per fan) to front plates | Standard `80 × 25 mm` fan flange mount (`6.0 mm` plate + flange + M4 nut) |
+| `30×` | `M4 × 16 mm` SHCS + `30×` ISO 4032 M4 hex nuts | Fastens `5×` standard front plates to front shroud bulkheads (`6` per bay at `X = 36.5 / 217.5, Z = 12 / 44 / 76 mm`) | `6.0 mm` plate + `4.5 mm` solid ASA wall + `3.2 mm` captive steel M4 nut inside `42°` gable side-entry pocket (`13.7 mm` stack) |
+| `10×` | `M4 × 20 mm` knurled thumbscrews *(or SHCS)* + `10×` ISO 4032 M4 hex nuts | Fastens `5×` rear lock bars (`2` per bay: GB10 @ `Z = 18.5 mm`, MS-A2 @ `Z = 13.5 mm`) | `5.5 mm` LockBar + `8.7 mm` gable clamping wall + `3.2 mm` captive steel M4 nut (`18.1 mm` stack → `+1.9 mm` full thread exit past nut, `1.3 mm` bore clearance); tool-free node removal |
 | `46×` | `#10-32` rack screws | Mounts `5×` 2U bays (`8` each) + U3 switch (`6`) + U12 controller (`6`) | Check included hardware pack in DeskPi T2 box |
-| *(Optional)* `40×` | `M4 × 6 mm × Ø6 mm` brass heat-set inserts | Front bulkheads (`30×`) + rear lock-bar bosses (`10×`) | Recommended if swapping nodes frequently |
-| *(Optional)* `40×` | `M4 × 10 mm` screws | Mounts `10×` optional behind-fan foam cages to rear fan holes | Only needed for behind-fan filter option |
-| *(Optional)* `20×` | `M4 × 12 mm` screws + `20×` M4 inserts + `20×` `#10-32` screws | Optional rear rack rail brackets | Only needed for 4-post transport mounting |
+
+*Base M4 hex-nut count: **`80×` ISO 4032 M4 steel hex nuts** (`40×` fan mount + `30×` captive front bulkhead + `10×` captive rear lockbar).*
+
+### Optional Upgrade Fasteners (Still 100% M4!)
+
+| Option | Qty | Fastener Spec | Notes |
+| :--- | :---: | :--- | :--- |
+| **Shared Rear Rail Brackets** *(4-post support, all 5 bays)* | `20×` | `M4 × 16 mm` SHCS + `20×` ISO 4032 M4 hex nuts + `20× #10-32` rack screws | `4×` M4 per bay (`2` Left + `2` Right at `Y = 166 & 192 mm, Z = 78.5 mm`) into staggered open-top (`+Y`) drop-in captive M4 hex-nut slots on both GB10 & MS-A2 bodies (`4.5 mm` arm + wall + captive M4 nut); identical hardware across all 5 bays |
+| **Front Slide-Out Cassette Filter** *(bolts onto standard plates)* | `25×` | `25× M4 × 30 mm` SHCS *(replaces `15×` left `M4 × 16`)* + `10×` additional ISO 4032 M4 hex nuts | Uses `3×` left shared clamp points (`X = 36.5`) + `2×` right top/bottom M4 points (`X = 217.5, Z = 4.4 / 83.6 mm`) per bay (`13.5 mm` bezel + `6.0 mm` plate + `4.5 mm` wall + `3.2 mm` captive M4 nut = `27.2 mm`); **zero M3 screws** |
+| **Behind-Fan 2-Piece Filter Kit** *(replaces standard plates)* | `30×` + `40×` | `30× M4 × 25 mm` SHCS *(replaces `30× M4 × 16`)* + `40× M4 × 12 mm` SHCS *(rear cages)* | Clamps `10.0 mm` Collar + `6.0 mm` Base + `4.5 mm` bulkhead wall into the same `30×` captive front M4 hex nuts (`23.7 mm` stack); `40× M4 × 12 mm` bolts the `10×` rear foam cages to rear fan holes |
 
 ---
 
@@ -67,8 +81,8 @@ All `13` STL files are in [`../stls/`](../stls/), **pre-oriented flat on `Z = 0`
 | Qty | Cable Spec | Purpose | Notes |
 | :---: | :--- | :--- | :--- |
 | `5×` | Slim Cat6A patch cables (`0.3–0.5 m`) | Management Ethernet (`4×` GB10 + `1×` MS-A2 to U3 switch) | Short lengths prevent rear airflow obstruction |
-| `4–6×` | QSFP28 / ConnectX-7 passive copper DACs (`0.3–0.5 m`) + SFP+ DACs | High-speed cluster interconnect fabric | Tight passive DAC loops fit cleanly in rear chases |
-| `1×` | Compact 6-outlet surge strip / PDU + hook-and-loop ties | Consolidates `4×` GB10 + `1×` MS-A2 + switch power adapters | Route down rear-left corner rail |
+| `4–6×` | QSFP28 / ConnectX-7 passive copper DACs (`0.3–0.5 m`) + SFP+/SFP28 DACs | High-speed cluster interconnect fabric (GB10 ring + MS-A2 low-profile PCIe NIC) | Tight passive DAC loops fit cleanly in rear chases without unbolting Rear Rail Brackets |
+| `1×` | Compact 6-outlet surge strip / PDU + hook-and-loop ties | Consolidates `4×` GB10 + `1×` MS-A2 (`19V` DC-IN) + switch power adapters | Route down rear-left corner rail |
 
 ---
 
@@ -76,6 +90,6 @@ All `13` STL files are in [`../stls/`](../stls/), **pre-oriented flat on `Z = 0`
 
 | Scope | Estimated Cost |
 | :--- | :---: |
-| Rack + Fans + Controller + Filament + Fasteners (without filters) | `~$325–$360` |
-| Cooling kit only (if you already own DeskPi RackMate T2) | `~$185–$220` |
+| Rack + Fans + Controller + Filament + 100% M4 Fasteners (without filters) | `~$325–$355` |
+| Cooling kit only (if you already own DeskPi RackMate T2) | `~$185–$215` |
 | Optional `40 PPI` dust filter foam sheet | `+$23` |

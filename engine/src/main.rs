@@ -1,8 +1,14 @@
 use clap::{Parser, Subcommand};
+use dgx_ci::acoustics::{run_acoustics_audit, AcousticsReport};
 use dgx_ci::cluster::run_cluster_shards;
+use dgx_ci::dag::{
+    build_dag, export_mermaid_graph, plan_dag, print_dag_plan, resolve_hosts, DagState,
+    HardwareDagManifest,
+};
 use dgx_ci::fluid_thermal::{
     default_enclosure_specs, verify_enclosure_physics, EnclosurePhysicsSummary,
 };
+use dgx_ci::mechanics_ci::{run_mechanics_audit, MechanicsCiReport};
 use dgx_ci::partners::{run_partner_matrix, PartnerMatrixReport};
 use dgx_ci::slicer_ci::{audit_slicer_zero_support, SlicerConfig, SlicerReport};
 use dgx_ci::stl::{ManifoldSummary, StlMesh};
@@ -18,11 +24,85 @@ use std::time::Instant;
 #[command(
     name = "dgx-ci",
     version,
-    about = "Deterministic Rust CAD 0.20mm Zero-Support Slicer & 3D Voxelized Fluid/Thermal Physics CI Engine"
+    about = "Unified Deterministic Rust Hardware Engineering, Physics, Acoustics & Content-Addressed DAG Framework"
 )]
 struct Cli {
     #[command(subcommand)]
     command: Commands,
+}
+
+#[derive(Subcommand, Debug)]
+enum DagSubcommand {
+    /// Compute SHA-256 content-addressed DAG waves, dirty vs cached status, and cluster shard assignments
+    Plan {
+        #[arg(long, default_value = "..")]
+        repo: PathBuf,
+        #[arg(long, default_value = "hardware_dag.json")]
+        manifest: PathBuf,
+        #[arg(long, default_value = ".dgx_dag_state.json")]
+        state: PathBuf,
+        #[arg(long)]
+        target: Option<String>,
+        /// Comma-separated cluster hosts for cluster_shard / cluster_gpu handoff (e.g. spark-1,spark-2,spark-3,spark-4)
+        #[arg(long, value_delimiter = ',')]
+        hosts: Option<Vec<String>>,
+        /// Use default cluster hosts from hardware_dag.json / hardware_spec.json
+        #[arg(long, default_value_t = false)]
+        cluster: bool,
+        #[arg(long, default_value_t = false)]
+        force: bool,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Execute only dirty DAG nodes + downstream dependents in parallel waves (local or cluster SSH/rsync)
+    Build {
+        #[arg(long, default_value = "..")]
+        repo: PathBuf,
+        #[arg(long, default_value = "hardware_dag.json")]
+        manifest: PathBuf,
+        #[arg(long, default_value = ".dgx_dag_state.json")]
+        state: PathBuf,
+        #[arg(long)]
+        target: Option<String>,
+        #[arg(long, value_delimiter = ',')]
+        hosts: Option<Vec<String>>,
+        #[arg(long, default_value_t = false)]
+        cluster: bool,
+        #[arg(long)]
+        remote_dir: Option<String>,
+        #[arg(long, default_value_t = false)]
+        dry_run: bool,
+        #[arg(long, default_value_t = false)]
+        force: bool,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Export the Hardware Build DAG as a Mermaid flowchart (colored by CACHED / DIRTY / CLUSTER)
+    Graph {
+        #[arg(long, default_value = "..")]
+        repo: PathBuf,
+        #[arg(long, default_value = "hardware_dag.json")]
+        manifest: PathBuf,
+        #[arg(long, default_value = ".dgx_dag_state.json")]
+        state: PathBuf,
+        #[arg(long)]
+        target: Option<String>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Show concise cached vs dirty SHA-256 status table for all DAG nodes
+    Status {
+        #[arg(long, default_value = "..")]
+        repo: PathBuf,
+        #[arg(long, default_value = "hardware_dag.json")]
+        manifest: PathBuf,
+        #[arg(long, default_value = ".dgx_dag_state.json")]
+        state: PathBuf,
+        #[arg(long, value_delimiter = ',')]
+        hosts: Option<Vec<String>>,
+        #[arg(long, default_value_t = false)]
+        cluster: bool,
+    },
 }
 
 #[derive(Subcommand, Debug)]
@@ -54,7 +134,24 @@ enum Commands {
         #[arg(long)]
         enclosures: Option<String>,
     },
-    /// Run full Geometry + Physics + OEM Partner Matrix CI and write deterministic ci_report.json
+    /// Run deterministic f64 psychoacoustic & fan-noise verification across all 7 enclosures (bare & +40 PPI)
+    VerifyAcoustics {
+        #[arg(long, default_value = "..")]
+        repo: PathBuf,
+        #[arg(long)]
+        out: Option<PathBuf>,
+        /// Optional comma-separated subset of enclosure IDs
+        #[arg(long)]
+        enclosures: Option<String>,
+    },
+    /// Verify ALL 9 assemblies (5 Desktop + 4 Tower): joining, occlusion, fit, M4 captive nuts/bolts, NIC slide & wires
+    VerifyMechanics {
+        #[arg(long, default_value = "..")]
+        repo: PathBuf,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Run full Geometry + Mechanics(9/9) + Physics(7/7) + Acoustics(7/7) + OEM Partner Matrix(54/54) CI
     VerifyAll {
         #[arg(long, default_value = "..")]
         repo: PathBuf,
@@ -82,6 +179,11 @@ enum Commands {
         /// Optional comma-separated subset of GB10 enclosure IDs (e.g. 1x_solo,4x_quad,tower_gb10)
         #[arg(long)]
         enclosures: Option<String>,
+    },
+    /// Content-addressed (SHA-256) incremental Hardware Build DAG with seamless DGX Spark cluster fan-out
+    Dag {
+        #[command(subcommand)]
+        action: DagSubcommand,
     },
     /// Dispatch parallel verification shards across remote cluster nodes via SSH (e.g. spark-1,spark-4)
     ClusterRun {
@@ -141,8 +243,18 @@ struct FullCiReport {
     report_sha256: String,
     all_pass: bool,
     geometry: GeometryReport,
+    mechanics: MechanicsCiReport,
     physics: PhysicsReport,
+    acoustics: AcousticsReport,
     partner_matrix: PartnerMatrixReport,
+}
+
+fn resolve_repo_file(repo: &Path, p: &Path) -> PathBuf {
+    if p.is_absolute() {
+        p.to_path_buf()
+    } else {
+        repo.join(p)
+    }
 }
 
 fn collect_stls(dir: &Path) -> Vec<PathBuf> {
@@ -213,7 +325,6 @@ fn run_geometry_audit(
         ));
     }
 
-    // Parallelize across STLs AND inside each STL's layers via rayon work-stealing
     let entries: Result<Vec<StlAuditEntry>, String> = targets
         .par_iter()
         .map(|(group, path)| {
@@ -269,7 +380,10 @@ fn run_geometry_audit(
         .filter(|e| e.group == "desktop_stack" && e.pass)
         .count();
     let tow_tot = stls.iter().filter(|e| e.group == "tower").count();
-    let tow_pass = stls.iter().filter(|e| e.group == "tower" && e.pass).count();
+    let tow_pass = stls
+        .iter()
+        .filter(|e| e.group == "tower" && e.pass)
+        .count();
 
     Ok(GeometryReport {
         engine_version: env!("CARGO_PKG_VERSION").to_string(),
@@ -370,7 +484,11 @@ fn run_physics_audit(
     let mut specs = default_enclosure_specs();
 
     if let Some(filter) = enclosures_filter {
-        let wanted: Vec<&str> = filter.split(',').map(|s| s.trim()).filter(|s| !s.is_empty()).collect();
+        let wanted: Vec<&str> = filter
+            .split(',')
+            .map(|s| s.trim())
+            .filter(|s| !s.is_empty())
+            .collect();
         specs.retain(|s| wanted.contains(&s.id));
     }
 
@@ -440,6 +558,55 @@ fn print_physics_table(rep: &PhysicsReport) {
     );
 }
 
+fn print_acoustics_table(rep: &AcousticsReport) {
+    println!(
+        "\n=== DGX-CI PSYCHOACOUSTIC & FAN-NOISE AUDIT (Gate: <= {:.1} dBA bare, <= {:.1} dBA +40 PPI @ 1.0 m) ===",
+        rep.max_bare_1m_limit_dba, rep.max_40ppi_1m_limit_dba
+    );
+    println!(
+        "{:<18} | {:>4} | {:>5} | {:>6} | {:>6} | {:>7} | {:>7} | {:>7} | {:>7} | {}",
+        "Enclosure",
+        "Fans",
+        "PWM%",
+        "RPM",
+        "BPF Hz",
+        "1m Bare",
+        "1m+40P",
+        "0.5mBr",
+        "Δ40PPI",
+        "Status"
+    );
+    println!("{}", "-".repeat(108));
+    for e in &rep.enclosures {
+        let status = if e.pass {
+            "PASS".to_string()
+        } else {
+            format!("FAIL: {}", e.failure_reasons.join("; "))
+        };
+        println!(
+            "{:<18} | {:>4} | {:>4.0}% | {:>6.0} | {:>6.1} | {:>7.2} | {:>7.2} | {:>7.2} | {:>+7.2} | {}",
+            e.enclosure_id,
+            e.fan_count,
+            e.pwm_pct,
+            e.rpm_operating,
+            e.bpf_hz,
+            e.spl_bare_1m_dba,
+            e.spl_40ppi_clean_1m_dba,
+            e.spl_bare_0_5m_dba,
+            e.foam_40ppi_net_delta_dba,
+            status
+        );
+    }
+    println!(
+        "\nAcoustics Summary ({:.2}s): {}/{} PASS  |  12U 10-Fan Cluster @ 1.0 m: {:.2} dBA bare / {:.2} dBA +40 PPI",
+        rep.elapsed_s,
+        rep.passed_enclosures,
+        rep.total_enclosures,
+        rep.tower_10fan_cluster_bare_1m_dba,
+        rep.tower_10fan_cluster_40ppi_1m_dba
+    );
+}
+
 fn print_partner_table(rep: &PartnerMatrixReport) {
     println!(
         "\n=== DGX-CI GB10 OEM PARTNER FIT & THERMAL MATRIX ({} models x {} enclosures = {} cases, dx = {:.1} mm) ===",
@@ -493,6 +660,103 @@ fn print_partner_table(rep: &PartnerMatrixReport) {
         rep.total_combinations,
         rep.registry_file,
         &rep.registry_sha256[..16]
+    );
+}
+
+fn print_mechanics_table(rep: &MechanicsCiReport) {
+    println!(
+        "\n=== DGX-CI MECHANICS, JOINING, OCCLUSION, M4 FASTENERS & WIRE-FLOW AUDIT ({} Assemblies) ===",
+        rep.total_modules
+    );
+    println!(
+        "{:<22} | {:<7} | {:>5} | {:>5} | {:>9} | {:>9} | {:>6} | {:>7} | {:>7} | {:>8} | {:>8} | {}",
+        "Assembly",
+        "Group",
+        "Join",
+        "HWHit",
+        "M4 Nuts",
+        "M4 Bolts",
+        "Stack",
+        "DropIn",
+        "PWMmm²",
+        "Corridor",
+        "Splines",
+        "Status"
+    );
+    println!("{}", "-".repeat(146));
+    for m in &rep.modules {
+        let cor_ok = m.corridors.iter().filter(|c| c.pass).count();
+        let cor_tot = m.corridors.len();
+        let spl_ok = m.routed_cables.iter().filter(|c| c.pass).count();
+        let spl_tot = m.routed_cables.len();
+        let join_ok = m.joining_checks.iter().filter(|j| j.pass).count();
+        let join_tot = m.joining_checks.len();
+        let join_s = if join_tot > 0 {
+            format!("{}/{}", join_ok, join_tot)
+        } else {
+            "-".to_string()
+        };
+        let nuts_s = if m.m4_nuts_checked > 0 {
+            format!("{}/{}", m.m4_nuts_checked - m.m4_nut_collisions.min(m.m4_nuts_checked), m.m4_nuts_checked)
+        } else {
+            "-".to_string()
+        };
+        let bolts_s = if m.m4_bolts_checked > 0 {
+            format!("{}/{}", m.m4_bolts_checked - m.m4_bolt_collisions.min(m.m4_bolts_checked), m.m4_bolts_checked)
+        } else {
+            "-".to_string()
+        };
+        let stack_s = match m.stacking_interlock_pass {
+            Some(true) => "LOCK",
+            Some(false) => "FAIL",
+            None => "EIA",
+        };
+        let drop_s = match m.rigid_dropin_zero_flex_ok {
+            Some(true) => "0-FLEX",
+            Some(false) => "FAIL",
+            None => "BOLTED",
+        };
+        let pwm_s = match (m.pwm_groove_open_area_mm2, m.pwm_cable_spec_ok) {
+            (Some(a), Some(true)) => format!("{:.1}", a),
+            (Some(a), Some(false)) => format!("!{:.1}", a),
+            _ => "-".to_string(),
+        };
+        let status = if m.pass {
+            "PASS".to_string()
+        } else {
+            format!("FAIL: {}", m.failure_reasons.join("; "))
+        };
+        println!(
+            "{:<22} | {:<7} | {:>5} | {:>5} | {:>9} | {:>9} | {:>6} | {:>7} | {:>7} | {:>4}/{:<3} | {:>3}/{:<4} | {}",
+            m.module_id,
+            if m.assembly_group == "desktop_stack" { "desktop" } else { "tower" },
+            join_s,
+            m.seated_hardware_collisions,
+            nuts_s,
+            bolts_s,
+            stack_s,
+            drop_s,
+            pwm_s,
+            cor_ok,
+            cor_tot,
+            spl_ok,
+            spl_tot,
+            status
+        );
+    }
+    println!(
+        "\nMechanics & Fasteners Summary ({:.2}s): {}/{} PASS  (desktop: {}/{}, tower: {}/{}, M4 nuts: {}/{} anti-rot occluded, M4/EIA bolts: {} ISO std+engaged, 3D cable splines: {})",
+        rep.elapsed_s,
+        rep.passed_modules,
+        rep.total_modules,
+        rep.desktop_passed,
+        rep.desktop_total,
+        rep.tower_passed,
+        rep.tower_total,
+        rep.total_m4_nuts_anti_rotation_occluded,
+        rep.total_m4_nuts_verified,
+        rep.total_m4_bolts_verified,
+        rep.total_routed_cables_verified
     );
 }
 
@@ -558,6 +822,41 @@ fn main() -> ExitCode {
             }
         },
 
+        Commands::VerifyAcoustics {
+            repo,
+            out,
+            enclosures,
+        } => {
+            // Pull live P-Q operating points from existing ci_report.json if present for full coupling
+            let cached_phys: Option<Vec<EnclosurePhysicsSummary>> = fs::read_to_string(repo.join("ci_report.json"))
+                .ok()
+                .and_then(|s| serde_json::from_str::<serde_json::Value>(&s).ok())
+                .and_then(|v| serde_json::from_value(v.get("physics")?.get("enclosures")?.clone()).ok());
+
+            match run_acoustics_audit(cached_phys.as_deref(), enclosures.as_deref()) {
+                Ok(rep) => {
+                    print_acoustics_table(&rep);
+                    if let Some(out_path) = out {
+                        if let Ok(js) = serde_json::to_string_pretty(&rep) {
+                            if let Err(e) = fs::write(&out_path, js) {
+                                eprintln!("Error writing {}: {}", out_path.display(), e);
+                                return ExitCode::FAILURE;
+                            }
+                        }
+                    }
+                    if rep.all_pass {
+                        ExitCode::SUCCESS
+                    } else {
+                        ExitCode::FAILURE
+                    }
+                }
+                Err(e) => {
+                    eprintln!("ERROR (acoustics): {}", e);
+                    ExitCode::FAILURE
+                }
+            }
+        }
+
         Commands::VerifyPartners {
             repo,
             partners,
@@ -587,6 +886,29 @@ fn main() -> ExitCode {
             }
         },
 
+        Commands::VerifyMechanics { repo, out } => match run_mechanics_audit(&repo) {
+            Ok(rep) => {
+                print_mechanics_table(&rep);
+                if let Some(out_path) = out {
+                    if let Ok(js) = serde_json::to_string_pretty(&rep) {
+                        if let Err(e) = fs::write(&out_path, js) {
+                            eprintln!("Error writing {}: {}", out_path.display(), e);
+                            return ExitCode::FAILURE;
+                        }
+                    }
+                }
+                if rep.all_pass {
+                    ExitCode::SUCCESS
+                } else {
+                    ExitCode::FAILURE
+                }
+            }
+            Err(e) => {
+                eprintln!("ERROR (mechanics): {}", e);
+                ExitCode::FAILURE
+            }
+        },
+
         Commands::VerifyAll {
             repo,
             out,
@@ -604,6 +926,15 @@ fn main() -> ExitCode {
             };
             print_geometry_table(&geo);
 
+            let mech = match run_mechanics_audit(&repo) {
+                Ok(m) => m,
+                Err(e) => {
+                    eprintln!("ERROR (mechanics): {}", e);
+                    return ExitCode::FAILURE;
+                }
+            };
+            print_mechanics_table(&mech);
+
             let phys = match run_physics_audit(&repo, dx, None) {
                 Ok(p) => p,
                 Err(e) => {
@@ -612,6 +943,15 @@ fn main() -> ExitCode {
                 }
             };
             print_physics_table(&phys);
+
+            let acou = match run_acoustics_audit(Some(&phys.enclosures), None) {
+                Ok(a) => a,
+                Err(e) => {
+                    eprintln!("ERROR (acoustics): {}", e);
+                    return ExitCode::FAILURE;
+                }
+            };
+            print_acoustics_table(&acou);
 
             let pmat = match run_partner_matrix(&repo, &partners, dx, None) {
                 Ok(m) => m,
@@ -622,8 +962,9 @@ fn main() -> ExitCode {
             };
             print_partner_table(&pmat);
 
-            let all_pass = geo.all_pass && phys.all_pass && pmat.all_pass;
-            // Compute deterministic fingerprint over sorted STL SHA-256s + geometry/physics/partner results
+            let all_pass =
+                geo.all_pass && mech.all_pass && phys.all_pass && acou.all_pass && pmat.all_pass;
+
             let mut hasher = Sha256::new();
             for s in &geo.stls {
                 hasher.update(s.file.as_bytes());
@@ -631,9 +972,39 @@ fn main() -> ExitCode {
                 hasher.update(s.sha256.as_bytes());
                 hasher.update(b"\n");
             }
+            for m in &mech.modules {
+                hasher.update(
+                    format!(
+                        "mech:{}:{}:{}:{}:{}:{}:{}\n",
+                        m.module_id,
+                        m.seated_body_gate_collisions,
+                        m.pullout_left_hook_hits,
+                        m.pullout_right_hook_hits,
+                        m.rear_plenum_leak_rays,
+                        m.m4_nut_collisions,
+                        m.m4_bolt_collisions
+                    )
+                    .as_bytes(),
+                );
+            }
             for e in &phys.enclosures {
                 hasher.update(e.enclosure_id.as_bytes());
-                hasher.update(format!(":{:.2}:{:.2}\n", e.airflow_test.intake_cfm, e.thermal_test.peak_die_c).as_bytes());
+                hasher.update(
+                    format!(
+                        ":{:.2}:{:.2}\n",
+                        e.airflow_test.intake_cfm, e.thermal_test.peak_die_c
+                    )
+                    .as_bytes(),
+                );
+            }
+            for a in &acou.enclosures {
+                hasher.update(
+                    format!(
+                        "acou:{}:{:.2}:{:.2}:{:.1}\n",
+                        a.enclosure_id, a.spl_bare_1m_dba, a.spl_40ppi_clean_1m_dba, a.bpf_hz
+                    )
+                    .as_bytes(),
+                );
             }
             hasher.update(b"partners:");
             hasher.update(pmat.registry_sha256.as_bytes());
@@ -658,7 +1029,9 @@ fn main() -> ExitCode {
                 report_sha256: report_sha256.clone(),
                 all_pass,
                 geometry: geo,
+                mechanics: mech,
                 physics: phys,
+                acoustics: acou,
                 partner_matrix: pmat,
             };
 
@@ -686,6 +1059,200 @@ fn main() -> ExitCode {
                 ExitCode::FAILURE
             }
         }
+
+        Commands::Dag { action } => match action {
+            DagSubcommand::Plan {
+                repo,
+                manifest,
+                state,
+                target,
+                hosts,
+                cluster,
+                force,
+                out,
+            } => {
+                let m_path = resolve_repo_file(&repo, &manifest);
+                let s_path = resolve_repo_file(&repo, &state);
+                let mf = match HardwareDagManifest::load(&m_path) {
+                    Ok(m) => m,
+                    Err(e) => {
+                        eprintln!("DAG ERROR: {}", e);
+                        return ExitCode::FAILURE;
+                    }
+                };
+                let eff_hosts = resolve_hosts(hosts.as_deref(), &mf, cluster);
+                match plan_dag(&repo, &m_path, &s_path, target.as_deref(), &eff_hosts, force) {
+                    Ok(plan) => {
+                        print_dag_plan(&plan);
+                        if let Some(out_path) = out {
+                            if let Ok(js) = serde_json::to_string_pretty(&plan) {
+                                let _ = fs::write(&out_path, js);
+                            }
+                        }
+                        ExitCode::SUCCESS
+                    }
+                    Err(e) => {
+                        eprintln!("DAG PLAN ERROR: {}", e);
+                        ExitCode::FAILURE
+                    }
+                }
+            }
+            DagSubcommand::Build {
+                repo,
+                manifest,
+                state,
+                target,
+                hosts,
+                cluster,
+                remote_dir,
+                dry_run,
+                force,
+                out,
+            } => {
+                let m_path = resolve_repo_file(&repo, &manifest);
+                let s_path = resolve_repo_file(&repo, &state);
+                let mf = match HardwareDagManifest::load(&m_path) {
+                    Ok(m) => m,
+                    Err(e) => {
+                        eprintln!("DAG ERROR: {}", e);
+                        return ExitCode::FAILURE;
+                    }
+                };
+                let eff_hosts = resolve_hosts(hosts.as_deref(), &mf, cluster);
+                match build_dag(
+                    &repo,
+                    &m_path,
+                    &s_path,
+                    target.as_deref(),
+                    &eff_hosts,
+                    remote_dir.as_deref(),
+                    dry_run,
+                    force,
+                ) {
+                    Ok(rep) => {
+                        println!(
+                            "\n=== DGX-CI DAG BUILD ({}) | dry_run={} | executed={} | cached={} | elapsed={:.2}s ===",
+                            rep.dag_name, rep.dry_run, rep.executed_nodes, rep.skipped_cached_nodes, rep.elapsed_s
+                        );
+                        for r in &rep.results {
+                            println!(
+                                "  L{:<2} {:<18} | {:<24} | {:>6.2}s | {} ({})",
+                                r.level,
+                                r.id,
+                                r.execution_mode,
+                                r.elapsed_s,
+                                r.status,
+                                &r.input_sha256[..10]
+                            );
+                        }
+                        if let Some(out_path) = out {
+                            if let Ok(js) = serde_json::to_string_pretty(&rep) {
+                                let _ = fs::write(&out_path, js);
+                            }
+                        }
+                        if rep.all_ok {
+                            ExitCode::SUCCESS
+                        } else {
+                            ExitCode::FAILURE
+                        }
+                    }
+                    Err(e) => {
+                        eprintln!("DAG BUILD ERROR: {}", e);
+                        ExitCode::FAILURE
+                    }
+                }
+            }
+            DagSubcommand::Graph {
+                repo,
+                manifest,
+                state,
+                target,
+                out,
+            } => {
+                let m_path = resolve_repo_file(&repo, &manifest);
+                let s_path = resolve_repo_file(&repo, &state);
+                match plan_dag(&repo, &m_path, &s_path, target.as_deref(), &[], false) {
+                    Ok(plan) => {
+                        let mmd = export_mermaid_graph(&plan);
+                        println!("{}", mmd);
+                        if let Some(out_path) = out {
+                            if let Err(e) = fs::write(&out_path, &mmd) {
+                                eprintln!("Error writing {}: {}", out_path.display(), e);
+                                return ExitCode::FAILURE;
+                            }
+                        }
+                        ExitCode::SUCCESS
+                    }
+                    Err(e) => {
+                        eprintln!("DAG GRAPH ERROR: {}", e);
+                        ExitCode::FAILURE
+                    }
+                }
+            }
+            DagSubcommand::Status {
+                repo,
+                manifest,
+                state,
+                hosts,
+                cluster,
+            } => {
+                let m_path = resolve_repo_file(&repo, &manifest);
+                let s_path = resolve_repo_file(&repo, &state);
+                let mf = match HardwareDagManifest::load(&m_path) {
+                    Ok(m) => m,
+                    Err(e) => {
+                        eprintln!("DAG ERROR: {}", e);
+                        return ExitCode::FAILURE;
+                    }
+                };
+                let eff_hosts = resolve_hosts(hosts.as_deref(), &mf, cluster);
+                let st = DagState::load(&s_path);
+                match plan_dag(&repo, &m_path, &s_path, None, &eff_hosts, false) {
+                    Ok(plan) => {
+                        println!(
+                            "\n=== DGX-CI DAG STATUS ({}) — {}/{} cached, {}/{} dirty ===",
+                            plan.dag_name,
+                            plan.cached_nodes,
+                            plan.total_nodes,
+                            plan.dirty_nodes,
+                            plan.total_nodes
+                        );
+                        println!(
+                            "{:<18} | {:<6} | {:<10} | {:<10} | {:>7} | {}",
+                            "Node ID", "State", "Cur SHA", "Cached SHA", "Last(s)", "Host / Reason"
+                        );
+                        println!("{}", "-".repeat(96));
+                        for p in &plan.nodes {
+                            let rec = st.nodes.get(&p.id);
+                            let c_sha = rec
+                                .map(|r| r.input_sha256[..10.min(r.input_sha256.len())].to_string())
+                                .unwrap_or_else(|| "none".to_string());
+                            let last_s = rec.map(|r| format!("{:.2}", r.elapsed_s)).unwrap_or_else(|| "-".to_string());
+                            let host_or_reason = if !p.dirty {
+                                rec.map(|r| r.execution_host.clone())
+                                    .unwrap_or_else(|| "cached".to_string())
+                            } else {
+                                p.reason.clone()
+                            };
+                            println!(
+                                "{:<18} | {:<6} | {:<10} | {:<10} | {:>7} | {}",
+                                p.id,
+                                if p.dirty { "DIRTY" } else { "CACHED" },
+                                &p.input_sha256[..10],
+                                c_sha,
+                                last_s,
+                                host_or_reason
+                            );
+                        }
+                        ExitCode::SUCCESS
+                    }
+                    Err(e) => {
+                        eprintln!("DAG STATUS ERROR: {}", e);
+                        ExitCode::FAILURE
+                    }
+                }
+            }
+        },
 
         Commands::ClusterRun {
             hosts,
@@ -726,9 +1293,23 @@ fn main() -> ExitCode {
 
 #[cfg(test)]
 mod tests {
+    use dgx_ci::acoustics::{
+        evaluate_acoustics, rpm5_shift_dba, run_acoustics_audit, sum_incoherent_dba,
+        FanAcousticInput,
+    };
+    use dgx_ci::dag::{
+        assign_shards_round_robin, build_dag, plan_dag, topological_levels, ClusterDefaults,
+        DagNodeSpec, ExecutionKind, HardwareDagManifest, NodeExecution,
+    };
     use dgx_ci::fluid_thermal::{run_water_continuity_bfs, CellKind, IntakeSide, VoxelGrid};
+    use dgx_ci::mechanics_ci::{
+        audit_pwm_aperture_tightness, audit_rigid_dropin_path, check_fastener_collisions,
+        check_routed_cable_spline, count_box_hits, count_mesh_intersections_in_roi,
+        make_m4_hex_nut_x, run_mechanics_audit,
+    };
     use dgx_ci::slicer_ci::{audit_slicer_zero_support, SlicerConfig};
     use dgx_ci::stl::{make_box_triangles, make_sphere_triangles, StlMesh};
+    use std::fs;
 
     #[test]
     fn test_synthetic_cube_passes_strict_zero_support() {
@@ -747,7 +1328,6 @@ mod tests {
     #[test]
     fn test_floating_sphere_fails_with_islands_gt_zero() {
         let mut tris = make_box_triangles(-12.0, 12.0, -12.0, 12.0, 0.0, 4.0);
-        // Floating sphere suspended at Z = 16 mm (radius 5 mm -> starts at Z = 11 mm in thin air!)
         tris.extend(make_sphere_triangles([2.0, -1.0, 16.0], 5.0, 16, 24));
         let mesh = StlMesh::from_triangles("floating_sphere.stl".into(), tris);
         assert!(mesh.watertight);
@@ -759,19 +1339,13 @@ mod tests {
         );
         assert!(!rep.zero_support_pass);
         let isl = &rep.floating_islands[0];
-        assert!(
-            (isl.z_mm - 11.2).abs() < 1.0,
-            "Floating island Z expected ~11.2 mm, got {}",
-            isl.z_mm
-        );
+        assert!((isl.z_mm - 11.2).abs() < 1.0);
         assert!((isl.x_mm - 2.0).abs() < 1.0);
         assert!((isl.y_mm - (-1.0)).abs() < 1.0);
     }
 
     #[test]
     fn test_flat_horizontal_bridge_fails_cantilever_check() {
-        // Two vertical pillars at X=[-15,-10] and X=[10,15], height 16 mm,
-        // spanned by a flat horizontal 20 mm bridge slab at Z=[12,16]
         let mut tris = Vec::new();
         tris.extend(make_box_triangles(-15.0, -10.0, -6.0, 6.0, 0.0, 12.0));
         tris.extend(make_box_triangles(10.0, 15.0, -6.0, 6.0, 0.0, 12.0));
@@ -796,11 +1370,9 @@ mod tests {
                 for y in 0..ny {
                     for x in 0..nx {
                         let id = (z * ny + y) * nx + x;
-                        // Solid outer pipe wall
                         if x < 2 || x >= nx - 2 || z < 2 || z >= nz - 2 {
                             cells[id] = CellKind::EnclosureSolid;
                         }
-                        // Solid blocking baffle halfway down Y if blocked == true
                         if blocked && (y == ny / 2 || y == ny / 2 + 1) {
                             cells[id] = CellKind::EnclosureSolid;
                         }
@@ -819,15 +1391,12 @@ mod tests {
 
         let blocked_grid = build_pipe(true);
         let (blocked_rep, _, _, _) = run_water_continuity_bfs(&blocked_grid, IntakeSide::FrontY, 0);
-        assert!(
-            !blocked_rep.unobstructed_path,
-            "Blocked pipe MUST fail water-analog continuity test"
-        );
+        assert!(!blocked_rep.unobstructed_path);
         assert!(!blocked_rep.pass);
 
         let open_grid = build_pipe(false);
         let (open_rep, _, _, _) = run_water_continuity_bfs(&open_grid, IntakeSide::FrontY, 0);
-        assert!(open_rep.unobstructed_path, "Open pipe must pass water test");
+        assert!(open_rep.unobstructed_path);
         assert!((open_rep.channel_continuity_pct - 100.0).abs() < 1e-6);
         assert!(open_rep.pass);
     }
@@ -837,13 +1406,11 @@ mod tests {
         use dgx_ci::fluid_thermal::HardwareBaySpec;
         use dgx_ci::partners::{audit_partner_fit_on_mesh, PartnerModel};
 
-        // Synthetic hollow bay: floor at Z=[0, 10], ceiling at Z=[65.3, 70],
-        // left wall X=[0, 5], right wall X=[158, 163] -> inner cavity 153.0 x 156.0 x 55.3 mm!
         let mut tris = Vec::new();
-        tris.extend(make_box_triangles(0.0, 163.0, 0.0, 210.0, 0.0, 10.0)); // floor
-        tris.extend(make_box_triangles(0.0, 163.0, 0.0, 210.0, 65.3, 70.0)); // ceiling
-        tris.extend(make_box_triangles(0.0, 5.0, 0.0, 210.0, 10.0, 65.3)); // left wall
-        tris.extend(make_box_triangles(158.0, 163.0, 0.0, 210.0, 10.0, 65.3)); // right wall
+        tris.extend(make_box_triangles(0.0, 163.0, 0.0, 210.0, 0.0, 10.0));
+        tris.extend(make_box_triangles(0.0, 163.0, 0.0, 210.0, 65.3, 70.0));
+        tris.extend(make_box_triangles(0.0, 5.0, 0.0, 210.0, 10.0, 65.3));
+        tris.extend(make_box_triangles(158.0, 163.0, 0.0, 210.0, 10.0, 65.3));
         let mesh = StlMesh::from_triangles("synthetic_bay.stl".into(), tris);
 
         let bay = HardwareBaySpec {
@@ -875,19 +1442,486 @@ mod tests {
             source_url: String::new(),
         };
 
-        // 1. Worst-case union (151 x 151 x 54.5 mm) MUST PASS with 0 colliding triangles
         let ok = audit_partner_fit_on_mesh(&mesh, &[bay.clone()], &make_partner(151.0, 151.0, 54.5));
-        assert!(ok.fit_pass, "151x151x54.5 must fit 153x156x55.3 bay: {:?}", ok);
+        assert!(ok.fit_pass);
         assert_eq!(ok.body_colliding_triangles, 0);
 
-        // 2. Oversized width (155 mm > 153 mm cavity) MUST FAIL with colliding triangles > 0
         let too_wide = audit_partner_fit_on_mesh(&mesh, &[bay.clone()], &make_partner(155.0, 150.0, 50.5));
-        assert!(!too_wide.fit_pass, "155 mm wide model MUST fail fit check");
+        assert!(!too_wide.fit_pass);
         assert!(too_wide.body_colliding_triangles > 0);
 
-        // 3. Oversized height (56.5 mm > 55.3 mm ceiling) MUST FAIL with colliding triangles > 0
         let too_tall = audit_partner_fit_on_mesh(&mesh, &[bay], &make_partner(150.0, 150.0, 56.5));
-        assert!(!too_tall.fit_pass, "56.5 mm tall model MUST fail fit check");
+        assert!(!too_tall.fit_pass);
         assert!(too_tall.body_colliding_triangles > 0);
+    }
+
+    #[test]
+    fn test_acoustics_rpm5_fan_doubling_40ppi_and_fail_gate() {
+        // 1. RPM^5 monotonicity: 50% < 75% < 100% PWM
+        let s50 = rpm5_shift_dba(50.0, 100.0);
+        let s75 = rpm5_shift_dba(75.0, 100.0);
+        let s100 = rpm5_shift_dba(100.0, 100.0);
+        assert!(s50 < s75 && s75 < s100, "RPM^5 law must be strictly monotonic");
+        assert!((s100 - 0.0).abs() < 1e-9);
+        assert!((s50 - (50.0 * 0.5_f64.log10())).abs() < 1e-9);
+
+        // 2. Exact +3.0103 dBA incoherent fan-doubling law
+        let one = sum_incoherent_dba(&[22.0]);
+        let two = sum_incoherent_dba(&[22.0, 22.0]);
+        assert!(
+            ((two - one) - 3.0103).abs() < 1e-3,
+            "Doubling identical incoherent fans must add +3.01 dBA, got {}",
+            two - one
+        );
+
+        // 3. 40 PPI filter impedance loading vs porous attenuation shift & octave-band energy closure
+        let base_inp = FanAcousticInput {
+            enclosure_id: "synth_quiet".into(),
+            label: "Synthetic Quiet Fan".into(),
+            fan_model: "Test 120mm".into(),
+            fan_count: 1,
+            blade_count: 7,
+            rpm_max: 2000.0,
+            pwm_pct: 75.0,
+            pwm_ref_pct: 100.0,
+            spl_ref_single_1m_dba: 24.0,
+            p_max_pa: 20.0,
+            operating_dp_bare_pa: 4.0,
+            filter_40ppi_clean_dp_pa: 3.5,
+            filter_40ppi_50dust_dp_pa: 6.0,
+            grille_inflow_dba: 1.8,
+            duct_insertion_loss_dba: -1.5,
+            foam_40ppi_insertion_attenuation_dba: -1.2,
+        };
+        let r1 = evaluate_acoustics(&base_inp);
+        assert!(r1.pass, "Quiet fan must pass acoustic compliance gate");
+        assert!(r1.foam_40ppi_impedance_shift_dba > 0.0, "40 PPI filter must raise P-Q impedance");
+        assert!(
+            r1.spl_40ppi_50dust_1m_dba > r1.spl_40ppi_clean_1m_dba,
+            "50%-dust 40 PPI filter must be louder than clean 40 PPI"
+        );
+        assert!(
+            (r1.spectrum_bare_1m.overall_dba - r1.spl_bare_1m_dba).abs() < 0.05,
+            "Octave-band A-weighted sum must match overall SPL"
+        );
+        assert!(
+            ((r1.spl_bare_0_5m_dba - r1.spl_bare_1m_dba) - 6.02).abs() < 0.05,
+            "0.5 m desk distance must be +6.02 dBA over 1.0 m"
+        );
+
+        // Doubling fan count on identical input adds +3.01 dBA
+        let mut two_inp = base_inp.clone();
+        two_inp.fan_count = 2;
+        let r2 = evaluate_acoustics(&two_inp);
+        assert!(
+            ((r2.spl_bare_1m_dba - r1.spl_bare_1m_dba) - 3.01).abs() < 0.05,
+            "2x fan enclosure must be +3.01 dBA over 1x"
+        );
+
+        // 4. Loud-fan fail gate (> 28.0 dBA bare MUST fail!)
+        let mut loud_inp = base_inp;
+        loud_inp.spl_ref_single_1m_dba = 34.0;
+        loud_inp.pwm_pct = 100.0;
+        let rloud = evaluate_acoustics(&loud_inp);
+        assert!(!rloud.pass, "Loud 100% server fan (>28 dBA) MUST fail compliance gate");
+        assert!(!rloud.failure_reasons.is_empty());
+
+        // 5. All 7 real enclosures pass acoustic compliance gate!
+        let full = run_acoustics_audit(None, None).expect("run_acoustics_audit failed");
+        assert_eq!(full.total_enclosures, 7);
+        assert!(full.all_pass, "All 7 enclosures must pass acoustic gate: {:?}", full);
+    }
+
+    #[test]
+    fn test_mechanics_ci_desktop_and_tower_9_of_9_and_synthetics() {
+        // 1. Synthetic hook pull-out check
+        let catch_wall = StlMesh::from_triangles(
+            "wall.stl".into(),
+            make_box_triangles(2.0, 5.0, 20.5, 25.0, 0.0, 10.0),
+        );
+        let straight_bar = StlMesh::from_triangles(
+            "nobarb.stl".into(),
+            make_box_triangles(0.0, 1.8, 15.0, 30.0, 1.0, 9.0),
+        );
+        let hooked_bar = StlMesh::from_triangles(
+            "hook.stl".into(),
+            [
+                make_box_triangles(0.0, 1.8, 15.0, 30.0, 1.0, 9.0),
+                make_box_triangles(1.8, 3.4, 17.0, 20.0, 1.0, 9.0),
+            ]
+            .concat(),
+        );
+        assert_eq!(
+            count_mesh_intersections_in_roi(&catch_wall, &hooked_bar, [-1.0, 14.0, 0.0], [6.0, 26.0, 10.0]),
+            0
+        );
+        let nobarb_pull = straight_bar.transformed(|p| [p[0], p[1] + 2.2, p[2]]);
+        assert_eq!(
+            count_mesh_intersections_in_roi(&catch_wall, &nobarb_pull, [-1.0, 14.0, 0.0], [6.0, 26.0, 10.0]),
+            0
+        );
+        let hook_pull = hooked_bar.transformed(|p| [p[0], p[1] + 2.2, p[2]]);
+        assert!(
+            count_mesh_intersections_in_roi(&catch_wall, &hook_pull, [-1.0, 14.0, 0.0], [6.0, 26.0, 10.0]) > 0
+        );
+
+        // 2. Synthetic blocked vertical cable channel MUST be caught
+        let blocked_gate = StlMesh::from_triangles(
+            "blocked.stl".into(),
+            make_box_triangles(60.0, 80.0, 30.0, 44.0, 40.0, 43.0),
+        );
+        assert!(count_box_hits(&blocked_gate, [64.8, 30.8, 0.0], [75.7, 41.8, 80.0]) > 0);
+
+        // 3. Synthetic M4 hex nut collision fail (both intersecting & completely embedded inside solid plastic!)
+        let solid_boss = StlMesh::from_triangles(
+            "solid_boss.stl".into(),
+            make_box_triangles(25.0, 45.0, 150.0, 180.0, 68.0, 88.0),
+        );
+        let buried_nut = make_m4_hex_nut_x(35.0, 166.0, 78.5);
+        assert!(
+            check_fastener_collisions(&[&solid_boss], &buried_nut) > 0,
+            "M4 hex nut embedded inside solid boss MUST fail fastener collision test"
+        );
+        let free_nut = make_m4_hex_nut_x(100.0, 166.0, 78.5);
+        assert_eq!(
+            check_fastener_collisions(&[&solid_boss], &free_nut),
+            0,
+            "Clear M4 hex nut in open air must have 0 collisions"
+        );
+
+        // 4. Synthetic NIC slide-out blockage fail (protruding ceiling rib blocks MS-A2+NIC sweep at Z=68!)
+        let blocked_shroud = StlMesh::from_triangles(
+            "blocked_nic.stl".into(),
+            make_box_triangles(110.0, 140.0, 180.0, 210.0, 66.0, 72.0),
+        );
+        assert!(
+            count_box_hits(&blocked_shroud, [32.55, 42.55, 19.55], [221.45, 380.0, 69.45]) > 0,
+            "Protruding obstacle in MS-A2+NIC slide-out sweep (Z=66..72) MUST fail sweep check"
+        );
+
+        // 4b. Synthetic 3D Routed Cable-Spline wall-clipping check (poking through solid wall MUST fail!)
+        let solid_wall = StlMesh::from_triangles(
+            "wall_clip.stl".into(),
+            make_box_triangles(-120.0, -80.0, 24.0, 30.0, 0.0, 80.0),
+        );
+        let clipping_wire = check_routed_cable_spline(
+            "Bad_PWM_Wire",
+            2.0,
+            &[[-91.0, -10.0, 10.0], [-91.0, 40.0, 10.0]],
+            &[&solid_wall],
+        );
+        assert!(
+            !clipping_wire.pass && clipping_wire.colliding_triangles > 0,
+            "3D cable spline poking through solid wall MUST fail with wall-clip error"
+        );
+        let clear_wire = check_routed_cable_spline(
+            "Good_PWM_Wire",
+            2.0,
+            &[[-91.0, -10.0, 95.0], [-91.0, 40.0, 95.0]],
+            &[&solid_wall],
+        );
+        assert!(clear_wire.pass, "Unobstructed 3D cable spline must pass");
+
+        // 4c. Synthetic Standard 4-Pin PWM Groove Tightness & Oversized-Hole Rejection test!
+        //     Build a wall Y=[20..30] with (a) sleek 6.2x6.4 mm hole -> PASS, vs (b) giant 14x12 mm dongle hole -> FAIL!
+        let make_wall_with_hole = |hx: f64, hz: f64| -> StlMesh {
+            let mut tris = Vec::new();
+            tris.extend(make_box_triangles(-20.0, -hx, 20.0, 30.0, -20.0, 20.0)); // left
+            tris.extend(make_box_triangles(hx, 20.0, 20.0, 30.0, -20.0, 20.0)); // right
+            tris.extend(make_box_triangles(-hx, hx, 20.0, 30.0, -20.0, -hz)); // bottom
+            tris.extend(make_box_triangles(-hx, hx, 20.0, 30.0, hz, 20.0)); // top
+            StlMesh::from_triangles("pwm_wall.stl".into(), tris)
+        };
+        let sleek_wall = make_wall_with_hole(3.1, 3.2); // 6.2 x 6.4 mm = 39.7 mm²
+        let (a_ok, w_ok, h_ok, b_ok) =
+            audit_pwm_aperture_tightness(&[&sleek_wall], 0.0, 0.0, 18.0, 32.0, 7.5, 7.5, None);
+        assert!(
+            b_ok && a_ok > 30.0 && a_ok <= 49.0 && w_ok <= 7.0 && h_ok <= 7.0,
+            "Sleek 6.2x6.4 mm PWM groove MUST pass tightness gate (got area={}, {}x{}, bounded={})",
+            a_ok, w_ok, h_ok, b_ok
+        );
+        let giant_hole_wall = make_wall_with_hole(7.0, 6.0); // 14.0 x 12.0 mm = 168 mm² dongle hole!
+        let (a_bad, w_bad, h_bad, _) =
+            audit_pwm_aperture_tightness(&[&giant_hole_wall], 0.0, 0.0, 18.0, 32.0, 9.0, 9.0, None);
+        assert!(
+            a_bad > 49.0 || w_bad > 7.0 || h_bad > 7.0,
+            "Oversized 14x12 mm dongle hole MUST FAIL tight PWM aperture gate (got area={}, {}x{})",
+            a_bad, w_bad, h_bad
+        );
+
+        // 4d. Synthetic Zero-Flex Rigid Drop-In vs Bendable Snap-Fit test!
+        //     Keyhole catch ledge sits at Y=[20..25], Z=[0..10]; upper slot Y=[20..25], Z=[10..20] is OPEN.
+        //     - Rigid drop-in L-hook: inserts horizontally at dz=+5 (Z=[11..15] clears Z=[0..10] catch!),
+        //       drops vertically -5 mm at dy=0 so its downward tooth seats at Y=[15..19.5], Z=[6..10] -> 0 insert/drop hits, >0 pull-out lock!
+        //     - Bendable snap-fit barb: protrudes at Z=[1..9], X=[2.0..3.5] across the wall -> COLLIDES during rigid insert!
+        let keyhole_body = StlMesh::from_triangles(
+            "keyhole.stl".into(),
+            make_box_triangles(0.0, 4.0, 20.0, 25.0, 0.0, 10.0),
+        );
+        let rigid_l_hook = StlMesh::from_triangles(
+            "rigid_l.stl".into(),
+            [
+                make_box_triangles(0.5, 3.5, 16.0, 30.0, 10.5, 13.5), // horizontal top stem
+                make_box_triangles(0.5, 3.5, 16.0, 19.5, 6.0, 10.5),  // downward catch tooth behind Y=20 ledge!
+            ]
+            .concat(),
+        );
+        let (ins_ok, drp_ok) = audit_rigid_dropin_path(
+            &keyhole_body,
+            &rigid_l_hook,
+            5.0,
+            [-1.0, 14.0, -1.0],
+            [5.0, 55.0, 22.0],
+        );
+        assert_eq!(ins_ok, 0, "Rigid drop-in L-hook must have 0 horizontal insert collisions");
+        assert_eq!(drp_ok, 0, "Rigid drop-in L-hook must have 0 vertical drop collisions");
+        let rigid_pull = rigid_l_hook.transformed(|p| [p[0], p[1] + 2.2, p[2]]);
+        assert!(
+            count_mesh_intersections_in_roi(&keyhole_body, &rigid_pull, [-1.0, 14.0, 0.0], [5.0, 26.0, 14.0]) > 0,
+            "Rigid drop-in L-hook must positively lock on +2.2 mm pull-out"
+        );
+        // Bendable snap-fit barb collides with the catch ledge even at dz=+5 mm!
+        let bendy_snap = StlMesh::from_triangles(
+            "bendy_snap.stl".into(),
+            make_box_triangles(0.5, 3.5, 16.0, 30.0, 1.0, 4.0),
+        );
+        let (ins_bad, _) = audit_rigid_dropin_path(
+            &keyhole_body,
+            &bendy_snap,
+            5.0,
+            [-1.0, 14.0, -1.0],
+            [5.0, 55.0, 22.0],
+        );
+        assert!(
+            ins_bad > 0,
+            "Bendable snap-fit clip colliding on horizontal insert MUST FAIL zero-flex drop-in test"
+        );
+
+        // 4b. Synthetic Standard ISO 4762 M4 Bolt Length + Full-Thread Engagement + Wrenchless Anti-Rotation Nut Occlusion Checks!
+        use dgx_ci::mechanics_ci::{
+            audit_captive_m4_nut_occlusion, audit_standard_m4_bolt, is_standard_iso_m4_length,
+        };
+        assert!(is_standard_iso_m4_length(16.0));
+        assert!(is_standard_iso_m4_length(20.0));
+        assert!(is_standard_iso_m4_length(25.0));
+        assert!(is_standard_iso_m4_length(45.0));
+        assert!(is_standard_iso_m4_length(50.0));
+        assert!(
+            !is_standard_iso_m4_length(17.5),
+            "Non-standard M4x17.5 bolt MUST be rejected"
+        );
+        assert!(
+            !is_standard_iso_m4_length(43.0),
+            "Non-standard M4x43 bolt MUST be rejected"
+        );
+        // Proper 7.4 mm wide captive M4 slot (Z = [-3.7..+3.7], clamping wall X=[-5.0..-1.8], stop wall Y=[-6.5..-4.35]):
+        // 0-deg ISO 4032 M4 nut (7.0 mm AF) fits with 0 hits; 30-deg rotated nut (8.08 mm AC) locks against BOTH Z walls!
+        let good_nut_slot = StlMesh::from_triangles(
+            "good_nut_slot.stl".into(),
+            [
+                make_box_triangles(-5.0, 2.5, -6.5, 6.0, 3.7, 7.0),   // top anti-rot wall
+                make_box_triangles(-5.0, 2.5, -6.5, 6.0, -7.0, -3.7), // bottom anti-rot wall
+                make_box_triangles(-5.0, -1.8, -6.5, 6.0, -3.7, 3.7), // front clamping wall (-X)
+                make_box_triangles(-1.8, 2.5, -6.5, -4.35, -3.7, 3.7), // bottom seat stop (-Y)
+            ]
+            .concat(),
+        );
+        let (good_hits, good_occ) = audit_captive_m4_nut_occlusion(
+            &good_nut_slot,
+            0,
+            [0.0, 0.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, -1.0, 0.0],
+        );
+        assert_eq!(good_hits, 0, "ISO 4032 M4 nut must fit cleanly at 0 deg");
+        assert!(
+            good_occ,
+            "Proper 7.4 mm slot must lock M4 nut against 30-deg rotation + axial/stop capture"
+        );
+        // Oversized 9.0 mm wide slot (Z = [-4.5..+4.5]): nut spins freely at 30 deg -> MUST FAIL occlusion!
+        let loose_nut_slot = StlMesh::from_triangles(
+            "loose_nut_slot.stl".into(),
+            [
+                make_box_triangles(-5.0, 2.5, -6.5, 6.0, 4.5, 7.0),
+                make_box_triangles(-5.0, 2.5, -6.5, 6.0, -7.0, -4.5),
+                make_box_triangles(-5.0, -1.8, -6.5, 6.0, -4.5, 4.5),
+                make_box_triangles(-1.8, 2.5, -6.5, -4.35, -4.5, 4.5),
+            ]
+            .concat(),
+        );
+        let (loose_hits, loose_occ) = audit_captive_m4_nut_occlusion(
+            &loose_nut_slot,
+            0,
+            [0.0, 0.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, -1.0, 0.0],
+        );
+        assert_eq!(loose_hits, 0);
+        assert!(
+            !loose_occ,
+            "Oversized 9.0 mm slot where M4 nut can spin MUST FAIL wrenchless anti-rotation check"
+        );
+        // Under-engaged M4x16 bolt that fails to exit far side of nut by >=0.8 mm MUST FAIL engagement!
+        let (std_short, eng_short, _) =
+            audit_standard_m4_bolt(&[], 0, -18.0, 1.0, 16.0, 0.0, 0.0, 0.0);
+        assert!(std_short);
+        assert!(
+            !eng_short,
+            "Bolt stopping short of nut far face + 0.8 mm MUST FAIL thread engagement check"
+        );
+
+        // 5. LIVE 9/9 REPO AUDIT across ALL 5 Desktop Stack + 4 12U Tower assemblies!
+        let repo = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+        let rep = run_mechanics_audit(repo).expect("run_mechanics_audit failed");
+        assert_eq!(rep.total_modules, 9, "Expected 9 assemblies (5 Desktop + 4 Tower)");
+        assert_eq!(rep.desktop_total, 5);
+        assert_eq!(rep.tower_total, 4);
+        assert_eq!(
+            rep.total_m4_nuts_anti_rotation_occluded, rep.total_m4_nuts_verified,
+            "Every single captive M4 hex nut across Desktop & Tower must be anti-rotation occluded!"
+        );
+        assert!(
+            rep.total_routed_cables_verified >= 30,
+            "Expected >= 30 routed 3D cable splines across all 9 assemblies, got {}",
+            rep.total_routed_cables_verified
+        );
+        assert!(
+            rep.all_pass,
+            "Live 9/9 repo mechanics/joining/M4/occlusion/wire CI failed: {:?}",
+            rep.modules
+                .iter()
+                .filter(|m| !m.pass)
+                .map(|m| (&m.module_id, &m.failure_reasons))
+                .collect::<Vec<_>>()
+        );
+    }
+
+    #[test]
+    fn test_dag_level_parallel_clustering_cache_and_dirty_invalidation() {
+        // 1. Test level-parallel topological grouping (diamond DAG: spec -> [cad:a, cad:b] -> merge)
+        let nodes = vec![
+            DagNodeSpec {
+                id: "spec".into(),
+                stage: "spec".into(),
+                description: "Spec".into(),
+                deps: vec![],
+                inputs: vec!["spec.txt".into()],
+                outputs: vec!["out_spec.txt".into()],
+                cwd: ".".into(),
+                command: "cp spec.txt out_spec.txt".into(),
+                execution: NodeExecution::default(),
+            },
+            DagNodeSpec {
+                id: "cad:a".into(),
+                stage: "cad".into(),
+                description: "CAD A".into(),
+                deps: vec!["spec".into()],
+                inputs: vec!["a.txt".into()],
+                outputs: vec!["out_a.txt".into()],
+                cwd: ".".into(),
+                command: "cat out_spec.txt a.txt > out_a.txt".into(),
+                execution: NodeExecution::default(),
+            },
+            DagNodeSpec {
+                id: "cad:b".into(),
+                stage: "cad".into(),
+                description: "CAD B".into(),
+                deps: vec!["spec".into()],
+                inputs: vec!["b.txt".into()],
+                outputs: vec!["out_b.txt".into()],
+                cwd: ".".into(),
+                command: "cat out_spec.txt b.txt > out_b.txt".into(),
+                execution: NodeExecution::default(),
+            },
+            DagNodeSpec {
+                id: "slr:tower".into(),
+                stage: "slr".into(),
+                description: "SLR".into(),
+                deps: vec!["cad:a".into(), "cad:b".into()],
+                inputs: vec![],
+                outputs: vec!["out_final.txt".into()],
+                cwd: ".".into(),
+                command: "cat out_a.txt out_b.txt > out_final.txt".into(),
+                execution: NodeExecution {
+                    kind: ExecutionKind::ClusterShard,
+                    shards: (1..=8).map(|i| format!("T0{}", i)).collect(),
+                    sync_in: vec![],
+                    sync_out: vec![],
+                    shard_command: None,
+                },
+            },
+        ];
+
+        let levels = topological_levels(&nodes, None).expect("topological_levels failed");
+        assert_eq!(levels.len(), 3, "Diamond DAG must have 3 topological waves");
+        assert_eq!(levels[0], vec!["spec"]);
+        assert_eq!(
+            levels[1],
+            vec!["cad:a", "cad:b"],
+            "Independent nodes cad:a and cad:b MUST be scheduled in the same parallel wave"
+        );
+        assert_eq!(levels[2], vec!["slr:tower"]);
+
+        // 2. Test round-robin cluster shard assignment across spark-1..4
+        let hosts: Vec<String> = ["spark-1", "spark-2", "spark-3", "spark-4"]
+            .iter()
+            .map(|s| s.to_string())
+            .collect();
+        let shards: Vec<String> = (1..=8).map(|i| format!("T0{}", i)).collect();
+        let assigns = assign_shards_round_robin(&shards, &hosts);
+        assert_eq!(assigns.len(), 4);
+        assert_eq!(assigns[0].host, "spark-1");
+        assert_eq!(assigns[0].shards, vec!["T01", "T05"]);
+        assert_eq!(assigns[1].host, "spark-2");
+        assert_eq!(assigns[1].shards, vec!["T02", "T06"]);
+        assert_eq!(assigns[2].host, "spark-3");
+        assert_eq!(assigns[2].shards, vec!["T03", "T07"]);
+        assert_eq!(assigns[3].host, "spark-4");
+        assert_eq!(assigns[3].shards, vec!["T04", "T08"]);
+
+        // 3. Test real incremental build, 100% cache hit when unchanged, and targeted downstream dirty invalidation!
+        let tmp = std::env::temp_dir().join(format!("dgx_dag_test_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).unwrap();
+        fs::write(tmp.join("spec.txt"), "v1\n").unwrap();
+        fs::write(tmp.join("a.txt"), "a1\n").unwrap();
+        fs::write(tmp.join("b.txt"), "b1\n").unwrap();
+
+        let manifest = HardwareDagManifest {
+            schema_version: 1,
+            name: "unit-test-dag".into(),
+            description: "temp".into(),
+            cluster: ClusterDefaults::default(),
+            nodes,
+        };
+        let mf_path = tmp.join("hardware_dag.json");
+        let st_path = tmp.join(".dgx_dag_state.json");
+        fs::write(&mf_path, serde_json::to_string_pretty(&manifest).unwrap()).unwrap();
+
+        // First build: all 4 nodes dirty -> all 4 execute locally
+        let b1 = build_dag(&tmp, &mf_path, &st_path, None, &[], None, false, false).unwrap();
+        assert_eq!(b1.executed_nodes, 4);
+        assert_eq!(b1.skipped_cached_nodes, 0);
+
+        // Second plan with no file changes: 0 dirty, 4 cached!
+        let p2 = plan_dag(&tmp, &mf_path, &st_path, None, &hosts, false).unwrap();
+        assert_eq!(p2.dirty_nodes, 0, "Unchanged workspace must yield 100% SHA-256 cache hits");
+        assert_eq!(p2.cached_nodes, 4);
+        let slr_plan = p2.nodes.iter().find(|n| n.id == "slr:tower").unwrap();
+        assert_eq!(slr_plan.host_assignments.len(), 4);
+        assert_eq!(slr_plan.host_assignments[0].shards, vec!["T01", "T05"]);
+
+        // Mutate ONLY `a.txt` -> `spec` and `cad:b` stay CACHED, while `cad:a` and downstream `slr:tower` turn DIRTY!
+        fs::write(tmp.join("a.txt"), "a2-mutated\n").unwrap();
+        let p3 = plan_dag(&tmp, &mf_path, &st_path, None, &hosts, false).unwrap();
+        let is_dirty = |id: &str| p3.nodes.iter().find(|n| n.id == id).unwrap().dirty;
+        assert!(!is_dirty("spec"), "Unchanged upstream spec must stay CACHED");
+        assert!(!is_dirty("cad:b"), "Unrelated branch cad:b must stay CACHED");
+        assert!(is_dirty("cad:a"), "Mutated node cad:a MUST turn DIRTY");
+        assert!(is_dirty("slr:tower"), "Downstream dependent slr:tower MUST turn DIRTY");
+        assert_eq!(p3.dirty_nodes, 2);
+        assert_eq!(p3.cached_nodes, 2);
+
+        let _ = fs::remove_dir_all(&tmp);
     }
 }

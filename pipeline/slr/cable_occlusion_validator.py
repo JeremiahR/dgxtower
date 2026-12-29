@@ -1,0 +1,698 @@
+#!/usr/bin/env python3
+"""
+STRICT 3D CABLE-SPLINE OCCLUSION & ZERO WALL-PENETRATION VALIDATOR
+(`pipeline/slr/cable_occlusion_validator.py`)
+
+Evaluates the EXACT clamped uniform B-spline (`order_u = min(4, len(pts))`, `use_endpoint_u = True`)
+that Blender renders, samples every cable at <= 2.0 mm arc-length steps, and verifies against real
+assembled STL meshes (`trimesh.proximity.signed_distance` + segment-triangle raycast) and hardware
+AABBs that ZERO cables penetrate solid plastic walls, rear gates, brackets, clips, or hardware!
+
+Reusable both:
+  1. As an importable library (`validate_cables`, `sample_blender_nurbs`, `get_desktop_rear_cable_specs`)
+     for `render_hyperreal_4k.py` and `render_tower_slr.py`.
+  2. As a standalone CLI hard-gate:
+     `uv run --with trimesh --with numpy --with scipy --with rtree python3 pipeline/slr/cable_occlusion_validator.py --mode desktop`
+"""
+
+import argparse
+import os
+import sys
+import numpy as np
+import trimesh
+
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
+
+
+# =============================================================================
+# EXACT BLENDER CLAMPED UNIFORM NURBS / B-SPLINE EVALUATOR
+# =============================================================================
+
+def _bspline_basis(i: int, p: int, u: float, knots: np.ndarray) -> float:
+    """Cox-de Boor recursion for B-spline basis function N_{i,p}(u)."""
+    if p == 0:
+        if knots[i] <= u < knots[i + 1]:
+            return 1.0
+        # Include right endpoint on the final non-zero knot span
+        if u == knots[-1] and knots[i] < knots[i + 1] and knots[i + 1] == knots[-1]:
+            return 1.0
+        return 0.0
+    d1 = knots[i + p] - knots[i]
+    d2 = knots[i + p + 1] - knots[i + 1]
+    t1 = ((u - knots[i]) / d1) * _bspline_basis(i, p - 1, u, knots) if d1 > 1e-12 else 0.0
+    t2 = ((knots[i + p + 1] - u) / d2) * _bspline_basis(i + 1, p - 1, u, knots) if d2 > 1e-12 else 0.0
+    return t1 + t2
+
+
+def sample_blender_nurbs(pts, step_mm: float = 2.0, order_u: int = None, mode: str = "nurbs") -> tuple[np.ndarray, np.ndarray]:
+    """
+    Sample a 3D cable curve at <= `step_mm` arc-length intervals.
+    Returns `(samples_xyz [N, 3], arc_s [N])` in mm.
+    Matches Blender `sp.type='NURBS'`, `sp.order_u = min(4, len(pts))`, `sp.use_endpoint_u = True`.
+    """
+    ctrl = np.asarray(pts, dtype=np.float64)
+    n = len(ctrl)
+    if n < 2:
+        return ctrl.copy(), np.zeros(n, dtype=np.float64)
+
+    if mode == "polyline" or n == 2:
+        out_pts = [ctrl[0]]
+        for i in range(n - 1):
+            seg = ctrl[i + 1] - ctrl[i]
+            L = float(np.linalg.norm(seg))
+            k = max(1, int(np.ceil(L / max(0.25, step_mm))))
+            for j in range(1, k + 1):
+                out_pts.append(ctrl[i] + seg * (j / k))
+        arr = np.asarray(out_pts, dtype=np.float64)
+        ds = np.linalg.norm(np.diff(arr, axis=0), axis=1)
+        s = np.concatenate([[0.0], np.cumsum(ds)])
+        return arr, s
+
+    order = min(4, n) if order_u is None else min(order_u, n)
+    p = order - 1
+    # Clamped uniform knot vector matching Blender `use_endpoint_u = True`
+    n_internal = n - order
+    knots = np.concatenate([
+        np.zeros(order, dtype=np.float64),
+        np.arange(1, n_internal + 1, dtype=np.float64),
+        np.full(order, float(n_internal + 1), dtype=np.float64),
+    ])
+    u_max = float(knots[-1])
+
+    # Estimate total length from control polygon and oversample densely first
+    poly_len = float(np.sum(np.linalg.norm(np.diff(ctrl, axis=0), axis=1)))
+    n_dense = max(64, int(np.ceil(poly_len / max(0.5, step_mm * 0.5))) + 1)
+    us = np.linspace(0.0, u_max, n_dense)
+    dense = np.zeros((n_dense, 3), dtype=np.float64)
+    for ui, u in enumerate(us):
+        w = np.array([_bspline_basis(i, p, float(u), knots) for i in range(n)], dtype=np.float64)
+        dense[ui] = w @ ctrl
+
+    # Resample at uniform <= step_mm arc length
+    ds = np.linalg.norm(np.diff(dense, axis=0), axis=1)
+    s_dense = np.concatenate([[0.0], np.cumsum(ds)])
+    total_len = float(s_dense[-1])
+    if total_len < 1e-6:
+        return dense[:1], np.zeros(1, dtype=np.float64)
+    n_out = max(2, int(np.ceil(total_len / max(0.25, step_mm))) + 1)
+    s_target = np.linspace(0.0, total_len, n_out)
+    out = np.column_stack([np.interp(s_target, s_dense, dense[:, k]) for k in range(3)])
+    return out, s_target
+
+
+# =============================================================================
+# CORE MESH + AABB OCCLUSION & PENETRATION VALIDATOR
+# =============================================================================
+
+def _point_aabb_signed_dist(pts: np.ndarray, bmin: np.ndarray, bmax: np.ndarray) -> np.ndarray:
+    """
+    Signed distance from points [N, 3] to axis-aligned box [bmin, bmax].
+    Positive = INSIDE box (penetration depth), Negative = OUTSIDE (-distance to box).
+    """
+    d_low = pts - bmin[None, :]
+    d_high = bmax[None, :] - pts
+    inside_margin = np.minimum(d_low, d_high)  # >0 on all axes iff inside
+    min_inside = np.min(inside_margin, axis=1)
+    outside_vec = np.maximum(0.0, -inside_margin)
+    outside_dist = np.linalg.norm(outside_vec, axis=1)
+    return np.where(min_inside >= 0.0, min_inside, -outside_dist)
+
+
+def validate_cables(
+    cables: list[dict],
+    solid_meshes: dict[str, trimesh.Trimesh],
+    hardware_aabbs: dict[str, tuple] = None,
+    step_mm: float = 2.0,
+    clearance_mm: float = 0.0,
+    hw_endpoint_trim_mm: float = 4.0,
+    raise_on_fail: bool = True,
+    verbose: bool = True,
+) -> dict:
+    """
+    Validate every cable spline against all solid STL meshes and optional hardware AABBs.
+
+    Each item in `cables` is a dict:
+      {
+        "name": str,
+        "pts": list[(x, y, z)],        # mm in assembly coords
+        "radius": float,               # cable outer radius in mm
+        "mode": "nurbs" | "polyline",  # default "nurbs"
+        "mesh_trim_start_mm": float,   # optional (default 0.0 — never trim against plastic!)
+        "mesh_trim_end_mm": float,     # optional (default 0.0)
+        "hw_trim_start_mm": float,     # optional (default hw_endpoint_trim_mm)
+        "hw_trim_end_mm": float,       # optional (default hw_endpoint_trim_mm)
+        "ignore_meshes": set[str],     # optional
+        "ignore_hw": set[str],         # optional
+      }
+
+    Returns a summary dict with per-cable results and any violations.
+    Raises RuntimeError if `raise_on_fail=True` and any violation is found.
+    """
+    hardware_aabbs = hardware_aabbs or {}
+
+    # Precompute mesh bounds & proximity/ray helpers once
+    mesh_info = {}
+    for mname, tm in solid_meshes.items():
+        if not tm.is_watertight:
+            # Still usable via proximity/ray, but warn loudly
+            if verbose:
+                print(f"  [WARN] Solid mesh '{mname}' is not watertight!", flush=True)
+        mesh_info[mname] = (tm, np.asarray(tm.bounds[0], dtype=np.float64), np.asarray(tm.bounds[1], dtype=np.float64))
+
+    hw_info = {
+        hname: (np.asarray(b[0], dtype=np.float64), np.asarray(b[1], dtype=np.float64))
+        for hname, b in hardware_aabbs.items()
+    }
+
+    all_violations = []
+    cable_reports = []
+
+    for c in cables:
+        name = c["name"]
+        pts_ctrl = c["pts"]
+        rad = float(c["radius"])
+        mode = c.get("mode", "nurbs")
+        m_trim_s = float(c.get("mesh_trim_start_mm", 0.0))
+        m_trim_e = float(c.get("mesh_trim_end_mm", 0.0))
+        h_trim_s = float(c.get("hw_trim_start_mm", hw_endpoint_trim_mm))
+        h_trim_e = float(c.get("hw_trim_end_mm", hw_endpoint_trim_mm))
+        ignore_meshes = set(c.get("ignore_meshes", ()))
+        ignore_hw = set(c.get("ignore_hw", ()))
+
+        samples, arc_s = sample_blender_nurbs(pts_ctrl, step_mm=step_mm, mode=mode)
+        total_len = float(arc_s[-1]) if len(arc_s) else 0.0
+
+        # Active sample mask for plastic meshes
+        m_mask = (arc_s >= m_trim_s - 1e-6) & (arc_s <= total_len - m_trim_e + 1e-6)
+        m_pts = samples[m_mask]
+        m_s = arc_s[m_mask]
+
+        # Active sample mask for hardware AABBs
+        h_mask = (arc_s >= h_trim_s - 1e-6) & (arc_s <= total_len - h_trim_e + 1e-6)
+        h_pts = samples[h_mask]
+        h_s = arc_s[h_mask]
+
+        c_viols = []
+        min_plastic_gap = float("inf")
+        closest_obstacle = None
+
+        # 1. Check against EVERY solid plastic STL mesh
+        for mname, (tm, bmin, bmax) in mesh_info.items():
+            if mname in ignore_meshes or len(m_pts) == 0:
+                continue
+            pad = rad + clearance_mm + 0.5
+            in_bb = np.all((m_pts >= (bmin - pad)[None, :]) & (m_pts <= (bmax + pad)[None, :]), axis=1)
+            if np.any(in_bb):
+                sub_pts = m_pts[in_bb]
+                sub_s = m_s[in_bb]
+                # trimesh.proximity.signed_distance: >0 INSIDE mesh, <0 OUTSIDE mesh
+                sd = trimesh.proximity.signed_distance(tm, sub_pts)
+                # Penetration depth > 0 means cable surface (sphere of radius `rad`) penetrates solid (or violates clearance)
+                pen = sd + rad + clearance_mm
+                gap = -sd - rad
+                min_g = float(np.min(gap))
+                if min_g < min_plastic_gap:
+                    min_plastic_gap = min_g
+                    closest_obstacle = mname
+
+                hit_idx = np.where(pen > 1e-3)[0]
+                if len(hit_idx) > 0:
+                    worst_i = hit_idx[int(np.argmax(pen[hit_idx]))]
+                    wp = sub_pts[worst_i]
+                    c_viols.append({
+                        "cable": name,
+                        "obstacle": mname,
+                        "kind": "solid_mesh",
+                        "hit_samples": int(len(hit_idx)),
+                        "max_penetration_mm": round(float(pen[worst_i]), 3),
+                        "signed_dist_mm": round(float(sd[worst_i]), 3),
+                        "worst_xyz_mm": [round(float(wp[0]), 2), round(float(wp[1]), 2), round(float(wp[2]), 2)],
+                        "arc_s_mm": round(float(sub_s[worst_i]), 1),
+                    })
+
+            # Segment-vs-triangle raycast check (catches any thin wall between consecutive 2 mm samples!)
+            if len(m_pts) >= 2:
+                p0 = m_pts[:-1]
+                p1 = m_pts[1:]
+                seg_min = np.minimum(p0, p1)
+                seg_max = np.maximum(p0, p1)
+                seg_bb = np.all((seg_max >= bmin[None, :]) & (seg_min <= bmax[None, :]), axis=1)
+                if np.any(seg_bb):
+                    idxs = np.where(seg_bb)[0]
+                    dirs = p1[idxs] - p0[idxs]
+                    lens = np.linalg.norm(dirs, axis=1)
+                    valid = lens > 1e-6
+                    if np.any(valid):
+                        idxs = idxs[valid]
+                        origins = p0[idxs]
+                        unit_dirs = dirs[valid] / lens[valid, None]
+                        seg_lens = lens[valid]
+                        locs, idx_ray, _ = tm.ray.intersects_location(
+                            ray_origins=origins,
+                            ray_directions=unit_dirs,
+                            multiple_hits=True,
+                        )
+                        if len(idx_ray) > 0:
+                            hit_d = np.linalg.norm(locs - origins[idx_ray], axis=1)
+                            inside_seg = (hit_d > 1e-4) & (hit_d < seg_lens[idx_ray] - 1e-4)
+                            if np.any(inside_seg) and not any(v["obstacle"] == mname for v in c_viols):
+                                first_loc = locs[inside_seg][0]
+                                c_viols.append({
+                                    "cable": name,
+                                    "obstacle": mname,
+                                    "kind": "mesh_ray_crossing",
+                                    "hit_samples": int(np.sum(inside_seg)),
+                                    "max_penetration_mm": round(rad, 3),
+                                    "signed_dist_mm": 0.0,
+                                    "worst_xyz_mm": [round(float(first_loc[0]), 2), round(float(first_loc[1]), 2), round(float(first_loc[2]), 2)],
+                                    "arc_s_mm": round(float(m_s[idxs[idx_ray[inside_seg][0]]]), 1),
+                                })
+
+        # 2. Check against hardware AABBs
+        for hname, (bmin, bmax) in hw_info.items():
+            if hname in ignore_hw or len(h_pts) == 0:
+                continue
+            sd = _point_aabb_signed_dist(h_pts, bmin, bmax)
+            pen = sd + rad + clearance_mm
+            hit_idx = np.where(pen > 1e-3)[0]
+            if len(hit_idx) > 0:
+                worst_i = hit_idx[int(np.argmax(pen[hit_idx]))]
+                wp = h_pts[worst_i]
+                c_viols.append({
+                    "cable": name,
+                    "obstacle": hname,
+                    "kind": "hardware_aabb",
+                    "hit_samples": int(len(hit_idx)),
+                    "max_penetration_mm": round(float(pen[worst_i]), 3),
+                    "signed_dist_mm": round(float(sd[worst_i]), 3),
+                    "worst_xyz_mm": [round(float(wp[0]), 2), round(float(wp[1]), 2), round(float(wp[2]), 2)],
+                    "arc_s_mm": round(float(h_s[worst_i]), 1),
+                })
+
+        status = "PASS" if not c_viols else "FAIL"
+        cable_reports.append({
+            "cable": name,
+            "radius_mm": rad,
+            "length_mm": round(total_len, 1),
+            "samples": int(len(samples)),
+            "min_plastic_gap_mm": round(min_plastic_gap, 3) if np.isfinite(min_plastic_gap) else None,
+            "closest_obstacle": closest_obstacle,
+            "status": status,
+            "violations": c_viols,
+        })
+        all_violations.extend(c_viols)
+
+        if verbose:
+            gap_str = f"{min_plastic_gap:+6.2f}mm ({closest_obstacle})" if np.isfinite(min_plastic_gap) else "  free"
+            print(f"  [{status}] {name:26s} | r={rad:4.2f}mm | L={total_len:6.1f}mm | min_gap={gap_str}", flush=True)
+            for v in c_viols:
+                print(
+                    f"         -> CLIP [{v['kind']}] vs {v['obstacle']} | "
+                    f"pen={v['max_penetration_mm']:.2f}mm (sd={v['signed_dist_mm']:+.2f}mm, {v['hit_samples']} pts) "
+                    f"@ XYZ={v['worst_xyz_mm']} mm (s={v['arc_s_mm']}mm)",
+                    flush=True,
+                )
+
+    n_pass = sum(1 for r in cable_reports if r["status"] == "PASS")
+    report = {
+        "passed": len(all_violations) == 0,
+        "cables_total": len(cable_reports),
+        "cables_passed": n_pass,
+        "violations_total": len(all_violations),
+        "cables": cable_reports,
+        "violations": all_violations,
+    }
+    if verbose:
+        print(
+            f"=== CABLE OCCLUSION SUMMARY: {n_pass}/{len(cable_reports)} PASS "
+            f"({len(all_violations)} penetrations) ===",
+            flush=True,
+        )
+
+    if raise_on_fail and all_violations:
+        lines = [f"CABLE OCCLUSION FAILED ({len(all_violations)} penetrations across {len(cable_reports) - n_pass} cables):"]
+        for v in all_violations:
+            lines.append(
+                f"  - {v['cable']} clips {v['obstacle']} ({v['kind']}): "
+                f"pen={v['max_penetration_mm']:.2f} mm @ XYZ={v['worst_xyz_mm']} mm"
+            )
+        raise RuntimeError("\n".join(lines))
+
+    return report
+
+
+# =============================================================================
+# DESKTOP STACK (QUAD + MS-A2/SWITCH HEAD + NA-FC1 CLIP) SINGLE SOURCE OF TRUTH
+# =============================================================================
+
+def get_desktop_rear_cable_specs(z_gap_mm: float = 0.0) -> list[dict]:
+    """
+    Single source of truth for EVERY Desktop Stack rear cable spline (in local stack mm coordinates).
+    Used identically by BOTH `render_hyperreal_4k.py` (Blender) and `cable_occlusion_validator.py`!
+    """
+    gb_zs = [6.2, 66.7, 127.2, 187.7]
+    zh = 246.6 + z_gap_mm
+    z_a2 = zh + 14.5
+    zc_a2 = z_a2 + 15.0
+    z_sw = zh + 88.1
+    zc_sw = z_sw + 12.5
+
+    specs = []
+
+    # 1. PWM Fan Leads -> Routed dead-center through the sleek v2.2 6.2 x 6.4 mm (39.7 mm²) standard 4-pin PWM wire grooves!
+    #    - Quad Bay 0 groove: X=-90.0..-83.8 (center -86.9), Z=29.15..35.55 (center 32.35)
+    #    - Quad Bay 2 groove: X=-90.0..-83.8 (center -86.9), Z=150.15..156.55 (center 153.35)
+    #    - Head Bay 0 groove: X=-122.4..-116.2 (center -119.3), Z=zh+68.80..zh+75.20 (center zh+72.00)
+    specs.append({
+        "name": "PWM_Quad_Bot",
+        "pts": [
+            (-86.9, -30.0, 32.35), (-86.9, +20.0, 32.35), (-86.9, +32.0, 32.35), (-86.9, +39.0, 32.35),
+            (-92.0, +43.5, 56.0), (-94.5, +44.0, 99.5),
+        ],
+        "radius": 1.55,
+        "mat_key": "pwm",
+        "boot_key": "boot_blk",
+        "pull_tab_key": None,
+        "hw_trim_start_mm": 0.0,
+        "hw_trim_end_mm": 6.0,
+    })
+    specs.append({
+        "name": "PWM_Quad_Top",
+        "pts": [
+            (-86.9, -30.0, 153.35), (-86.9, +20.0, 153.35), (-86.9, +32.0, 153.35), (-86.9, +37.0, 153.35),
+            (-92.5, +42.5, 152.5), (-96.5, +44.0, 149.0),
+        ],
+        "radius": 1.55,
+        "mat_key": "pwm",
+        "boot_key": "boot_blk",
+        "pull_tab_key": None,
+        "hw_trim_start_mm": 0.0,
+        "hw_trim_end_mm": 6.0,
+    })
+    # Head-Unit PWM exits dead-center through the sleek X=-119.3, Z=zh+72.0 groove, stays strictly LEFT of Head_Gate
+    # (X_min=-116.0) down past zh+7.5, then sweeps cleanly to NA-FC1 top!
+    specs.append({
+        "name": "PWM_Head",
+        "pts": [
+            (-119.3, -40.0, zh + 72.0), (-119.3, +20.0, zh + 72.0), (-119.3, +32.0, zh + 72.0), (-119.3, +39.5, zh + 72.0),
+            (-120.5, +44.5, zh + 34.0), (-120.5, +44.5, zh + 0.0),
+            (-112.0, +45.0, 212.0), (-99.0, +45.0, 174.0), (-92.5, +45.0, 149.0),
+        ],
+        "radius": 1.55,
+        "mat_key": "pwm",
+        "boot_key": "boot_blk",
+        "pull_tab_key": None,
+        "hw_trim_start_mm": 0.0,
+        "hw_trim_end_mm": 6.0,
+    })
+    # NA-FC1 12V power lead: exits bottom pass-through slot -> stays outside Left Spine (X=-95) down to Z=4.6 ->
+    # enters open left end of Bottom Horizontal Transfer U-Trough (Z=2.2..7.0, Y=30.0..42.4) -> Right Exit Portal!
+    specs.append({
+        "name": "PWM_12V",
+        "pts": [
+            (-95.0, +44.0, 99.5), (-95.0, +42.0, 62.0), (-95.0, +36.2, 22.0),
+            (-95.0, +36.2, 4.6), (-86.0, +36.2, 4.6), (-76.0, +36.2, 4.6),
+            (-10.0, +36.2, 4.6), (+64.0, +36.2, 4.6), (+70.0, +36.2, 4.6),
+            (+71.5, +46.0, 5.5), (+72.0, +62.0, 6.8),
+        ],
+        "radius": 1.50,
+        "mat_key": "pwm",
+        "boot_key": "boot_blk",
+        "pull_tab_key": None,
+        "hw_trim_start_mm": 6.0,
+        "hw_trim_end_mm": 0.0,
+    })
+
+    # 2. Closed 4-Node 200GbE ConnectX-7 QSFP28 Twinax Ring
+    #    Exits horizontally straight out each bay's open QSFP28 window (Z=z_seat+17.5, well below baffle at z_seat+25.2),
+    #    clears the Y=+45.0 Rear Gate face cleanly before curving upward, and enters the next bay horizontally!
+    for i in range(3):
+        z_lo = gb_zs[i] + 17.5
+        z_hi = gb_zs[i + 1] + 17.5
+        arc_y = +62.0 + (i % 2) * 4.0
+        specs.append({
+            "name": f"QSFP_{i}to{i+1}",
+            "pts": [
+                (-32.0, 0.0, z_lo), (-32.0, +24.0, z_lo), (-32.0, +44.0, z_lo), (-32.0, +56.0, z_lo),
+                (-43.5, arc_y, 0.5 * (z_lo + z_hi)),
+                (-55.0, +56.0, z_hi), (-55.0, +44.0, z_hi), (-55.0, +24.0, z_hi), (-55.0, 0.0, z_hi),
+            ],
+            "radius": 2.9,
+            "mat_key": "cbl_ring",
+            "boot_key": "boot_cop",
+            "pull_tab_key": "pull_tab",
+        })
+
+    # Ring closer (#4 P0 -> #1 P1): drops cleanly through the REAL Left QSFP28 Vertical Raceway
+    # (`X = -53.0..-33.0, Y = +30.0..+42.4`, 100% open top-to-bottom inside Quad_Gate!)
+    specs.append({
+        "name": "QSFP_Closer",
+        "pts": [
+            (-32.0, 0.0, gb_zs[3] + 17.5), (-32.0, +24.0, gb_zs[3] + 17.5),
+            (-43.0, +36.2, gb_zs[3] + 17.5), (-43.0, +36.2, 165.0),
+            (-43.0, +36.2, 68.0), (-43.0, +36.2, gb_zs[0] + 17.5),
+            (-55.0, +24.0, gb_zs[0] + 17.5), (-55.0, 0.0, gb_zs[0] + 17.5),
+        ],
+        "radius": 2.8,
+        "mat_key": "cbl_ring",
+        "boot_key": "boot_cop",
+        "pull_tab_key": "pull_tab",
+    })
+
+    # 3. Cobalt-Blue Cat6a Management Ribbon (4x GB10 + MS-A2 -> Top Switch)
+    #    Uses the REAL Center Cat6a Vertical Raceway (`X = -10.0..+10.0, Y = +30.0..+42.4`, 100% open top-to-bottom!),
+    #    then steps cleanly behind Head_Gate (`Y = +51.0 > +45.0`) up to Z=zc_sw before entering Switch Bay 2 horizontally!
+    for gi, zs in enumerate(gb_zs):
+        zp = zs + 17.5
+        px = -78.5 + gi * 16.0
+        lane_x = -5.4 + gi * 3.6  # -5.4, -1.8, +1.8, +5.4 -> comfortably inside [-10.0..+10.0]!
+        specs.append({
+            "name": f"Cat6_GB{gi}",
+            "pts": [
+                (-8.0, 0.0, zp), (-8.0, +24.0, zp),
+                (lane_x, +36.2, zp),
+                (lane_x, +36.2, 224.0),
+                (lane_x, +51.0, 244.0),
+                (px, +51.0, zc_sw - 4.0), (px, +51.0, zc_sw),
+                (px, +36.0, zc_sw), (px, +27.0, zc_sw),
+            ],
+            "radius": 1.45,
+            "mat_key": "cbl_25g",
+            "boot_key": "boot_blk",
+            "pull_tab_key": None,
+        })
+    specs.append({
+        "name": "Cat6_MSA2",
+        "pts": [
+            (-4.0, +29.0, zc_a2), (-4.0, +51.0, zc_a2),
+            (-14.5, +51.0, zc_sw - 4.0), (-14.5, +51.0, zc_sw),
+            (-14.5, +36.0, zc_sw), (-14.5, +27.0, zc_sw),
+        ],
+        "radius": 1.50,
+        "mat_key": "cbl_25g",
+        "boot_key": "boot_blk",
+        "pull_tab_key": None,
+    })
+    # Switch Port-8 Uplink: sweeps horizontally at Z=zc_sw (inside Bay 2 open window) into Right Drop Channel
+    # (`X = +63.0..+77.5, Y = +30.0..+42.4`), drops straight down to Z=12.0, and exits Bottom-Rear Portal!
+    specs.append({
+        "name": "Cat6_Uplink",
+        "pts": [
+            (+33.5, +27.0, zc_sw), (+52.0, +36.0, zc_sw),
+            (+67.5, +36.0, zc_sw), (+67.5, +36.0, zc_sw - 26.0),
+            (+67.5, +36.0, 160.0), (+67.5, +36.0, 24.0),
+            (+67.5, +36.0, 11.5), (+70.0, +48.0, 8.5), (+72.0, +62.0, 6.8),
+        ],
+        "radius": 1.65,
+        "mat_key": "uplink",
+        "boot_key": "boot_blk",
+        "pull_tab_key": None,
+    })
+
+    # 4. Unified Right-Side Power Trunk (`X = +63.0..+77.5, Y = +30.0..+42.4` -> Bottom-Rear Exit Portal `Z = 0.3..19.3`)
+    #    Each GB10 USB-C cord feeds cleanly through the center of its `14 mm` stanchion side-feed notch
+    #    (`X = +58.5..+63.0, Y = +30.2..+42.2, Z = z_seat + 3.0..+17.0`, centered at `Z = z_seat + 10.0, Y = +36.0`)!
+    for gi, zs in enumerate(gb_zs):
+        zp = zs + 17.5
+        z_notch = zs + 10.0
+        tx = +68.0 + (gi % 2) * 3.5   # +68.0 / +71.5 -> strictly inside [+63.0..+77.5]!
+        ty = +34.5 + (gi // 2) * 2.8  # +34.5 / +37.3 -> strictly inside [+30.0..+42.4]!
+        if gi == 0:
+            pts = [
+                (+51.0, 0.0, zp), (+51.0, +24.0, zp - 2.0),
+                (+55.0, +36.0, z_notch), (tx, ty, z_notch),
+                (tx, ty, 11.0), (+70.5, +48.0, 8.0), (+72.0, +62.0, 6.8),
+            ]
+        else:
+            pts = [
+                (+51.0, 0.0, zp), (+51.0, +24.0, zp - 2.0),
+                (+55.0, +36.0, z_notch), (tx, ty, z_notch),
+                (tx, ty, z_notch - 16.0), (tx, ty, 24.0), (tx, ty, 11.0),
+                (+70.5, +48.0, 8.0), (+72.0, +62.0, 6.8),
+            ]
+        specs.append({
+            "name": f"Pwr_GB{gi}",
+            "pts": pts,
+            "radius": 1.85,
+            "mat_key": "cbl_pwr",
+            "boot_key": "boot_blk",
+            "pull_tab_key": None,
+        })
+    # MS-A2 19V DC-IN drops cleanly into the aligned Right Drop Channel (`X = +72.5, Y = +36.2`)!
+    specs.append({
+        "name": "Pwr_MSA2",
+        "pts": [
+            (+60.0, +29.0, zc_a2), (+60.0, +35.0, zc_a2),
+            (+72.5, +36.2, zc_a2), (+72.5, +36.2, zc_a2 - 20.0),
+            (+72.5, +36.2, 160.0), (+72.5, +36.2, 24.0),
+            (+72.5, +36.2, 10.5), (+72.0, +48.0, 8.0), (+72.0, +62.0, 6.8),
+        ],
+        "radius": 2.15,
+        "mat_key": "cbl_pwr",
+        "boot_key": "boot_blk",
+        "pull_tab_key": None,
+    })
+    # Switch Under-Tray DC Cord exits horizontally through Head_Gate's under-tray DC slot (`X <= +53.5, Z = zh + 81.8`),
+    # clears Y=+52.0 horizontally before curving down past Head_Gate's bottom bar into Quad_Gate's Right Power Trunk!
+    specs.append({
+        "name": "Pwr_Switch",
+        "pts": [
+            (+36.0, +18.0, zh + 81.8), (+36.0, +38.0, zh + 81.8), (+36.0, +51.0, zh + 81.8),
+            (+44.0, +52.5, zh + 76.0), (+66.0, +51.0, zh + 50.0), (+74.0, +50.0, zh + 16.0),
+            (+74.0, +50.0, 244.0), (+74.0, +36.2, 224.0), (+74.0, +36.2, 160.0), (+74.0, +36.2, 24.0),
+            (+74.0, +36.2, 11.0), (+73.0, +48.0, 8.0), (+72.0, +62.0, 6.8),
+        ],
+        "radius": 1.45,
+        "mat_key": "cbl_pwr",
+        "boot_key": "boot_blk",
+        "pull_tab_key": None,
+    })
+
+    # 5. Unified Sleeved Umbilical exiting the collar cleanly off the desk
+    specs.append({
+        "name": "UnifiedTrunk",
+        "pts": [
+            (+72.0, +52.0, 6.8), (+72.0, +115.0, 6.8), (+72.0, +158.0, 3.0),
+            (+72.0, +176.0, -32.0), (+72.0, +168.0, -180.0),
+            (+72.0, +148.0, -450.0), (+72.0, +135.0, -612.0),
+        ],
+        "radius": 6.4,
+        "mat_key": "pwm",
+        "boot_key": None,
+        "pull_tab_key": None,
+        "hw_trim_start_mm": 0.0,
+        "hw_trim_end_mm": 8.0,
+    })
+
+    return specs
+
+
+# =============================================================================
+# DESKTOP STACK STL LOADER (EXACT SAME TRANSFORMS AS render_hyperreal_4k.py)
+# =============================================================================
+
+def _load_desktop_stack_meshes(repo_root: str, z_gap_mm: float = 0.0) -> tuple[dict, dict]:
+    def desk_p(rel):
+        return os.path.join(repo_root, "desktop_stack", "stls", rel)
+
+    def load_body(rel, z_top, z_shift=0.0):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices
+        va = np.column_stack([v[:, 0], v[:, 2], -v[:, 1]])
+        va[:, 0] += -148.0 - va[:, 0].min()
+        va[:, 1] += -206.0 - va[:, 1].min()
+        va[:, 2] += (z_top + z_shift) - va[:, 2].max()
+        tm.vertices = va
+        return tm
+
+    def load_fascia(rel, x_min_asm, z_top, z_shift=0.0):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices
+        va = np.column_stack([v[:, 2], v[:, 1], -v[:, 0]])
+        va[:, 0] += x_min_asm - va[:, 0].min()
+        va[:, 1] += -206.0 - va[:, 1].min()
+        va[:, 2] += (0.5 * z_top + z_shift) - 0.5 * (va[:, 2].min() + va[:, 2].max())
+        tm.vertices = va
+        return tm
+
+    def load_gate(rel, x_max_asm, y_max_asm, z_min_asm):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices
+        va = np.column_stack([v[:, 0], -v[:, 2], v[:, 1]])
+        va[:, 0] += x_max_asm - va[:, 0].max()
+        va[:, 1] += y_max_asm - va[:, 1].max()
+        va[:, 2] += z_min_asm - va[:, 2].min()
+        tm.vertices = va
+        return tm
+
+    def load_tray(rel, cx_asm, y_mid_asm, z_min_asm):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices.copy()
+        v[:, 0] += cx_asm - 0.5 * (v[:, 0].min() + v[:, 0].max())
+        v[:, 1] += y_mid_asm - 0.5 * (v[:, 1].min() + v[:, 1].max())
+        v[:, 2] += z_min_asm - v[:, 2].min()
+        tm.vertices = v
+        return tm
+
+    def load_clip(rel, x_min_asm=-104.0, y_min_asm=30.2, z_min_asm=98.0):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices.copy()
+        v[:, 0] += x_min_asm - v[:, 0].min()
+        v[:, 1] += y_min_asm - v[:, 1].min()
+        v[:, 2] += z_min_asm - v[:, 2].min()
+        tm.vertices = v
+        return tm
+
+    zh = 246.6 + z_gap_mm
+    meshes = {
+        "Quad_Body":     load_body("quad/DGX_Stack_Quad_Monolith_Body.stl", 246.6, 0.0),
+        "Quad_Retainer": load_fascia("quad/DGX_Stack_Quad_Side40PPI_Retainer.stl", -152.0, 246.6, 0.0),
+        "Quad_Bezel":    load_fascia("quad/DGX_Stack_Quad_Side40PPI_Bezel.stl", -162.8, 246.6, 0.0),
+        "Quad_Gate":     load_gate("quad/DGX_Stack_Quad_Rear_Cable_Gate.stl", +84.0, 45.0, 0.8),
+        "Head_Body":     load_body("msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl", 144.0, zh),
+        "Head_Retainer": load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Retainer.stl", -152.0, 144.0, zh),
+        "Head_Bezel":    load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -162.8, 144.0, zh),
+        "Head_Gate":     load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +84.0, 45.0, zh + 7.5),
+        "Head_Tray":     load_tray("msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl", -16.5, -70.0, zh + 85.5),
+        "NAFC1_Clip":    load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, 30.2, 98.0),
+    }
+
+    hw_aabbs = {
+        "GB0":   ((-75.0, -152.0, 6.2),   (+75.0, -2.0, 56.7)),
+        "GB1":   ((-75.0, -152.0, 66.7),  (+75.0, -2.0, 117.2)),
+        "GB2":   ((-75.0, -152.0, 127.2), (+75.0, -2.0, 177.7)),
+        "GB3":   ((-75.0, -152.0, 187.7), (+75.0, -2.0, 238.2)),
+        "MSA2":  ((-111.0, -168.0, zh + 14.5), (+78.0, +28.0, zh + 62.5)),
+        "SW":    ((-95.5, -75.0, zh + 88.1),   (+62.5, +26.0, zh + 113.1)),
+        "NAFC1": ((-101.2, +32.4, 100.6),      (-87.7, +56.9, 148.1)),
+    }
+    return meshes, hw_aabbs
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Strict 3D Cable-Spline Occlusion & Zero Wall-Clipping Validator")
+    ap.add_argument("--mode", choices=["desktop"], default="desktop")
+    ap.add_argument("--repo", default=REPO_ROOT)
+    ap.add_argument("--z-gap", type=float, default=0.6, help="Stacking gap in mm (default 0.6 matches gallery renders)")
+    ap.add_argument("--step", type=float, default=2.0, help="Arc-length sample step in mm")
+    ap.add_argument("--clearance", type=float, default=0.0, help="Extra required surface clearance in mm")
+    args = ap.parse_args()
+
+    print(f"=== DESKTOP STACK CABLE OCCLUSION AUDIT (z_gap={args.z_gap}mm, step={args.step}mm) ===", flush=True)
+    meshes, hw_aabbs = _load_desktop_stack_meshes(args.repo, z_gap_mm=args.z_gap)
+    cables = get_desktop_rear_cable_specs(z_gap_mm=args.z_gap)
+    validate_cables(
+        cables,
+        meshes,
+        hardware_aabbs=hw_aabbs,
+        step_mm=args.step,
+        clearance_mm=args.clearance,
+        raise_on_fail=True,
+        verbose=True,
+    )
+
+
+if __name__ == "__main__":
+    main()

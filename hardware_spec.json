@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "project": "DGX Tower & Stackable Desktop Monolith Hardware Engineering Suite",
+  "version": "2.2.0",
+  "design_prompt": {
+    "summary": "Zero-support 0.20 mm FDM-printable, 100%-M4-captive-nut, 40-PPI-washable-filtered active airflow enclosures for NVIDIA GB10 Grace Blackwell (all 9 OEM partner editions) and Minisforum MS-A2 + PCIe NIC across both a modular interlocking Desktop Stack and a 12U 10-inch EIA RackMate T2 Tower.",
+    "manufacturing_constraints": {
+      "process": "FDM ASA/ABS",
+      "layer_height_mm": 0.20,
+      "xy_raster_mm": 0.25,
+      "supports_allowed": false,
+      "max_overhang_angle_deg": 48.0,
+      "max_floating_islands": 0,
+      "max_cantilever_layers": 0,
+      "fastener_standard": "100% ISO 4032 M4 steel hex nuts in zero-support drop-in/gable captive slots (zero M3 screws, zero brass heat-set inserts)",
+      "zero_plastic_flex_policy": "Rigid ASA/PETG-CF structural policy — ZERO bendable snap-fit clips; all retention uses rigid 45-deg French-cleat drop-in L-hooks or bolted M4 fasteners",
+      "desktop_bed_limit_mm": 250.0,
+      "tower_eia_width_mm": 254.0
+    },
+    "standard_4pin_pwm_cable_spec": {
+      "wire_gauge": "26 AWG UL1007 (Noctua / Phanteks / ARCTIC standard 4-pin PWM PC fan cable)",
+      "single_wire_od_mm": [1.30, 1.40],
+      "flat_ribbon_4wire_mm": [5.6, 1.4],
+      "round_braided_sleeve_od_mm": 3.5,
+      "molex_47054_1000_connector_mm": [10.80, 6.00, 12.70],
+      "connector_routing_rule": "Molex 4-pin housing stays strictly outside the narrow body wire groove; only the slender wire lays in the groove",
+      "desktop_recessed_wire_groove_mm": [6.2, 6.4],
+      "desktop_max_aperture_area_mm2": 45.0,
+      "desktop_guarded_dipin_slot_height_mm": 4.2
+    },
+    "verified_m4_fastener_catalog": {
+      "bolt_standard": "ISO 4762 / DIN 912 M4 Socket Head Cap Screw (SHCS)",
+      "nut_standard": "ISO 4032 / DIN 934 M4 Steel Hex Nut (7.00 mm AF, 8.08 mm AC, 3.20 mm thick)",
+      "available_iso_m4_lengths_mm": [6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 30, 35, 40, 45, 50, 55, 60],
+      "min_nut_exit_protrusion_mm": 0.8,
+      "anti_rotation_slot_width_mm": [7.2, 7.4],
+      "anti_rotation_rule": "7.2-7.4 mm parallel slot walls pass 7.00 mm AF nut at 0 deg and physically block 8.08 mm AC corners at 30 deg (no wrench or pliers needed to hold nuts steady)",
+      "exact_bolt_schedule": {
+        "desktop_25mm_fan_solo_solo92_duo": "M4x45 mm SHCS (43.8 mm stack-up -> +1.2 mm past nut)",
+        "desktop_30mm_fan_quad_and_head": "M4x50 mm SHCS (48.8 mm stack-up -> +1.2 mm past nut)",
+        "desktop_rear_cheek_fascia_all": "M4x25 mm SHCS (20.6 mm stack-up -> +4.4 mm past nut, 1.3 mm bore clearance)",
+        "tower_front_bulkhead_6x_per_bay": "M4x16 mm SHCS (13.8 mm stack-up -> +2.2 mm past nut)",
+        "tower_p8_fan_flanges_8x_per_bay": "M4x14 mm or M4x16 mm SHCS (13.4 mm stack-up)",
+        "tower_rear_lockbar_2x_per_bay": "M4x20 mm SHCS (18.1 mm stack-up -> +1.9 mm past nut, 1.3 mm bore clearance)",
+        "tower_rear_rail_brackets_4x_per_bay": "M4x16 mm SHCS (15.0 mm front / 10.6 mm rear staggered stack-up -> +1.0 mm / +5.4 mm past nut)",
+        "tower_optional_front_cassette_5x_per_bay": "M4x30 mm SHCS (27.2 mm stack-up -> +2.8 mm past nut)",
+        "tower_optional_behindfan_retrofit_6x_per_bay": "M4x25 mm SHCS (21.7 mm stack-up -> +3.3 mm past nut)"
+      }
+    },
+    "physics_and_acoustic_gates": {
+      "ambient_c": 24.0,
+      "max_die_temp_c": 85.0,
+      "min_water_continuity_pct": 95.0,
+      "max_bare_noise_1m_dba": 28.0,
+      "max_40ppi_noise_1m_dba": 30.0,
+      "filter_media": "9.4 mm 40 PPI reticulated open-cell polyurethane washable foam (K=1.35e-7 m^2, beta=240 m^-1)"
+    }
+  },
+  "gb10_oem_partner_envelope_union_mm": {
+    "registry": "partner_models.json",
+    "partner_count": 9,
+    "width_mm": 151.0,
+    "depth_mm": 151.0,
+    "height_mm": 54.5
+  },
+  "cluster": {
+    "default_hosts": ["spark-1", "spark-2", "spark-3", "spark-4"],
+    "remote_dir": "/tmp/dgxtower_dag_cluster",
+    "transport": "ssh+rsync",
+    "gpu_architecture": "NVIDIA GB10 Grace Blackwell (OptiX / CUDA)"
+  },
+  "desktop_stack": {
+    "footprint_mm": [232.0, 236.0],
+    "footprint_with_fascia_mm": [246.8, 236.0],
+    "interlock_system": "45-deg pyramidal bottom feet (3.2 mm) & matching top sockets (3.5 mm) + 0.85 mm perimeter shadow-gap chamfers",
+    "rear_retention": "Zero-flex rigid 45-deg French-cleat drop-in L-hook 3-lane cable gate (horizontal insert dy=+22->0 at dz=+5.0 mm, vertical drop dz=+5.0->0.0 mm at dy=0.0 mm, 0.00 mm plastic flex, rigid +2.2 mm pull-out lock)",
+    "pwm_wire_groove": "Sleek 6.2 x 6.4 mm (39.7 mm^2 <= 45 mm^2) standard 4-pin PWM wire groove + 4.2 mm guarded side dip-in slot",
+    "modules": [
+      {
+        "id": "1x_solo",
+        "bays": 1,
+        "height_mm": 84.0,
+        "tdp_w": 140.0,
+        "fan": "1x ARCTIC P8 PWM PST 80x25mm @ 85% PWM",
+        "m4_nuts": 6,
+        "m4_bolts": "4x M4x45 + 2x M4x25"
+      },
+      {
+        "id": "1x_solo_92mm",
+        "bays": 1,
+        "height_mm": 96.0,
+        "tdp_w": 140.0,
+        "fan": "1x Noctua NF-A9 PWM 92x25mm @ 75% PWM",
+        "m4_nuts": 6,
+        "m4_bolts": "4x M4x45 + 2x M4x25"
+      },
+      {
+        "id": "2x_duo_stackable",
+        "bays": 2,
+        "height_mm": 144.0,
+        "tdp_w": 280.0,
+        "fan": "1x Noctua NF-A14x25 G2 140x25mm @ 75% PWM",
+        "m4_nuts": 6,
+        "m4_bolts": "4x M4x45 + 2x M4x25"
+      },
+      {
+        "id": "4x_quad",
+        "bays": 4,
+        "height_mm": 246.6,
+        "tdp_w": 560.0,
+        "fan": "2x Phanteks T30 120x30mm @ 75% PWM",
+        "m4_nuts": 11,
+        "m4_bolts": "8x M4x50 + 3x M4x25",
+        "optional_accessory": "DGX_Stack_Optional_NAFC1_Rear_Clip.stl"
+      },
+      {
+        "id": "msa2_switch_head",
+        "bays": 2,
+        "height_mm": 144.0,
+        "tdp_w": 175.0,
+        "fan": "1x Phanteks T30 120x30mm @ 75% PWM",
+        "m4_nuts": 6,
+        "m4_bolts": "4x M4x50 + 2x M4x25",
+        "hardware": ["Minisforum MS-A2 + PCIe NIC (189x196x48 mm)", "Desktop 10GbE Switch/NIC on drop-in tray"]
+      }
+    ]
+  },
+  "tower_12u": {
+    "rack_standard": "10-inch EIA / DeskPi RackMate T2 (254.0 mm width, 212.0 mm rail opening)",
+    "total_cluster_load_w": 750.1,
+    "shared_rear_bracket_z_mm": 78.5,
+    "shared_rear_bracket_ys_mm": [166.0, 192.0],
+    "rear_rail_telescoping_range_mm": [214.0, 264.0],
+    "front_clamp_m4_pts_mm": [[36.5, 12.0], [36.5, 44.0], [36.5, 76.0], [217.5, 12.0], [217.5, 44.0], [217.5, 76.0]],
+    "front_cassette_m4_pts_mm": [[217.5, 4.4], [217.5, 83.6]],
+    "assemblies": [
+      {
+        "id": "tower_gb10",
+        "rack_units": 2,
+        "count_in_12u": 4,
+        "tdp_w": 140.0,
+        "bay_z_mm": [15.5, 72.0],
+        "fan": "2x ARCTIC P8 PWM PST 80x25mm @ 75% PWM",
+        "m4_captive_nuts_per_bay": 14,
+        "pwm_pst_dongle_clearance_mm": [12.5, 9.5]
+      },
+      {
+        "id": "tower_msa2",
+        "rack_units": 2,
+        "count_in_12u": 1,
+        "tdp_w": 150.0,
+        "bay_z_mm": [19.5, 71.5],
+        "nic_slide_sweep_y_mm": [42.5, 380.0],
+        "rear_io_clear_window_mm": [184.0, 49.0],
+        "fan": "2x ARCTIC P8 PWM PST 80x25mm @ 75% PWM",
+        "m4_captive_nuts_per_bay": 14
+      },
+      {
+        "id": "tower_router_tl_sg108",
+        "rack_units": 1,
+        "device": "TP-Link TL-SG108 (158x101x25 mm)",
+        "front_dc_service_bay_mm": 30.0,
+        "rear_rj45_clear_mm": [142.0, 24.0]
+      },
+      {
+        "id": "tower_nafc1_1u",
+        "rack_units": 1,
+        "device": "Noctua NA-FC1 PWM Controller (47.5x13.5x24.5 mm + rotary dial)",
+        "retainer": "Tool-free drop-in snap-fit retention clip"
+      }
+    ]
+  }
+}

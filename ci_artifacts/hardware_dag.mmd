@@ -1,0 +1,53 @@
+flowchart LR
+  classDef cached fill:#143d2b,stroke:#2ea043,color:#e6edf3;
+  classDef dirty fill:#4a2b11,stroke:#d29922,color:#e6edf3;
+  classDef cluster fill:#162d4c,stroke:#58a6ff,color:#e6edf3;
+
+  spec["spec | local | DIRTY (88b09da1)"]
+  cad_desktop["cad:desktop | local | DIRTY (de52e315)"]
+  cad_tower["cad:tower | local | DIRTY (05cf7874)"]
+  ci_geometry["ci:geometry | cluster_shard | DIRTY (c9d7756e)"]
+  ci_mechanics["ci:mechanics | local | DIRTY (a84fa46b)"]
+  ci_thermals["ci:thermals | cluster_gpu | DIRTY (0c139f33)"]
+  ci_acoustics["ci:acoustics | local | DIRTY (c4660a5f)"]
+  ci_partners["ci:partners | cluster_shard | DIRTY (81e24b59)"]
+  sci_figures["sci:figures | local | DIRTY (a93b43c7)"]
+  slr_fit_tests["slr:fit_tests | cluster_shard | DIRTY (62a0c477)"]
+  slr_desktop["slr:desktop | cluster_shard | DIRTY (dfce8a6c)"]
+  slr_tower["slr:tower | cluster_shard | DIRTY (03af565a)"]
+  magazine_desktop["magazine:desktop | local | DIRTY (202eaaed)"]
+  magazine_tower["magazine:tower | local | DIRTY (d0a9cb47)"]
+  video_launch["video:launch | cluster_gpu | DIRTY (ba9f3959)"]
+
+  spec --> cad_desktop
+  spec --> cad_tower
+  cad_desktop --> ci_geometry
+  cad_tower --> ci_geometry
+  ci_geometry --> ci_mechanics
+  ci_mechanics --> ci_thermals
+  ci_thermals --> ci_acoustics
+  ci_acoustics --> ci_partners
+  ci_partners --> sci_figures
+  ci_partners --> slr_fit_tests
+  sci_figures --> slr_desktop
+  sci_figures --> slr_tower
+  slr_desktop --> magazine_desktop
+  slr_tower --> magazine_tower
+  magazine_desktop --> video_launch
+  magazine_tower --> video_launch
+
+  class spec dirty;
+  class cad_desktop dirty;
+  class cad_tower dirty;
+  class ci_geometry cluster;
+  class ci_mechanics dirty;
+  class ci_thermals cluster;
+  class ci_acoustics dirty;
+  class ci_partners cluster;
+  class sci_figures dirty;
+  class slr_fit_tests cluster;
+  class slr_desktop cluster;
+  class slr_tower cluster;
+  class magazine_desktop dirty;
+  class magazine_tower dirty;
+  class video_launch cluster;
