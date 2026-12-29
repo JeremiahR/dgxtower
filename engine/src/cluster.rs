@@ -11,9 +11,11 @@ pub struct ClusterShardResult {
     pub shard_total: usize,
     pub geometry_exit_code: i32,
     pub physics_exit_code: i32,
+    pub partners_exit_code: i32,
     pub elapsed_s: f64,
     pub geometry_stdout_summary: String,
     pub physics_stdout_summary: String,
+    pub partners_stdout_summary: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -166,6 +168,37 @@ pub fn run_cluster_shards(
                     (0, "No physics enclosures assigned to this shard".to_string())
                 };
 
+                // 5. Run partner fit & thermal matrix shard (for GB10 enclosures assigned to this host)
+                let gb10_shard: Vec<&str> = enc_shard
+                    .iter()
+                    .copied()
+                    .filter(|&e| e != "tower_msa2")
+                    .collect();
+                let (part_code, part_summary) = if !gb10_shard.is_empty() {
+                    let part_cmd = format!(
+                        "cd {}/engine && ./target/release/dgx-ci verify-partners --repo .. --enclosures {}",
+                        remote_s,
+                        gb10_shard.join(",")
+                    );
+                    let part_out = Command::new("ssh")
+                        .args(["-o", "BatchMode=yes", &host_s, &part_cmd])
+                        .output()
+                        .map_err(|e| format!("[{}] remote verify-partners failed: {}", host_s, e))?;
+                    let code = part_out.status.code().unwrap_or(-1);
+                    let sum = String::from_utf8_lossy(&part_out.stdout)
+                        .lines()
+                        .rev()
+                        .take(4)
+                        .collect::<Vec<_>>()
+                        .into_iter()
+                        .rev()
+                        .collect::<Vec<_>>()
+                        .join("\n");
+                    (code, sum)
+                } else {
+                    (0, "No GB10 partner enclosures assigned to this shard".to_string())
+                };
+
                 Ok(ClusterShardResult {
                     host: host_s,
                     arch,
@@ -174,9 +207,11 @@ pub fn run_cluster_shards(
                     shard_total: n_hosts,
                     geometry_exit_code: geo_code,
                     physics_exit_code: phys_code,
+                    partners_exit_code: part_code,
                     elapsed_s: ((t0.elapsed().as_secs_f64()) * 100.0).round() / 100.0,
                     geometry_stdout_summary: geo_summary,
                     physics_stdout_summary: phys_summary,
+                    partners_stdout_summary: part_summary,
                 })
             }));
         }
@@ -194,9 +229,9 @@ pub fn run_cluster_shards(
     for r in results {
         shards.push(r?);
     }
-    let all_passed = shards
-        .iter()
-        .all(|s| s.geometry_exit_code == 0 && s.physics_exit_code == 0);
+    let all_passed = shards.iter().all(|s| {
+        s.geometry_exit_code == 0 && s.physics_exit_code == 0 && s.partners_exit_code == 0
+    });
 
     Ok(ClusterRunReport {
         hosts: hosts.to_vec(),

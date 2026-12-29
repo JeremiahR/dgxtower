@@ -1,6 +1,6 @@
 # DGX Tower
 
-3D-printable cooling enclosures for NVIDIA DGX Spark / GB10 systems (*DGX Spark FE, ASUS Ascent GX10, Dell Pro Max GB10, Lenovo ThinkStation PGX, Acer Veriton GN100, MSI EdgeXpert, HP ZGX Nano*).
+3D-printable cooling enclosures for NVIDIA DGX Spark / GB10 systems — CI-verified for fit and 3D thermal performance across all 9 published OEM partner configurations recorded in [`partner_models.json`](partner_models.json) (*NVIDIA DGX Spark FE, ASUS Ascent GX10, Dell Pro Max with GB10, HP ZGX Nano G1n bare & with feet, Lenovo ThinkStation PGX, Acer Veriton GN100, MSI EdgeXpert MS-C931, GIGABYTE AI TOP ATOM*).
 
 Two architectures are included in this repository:
 1. **[12U 10-Inch Rack System (`tower/`)](#1-12u-10-inch-rack-system-tower)** — for a DeskPi RackMate T2 (`DP-0048`) holding 4× GB10 + 1× Minisforum MS-A2 + 1× TP-Link TL-SG108 + 1× Noctua NA-FC1 (`750.1 W`).
@@ -56,12 +56,12 @@ Uses cut-to-fit `40 PPI` open-cell reticulated polyurethane foam (`9.4 mm` thick
 ### 12U Rack STLs (`tower/stls/`, `13 / 13` Pre-Oriented & Zero-Support CI-Verified)
 
 Recommended print settings: **ASA** (`Tg ≈ 100°C`) or **PETG-CF** (`Tg ≈ 80°C`), `0.20 mm` layer height, `3` perimeters, `15–20%` gyroid infill, **supports disabled**. Do not use PLA.
-- **Bed fit:** Shroud bodies (`199 × 88 × 208 mm` / `201 × 88 × 216 mm`) fit `220 mm+` beds. Standard 10-inch EIA rack faceplates (`254 mm` wide) fit straight on `256 mm` beds or rotated `45°` diagonally on `250 × 250 mm` beds.
+- **Bed fit:** Shroud bodies (`199 × 88 × 210 mm` / `201 × 88 × 216 mm`) fit `220 mm+` beds. Standard 10-inch EIA rack faceplates (`254 mm` wide) fit straight on `256 mm` beds or rotated `45°` diagonally on `250 × 250 mm` beds.
 - **Pre-oriented & CI-verified:** All `13` STLs sit flat on `Z = 0` (`+Z` print up — drag straight into your slicer without rotating) and pass the Rust `dgx-ci` `0.20 mm` layer-by-layer gate (`0` floating mid-air islands, `0` thin-air cantilevers, `<= 0.06 cm²` `> 48°`).
 
 | STL File | Qty | Build-Plate Orientation (`Z = 0`, `+Z` Up) | Notes |
 | :--- | :---: | :--- | :--- |
-| [`tower/stls/GB10_Airflow_Case_Body_x4.stl`](tower/stls/GB10_Airflow_Case_Body_x4.stl) | `×4` | Front face flat on bed | `199 × 88 × 208 mm`; `0.04 cm²` `> 48°`; universal 7-model GB10 fit |
+| [`tower/stls/GB10_Airflow_Case_Body_x4.stl`](tower/stls/GB10_Airflow_Case_Body_x4.stl) | `×4` | Front face flat on bed | `199 × 88 × 210 mm`; `0.04 cm²` `> 48°`; universal 9-SKU GB10 fit (`152.0 × 152.5 × 56.5 mm` bay) |
 | [`tower/stls/GB10_Airflow_Case_Rear_LockBar_x4.stl`](tower/stls/GB10_Airflow_Case_Rear_LockBar_x4.stl) | `×4` | Bottom chin flat on bed | `0.00 cm²` `> 48°`; snaps onto rear lip to enclose cable chases |
 | [`tower/stls/MSA2_Airflow_Case_Body_x1.stl`](tower/stls/MSA2_Airflow_Case_Body_x1.stl) | `×1` | Front face flat on bed | `201 × 88 × 216 mm`; `0.06 cm²` `> 48°`; dual-plenum MS-A2 body |
 | [`tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl`](tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl) | `×1` | Bottom chin flat on bed | `0.00 cm²` `> 48°`; companion MS-A2 rear lockbar |
@@ -119,7 +119,7 @@ Evaluated across 100 evolutionary designs (`19.86M` 3D CHT cells — full JSON d
 
 ### Zero-Support Printing (`21 / 21` Desktop STLs Pre-Oriented & Layer-Audited)
 
-Every STL in [`desktop_stack/stls/`](desktop_stack/stls/) is **pre-oriented flat on the build plate (`Z = 0`, `+Z` up)** — drag directly into Bambu Studio, OrcaSlicer, or PrusaSlicer and slice without rotating. All `21` files are watertight, fit straight on a `250 × 250 × 250 mm` bed (`max 249.2 mm`), and pass the Rust `dgx-ci` `0.20 mm` layer-by-layer gate ([`FDM_ZERO_SUPPORT_PRINT_AUDIT.json`](desktop_stack/docs/FDM_ZERO_SUPPORT_PRINT_AUDIT.json), independently reproducible via `cargo run --release --manifest-path engine/Cargo.toml -- verify-all --repo .`) with **`0` floating mid-air islands, `0` thin-air cantilevers, and `<= 0.08 cm²` surface area over `48°`**.
+Every STL in [`desktop_stack/stls/`](desktop_stack/stls/) is **pre-oriented flat on the build plate (`Z = 0`, `+Z` up)** — drag directly into Bambu Studio, OrcaSlicer, or PrusaSlicer and slice without rotating. All `21` files are watertight, fit straight on a `250 × 250 × 250 mm` bed (`max 249.8 mm`), and pass the Rust `dgx-ci` `0.20 mm` layer-by-layer gate ([`FDM_ZERO_SUPPORT_PRINT_AUDIT.json`](desktop_stack/docs/FDM_ZERO_SUPPORT_PRINT_AUDIT.json), independently reproducible via `cargo run --release --manifest-path engine/Cargo.toml -- verify-all --repo .`) with **`0` floating mid-air islands, `0` thin-air cantilevers, and `<= 0.08 cm²` surface area over `48°`**.
 
 **Design details enabling support-free printing:**
 - **Bodies:** Exported standing upright on their flat front wall (`Z = 0`). The side-fan wing tapers at `45°` with a self-supporting `45°` arch closure, internal chevrons and diamond mixers have `45°` lead-in ramps, inter-bay dividers start on the build plate, M4 screw bosses are wall-anchored `45°` gussets with teardrop bores, and interlocking stacking feet/sockets are `45°` pyramids.
@@ -161,19 +161,48 @@ Pick the folder for the build you want — each folder contains the complete pri
 
 ---
 
-## 3. Verifiable Rust CI Engine, Methodology & License
+## 3. OEM Partner Model Compatibility & Thermal Matrix (`partner_models.json`)
 
-Independently verify every STL's watertightness, SHA-256 digest, `Z = 0` pre-orientation, `0.20 mm` layer-by-layer zero-support printability (`0` floating islands, `0` cantilevers), water-analog channel continuity, and voxelized airflow/thermal behavior:
+Every GB10 enclosure in this repository (`1× Solo`, `2× Stackable`, `2× Standalone`, `4× Quad`, and `12U Tower GB10`) is continuously tested in Rust CI (`dgx-ci verify-partners`) against all **9 published NVIDIA GB10 OEM configurations** recorded in [`partner_models.json`](partner_models.json) (`45 / 45` combinations PASS):
+- **Exact STL Fit Gate:** 13-axis Separating Axis Theorem (SAT) triangle-vs-AABB interference test directly against the exported STL triangles (`0` colliding triangles across every bay, verified clearance margins against both the widest/deepest `151.0 × 151.0 × 52.0 mm` MSI EdgeXpert and tallest `150.0 × 150.0 × 54.5 mm` HP ZGX Nano with feet).
+- **Per-Partner 3D Thermal Gate (`dx = 2.0 mm`, `24°C` ambient, unvalidated physically):** Runs the full voxelized water-analog continuity, fan P–Q / Darcy–Forchheimer `40 PPI` airflow, and 3D CHT thermal solve with each partner SKU's published `(W, D, H, foot_height, TDP)` inside the STL cavity.
+
+<p align="center">
+  <img src="desktop_stack/media/figures/fig5_partner_models_fit_and_thermals.png" alt="GB10 OEM Partner Fit Cross-Sections and Per-Model 3D CHT Thermal Matrix across all 5 Enclosures and 9 Partner SKUs" width="100%">
+</p>
+
+| OEM Partner Model ([`partner_models.json`](partner_models.json)) | Published `W × D × H` (`mm`) | `1× Solo` (`85%` P8) | `2× Stack` (`75%` A14) | `2× Duo` (`75%` A14) | `4× Quad` (`75%` 2×T30) | `12U GB10` (`75%` 2×P8) | SAT Hits |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **NVIDIA DGX Spark (FE)** | `150.0 × 150.0 × 50.5` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.5°C` +F)* | `62.8°C` *(`65.2°C` +F)* | `73.0°C` *(`76.3°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
+| **ASUS Ascent GX10** | `150.0 × 150.0 × 51.0` | `70.2°C` *(`77.4°C` +F)* | `63.6°C` *(`66.1°C` +F)* | `62.8°C` *(`65.2°C` +F)* | `69.2°C` *(`72.2°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
+| **Dell Pro Max with GB10** | `150.0 × 150.0 × 51.0` | `70.2°C` *(`77.4°C` +F)* | `63.6°C` *(`66.1°C` +F)* | `62.8°C` *(`65.2°C` +F)* | `69.2°C` *(`72.2°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
+| **HP ZGX Nano G1n (bare)** | `150.0 × 150.0 × 51.0` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.6°C` +F)* | `62.8°C` *(`65.2°C` +F)* | `72.5°C` *(`75.7°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
+| **HP ZGX Nano G1n (w/ feet)** | `150.0 × 150.0 × 54.5` | `68.8°C` *(`75.7°C` +F)* | `69.4°C` *(`72.0°C` +F)* | `68.5°C` *(`71.1°C` +F)* | `68.8°C` *(`71.7°C` +F)* | `59.7°C` *(`63.8°C` +F)* | `0` |
+| **Lenovo ThinkStation PGX** | `150.0 × 150.0 × 50.5` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.5°C` +F)* | `62.8°C` *(`65.2°C` +F)* | `73.0°C` *(`76.3°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
+| **Acer Veriton GN100** | `150.0 × 150.0 × 50.5` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.5°C` +F)* | `62.8°C` *(`65.2°C` +F)* | `73.0°C` *(`76.3°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
+| **MSI EdgeXpert (MS-C931)** | `151.0 × 151.0 × 52.0` | `70.0°C` *(`77.1°C` +F)* | `63.3°C` *(`65.6°C` +F)* | `63.9°C` *(`66.3°C` +F)* | `67.7°C` *(`70.5°C` +F)* | `61.2°C` *(`65.5°C` +F)* | `0` |
+| **GIGABYTE AI TOP ATOM** | `150.0 × 150.0 × 50.5` | `70.2°C` *(`77.4°C` +F)* | `63.2°C` *(`65.5°C` +F)* | `62.8°C` *(`65.2°C` +F)* | `73.0°C` *(`76.3°C` +F)* | `61.0°C` *(`65.4°C` +F)* | `0` |
+
+*Notes: `+F` denotes clean `40 PPI × 9.4 mm` reticulated PU foam filter (`dgx-ci` also verifies `50%` dust loading stays `< 85.0°C` on all `45/45` combinations). Worst-case clearances across all 9 SKUs: Desktop `1×/2×/4×` `ΔX >= 2.0 mm`, `ΔY >= 5.0 mm`, `ΔZ >= 0.3–9.5 mm`; 12U Tower GB10 `ΔX >= 1.0 mm`, `ΔY >= 1.5 mm`, `ΔZ >= 2.0 mm`.*
+
+---
+
+## 4. Verifiable Rust CI Engine, Methodology & License
+
+Independently verify every STL's watertightness, SHA-256 digest, `Z = 0` pre-orientation, `0.20 mm` layer-by-layer zero-support printability (`0` floating islands, `0` cantilevers), water-analog channel continuity, voxelized airflow/thermal behavior, and the full 45-case OEM partner compatibility matrix:
 
 ```bash
 cargo test --release --locked --manifest-path engine/Cargo.toml
 cargo run --release --locked --manifest-path engine/Cargo.toml -- verify-all --repo . --out ci_report.json
+# Run only the OEM partner fit & thermal matrix:
+cargo run --release --locked --manifest-path engine/Cargo.toml -- verify-partners --repo .
 # Optional multi-node cluster execution (verified bit-for-bit identical across x86_64 and aarch64):
 cargo run --release --locked --manifest-path engine/Cargo.toml -- cluster-run --hosts spark-1,spark-4 --repo .
 ```
 
-- **Rust CI Engine:** [`engine/`](engine/) (`dgx-ci` — deterministic `f64` `0.20 mm` slicer + `dx = 2.0 mm` voxelized water/air/thermal solver, automated via [`.github/workflows/ci.yml`](.github/workflows/ci.yml))
-- **Verified CI Report & Field Slices:** [`ci_report.json`](ci_report.json) (`34/34` STLs PASS, `6/6` enclosures PASS) & [`ci_artifacts/fields/`](ci_artifacts/fields/)
+- **Partner Registry:** [`partner_models.json`](partner_models.json) (all 9 published GB10 OEM chassis envelopes & thermal specs, SHA-256-tracked in CI)
+- **Rust CI Engine:** [`engine/`](engine/) (`dgx-ci` — deterministic `f64` `0.20 mm` slicer + `dx = 2.0 mm` voxelized water/air/thermal solver + SAT partner fit checker, automated via [`.github/workflows/ci.yml`](.github/workflows/ci.yml))
+- **Verified CI Report & Field Slices:** [`ci_report.json`](ci_report.json) (`34/34` STLs PASS, `6/6` enclosures PASS, `45/45` OEM partner cases PASS) & [`ci_artifacts/fields/`](ci_artifacts/fields/)
 - **Methodology & Limitations:** [`METHODOLOGY.md`](METHODOLOGY.md) (3D CHT solver equations, calibration anchors, Darcy–Forchheimer filter model, Rust CI checks, and physical validation status)
 - **12U Rack Docs & Data:** [`tower/docs/`](tower/docs/) ([`ENGINEERING_REPORT.md`](tower/docs/ENGINEERING_REPORT.md), [`PARTS_LIST_BOM.md`](tower/docs/PARTS_LIST_BOM.md), `CUDA_THERMAL_AND_INTEGRATION_AUDIT.json`, `REV32_DUST_FILTER_AUDIT.json`, `front_plate_and_geometry_audit.json`, `alu_vs_asa_thermal_sim.json`)
 - **Desktop Stack Docs & Data:** [`desktop_stack/docs/`](desktop_stack/docs/) ([`PARTS_LIST_BOM.md`](desktop_stack/docs/PARTS_LIST_BOM.md), `FDM_ZERO_SUPPORT_PRINT_AUDIT.json`, `EVOLUTION_100_GPU_CHT_RESULTS.json`, `DUST_FILTER_40PPI_AUDIT.json`, `STACKING_THERMAL_SIM.json`)

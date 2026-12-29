@@ -111,9 +111,10 @@ cargo run --release --manifest-path engine/Cargo.toml -- verify-all --repo . --o
 # Individual gates:
 cargo run --release --manifest-path engine/Cargo.toml -- verify-geometry --repo .
 cargo run --release --manifest-path engine/Cargo.toml -- verify-physics --repo .
+cargo run --release --manifest-path engine/Cargo.toml -- verify-partners --repo .
 ```
 
-The Rust engine (`f64` precision, `rayon`-parallelized) executes five deterministic checks directly on the shipped STL files:
+The Rust engine (`f64` precision, `rayon`-parallelized) executes six deterministic checks directly on the shipped STL files:
 
 1. **Manifold Integrity & SHA-256 Fingerprint (`src/stl.rs`):** Parses binary/ASCII STLs in `f64`, computes SHA-256 digests, checks watertightness via directed half-edge twin pairing, verifies positive enclosed volume (`cm³`) and estimated ASA mass, and validates pre-oriented build-plate seating (`Z_min ≈ 0.0 mm`, `+Z` print-up) and bed-envelope fit (`<= 250 mm` desktop; `<= 254 mm` 10-inch EIA rack standard width).
 2. **`0.20 mm` Layer-by-Layer Slicer Zero-Support CI (`src/slicer_ci.rs`):** Slices every STL as-exported (`+Z` up, `Z = 0` build plate) at true FDM `0.20 mm` layer height using exact triangle-plane intersections rasterized onto a `0.25 mm` XY scanline grid:
@@ -123,3 +124,6 @@ The Rust engine (`f64` precision, `rayon`-parallelized) executes five determinis
 3. **Water-Analog Channel Continuity & Stagnation Test (`src/fluid_thermal.rs`):** Voxelizes each enclosure STL (`dx = 2.0 mm`) with internal GB10 / MS-A2 solids and runs a 3D BFS flood-fill from intake to exhaust, verifying `100%` unobstructed fluid continuity, hydraulic diameter $D_h$, wetted chassis fraction, and dead-zone ratio.
 4. **Voxelized Airflow & Darcy–Forchheimer `40 PPI` Filter Test (`src/fluid_thermal.rs`):** Solves 3D potential-pressure / viscous-drag flow coupled to real fan P–Q curves (`ARCTIC P8`, `NF-A14x25 G2`, `Phanteks T30`, `NF-A20`) with and without `40 PPI` porous media, reporting intake CFM, useful cooling CFM, parasitic leak `%`, filter $\Delta P$ (`Pa`), and velocity uniformity.
 5. **3D CHT Thermal Saturation Test & Field Export (`src/fluid_thermal.rs`):** Solves 3D advection–diffusion plus calibrated $R_{jc}$ die temperature (`140 W` / `280 W` / `560 W` / `750 W` at `24°C` ambient) and exports mid-plane velocity, pressure, temperature, and solid-mask slices to `ci_artifacts/fields/*.json` for direct plotting and inspection.
+6. **OEM Partner Fit & Per-Model Thermal Matrix (`src/partners.rs` + [`partner_models.json`](partner_models.json)):** Loads all published NVIDIA GB10 partner chassis envelopes (`W × D × H`, rubber foot height, SoC TDP) from `partner_models.json` and evaluates every GB10 enclosure (`1× Solo`, `2× Stackable`, `2× Standalone`, `4× Quad`, `12U Tower GB10`) × every partner model (`45` total combinations):
+   - **Exact STL Interference Gate:** Runs a 13-axis Akenine-Möller Separating Axis Theorem (SAT) triangle-vs-AABB test directly on the oriented enclosure STL triangles (`0` colliding triangles required per bay) and enforces `>= 0.20 mm` clearance margins in width (`ΔX`), rear-gate depth (`ΔY`), and vertical height (`ΔZ`).
+   - **Per-Model 3D Fluid/Thermal Solve:** Stamps each partner model's exact chassis dimensions and under-foot clearance into the voxelized STL grid (`dx = 2.0 mm`) and executes the full water-analog BFS, Darcy–Forchheimer `40 PPI` airflow, and 3D CHT thermal solve, verifying `T_die < 85.0°C` both bare and under clean & `50%` dust-loaded `40 PPI` filtration.

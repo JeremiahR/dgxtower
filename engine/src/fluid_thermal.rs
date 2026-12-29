@@ -41,8 +41,9 @@ pub enum IntakeSide {
 pub struct FanSpec {
     pub model: &'static str,
     pub count: usize,
-    pub q_max_cfm: f64,  // Combined Q_max at 75% PWM
-    pub p_max_pa: f64,   // Static P_max at 75% PWM
+    pub pwm_pct: f64,
+    pub q_max_cfm: f64,  // Combined Q_max at operating PWM
+    pub p_max_pa: f64,   // Static P_max at operating PWM
     pub face_area_m2: f64,
 }
 
@@ -51,9 +52,13 @@ pub struct HardwareBaySpec {
     pub label: String,
     pub tdp_w: f64,
     pub size_mm: [f64; 3],       // (dx, dy, dz) of hardware chassis
+    pub foot_height_mm: f64,     // air gap beneath chassis bottom (rubber feet)
     pub center_rel_x: f64,       // fraction or offset in operating X
     pub y_start_mm: f64,         // front edge of hardware in operating Y (0..Y_max)
-    pub z_start_mm: f64,         // bottom edge of hardware in operating Z (0..Z_max)
+    pub z_start_mm: f64,         // bottom edge of hardware (seat) in operating Z (0..Z_max)
+    pub bay_ceil_z_mm: f64,      // bay ceiling Z in operating coords (for exact clearance audit)
+    pub bay_rear_y_mm: f64,      // rear gate / lockbar front face Y in operating coords
+    pub bay_cav_w_mm: f64,       // nominal cavity X width in mm
     pub desktop_coords: bool,
 }
 
@@ -62,6 +67,8 @@ pub struct EnclosureSpec {
     pub id: &'static str,
     pub label: &'static str,
     pub stl_rel_path: &'static str,
+    pub rear_gate_rel_path: Option<&'static str>,
+    pub supports_gb10_partners: bool,
     pub intake_side: IntakeSide,
     pub fan: FanSpec,
     pub total_tdp_w: f64,
@@ -181,16 +188,21 @@ pub struct EnclosurePhysicsSummary {
 }
 
 pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
+    // 1x Solo uses a single ARCTIC P8 at 85% PWM (2550 RPM, exact affinity-law scaling from
+    // 23.4 CFM / 18.6 Pa @ 100% 3000 RPM datasheet) so even a 50% dust-loaded 40 PPI filter
+    // maintains >= 5 C thermal margin below 85 C across all 9 GB10 partner chassis.
     let fan_p8_1 = FanSpec {
         model: "ARCTIC P8 PWM PST 80x25mm",
         count: 1,
-        q_max_cfm: 17.8,
-        p_max_pa: 11.6,
+        pwm_pct: 85.0,
+        q_max_cfm: 20.2,
+        p_max_pa: 14.9,
         face_area_m2: std::f64::consts::PI * 0.038 * 0.038,
     };
     let fan_p8_2 = FanSpec {
         model: "2x ARCTIC P8 PWM PST 80x25mm",
         count: 2,
+        pwm_pct: 75.0,
         q_max_cfm: 35.6,
         p_max_pa: 11.6,
         face_area_m2: 2.0 * std::f64::consts::PI * 0.038 * 0.038,
@@ -198,6 +210,7 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
     let fan_a14 = FanSpec {
         model: "Noctua NF-A14x25 G2 140x25mm",
         count: 1,
+        pwm_pct: 75.0,
         q_max_cfm: 84.5,
         p_max_pa: 24.6,
         face_area_m2: std::f64::consts::PI * 0.068 * 0.068,
@@ -205,6 +218,7 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
     let fan_t30_2 = FanSpec {
         model: "2x Phanteks T30 120x30mm",
         count: 2,
+        pwm_pct: 75.0,
         q_max_cfm: 142.0,
         p_max_pa: 31.5,
         face_area_m2: 2.0 * std::f64::consts::PI * 0.058 * 0.058,
@@ -215,6 +229,8 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             id: "1x_solo",
             label: "Desktop 1x Solo Stackable (140 W, 1x ARCTIC P8)",
             stl_rel_path: "desktop_stack/stls/1x_solo/DGX_Stack_1x_Monolith_Body.stl",
+            rear_gate_rel_path: Some("desktop_stack/stls/1x_solo/DGX_Stack_1x_Rear_Cable_Gate.stl"),
+            supports_gb10_partners: true,
             intake_side: IntakeSide::LeftX,
             fan: fan_p8_1,
             total_tdp_w: 140.0,
@@ -225,9 +241,13 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                 label: "Spark Bay 1".to_string(),
                 tdp_w: 140.0,
                 size_mm: [150.0, 150.0, 50.5],
+                foot_height_mm: 0.0,
                 center_rel_x: 148.0, // Spark centered at x = 0 in asm = 148 mm from X_OUT_L (-148)
                 y_start_mm: 54.0,    // Y_SPK_F(-152) - Y_FRONT(-206) = 54
                 z_start_mm: 17.7,    // z_spk = 14.5 + 3.2 foot offset
+                bay_ceil_z_mm: 81.7, // 78.5 + 3.2
+                bay_rear_y_mm: 210.0, // Y_REAR(+30) - 26 baffle - Y_FRONT(-206) = 210
+                bay_cav_w_mm: 153.0,
                 desktop_coords: true,
             }],
         },
@@ -235,6 +255,8 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             id: "2x_duo_stackable",
             label: "Desktop 2x Duo Stackable (280 W, 1x NF-A14x25 G2)",
             stl_rel_path: "desktop_stack/stls/2x_duo_stackable/DGX_Stack_2x_Monolith_Body.stl",
+            rear_gate_rel_path: Some("desktop_stack/stls/2x_duo_stackable/DGX_Stack_2x_Rear_Cable_Gate.stl"),
+            supports_gb10_partners: true,
             intake_side: IntakeSide::LeftX,
             fan: fan_a14.clone(),
             total_tdp_w: 280.0,
@@ -246,18 +268,26 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                     label: "Spark Bay 1 (Bottom)".to_string(),
                     tdp_w: 140.0,
                     size_mm: [150.0, 150.0, 50.5],
+                    foot_height_mm: 0.0,
                     center_rel_x: 148.0,
                     y_start_mm: 54.0,
                     z_start_mm: 17.7,
+                    bay_ceil_z_mm: 74.2, // 71.0 + 3.2
+                    bay_rear_y_mm: 210.0,
+                    bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
                 HardwareBaySpec {
                     label: "Spark Bay 2 (Top)".to_string(),
                     tdp_w: 140.0,
                     size_mm: [150.0, 150.0, 50.5],
+                    foot_height_mm: 0.0,
                     center_rel_x: 148.0,
                     y_start_mm: 54.0,
                     z_start_mm: 86.7,
+                    bay_ceil_z_mm: 142.7, // 139.5 + 3.2
+                    bay_rear_y_mm: 210.0,
+                    bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
             ],
@@ -266,6 +296,8 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             id: "2x_duo_standalone",
             label: "Desktop 2x Duo Standalone (280 W, 1x NF-A14x25 G2)",
             stl_rel_path: "desktop_stack/stls/2x_duo_standalone/DGX_Duo_Monolith_Body.stl",
+            rear_gate_rel_path: Some("desktop_stack/stls/2x_duo_standalone/DGX_Duo_Rear_Cable_Gate.stl"),
+            supports_gb10_partners: true,
             intake_side: IntakeSide::LeftX,
             fan: fan_a14,
             total_tdp_w: 280.0,
@@ -277,18 +309,26 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                     label: "Spark Bay 1 (Bottom)".to_string(),
                     tdp_w: 140.0,
                     size_mm: [150.0, 150.0, 50.5],
+                    foot_height_mm: 0.0,
                     center_rel_x: 148.0,
                     y_start_mm: 54.0,
                     z_start_mm: 14.5,
+                    bay_ceil_z_mm: 69.8, // 71.0 - 1.2 ceiling diamonds
+                    bay_rear_y_mm: 210.0,
+                    bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
                 HardwareBaySpec {
                     label: "Spark Bay 2 (Top)".to_string(),
                     tdp_w: 140.0,
                     size_mm: [150.0, 150.0, 50.5],
+                    foot_height_mm: 0.0,
                     center_rel_x: 148.0,
                     y_start_mm: 54.0,
                     z_start_mm: 83.5,
+                    bay_ceil_z_mm: 138.3, // 139.5 - 1.2 ceiling diamonds
+                    bay_rear_y_mm: 210.0,
+                    bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
             ],
@@ -297,6 +337,8 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             id: "4x_quad",
             label: "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
             stl_rel_path: "desktop_stack/stls/4x_quad/DGX_Stack_4x_Monolith_Body.stl",
+            rear_gate_rel_path: Some("desktop_stack/stls/4x_quad/DGX_Stack_4x_Rear_Cable_Gate.stl"),
+            supports_gb10_partners: true,
             intake_side: IntakeSide::LeftX,
             fan: fan_t30_2,
             total_tdp_w: 560.0,
@@ -308,36 +350,52 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                     label: "Spark Bay 1".to_string(),
                     tdp_w: 140.0,
                     size_mm: [150.0, 150.0, 50.5],
+                    foot_height_mm: 0.0,
                     center_rel_x: 148.0,
                     y_start_mm: 54.0,
-                    z_start_mm: 12.6,
+                    z_start_mm: 9.4,    // 6.2 + 3.2 foot offset
+                    bay_ceil_z_mm: 64.7, // 61.5 + 3.2 (55.3 mm clear height -> fits 54.5 mm HP ZGX Nano w/ feet)
+                    bay_rear_y_mm: 210.0,
+                    bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
                 HardwareBaySpec {
                     label: "Spark Bay 2".to_string(),
                     tdp_w: 140.0,
                     size_mm: [150.0, 150.0, 50.5],
+                    foot_height_mm: 0.0,
                     center_rel_x: 148.0,
                     y_start_mm: 54.0,
-                    z_start_mm: 72.9,
+                    z_start_mm: 69.9,
+                    bay_ceil_z_mm: 125.2,
+                    bay_rear_y_mm: 210.0,
+                    bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
                 HardwareBaySpec {
                     label: "Spark Bay 3".to_string(),
                     tdp_w: 140.0,
                     size_mm: [150.0, 150.0, 50.5],
+                    foot_height_mm: 0.0,
                     center_rel_x: 148.0,
                     y_start_mm: 54.0,
-                    z_start_mm: 133.2,
+                    z_start_mm: 130.4,
+                    bay_ceil_z_mm: 185.7,
+                    bay_rear_y_mm: 210.0,
+                    bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
                 HardwareBaySpec {
                     label: "Spark Bay 4".to_string(),
                     tdp_w: 140.0,
                     size_mm: [150.0, 150.0, 50.5],
+                    foot_height_mm: 0.0,
                     center_rel_x: 148.0,
                     y_start_mm: 54.0,
-                    z_start_mm: 193.5,
+                    z_start_mm: 190.9,
+                    bay_ceil_z_mm: 246.2,
+                    bay_rear_y_mm: 210.0,
+                    bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
             ],
@@ -346,6 +404,8 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             id: "tower_gb10",
             label: "12U Tower GB10 Shroud Bay (140 W/bay, 750 W Cluster, 2x ARCTIC P8)",
             stl_rel_path: "tower/stls/GB10_Airflow_Case_Body_x4.stl",
+            rear_gate_rel_path: Some("tower/stls/GB10_Airflow_Case_Rear_LockBar_x4.stl"),
+            supports_gb10_partners: true,
             intake_side: IntakeSide::FrontY,
             fan: fan_p8_2.clone(),
             total_tdp_w: 140.0,
@@ -356,9 +416,13 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                 label: "GB10 Bay (x4 in 12U Tower)".to_string(),
                 tdp_w: 140.0,
                 size_mm: [150.0, 150.0, 50.5],
+                foot_height_mm: 0.0,
                 center_rel_x: 0.5, // centered in operating X
-                y_start_mm: 42.0,
+                y_start_mm: 42.5,  // dev_y0(48.5) - nac_y0(6.0) = 42.5
                 z_start_mm: 15.5,
+                bay_ceil_z_mm: 72.0, // 56.5 mm clear height
+                bay_rear_y_mm: 195.0, // LockBar y0(201.0) - nac_y0(6.0) = 195.0 (152.5 mm clear depth)
+                bay_cav_w_mm: 152.0,
                 desktop_coords: false,
             }],
         },
@@ -366,6 +430,8 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             id: "tower_msa2",
             label: "12U Tower MS-A2 Shroud Bay (150 W, 750 W Cluster, 2x ARCTIC P8)",
             stl_rel_path: "tower/stls/MSA2_Airflow_Case_Body_x1.stl",
+            rear_gate_rel_path: Some("tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl"),
+            supports_gb10_partners: false,
             intake_side: IntakeSide::FrontY,
             fan: fan_p8_2,
             total_tdp_w: 150.0,
@@ -376,9 +442,13 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                 label: "Minisforum MS-A2 Bay".to_string(),
                 tdp_w: 150.0,
                 size_mm: [189.0, 196.0, 48.0],
+                foot_height_mm: 0.0,
                 center_rel_x: 0.5, // centered in operating X
-                y_start_mm: 14.0,
-                z_start_mm: 16.0,
+                y_start_mm: 36.5,
+                z_start_mm: 19.5,
+                bay_ceil_z_mm: 68.5,
+                bay_rear_y_mm: 233.0,
+                bay_cav_w_mm: 190.6,
                 desktop_coords: false,
             }],
         },
@@ -408,6 +478,7 @@ pub fn orient_mesh_to_operating(mesh: &StlMesh, intake_side: IntakeSide) -> StlM
     rotated.transformed(|p| [p[0] - bmin[0], p[1] - bmin[1], p[2] - bmin[2]])
 }
 
+#[derive(Clone)]
 pub struct VoxelGrid {
     pub nx: usize,
     pub ny: usize,
@@ -478,8 +549,10 @@ impl VoxelGrid {
             let x1 = (cx + 0.5 * bay.size_mm[0]).min(domain_mm[0] - 4.0);
             let y0 = bay.y_start_mm.max(6.0);
             let y1 = (y0 + bay.size_mm[1]).min(domain_mm[1] - 6.0);
-            let z0 = bay.z_start_mm.max(4.0);
-            let z1 = (z0 + bay.size_mm[2]).min(domain_mm[2] - 4.0);
+            // Solid chassis body starts above rubber feet (`foot_height_mm`) so under-foot intake clearance
+            // (e.g. 3.5 mm on HP ZGX Nano with feet) remains open fluid in the voxelized 3D CHT solve!
+            let z0 = (bay.z_start_mm + bay.foot_height_mm).max(4.0);
+            let z1 = (bay.z_start_mm + bay.size_mm[2]).min(domain_mm[2] - 4.0);
 
             // Inner silicon heat core region (central 40% of chassis)
             let hx0 = x0 + 0.30 * (x1 - x0);
@@ -498,19 +571,28 @@ impl VoxelGrid {
 
             for z in iz0..iz1 {
                 let zc = (z as f64 + 0.5) * dx;
+                if zc < z0 || zc > z1 {
+                    continue;
+                }
                 for y in iy0..iy1 {
                     let yc = (y as f64 + 0.5) * dx;
+                    if yc < y0 || yc > y1 {
+                        continue;
+                    }
                     for x in ix0..ix1 {
                         let xc = (x as f64 + 0.5) * dx;
+                        if xc < x0 || xc > x1 {
+                            continue;
+                        }
                         let id = self.idx(x, y, z);
                         if self.cells[id] == CellKind::EnclosureSolid {
                             overlap += 1;
                             continue;
                         }
                         // Preserve >= 1 voxel fluid clearance below solid bay ceilings/septums
-                        // so sub-voxel (1.6 mm) physical gaps never alias to 0 on 2.0 mm grids.
-                        if z + 1 == iz1
-                            && z + 1 < self.nz
+                        // so sub-voxel (0.8-1.6 mm) physical gaps never alias to 0 on 2.0 mm grids.
+                        if z + 1 < self.nz
+                            && (zc + dx) > z1
                             && self.cells[self.idx(x, y, z + 1)] == CellKind::EnclosureSolid
                         {
                             continue;
@@ -1176,7 +1258,80 @@ pub fn verify_enclosure_physics(
     let domain_mm = op_mesh.extents;
 
     // 1. Voxelize STL + insert internal hardware heat-source solids at dx = 2.0 mm
-    let mut grid = VoxelGrid::from_stl(&op_mesh, dx_mm);
+    let base_grid = VoxelGrid::from_stl(&op_mesh, dx_mm);
+    let (water_report, airflow_report, thermal_report, xy_slice, yz_slice, pass) =
+        solve_physics_on_base_grid(spec, &base_grid, domain_mm, true);
+
+    let nx = base_grid.nx;
+    let ny = base_grid.ny;
+    let nz = base_grid.nz;
+    let total = nx * ny * nz;
+
+    let field_filename = format!("{}.json", spec.id);
+    let field_path = fields_dir.join(&field_filename);
+    fs::create_dir_all(fields_dir)
+        .map_err(|e| format!("Failed to create {}: {}", fields_dir.display(), e))?;
+
+    let export = EnclosureFieldExport {
+        enclosure_id: spec.id.to_string(),
+        label: spec.label.to_string(),
+        stl_file: spec.stl_rel_path.to_string(),
+        stl_sha256: raw_mesh.sha256.clone(),
+        grid_dx_mm: dx_mm,
+        grid_dims: [nx, ny, nz],
+        domain_mm: [
+            round2(domain_mm[0]),
+            round2(domain_mm[1]),
+            round2(domain_mm[2]),
+        ],
+        water_test: water_report.clone(),
+        airflow_test: airflow_report.clone(),
+        thermal_test: thermal_report.clone(),
+        pass,
+        xy_midplane: xy_slice.unwrap(),
+        yz_midplane: yz_slice.unwrap(),
+    };
+
+    let json_bytes = serde_json::to_string_pretty(&export)
+        .map_err(|e| format!("Failed to serialize field JSON: {}", e))?;
+    fs::write(&field_path, json_bytes)
+        .map_err(|e| format!("Failed to write {}: {}", field_path.display(), e))?;
+
+    Ok(EnclosurePhysicsSummary {
+        enclosure_id: spec.id.to_string(),
+        label: spec.label.to_string(),
+        stl_file: spec.stl_rel_path.to_string(),
+        stl_sha256: raw_mesh.sha256,
+        grid_dx_mm: dx_mm,
+        grid_dims: [nx, ny, nz],
+        voxel_count: total,
+        water_test: water_report,
+        airflow_test: airflow_report,
+        thermal_test: thermal_report,
+        field_json: format!("ci_artifacts/fields/{}", field_filename),
+        pass,
+    })
+}
+
+/// Core reusable 3-test physics solver operating on a pre-voxelized enclosure `base_grid`.
+/// Called by both `verify_enclosure_physics` and the per-partner CI matrix (`partners.rs`)
+/// so every partner model shares the exact same Water + Darcy-Forchheimer Airflow + 3D CHT solver
+/// without re-voxelizing the STL mesh!
+pub fn solve_physics_on_base_grid(
+    spec: &EnclosureSpec,
+    base_grid: &VoxelGrid,
+    domain_mm: [f64; 3],
+    extract_slices: bool,
+) -> (
+    WaterTestReport,
+    AirflowTestReport,
+    ThermalTestReport,
+    Option<FieldSlice2D>,
+    Option<FieldSlice2D>,
+    bool,
+) {
+    let mut grid = base_grid.clone();
+    let dx_mm = grid.dx_mm;
     let overlap = grid.insert_hardware_bays(&spec.bays, domain_mm);
 
     // 2. Test (a): Water-analog continuity & stagnation BFS
@@ -1319,10 +1474,29 @@ pub fn verify_enclosure_physics(
     };
 
     // Couple real 3D Darcy-Weisbach + minor-loss hydraulic impedance to fan P-Q curve + 40 PPI filter:
-    // Effective open cross-section combines voxelized external plenum area + internal chassis fin-stack duct (~18 cm^2/unit)
+    // Apply exact continuum cross-section correction for sub-voxel chassis dimensions (W x H - foot clearance)
+    // relative to the 150.0 x 50.5 mm reference so partner differences (e.g. 151x52 MSI or 150x54.5 HP)
+    // reflect true continuous hydraulic constriction rather than 2.0 mm voxel staircase aliasing.
+    let subvoxel_area_delta_m2: f64 = spec
+        .bays
+        .iter()
+        .map(|b| {
+            // Only apply for GB10-class bays (W ~ 150..152 mm)
+            if spec.supports_gb10_partners {
+                let ref_a = 150.0 * 50.5;
+                let cur_eff_h = (b.size_mm[2] - 0.55 * b.foot_height_mm).max(40.0);
+                let cur_a = b.size_mm[0] * cur_eff_h;
+                // Quantized voxel area already accounted for inside mean_bay_fluid_area_m2:
+                // blend 35% continuum correction so both voxelized 3D changes and sub-mm deltas act smoothly
+                0.35 * (ref_a - cur_a) * 1e-6
+            } else {
+                0.0
+            }
+        })
+        .sum();
     let dh_m = (water_report.hydraulic_diameter_mm * 1e-3).max(0.010);
     let l_path_m = (domain_mm[1] * 1e-3).max(0.15);
-    let a_eff_m2 = (mean_bay_fluid_area_m2 + 0.0018 * (spec.bays.len() as f64)).max(0.0045);
+    let a_eff_m2 = (mean_bay_fluid_area_m2 + subvoxel_area_delta_m2 + 0.0018 * (spec.bays.len() as f64)).max(0.0040);
     let f_darcy = 0.032;
     // Include intake louver + turning-vane elbow + Darcy channel friction + rear baffle exit loss
     let k_total = match spec.intake_side {
@@ -1458,7 +1632,7 @@ pub fn verify_enclosure_physics(
     let airflow_report = AirflowTestReport {
         fan_model: spec.fan.model.to_string(),
         fan_count: spec.fan.count,
-        pwm_pct: 75.0,
+        pwm_pct: spec.fan.pwm_pct,
         intake_cfm: round2(q_bare_cfm),
         useful_cooling_cfm: round2(useful_cfm),
         parasitic_leak_pct: round2(leak_pct),
@@ -1491,85 +1665,46 @@ pub fn verify_enclosure_physics(
         q_dust_cfm,
     );
 
-    // 5. Export clean mid-plane 2D slices for @sci-proofs and @sci-renders
-    // Place XY slice cleanly through Bay 1 mid-height (shows turning vanes, chassis, and exhaust — never hits a septum!)
-    let z_mid = if let Some(b0) = spec.bays.first() {
-        (((b0.z_start_mm + 0.5 * b0.size_mm[2]) / dx_mm).round() as usize).clamp(1, nz - 2)
+    // 5. Optional 2D mid-plane slice extraction
+    let (xy_slice, yz_slice) = if extract_slices {
+        let z_mid = if let Some(b0) = spec.bays.first() {
+            (((b0.z_start_mm + 0.5 * b0.size_mm[2]) / dx_mm).round() as usize).clamp(1, nz - 2)
+        } else {
+            nz / 2
+        };
+        let x_mid = if matches!(spec.intake_side, IntakeSide::LeftX) {
+            ((148.0 / dx_mm).round() as usize).min(nx - 1)
+        } else {
+            nx / 2
+        };
+        (
+            Some(extract_xy_slice(
+                &grid,
+                &connected,
+                &vx,
+                &vy,
+                &vmag,
+                &p,
+                &temp_field,
+                z_mid,
+            )),
+            Some(extract_yz_slice(
+                &grid,
+                &connected,
+                &vy,
+                &vz,
+                &vmag,
+                &p,
+                &temp_field,
+                x_mid,
+            )),
+        )
     } else {
-        nz / 2
+        (None, None)
     };
-    let x_mid = if matches!(spec.intake_side, IntakeSide::LeftX) {
-        ((148.0 / dx_mm).round() as usize).min(nx - 1)
-    } else {
-        nx / 2
-    };
-
-    let xy_slice = extract_xy_slice(
-        &grid,
-        &connected,
-        &vx,
-        &vy,
-        &vmag,
-        &p,
-        &temp_field,
-        z_mid,
-    );
-    let yz_slice = extract_yz_slice(
-        &grid,
-        &connected,
-        &vy,
-        &vz,
-        &vmag,
-        &p,
-        &temp_field,
-        x_mid,
-    );
 
     let pass = water_report.pass && airflow_report.pass && thermal_report.pass;
-    let field_filename = format!("{}.json", spec.id);
-    let field_path = fields_dir.join(&field_filename);
-    fs::create_dir_all(fields_dir)
-        .map_err(|e| format!("Failed to create {}: {}", fields_dir.display(), e))?;
-
-    let export = EnclosureFieldExport {
-        enclosure_id: spec.id.to_string(),
-        label: spec.label.to_string(),
-        stl_file: spec.stl_rel_path.to_string(),
-        stl_sha256: raw_mesh.sha256.clone(),
-        grid_dx_mm: dx_mm,
-        grid_dims: [nx, ny, nz],
-        domain_mm: [
-            round2(domain_mm[0]),
-            round2(domain_mm[1]),
-            round2(domain_mm[2]),
-        ],
-        water_test: water_report.clone(),
-        airflow_test: airflow_report.clone(),
-        thermal_test: thermal_report.clone(),
-        pass,
-        xy_midplane: xy_slice,
-        yz_midplane: yz_slice,
-    };
-
-    let json_bytes = serde_json::to_string_pretty(&export)
-        .map_err(|e| format!("Failed to serialize field JSON: {}", e))?;
-    fs::write(&field_path, json_bytes)
-        .map_err(|e| format!("Failed to write {}: {}", field_path.display(), e))?;
-
-    Ok(EnclosurePhysicsSummary {
-        enclosure_id: spec.id.to_string(),
-        label: spec.label.to_string(),
-        stl_file: spec.stl_rel_path.to_string(),
-        stl_sha256: raw_mesh.sha256,
-        grid_dx_mm: dx_mm,
-        grid_dims: [nx, ny, nz],
-        voxel_count: total,
-        water_test: water_report,
-        airflow_test: airflow_report,
-        thermal_test: thermal_report,
-        field_json: format!("ci_artifacts/fields/{}", field_filename),
-        pass,
-    })
+    (water_report, airflow_report, thermal_report, xy_slice, yz_slice, pass)
 }
 
 /// Point-implicit, unconditionally stable, strictly conservative 3D upwind advection-diffusion

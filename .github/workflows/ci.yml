@@ -27,19 +27,20 @@ jobs:
             engine/target/
           key: ${{ runner.os }}-cargo-${{ hashFiles('engine/Cargo.lock') }}
 
-      - name: Run Rust unit tests (synthetic cube, floating sphere, bridge, blocked pipe)
+      - name: Run Rust unit tests (cube, floating sphere, bridge, pipe, partner fit)
         working-directory: engine
         run: cargo test --release --locked
 
-      - name: Run full 0.20mm Zero-Support Geometry + 3D Fluid/Thermal Physics CI
+      - name: Run full 0.20mm Zero-Support + 3D Physics + OEM Partner Matrix CI
         working-directory: engine
         run: cargo run --release --locked -- verify-all --repo .. --out ../ci_report.json
 
-      - name: Upload deterministic CI report & physics field slices
+      - name: Upload deterministic CI report, partner registry & physics field slices
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: dgx-ci-artifacts
           path: |
+            partner_models.json
             ci_report.json
             ci_artifacts/fields/*.json

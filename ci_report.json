@@ -1,6 +1,6 @@
 {
   "engine_version": "1.0.0",
-  "report_sha256": "e86f34389440e2b89099976b2bd5c05f577ead070397cc83dd5a64a5bea25269",
+  "report_sha256": "4f08a354a6657b91dea69da6a8746f030948b6fc46c611acc926388d67152baf",
   "all_pass": true,
   "geometry": {
     "engine_version": "1.0.0",
@@ -13,7 +13,7 @@
     "desktop_stack_total": 21,
     "tower_passed": 13,
     "tower_total": 13,
-    "elapsed_s": 0.24,
+    "elapsed_s": 0.2,
     "all_pass": true,
     "stls": [
       {
@@ -1209,10 +1209,10 @@
       {
         "file": "desktop_stack/stls/4x_quad/DGX_Stack_4x_Monolith_Body.stl",
         "group": "desktop_stack",
-        "sha256": "36a5a287ddf0ea1004453ea4231c4a0bb8cd264ddadccc9c8c67d7ddb05fa2f3",
+        "sha256": "c758f975c379e148c9f9ca6c0d95a0b9f9342b015a6e8663389ea706dee4a4ac",
         "manifold": {
-          "triangles": 5748,
-          "unique_vertices": 2844,
+          "triangles": 5756,
+          "unique_vertices": 2848,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -1220,25 +1220,25 @@
           "connected_shells": 1,
           "bbox_min_mm": [
             -116.0,
-            -124.6,
+            -124.9,
             0.0
           ],
           "bbox_max_mm": [
             116.0,
-            124.6,
+            124.9,
             236.0
           ],
           "extents_mm": [
             232.0,
-            249.2,
+            249.8,
             236.0
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 2585.65,
-          "surface_area_cm2": 8570.35,
-          "est_asa_solid_mass_g": 2766.6,
-          "est_asa_fdm_mass_g": 1162.0,
+          "volume_cm3": 2488.28,
+          "surface_area_cm2": 8518.21,
+          "est_asa_solid_mass_g": 2662.5,
+          "est_asa_fdm_mass_g": 1118.2,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -1254,15 +1254,15 @@
           "height_mm": 236.0,
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
-            "bed_contact_cm2": 570.24,
-            "deg_0_30_cm2": 7362.59,
-            "deg_30_45_cm2": 488.62,
-            "deg_45_48_cm2": 148.82,
+            "bed_contact_cm2": 571.63,
+            "deg_0_30_cm2": 7327.49,
+            "deg_30_45_cm2": 340.82,
+            "deg_45_48_cm2": 278.2,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.08,
             "overhang_gt48_cm2": 0.08,
             "overhang_gt48_pct": 0.0,
-            "total_area_cm2": 8570.35
+            "total_area_cm2": 8518.21
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -1279,7 +1279,7 @@
       {
         "file": "desktop_stack/stls/4x_quad/DGX_Stack_4x_Rear_Cable_Gate.stl",
         "group": "desktop_stack",
-        "sha256": "17c866c6cedbec75dcda248f8114d543eaf233192304b5a6d15229b9ce95fc6c",
+        "sha256": "27cb2b31b96167740f0de420f6d589808423af5c5b99fb6ac231c78562d60a55",
         "manifold": {
           "triangles": 1014,
           "unique_vertices": 495,
@@ -1290,23 +1290,23 @@
           "connected_shells": 1,
           "bbox_min_mm": [
             -83.5,
-            -104.45,
+            -104.75,
             0.0
           ],
           "bbox_max_mm": [
             83.5,
-            104.45,
+            104.75,
             26.0
           ],
           "extents_mm": [
             167.0,
-            208.9,
+            209.5,
             26.0
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 71.77,
-          "surface_area_cm2": 548.66,
+          "volume_cm3": 71.8,
+          "surface_area_cm2": 548.9,
           "est_asa_solid_mass_g": 76.8,
           "est_asa_fdm_mass_g": 32.3,
           "bed_fit": {
@@ -1324,15 +1324,15 @@
           "height_mm": 26.0,
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
-            "bed_contact_cm2": 84.26,
-            "deg_0_30_cm2": 464.4,
+            "bed_contact_cm2": 84.33,
+            "deg_0_30_cm2": 464.57,
             "deg_30_45_cm2": 0.0,
             "deg_45_48_cm2": 0.0,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.0,
             "overhang_gt48_cm2": 0.0,
             "overhang_gt48_pct": 0.0,
-            "total_area_cm2": 548.66
+            "total_area_cm2": 548.9
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -1349,7 +1349,7 @@
       {
         "file": "desktop_stack/stls/4x_quad/DGX_Stack_4x_Side40PPI_Bezel.stl",
         "group": "desktop_stack",
-        "sha256": "7a55dfb38e64b908fd612c7e0df72b737d91819c2276a98d748eca8ffc2d8592",
+        "sha256": "e17b6e9f93a70f8e9b69142289e279b5872e924d77310359882c77007d0a12f0",
         "manifold": {
           "triangles": 2598,
           "unique_vertices": 1157,
@@ -1359,26 +1359,26 @@
           "mismatched_winding_edges": 0,
           "connected_shells": 1,
           "bbox_min_mm": [
-            -120.6,
+            -120.9,
             -73.85,
             0.0
           ],
           "bbox_max_mm": [
-            120.6,
+            120.9,
             73.85,
             13.5
           ],
           "extents_mm": [
-            241.2,
+            241.8,
             147.7,
             13.5
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 73.13,
-          "surface_area_cm2": 735.93,
-          "est_asa_solid_mass_g": 78.3,
-          "est_asa_fdm_mass_g": 32.9,
+          "volume_cm3": 73.41,
+          "surface_area_cm2": 737.99,
+          "est_asa_solid_mass_g": 78.6,
+          "est_asa_fdm_mass_g": 33.0,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -1394,15 +1394,15 @@
           "height_mm": 13.5,
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
-            "bed_contact_cm2": 199.29,
-            "deg_0_30_cm2": 536.64,
+            "bed_contact_cm2": 200.18,
+            "deg_0_30_cm2": 537.82,
             "deg_30_45_cm2": 0.0,
             "deg_45_48_cm2": 0.0,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.0,
             "overhang_gt48_cm2": 0.0,
             "overhang_gt48_pct": 0.0,
-            "total_area_cm2": 735.93
+            "total_area_cm2": 737.99
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -1419,7 +1419,7 @@
       {
         "file": "desktop_stack/stls/4x_quad/DGX_Stack_4x_Side40PPI_Retainer.stl",
         "group": "desktop_stack",
-        "sha256": "f8524248ce1e5989cd4da66f7fc7794f09901eda1795f20efce76a5b17bba497",
+        "sha256": "eec3e1bb29a52a68afe55ccb915ab3adb272c1c9f56c4b15b80e122e8e085dc4",
         "manifold": {
           "triangles": 2100,
           "unique_vertices": 972,
@@ -1429,26 +1429,26 @@
           "mismatched_winding_edges": 0,
           "connected_shells": 1,
           "bbox_min_mm": [
-            -120.6,
+            -120.9,
             -89.35,
             0.0
           ],
           "bbox_max_mm": [
-            120.6,
+            120.9,
             89.35,
             9.4
           ],
           "extents_mm": [
-            241.2,
+            241.8,
             178.7,
             9.4
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 165.36,
-          "surface_area_cm2": 721.98,
-          "est_asa_solid_mass_g": 176.9,
-          "est_asa_fdm_mass_g": 74.3,
+          "volume_cm3": 166.24,
+          "surface_area_cm2": 724.24,
+          "est_asa_solid_mass_g": 177.9,
+          "est_asa_fdm_mass_g": 74.7,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -1464,15 +1464,15 @@
           "height_mm": 9.4,
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
-            "bed_contact_cm2": 248.87,
-            "deg_0_30_cm2": 473.11,
+            "bed_contact_cm2": 249.95,
+            "deg_0_30_cm2": 474.29,
             "deg_30_45_cm2": 0.0,
             "deg_45_48_cm2": 0.0,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.0,
             "overhang_gt48_cm2": 0.0,
             "overhang_gt48_pct": 0.0,
-            "total_area_cm2": 721.98
+            "total_area_cm2": 724.24
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -1559,10 +1559,10 @@
       {
         "file": "tower/stls/GB10_Airflow_Case_Body_x4.stl",
         "group": "tower",
-        "sha256": "e504ab9517bbee060edefac4f31bb31c4e9bbc44dbbcfebe45c13d55d509c3eb",
+        "sha256": "31739da3f9aa5c482968867ada249135567c57eb2b1190f76f77cc1822170a3c",
         "manifold": {
-          "triangles": 5926,
-          "unique_vertices": 2947,
+          "triangles": 5920,
+          "unique_vertices": 2946,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -1576,19 +1576,19 @@
           "bbox_max_mm": [
             99.5,
             44.0,
-            207.5
+            209.5
           ],
           "extents_mm": [
             199.0,
             88.0,
-            207.5
+            209.5
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 571.94,
-          "surface_area_cm2": 2384.45,
-          "est_asa_solid_mass_g": 612.0,
-          "est_asa_fdm_mass_g": 257.0,
+          "volume_cm3": 576.54,
+          "surface_area_cm2": 2404.09,
+          "est_asa_solid_mass_g": 616.9,
+          "est_asa_fdm_mass_g": 259.1,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -1600,19 +1600,19 @@
         "slicer": {
           "layer_height_mm": 0.2,
           "xy_res_mm": 0.25,
-          "layers_checked": 1037,
-          "height_mm": 207.5,
+          "layers_checked": 1047,
+          "height_mm": 209.5,
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 38.21,
-            "deg_0_30_cm2": 2186.32,
-            "deg_30_45_cm2": 156.4,
+            "deg_0_30_cm2": 2205.96,
+            "deg_30_45_cm2": 156.41,
             "deg_45_48_cm2": 3.47,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.04,
             "overhang_gt48_cm2": 0.04,
             "overhang_gt48_pct": 0.0,
-            "total_area_cm2": 2384.45
+            "total_area_cm2": 2404.09
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -2403,7 +2403,7 @@
     "grid_dx_mm": 2.0,
     "total_enclosures": 6,
     "passed_enclosures": 6,
-    "elapsed_s": 11.46,
+    "elapsed_s": 10.71,
     "all_pass": true,
     "enclosures": [
       {
@@ -2423,32 +2423,32 @@
           "intake_voxels": 5144,
           "exhaust_voxels": 5638,
           "exhaust_reached_voxels": 5624,
-          "total_interior_fluid_voxels": 250212,
-          "through_flow_fluid_voxels": 250184,
+          "total_interior_fluid_voxels": 255462,
+          "through_flow_fluid_voxels": 255434,
           "channel_continuity_pct": 99.99,
-          "hydraulic_diameter_mm": 33.66,
+          "hydraulic_diameter_mm": 34.36,
           "wetted_chassis_surface_pct": 100.0,
-          "stagnation_dead_zone_pct": 17.36,
-          "enclosure_hardware_overlap_voxels": 450,
+          "stagnation_dead_zone_pct": 16.83,
+          "enclosure_hardware_overlap_voxels": 0,
           "pass": true
         },
         "airflow_test": {
           "fan_model": "ARCTIC P8 PWM PST 80x25mm",
           "fan_count": 1,
-          "pwm_pct": 75.0,
-          "intake_cfm": 15.87,
-          "useful_cooling_cfm": 15.87,
+          "pwm_pct": 85.0,
+          "intake_cfm": 18.19,
+          "useful_cooling_cfm": 18.19,
           "parasitic_leak_pct": 0.0,
-          "operating_dp_pa": 2.0,
-          "filter_40ppi_clean_dp_pa": 5.16,
-          "filter_40ppi_clean_cfm": 11.25,
-          "filter_40ppi_50dust_dp_pa": 6.73,
-          "filter_40ppi_50dust_cfm": 9.54,
-          "mean_plenum_velocity_mps": 2.187,
+          "operating_dp_pa": 2.36,
+          "filter_40ppi_clean_dp_pa": 6.56,
+          "filter_40ppi_clean_cfm": 12.94,
+          "filter_40ppi_50dust_dp_pa": 8.57,
+          "filter_40ppi_50dust_cfm": 11.0,
+          "mean_plenum_velocity_mps": 2.296,
           "peak_velocity_mps": 8.0,
-          "velocity_uniformity_pct": 57.9,
+          "velocity_uniformity_pct": 58.1,
           "pressure_solver_iters": 240,
-          "pressure_residual": 0.000105,
+          "pressure_residual": 0.000108,
           "pass": true
         },
         "thermal_test": {
@@ -2456,17 +2456,17 @@
           "enclosure_tdp_w": 140.0,
           "cluster_load_w": 140.0,
           "bay_die_temps_c": [
-            72.51
+            70.2
           ],
           "bay_chassis_temps_c": [
-            56.01
+            53.67
           ],
-          "peak_die_c": 72.51,
-          "peak_die_40ppi_clean_c": 80.49,
-          "peak_die_40ppi_50dust_c": 84.97,
+          "peak_die_c": 70.2,
+          "peak_die_40ppi_clean_c": 77.37,
+          "peak_die_40ppi_50dust_c": 81.35,
           "bay_to_bay_delta_t_c": 0.0,
-          "peak_exhaust_air_c": 47.66,
-          "margin_below_85c": 12.49,
+          "peak_exhaust_air_c": 44.02,
+          "margin_below_85c": 14.8,
           "throttled": false,
           "cht_solver_iters": 220,
           "pass": true
@@ -2491,30 +2491,30 @@
           "intake_voxels": 10212,
           "exhaust_voxels": 9908,
           "exhaust_reached_voxels": 9880,
-          "total_interior_fluid_voxels": 431476,
-          "through_flow_fluid_voxels": 431420,
+          "total_interior_fluid_voxels": 436726,
+          "through_flow_fluid_voxels": 436670,
           "channel_continuity_pct": 99.99,
-          "hydraulic_diameter_mm": 32.13,
+          "hydraulic_diameter_mm": 32.52,
           "wetted_chassis_surface_pct": 100.0,
-          "stagnation_dead_zone_pct": 23.59,
-          "enclosure_hardware_overlap_voxels": 450,
+          "stagnation_dead_zone_pct": 23.03,
+          "enclosure_hardware_overlap_voxels": 0,
           "pass": true
         },
         "airflow_test": {
           "fan_model": "Noctua NF-A14x25 G2 140x25mm",
           "fan_count": 1,
           "pwm_pct": 75.0,
-          "intake_cfm": 45.29,
-          "useful_cooling_cfm": 45.29,
+          "intake_cfm": 46.4,
+          "useful_cooling_cfm": 46.4,
           "parasitic_leak_pct": 0.0,
-          "operating_dp_pa": 15.81,
-          "filter_40ppi_clean_dp_pa": 5.93,
-          "filter_40ppi_clean_cfm": 39.09,
-          "filter_40ppi_50dust_dp_pa": 8.79,
-          "filter_40ppi_50dust_cfm": 35.77,
-          "mean_plenum_velocity_mps": 3.924,
-          "peak_velocity_mps": 12.316,
-          "velocity_uniformity_pct": 60.2,
+          "operating_dp_pa": 15.45,
+          "filter_40ppi_clean_dp_pa": 6.12,
+          "filter_40ppi_clean_cfm": 39.81,
+          "filter_40ppi_50dust_dp_pa": 9.02,
+          "filter_40ppi_50dust_cfm": 36.32,
+          "mean_plenum_velocity_mps": 3.871,
+          "peak_velocity_mps": 12.18,
+          "velocity_uniformity_pct": 60.7,
           "pressure_solver_iters": 240,
           "pressure_residual": 0.000198,
           "pass": true
@@ -2524,19 +2524,19 @@
           "enclosure_tdp_w": 280.0,
           "cluster_load_w": 280.0,
           "bay_die_temps_c": [
-            62.91,
-            62.99
+            62.79,
+            63.17
           ],
           "bay_chassis_temps_c": [
-            46.42,
-            46.46
+            46.27,
+            46.64
           ],
-          "peak_die_c": 62.99,
-          "peak_die_40ppi_clean_c": 65.27,
-          "peak_die_40ppi_50dust_c": 66.76,
-          "bay_to_bay_delta_t_c": 0.08,
-          "peak_exhaust_air_c": 41.42,
-          "margin_below_85c": 22.01,
+          "peak_die_c": 63.17,
+          "peak_die_40ppi_clean_c": 65.54,
+          "peak_die_40ppi_50dust_c": 67.07,
+          "bay_to_bay_delta_t_c": 0.38,
+          "peak_exhaust_air_c": 41.64,
+          "margin_below_85c": 21.83,
           "throttled": false,
           "cht_solver_iters": 220,
           "pass": true
@@ -2561,32 +2561,32 @@
           "intake_voxels": 10208,
           "exhaust_voxels": 10064,
           "exhaust_reached_voxels": 10032,
-          "total_interior_fluid_voxels": 440215,
-          "through_flow_fluid_voxels": 440151,
+          "total_interior_fluid_voxels": 445465,
+          "through_flow_fluid_voxels": 445401,
           "channel_continuity_pct": 99.99,
-          "hydraulic_diameter_mm": 31.67,
+          "hydraulic_diameter_mm": 32.04,
           "wetted_chassis_surface_pct": 100.0,
-          "stagnation_dead_zone_pct": 22.39,
-          "enclosure_hardware_overlap_voxels": 450,
+          "stagnation_dead_zone_pct": 21.56,
+          "enclosure_hardware_overlap_voxels": 0,
           "pass": true
         },
         "airflow_test": {
           "fan_model": "Noctua NF-A14x25 G2 140x25mm",
           "fan_count": 1,
           "pwm_pct": 75.0,
-          "intake_cfm": 46.29,
-          "useful_cooling_cfm": 46.29,
+          "intake_cfm": 47.36,
+          "useful_cooling_cfm": 47.36,
           "parasitic_leak_pct": 0.0,
-          "operating_dp_pa": 15.49,
-          "filter_40ppi_clean_dp_pa": 6.1,
-          "filter_40ppi_clean_cfm": 39.73,
-          "filter_40ppi_50dust_dp_pa": 9.0,
-          "filter_40ppi_50dust_cfm": 36.27,
-          "mean_plenum_velocity_mps": 3.869,
-          "peak_velocity_mps": 12.184,
-          "velocity_uniformity_pct": 59.2,
+          "operating_dp_pa": 15.14,
+          "filter_40ppi_clean_dp_pa": 6.29,
+          "filter_40ppi_clean_cfm": 40.42,
+          "filter_40ppi_50dust_dp_pa": 9.23,
+          "filter_40ppi_50dust_cfm": 36.79,
+          "mean_plenum_velocity_mps": 3.85,
+          "peak_velocity_mps": 12.05,
+          "velocity_uniformity_pct": 60.1,
           "pressure_solver_iters": 240,
-          "pressure_residual": 0.000209,
+          "pressure_residual": 0.000206,
           "pass": true
         },
         "thermal_test": {
@@ -2594,19 +2594,19 @@
           "enclosure_tdp_w": 280.0,
           "cluster_load_w": 280.0,
           "bay_die_temps_c": [
-            62.43,
-            63.22
+            62.56,
+            62.77
           ],
           "bay_chassis_temps_c": [
-            45.89,
-            46.74
+            46.03,
+            46.25
           ],
-          "peak_die_c": 63.22,
-          "peak_die_40ppi_clean_c": 65.58,
-          "peak_die_40ppi_50dust_c": 67.11,
-          "bay_to_bay_delta_t_c": 0.79,
-          "peak_exhaust_air_c": 41.73,
-          "margin_below_85c": 21.78,
+          "peak_die_c": 62.77,
+          "peak_die_40ppi_clean_c": 65.18,
+          "peak_die_40ppi_50dust_c": 66.73,
+          "bay_to_bay_delta_t_c": 0.21,
+          "peak_exhaust_air_c": 41.47,
+          "margin_below_85c": 22.23,
           "throttled": false,
           "cht_solver_iters": 220,
           "pass": true
@@ -2618,7 +2618,7 @@
         "enclosure_id": "4x_quad",
         "label": "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
         "stl_file": "desktop_stack/stls/4x_quad/DGX_Stack_4x_Monolith_Body.stl",
-        "stl_sha256": "36a5a287ddf0ea1004453ea4231c4a0bb8cd264ddadccc9c8c67d7ddb05fa2f3",
+        "stl_sha256": "c758f975c379e148c9f9ca6c0d95a0b9f9342b015a6e8663389ea706dee4a4ac",
         "grid_dx_mm": 2.0,
         "grid_dims": [
           116,
@@ -2628,35 +2628,35 @@
         "voxel_count": 1711000,
         "water_test": {
           "unobstructed_path": true,
-          "intake_voxels": 17464,
-          "exhaust_voxels": 17536,
-          "exhaust_reached_voxels": 17480,
-          "total_interior_fluid_voxels": 698491,
-          "through_flow_fluid_voxels": 698379,
+          "intake_voxels": 17612,
+          "exhaust_voxels": 17840,
+          "exhaust_reached_voxels": 17784,
+          "total_interior_fluid_voxels": 732882,
+          "through_flow_fluid_voxels": 732770,
           "channel_continuity_pct": 99.98,
-          "hydraulic_diameter_mm": 26.82,
+          "hydraulic_diameter_mm": 28.4,
           "wetted_chassis_surface_pct": 100.0,
-          "stagnation_dead_zone_pct": 24.46,
-          "enclosure_hardware_overlap_voxels": 900,
+          "stagnation_dead_zone_pct": 25.46,
+          "enclosure_hardware_overlap_voxels": 0,
           "pass": true
         },
         "airflow_test": {
           "fan_model": "2x Phanteks T30 120x30mm",
           "fan_count": 2,
           "pwm_pct": 75.0,
-          "intake_cfm": 75.12,
-          "useful_cooling_cfm": 75.12,
+          "intake_cfm": 80.99,
+          "useful_cooling_cfm": 80.99,
           "parasitic_leak_pct": 0.0,
-          "operating_dp_pa": 20.48,
-          "filter_40ppi_clean_dp_pa": 7.49,
-          "filter_40ppi_clean_cfm": 65.0,
-          "filter_40ppi_50dust_dp_pa": 11.1,
-          "filter_40ppi_50dust_cfm": 59.59,
-          "mean_plenum_velocity_mps": 5.03,
-          "peak_velocity_mps": 13.871,
-          "velocity_uniformity_pct": 57.4,
+          "operating_dp_pa": 19.03,
+          "filter_40ppi_clean_dp_pa": 8.26,
+          "filter_40ppi_clean_cfm": 68.76,
+          "filter_40ppi_50dust_dp_pa": 12.05,
+          "filter_40ppi_50dust_cfm": 62.47,
+          "mean_plenum_velocity_mps": 4.237,
+          "peak_velocity_mps": 13.398,
+          "velocity_uniformity_pct": 50.1,
           "pressure_solver_iters": 240,
-          "pressure_residual": 0.00027,
+          "pressure_residual": 0.000294,
           "pass": true
         },
         "thermal_test": {
@@ -2664,23 +2664,23 @@
           "enclosure_tdp_w": 560.0,
           "cluster_load_w": 560.0,
           "bay_die_temps_c": [
-            67.12,
-            68.86,
-            64.59,
-            69.44
+            65.53,
+            66.22,
+            69.55,
+            73.02
           ],
           "bay_chassis_temps_c": [
-            50.56,
-            52.3,
-            48.04,
-            52.91
+            48.95,
+            49.68,
+            52.99,
+            56.45
           ],
-          "peak_die_c": 69.44,
-          "peak_die_40ppi_clean_c": 72.22,
-          "peak_die_40ppi_50dust_c": 74.02,
-          "bay_to_bay_delta_t_c": 4.85,
-          "peak_exhaust_air_c": 51.06,
-          "margin_below_85c": 15.56,
+          "peak_die_c": 73.02,
+          "peak_die_40ppi_clean_c": 76.33,
+          "peak_die_40ppi_50dust_c": 78.42,
+          "bay_to_bay_delta_t_c": 7.49,
+          "peak_exhaust_air_c": 53.06,
+          "margin_below_85c": 11.98,
           "throttled": false,
           "cht_solver_iters": 220,
           "pass": true
@@ -2692,43 +2692,43 @@
         "enclosure_id": "tower_gb10",
         "label": "12U Tower GB10 Shroud Bay (140 W/bay, 750 W Cluster, 2x ARCTIC P8)",
         "stl_file": "tower/stls/GB10_Airflow_Case_Body_x4.stl",
-        "stl_sha256": "e504ab9517bbee060edefac4f31bb31c4e9bbc44dbbcfebe45c13d55d509c3eb",
+        "stl_sha256": "31739da3f9aa5c482968867ada249135567c57eb2b1190f76f77cc1822170a3c",
         "grid_dx_mm": 2.0,
         "grid_dims": [
           100,
-          104,
+          105,
           44
         ],
-        "voxel_count": 457600,
+        "voxel_count": 462000,
         "water_test": {
           "unobstructed_path": true,
           "intake_voxels": 6292,
           "exhaust_voxels": 7259,
           "exhaust_reached_voxels": 7259,
-          "total_interior_fluid_voxels": 195031,
-          "through_flow_fluid_voxels": 194875,
+          "total_interior_fluid_voxels": 205821,
+          "through_flow_fluid_voxels": 205665,
           "channel_continuity_pct": 99.92,
-          "hydraulic_diameter_mm": 27.21,
+          "hydraulic_diameter_mm": 28.36,
           "wetted_chassis_surface_pct": 100.0,
-          "stagnation_dead_zone_pct": 15.13,
-          "enclosure_hardware_overlap_voxels": 127,
+          "stagnation_dead_zone_pct": 11.57,
+          "enclosure_hardware_overlap_voxels": 0,
           "pass": true
         },
         "airflow_test": {
           "fan_model": "2x ARCTIC P8 PWM PST 80x25mm",
           "fan_count": 2,
           "pwm_pct": 75.0,
-          "intake_cfm": 28.95,
-          "useful_cooling_cfm": 26.38,
-          "parasitic_leak_pct": 8.86,
-          "operating_dp_pa": 3.35,
-          "filter_40ppi_clean_dp_pa": 4.74,
-          "filter_40ppi_clean_cfm": 21.42,
-          "filter_40ppi_50dust_dp_pa": 6.34,
-          "filter_40ppi_50dust_cfm": 18.4,
-          "mean_plenum_velocity_mps": 2.974,
-          "peak_velocity_mps": 8.913,
-          "velocity_uniformity_pct": 45.4,
+          "intake_cfm": 29.5,
+          "useful_cooling_cfm": 26.77,
+          "parasitic_leak_pct": 9.26,
+          "operating_dp_pa": 3.09,
+          "filter_40ppi_clean_dp_pa": 4.83,
+          "filter_40ppi_clean_cfm": 21.65,
+          "filter_40ppi_50dust_dp_pa": 6.42,
+          "filter_40ppi_50dust_cfm": 18.55,
+          "mean_plenum_velocity_mps": 2.813,
+          "peak_velocity_mps": 8.581,
+          "velocity_uniformity_pct": 57.8,
           "pressure_solver_iters": 240,
           "pressure_residual": 0.000204,
           "pass": true
@@ -2738,17 +2738,17 @@
           "enclosure_tdp_w": 140.0,
           "cluster_load_w": 750.1,
           "bay_die_temps_c": [
-            64.3
+            61.02
           ],
           "bay_chassis_temps_c": [
-            47.75
+            44.42
           ],
-          "peak_die_c": 64.3,
-          "peak_die_40ppi_clean_c": 68.94,
-          "peak_die_40ppi_50dust_c": 71.61,
+          "peak_die_c": 61.02,
+          "peak_die_40ppi_clean_c": 65.36,
+          "peak_die_40ppi_50dust_c": 67.86,
           "bay_to_bay_delta_t_c": 0.0,
-          "peak_exhaust_air_c": 43.63,
-          "margin_below_85c": 20.7,
+          "peak_exhaust_air_c": 41.47,
+          "margin_below_85c": 23.98,
           "throttled": false,
           "cht_solver_iters": 220,
           "pass": true
@@ -2773,32 +2773,32 @@
           "intake_voxels": 6780,
           "exhaust_voxels": 7720,
           "exhaust_reached_voxels": 7720,
-          "total_interior_fluid_voxels": 184595,
-          "through_flow_fluid_voxels": 184475,
-          "channel_continuity_pct": 99.93,
-          "hydraulic_diameter_mm": 23.43,
+          "total_interior_fluid_voxels": 214779,
+          "through_flow_fluid_voxels": 214659,
+          "channel_continuity_pct": 99.94,
+          "hydraulic_diameter_mm": 27.23,
           "wetted_chassis_surface_pct": 100.0,
-          "stagnation_dead_zone_pct": 8.17,
-          "enclosure_hardware_overlap_voxels": 3161,
+          "stagnation_dead_zone_pct": 7.97,
+          "enclosure_hardware_overlap_voxels": 0,
           "pass": true
         },
         "airflow_test": {
           "fan_model": "2x ARCTIC P8 PWM PST 80x25mm",
           "fan_count": 2,
           "pwm_pct": 75.0,
-          "intake_cfm": 29.86,
-          "useful_cooling_cfm": 29.74,
-          "parasitic_leak_pct": 0.38,
-          "operating_dp_pa": 2.92,
-          "filter_40ppi_clean_dp_pa": 4.88,
-          "filter_40ppi_clean_cfm": 21.79,
-          "filter_40ppi_50dust_dp_pa": 6.47,
-          "filter_40ppi_50dust_cfm": 18.64,
-          "mean_plenum_velocity_mps": 2.432,
-          "peak_velocity_mps": 8.098,
-          "velocity_uniformity_pct": 63.7,
+          "intake_cfm": 30.29,
+          "useful_cooling_cfm": 30.18,
+          "parasitic_leak_pct": 0.37,
+          "operating_dp_pa": 2.71,
+          "filter_40ppi_clean_dp_pa": 4.95,
+          "filter_40ppi_clean_cfm": 21.96,
+          "filter_40ppi_50dust_dp_pa": 6.54,
+          "filter_40ppi_50dust_cfm": 18.75,
+          "mean_plenum_velocity_mps": 2.326,
+          "peak_velocity_mps": 8.0,
+          "velocity_uniformity_pct": 65.2,
           "pressure_solver_iters": 240,
-          "pressure_residual": 0.000507,
+          "pressure_residual": 0.0005,
           "pass": true
         },
         "thermal_test": {
@@ -2806,22 +2806,3593 @@
           "enclosure_tdp_w": 150.0,
           "cluster_load_w": 750.1,
           "bay_die_temps_c": [
-            62.7
+            64.04
           ],
           "bay_chassis_temps_c": [
-            45.35
+            46.56
           ],
-          "peak_die_c": 62.7,
-          "peak_die_40ppi_clean_c": 67.43,
-          "peak_die_40ppi_50dust_c": 70.14,
+          "peak_die_c": 64.04,
+          "peak_die_40ppi_clean_c": 69.03,
+          "peak_die_40ppi_50dust_c": 71.87,
           "bay_to_bay_delta_t_c": 0.0,
-          "peak_exhaust_air_c": 44.12,
-          "margin_below_85c": 22.3,
+          "peak_exhaust_air_c": 45.01,
+          "margin_below_85c": 20.96,
           "throttled": false,
           "cht_solver_iters": 220,
           "pass": true
         },
         "field_json": "ci_artifacts/fields/tower_msa2.json",
+        "pass": true
+      }
+    ]
+  },
+  "partner_matrix": {
+    "engine_version": "1.0.0",
+    "registry_file": "partner_models.json",
+    "registry_sha256": "046758c77f1a64cce4156267582547b3841194649ed4b04cb091e239eced99dc",
+    "grid_dx_mm": 2.0,
+    "partner_models_count": 9,
+    "enclosures_count": 5,
+    "total_combinations": 45,
+    "passed_combinations": 45,
+    "failed_combinations": 0,
+    "unique_physics_solves": 25,
+    "elapsed_s": 53.01,
+    "all_pass": true,
+    "entries": [
+      {
+        "enclosure_id": "1x_solo",
+        "enclosure_label": "Desktop 1x Solo Stackable (140 W, 1x ARCTIC P8)",
+        "partner_id": "nvidia_dgx_spark_fe",
+        "partner_name": "NVIDIA DGX Spark (Founders Edition)",
+        "oem": "NVIDIA",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 13.5,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 5144,
+          "exhaust_voxels": 5638,
+          "exhaust_reached_voxels": 5624,
+          "total_interior_fluid_voxels": 255462,
+          "through_flow_fluid_voxels": 255434,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 34.36,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 16.83,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 1,
+          "pwm_pct": 85.0,
+          "intake_cfm": 18.19,
+          "useful_cooling_cfm": 18.19,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 2.36,
+          "filter_40ppi_clean_dp_pa": 6.56,
+          "filter_40ppi_clean_cfm": 12.94,
+          "filter_40ppi_50dust_dp_pa": 8.57,
+          "filter_40ppi_50dust_cfm": 11.0,
+          "mean_plenum_velocity_mps": 2.296,
+          "peak_velocity_mps": 8.0,
+          "velocity_uniformity_pct": 58.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000108,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 140.0,
+          "bay_die_temps_c": [
+            70.2
+          ],
+          "bay_chassis_temps_c": [
+            53.67
+          ],
+          "peak_die_c": 70.2,
+          "peak_die_40ppi_clean_c": 77.37,
+          "peak_die_40ppi_50dust_c": 81.35,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 44.02,
+          "margin_below_85c": 14.8,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "1x_solo",
+        "enclosure_label": "Desktop 1x Solo Stackable (140 W, 1x ARCTIC P8)",
+        "partner_id": "asus_ascent_gx10",
+        "partner_name": "ASUS Ascent GX10",
+        "oem": "ASUS",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 13.0,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 5144,
+          "exhaust_voxels": 5638,
+          "exhaust_reached_voxels": 5624,
+          "total_interior_fluid_voxels": 255462,
+          "through_flow_fluid_voxels": 255434,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 34.36,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 16.83,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 1,
+          "pwm_pct": 85.0,
+          "intake_cfm": 18.19,
+          "useful_cooling_cfm": 18.19,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 2.37,
+          "filter_40ppi_clean_dp_pa": 6.56,
+          "filter_40ppi_clean_cfm": 12.93,
+          "filter_40ppi_50dust_dp_pa": 8.57,
+          "filter_40ppi_50dust_cfm": 11.0,
+          "mean_plenum_velocity_mps": 2.295,
+          "peak_velocity_mps": 8.0,
+          "velocity_uniformity_pct": 58.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000108,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 140.0,
+          "bay_die_temps_c": [
+            70.2
+          ],
+          "bay_chassis_temps_c": [
+            53.67
+          ],
+          "peak_die_c": 70.2,
+          "peak_die_40ppi_clean_c": 77.37,
+          "peak_die_40ppi_50dust_c": 81.35,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 44.02,
+          "margin_below_85c": 14.8,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "1x_solo",
+        "enclosure_label": "Desktop 1x Solo Stackable (140 W, 1x ARCTIC P8)",
+        "partner_id": "dell_pro_max_gb10",
+        "partner_name": "Dell Pro Max with GB10 (FCM1253)",
+        "oem": "Dell",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 13.0,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 5144,
+          "exhaust_voxels": 5638,
+          "exhaust_reached_voxels": 5624,
+          "total_interior_fluid_voxels": 255462,
+          "through_flow_fluid_voxels": 255434,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 34.36,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 16.83,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 1,
+          "pwm_pct": 85.0,
+          "intake_cfm": 18.19,
+          "useful_cooling_cfm": 18.19,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 2.37,
+          "filter_40ppi_clean_dp_pa": 6.56,
+          "filter_40ppi_clean_cfm": 12.93,
+          "filter_40ppi_50dust_dp_pa": 8.57,
+          "filter_40ppi_50dust_cfm": 11.0,
+          "mean_plenum_velocity_mps": 2.295,
+          "peak_velocity_mps": 8.0,
+          "velocity_uniformity_pct": 58.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000108,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 140.0,
+          "bay_die_temps_c": [
+            70.2
+          ],
+          "bay_chassis_temps_c": [
+            53.67
+          ],
+          "peak_die_c": 70.2,
+          "peak_die_40ppi_clean_c": 77.37,
+          "peak_die_40ppi_50dust_c": 81.35,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 44.02,
+          "margin_below_85c": 14.8,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "1x_solo",
+        "enclosure_label": "Desktop 1x Solo Stackable (140 W, 1x ARCTIC P8)",
+        "partner_id": "hp_zgx_nano_g1n_bare",
+        "partner_name": "HP ZGX Nano G1n AI Station (without feet)",
+        "oem": "HP",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 13.0,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 5144,
+          "exhaust_voxels": 5638,
+          "exhaust_reached_voxels": 5624,
+          "total_interior_fluid_voxels": 255462,
+          "through_flow_fluid_voxels": 255434,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 34.36,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 16.83,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 1,
+          "pwm_pct": 85.0,
+          "intake_cfm": 18.18,
+          "useful_cooling_cfm": 18.18,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 2.38,
+          "filter_40ppi_clean_dp_pa": 6.56,
+          "filter_40ppi_clean_cfm": 12.93,
+          "filter_40ppi_50dust_dp_pa": 8.56,
+          "filter_40ppi_50dust_cfm": 11.0,
+          "mean_plenum_velocity_mps": 2.294,
+          "peak_velocity_mps": 8.0,
+          "velocity_uniformity_pct": 58.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000108,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 140.0,
+          "bay_die_temps_c": [
+            70.21
+          ],
+          "bay_chassis_temps_c": [
+            53.68
+          ],
+          "peak_die_c": 70.21,
+          "peak_die_40ppi_clean_c": 77.37,
+          "peak_die_40ppi_50dust_c": 81.35,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 44.03,
+          "margin_below_85c": 14.79,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "1x_solo",
+        "enclosure_label": "Desktop 1x Solo Stackable (140 W, 1x ARCTIC P8)",
+        "partner_id": "hp_zgx_nano_g1n_with_feet",
+        "partner_name": "HP ZGX Nano G1n AI Station (with feet)",
+        "oem": "HP",
+        "dims_mm": [
+          150.0,
+          150.0,
+          54.5
+        ],
+        "foot_height_mm": 3.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 9.5,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 5144,
+          "exhaust_voxels": 5638,
+          "exhaust_reached_voxels": 5624,
+          "total_interior_fluid_voxels": 255462,
+          "through_flow_fluid_voxels": 255434,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 33.84,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 17.26,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 1,
+          "pwm_pct": 85.0,
+          "intake_cfm": 18.12,
+          "useful_cooling_cfm": 18.12,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 2.45,
+          "filter_40ppi_clean_dp_pa": 6.54,
+          "filter_40ppi_clean_cfm": 12.91,
+          "filter_40ppi_50dust_dp_pa": 8.55,
+          "filter_40ppi_50dust_cfm": 10.99,
+          "mean_plenum_velocity_mps": 2.2,
+          "peak_velocity_mps": 8.0,
+          "velocity_uniformity_pct": 59.2,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000101,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 140.0,
+          "bay_die_temps_c": [
+            68.77
+          ],
+          "bay_chassis_temps_c": [
+            52.24
+          ],
+          "peak_die_c": 68.77,
+          "peak_die_40ppi_clean_c": 75.71,
+          "peak_die_40ppi_50dust_c": 79.57,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 43.87,
+          "margin_below_85c": 16.23,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "1x_solo",
+        "enclosure_label": "Desktop 1x Solo Stackable (140 W, 1x ARCTIC P8)",
+        "partner_id": "lenovo_thinkstation_pgx",
+        "partner_name": "Lenovo ThinkStation PGX",
+        "oem": "Lenovo",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 13.5,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 5144,
+          "exhaust_voxels": 5638,
+          "exhaust_reached_voxels": 5624,
+          "total_interior_fluid_voxels": 255462,
+          "through_flow_fluid_voxels": 255434,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 34.36,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 16.83,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 1,
+          "pwm_pct": 85.0,
+          "intake_cfm": 18.19,
+          "useful_cooling_cfm": 18.19,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 2.36,
+          "filter_40ppi_clean_dp_pa": 6.56,
+          "filter_40ppi_clean_cfm": 12.94,
+          "filter_40ppi_50dust_dp_pa": 8.57,
+          "filter_40ppi_50dust_cfm": 11.0,
+          "mean_plenum_velocity_mps": 2.296,
+          "peak_velocity_mps": 8.0,
+          "velocity_uniformity_pct": 58.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000108,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 140.0,
+          "bay_die_temps_c": [
+            70.2
+          ],
+          "bay_chassis_temps_c": [
+            53.67
+          ],
+          "peak_die_c": 70.2,
+          "peak_die_40ppi_clean_c": 77.37,
+          "peak_die_40ppi_50dust_c": 81.35,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 44.02,
+          "margin_below_85c": 14.8,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "1x_solo",
+        "enclosure_label": "Desktop 1x Solo Stackable (140 W, 1x ARCTIC P8)",
+        "partner_id": "acer_veriton_gn100",
+        "partner_name": "Acer Veriton GN100 / Altos BrainSphere GB10 F1",
+        "oem": "Acer",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 13.5,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 5144,
+          "exhaust_voxels": 5638,
+          "exhaust_reached_voxels": 5624,
+          "total_interior_fluid_voxels": 255462,
+          "through_flow_fluid_voxels": 255434,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 34.36,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 16.83,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 1,
+          "pwm_pct": 85.0,
+          "intake_cfm": 18.19,
+          "useful_cooling_cfm": 18.19,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 2.36,
+          "filter_40ppi_clean_dp_pa": 6.56,
+          "filter_40ppi_clean_cfm": 12.94,
+          "filter_40ppi_50dust_dp_pa": 8.57,
+          "filter_40ppi_50dust_cfm": 11.0,
+          "mean_plenum_velocity_mps": 2.296,
+          "peak_velocity_mps": 8.0,
+          "velocity_uniformity_pct": 58.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000108,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 140.0,
+          "bay_die_temps_c": [
+            70.2
+          ],
+          "bay_chassis_temps_c": [
+            53.67
+          ],
+          "peak_die_c": 70.2,
+          "peak_die_40ppi_clean_c": 77.37,
+          "peak_die_40ppi_50dust_c": 81.35,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 44.02,
+          "margin_below_85c": 14.8,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "1x_solo",
+        "enclosure_label": "Desktop 1x Solo Stackable (140 W, 1x ARCTIC P8)",
+        "partner_id": "msi_edgexpert_ms_c931",
+        "partner_name": "MSI EdgeXpert (MS-C931)",
+        "oem": "MSI",
+        "dims_mm": [
+          151.0,
+          151.0,
+          52.0
+        ],
+        "foot_height_mm": 1.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 2.0,
+          "min_depth_clearance_mm": 5.0,
+          "min_height_clearance_mm": 12.0,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 5144,
+          "exhaust_voxels": 5638,
+          "exhaust_reached_voxels": 5624,
+          "total_interior_fluid_voxels": 253562,
+          "through_flow_fluid_voxels": 253534,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 34.05,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 16.47,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 1,
+          "pwm_pct": 85.0,
+          "intake_cfm": 18.15,
+          "useful_cooling_cfm": 18.15,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 2.41,
+          "filter_40ppi_clean_dp_pa": 6.55,
+          "filter_40ppi_clean_cfm": 12.92,
+          "filter_40ppi_50dust_dp_pa": 8.55,
+          "filter_40ppi_50dust_cfm": 10.99,
+          "mean_plenum_velocity_mps": 2.295,
+          "peak_velocity_mps": 8.0,
+          "velocity_uniformity_pct": 58.2,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000108,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 140.0,
+          "bay_die_temps_c": [
+            69.97
+          ],
+          "bay_chassis_temps_c": [
+            53.39
+          ],
+          "peak_die_c": 69.97,
+          "peak_die_40ppi_clean_c": 77.08,
+          "peak_die_40ppi_50dust_c": 81.04,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 44.61,
+          "margin_below_85c": 15.03,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "1x_solo",
+        "enclosure_label": "Desktop 1x Solo Stackable (140 W, 1x ARCTIC P8)",
+        "partner_id": "gigabyte_ai_top_atom",
+        "partner_name": "GIGABYTE AI TOP ATOM (ATAGB10)",
+        "oem": "GIGABYTE",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 13.5,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 5144,
+          "exhaust_voxels": 5638,
+          "exhaust_reached_voxels": 5624,
+          "total_interior_fluid_voxels": 255462,
+          "through_flow_fluid_voxels": 255434,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 34.36,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 16.83,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 1,
+          "pwm_pct": 85.0,
+          "intake_cfm": 18.19,
+          "useful_cooling_cfm": 18.19,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 2.36,
+          "filter_40ppi_clean_dp_pa": 6.56,
+          "filter_40ppi_clean_cfm": 12.94,
+          "filter_40ppi_50dust_dp_pa": 8.57,
+          "filter_40ppi_50dust_cfm": 11.0,
+          "mean_plenum_velocity_mps": 2.296,
+          "peak_velocity_mps": 8.0,
+          "velocity_uniformity_pct": 58.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000108,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 140.0,
+          "bay_die_temps_c": [
+            70.2
+          ],
+          "bay_chassis_temps_c": [
+            53.67
+          ],
+          "peak_die_c": 70.2,
+          "peak_die_40ppi_clean_c": 77.37,
+          "peak_die_40ppi_50dust_c": 81.35,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 44.02,
+          "margin_below_85c": 14.8,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_stackable",
+        "enclosure_label": "Desktop 2x Duo Stackable (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "nvidia_dgx_spark_fe",
+        "partner_name": "NVIDIA DGX Spark (Founders Edition)",
+        "oem": "NVIDIA",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 5.5,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10212,
+          "exhaust_voxels": 9908,
+          "exhaust_reached_voxels": 9880,
+          "total_interior_fluid_voxels": 436726,
+          "through_flow_fluid_voxels": 436670,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.52,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 23.03,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 46.4,
+          "useful_cooling_cfm": 46.4,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.45,
+          "filter_40ppi_clean_dp_pa": 6.12,
+          "filter_40ppi_clean_cfm": 39.81,
+          "filter_40ppi_50dust_dp_pa": 9.02,
+          "filter_40ppi_50dust_cfm": 36.32,
+          "mean_plenum_velocity_mps": 3.871,
+          "peak_velocity_mps": 12.18,
+          "velocity_uniformity_pct": 60.7,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000198,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            62.79,
+            63.17
+          ],
+          "bay_chassis_temps_c": [
+            46.27,
+            46.64
+          ],
+          "peak_die_c": 63.17,
+          "peak_die_40ppi_clean_c": 65.54,
+          "peak_die_40ppi_50dust_c": 67.07,
+          "bay_to_bay_delta_t_c": 0.38,
+          "peak_exhaust_air_c": 41.64,
+          "margin_below_85c": 21.83,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_stackable",
+        "enclosure_label": "Desktop 2x Duo Stackable (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "asus_ascent_gx10",
+        "partner_name": "ASUS Ascent GX10",
+        "oem": "ASUS",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 5.0,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10212,
+          "exhaust_voxels": 9908,
+          "exhaust_reached_voxels": 9880,
+          "total_interior_fluid_voxels": 442426,
+          "through_flow_fluid_voxels": 442370,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.7,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 22.94,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 47.47,
+          "useful_cooling_cfm": 47.47,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.1,
+          "filter_40ppi_clean_dp_pa": 6.31,
+          "filter_40ppi_clean_cfm": 40.49,
+          "filter_40ppi_50dust_dp_pa": 9.25,
+          "filter_40ppi_50dust_cfm": 36.85,
+          "mean_plenum_velocity_mps": 3.741,
+          "peak_velocity_mps": 12.044,
+          "velocity_uniformity_pct": 59.2,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000121,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            63.62,
+            61.8
+          ],
+          "bay_chassis_temps_c": [
+            47.1,
+            45.21
+          ],
+          "peak_die_c": 63.62,
+          "peak_die_40ppi_clean_c": 66.09,
+          "peak_die_40ppi_50dust_c": 67.67,
+          "bay_to_bay_delta_t_c": 1.82,
+          "peak_exhaust_air_c": 42.09,
+          "margin_below_85c": 21.38,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_stackable",
+        "enclosure_label": "Desktop 2x Duo Stackable (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "dell_pro_max_gb10",
+        "partner_name": "Dell Pro Max with GB10 (FCM1253)",
+        "oem": "Dell",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 5.0,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10212,
+          "exhaust_voxels": 9908,
+          "exhaust_reached_voxels": 9880,
+          "total_interior_fluid_voxels": 442426,
+          "through_flow_fluid_voxels": 442370,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.7,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 22.94,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 47.47,
+          "useful_cooling_cfm": 47.47,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.1,
+          "filter_40ppi_clean_dp_pa": 6.31,
+          "filter_40ppi_clean_cfm": 40.49,
+          "filter_40ppi_50dust_dp_pa": 9.25,
+          "filter_40ppi_50dust_cfm": 36.85,
+          "mean_plenum_velocity_mps": 3.741,
+          "peak_velocity_mps": 12.044,
+          "velocity_uniformity_pct": 59.2,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000121,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            63.62,
+            61.8
+          ],
+          "bay_chassis_temps_c": [
+            47.1,
+            45.21
+          ],
+          "peak_die_c": 63.62,
+          "peak_die_40ppi_clean_c": 66.09,
+          "peak_die_40ppi_50dust_c": 67.67,
+          "bay_to_bay_delta_t_c": 1.82,
+          "peak_exhaust_air_c": 42.09,
+          "margin_below_85c": 21.38,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_stackable",
+        "enclosure_label": "Desktop 2x Duo Stackable (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "hp_zgx_nano_g1n_bare",
+        "partner_name": "HP ZGX Nano G1n AI Station (without feet)",
+        "oem": "HP",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 5.0,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10212,
+          "exhaust_voxels": 9908,
+          "exhaust_reached_voxels": 9880,
+          "total_interior_fluid_voxels": 436726,
+          "through_flow_fluid_voxels": 436670,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.52,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 23.04,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 46.2,
+          "useful_cooling_cfm": 46.2,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.52,
+          "filter_40ppi_clean_dp_pa": 6.09,
+          "filter_40ppi_clean_cfm": 39.68,
+          "filter_40ppi_50dust_dp_pa": 8.98,
+          "filter_40ppi_50dust_cfm": 36.22,
+          "mean_plenum_velocity_mps": 3.854,
+          "peak_velocity_mps": 12.206,
+          "velocity_uniformity_pct": 60.7,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000198,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            62.86,
+            63.24
+          ],
+          "bay_chassis_temps_c": [
+            46.34,
+            46.71
+          ],
+          "peak_die_c": 63.24,
+          "peak_die_40ppi_clean_c": 65.6,
+          "peak_die_40ppi_50dust_c": 67.12,
+          "bay_to_bay_delta_t_c": 0.38,
+          "peak_exhaust_air_c": 41.71,
+          "margin_below_85c": 21.76,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_stackable",
+        "enclosure_label": "Desktop 2x Duo Stackable (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "hp_zgx_nano_g1n_with_feet",
+        "partner_name": "HP ZGX Nano G1n AI Station (with feet)",
+        "oem": "HP",
+        "dims_mm": [
+          150.0,
+          150.0,
+          54.5
+        ],
+        "foot_height_mm": 3.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 1.5,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10212,
+          "exhaust_voxels": 9908,
+          "exhaust_reached_voxels": 9880,
+          "total_interior_fluid_voxels": 436726,
+          "through_flow_fluid_voxels": 436670,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 31.98,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 23.76,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 45.53,
+          "useful_cooling_cfm": 45.53,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.73,
+          "filter_40ppi_clean_dp_pa": 5.98,
+          "filter_40ppi_clean_cfm": 39.24,
+          "filter_40ppi_50dust_dp_pa": 8.84,
+          "filter_40ppi_50dust_cfm": 35.89,
+          "mean_plenum_velocity_mps": 3.528,
+          "peak_velocity_mps": 12.284,
+          "velocity_uniformity_pct": 55.9,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000134,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            69.37,
+            68.36
+          ],
+          "bay_chassis_temps_c": [
+            52.79,
+            51.78
+          ],
+          "peak_die_c": 69.37,
+          "peak_die_40ppi_clean_c": 72.04,
+          "peak_die_40ppi_50dust_c": 73.76,
+          "bay_to_bay_delta_t_c": 1.01,
+          "peak_exhaust_air_c": 49.01,
+          "margin_below_85c": 15.63,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_stackable",
+        "enclosure_label": "Desktop 2x Duo Stackable (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "lenovo_thinkstation_pgx",
+        "partner_name": "Lenovo ThinkStation PGX",
+        "oem": "Lenovo",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 5.5,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10212,
+          "exhaust_voxels": 9908,
+          "exhaust_reached_voxels": 9880,
+          "total_interior_fluid_voxels": 436726,
+          "through_flow_fluid_voxels": 436670,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.52,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 23.03,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 46.4,
+          "useful_cooling_cfm": 46.4,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.45,
+          "filter_40ppi_clean_dp_pa": 6.12,
+          "filter_40ppi_clean_cfm": 39.81,
+          "filter_40ppi_50dust_dp_pa": 9.02,
+          "filter_40ppi_50dust_cfm": 36.32,
+          "mean_plenum_velocity_mps": 3.871,
+          "peak_velocity_mps": 12.18,
+          "velocity_uniformity_pct": 60.7,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000198,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            62.79,
+            63.17
+          ],
+          "bay_chassis_temps_c": [
+            46.27,
+            46.64
+          ],
+          "peak_die_c": 63.17,
+          "peak_die_40ppi_clean_c": 65.54,
+          "peak_die_40ppi_50dust_c": 67.07,
+          "bay_to_bay_delta_t_c": 0.38,
+          "peak_exhaust_air_c": 41.64,
+          "margin_below_85c": 21.83,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_stackable",
+        "enclosure_label": "Desktop 2x Duo Stackable (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "acer_veriton_gn100",
+        "partner_name": "Acer Veriton GN100 / Altos BrainSphere GB10 F1",
+        "oem": "Acer",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 5.5,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10212,
+          "exhaust_voxels": 9908,
+          "exhaust_reached_voxels": 9880,
+          "total_interior_fluid_voxels": 436726,
+          "through_flow_fluid_voxels": 436670,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.52,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 23.03,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 46.4,
+          "useful_cooling_cfm": 46.4,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.45,
+          "filter_40ppi_clean_dp_pa": 6.12,
+          "filter_40ppi_clean_cfm": 39.81,
+          "filter_40ppi_50dust_dp_pa": 9.02,
+          "filter_40ppi_50dust_cfm": 36.32,
+          "mean_plenum_velocity_mps": 3.871,
+          "peak_velocity_mps": 12.18,
+          "velocity_uniformity_pct": 60.7,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000198,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            62.79,
+            63.17
+          ],
+          "bay_chassis_temps_c": [
+            46.27,
+            46.64
+          ],
+          "peak_die_c": 63.17,
+          "peak_die_40ppi_clean_c": 65.54,
+          "peak_die_40ppi_50dust_c": 67.07,
+          "bay_to_bay_delta_t_c": 0.38,
+          "peak_exhaust_air_c": 41.64,
+          "margin_below_85c": 21.83,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_stackable",
+        "enclosure_label": "Desktop 2x Duo Stackable (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "msi_edgexpert_ms_c931",
+        "partner_name": "MSI EdgeXpert (MS-C931)",
+        "oem": "MSI",
+        "dims_mm": [
+          151.0,
+          151.0,
+          52.0
+        ],
+        "foot_height_mm": 1.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 2.0,
+          "min_depth_clearance_mm": 5.0,
+          "min_height_clearance_mm": 4.0,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10212,
+          "exhaust_voxels": 9908,
+          "exhaust_reached_voxels": 9880,
+          "total_interior_fluid_voxels": 432926,
+          "through_flow_fluid_voxels": 432870,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 31.9,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 23.03,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 45.85,
+          "useful_cooling_cfm": 45.85,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.63,
+          "filter_40ppi_clean_dp_pa": 6.03,
+          "filter_40ppi_clean_cfm": 39.45,
+          "filter_40ppi_50dust_dp_pa": 8.91,
+          "filter_40ppi_50dust_cfm": 36.05,
+          "mean_plenum_velocity_mps": 3.77,
+          "peak_velocity_mps": 12.243,
+          "velocity_uniformity_pct": 60.4,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.00013,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            63.3,
+            63.28
+          ],
+          "bay_chassis_temps_c": [
+            46.72,
+            46.69
+          ],
+          "peak_die_c": 63.3,
+          "peak_die_40ppi_clean_c": 65.64,
+          "peak_die_40ppi_50dust_c": 67.15,
+          "bay_to_bay_delta_t_c": 0.02,
+          "peak_exhaust_air_c": 44.61,
+          "margin_below_85c": 21.7,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_stackable",
+        "enclosure_label": "Desktop 2x Duo Stackable (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "gigabyte_ai_top_atom",
+        "partner_name": "GIGABYTE AI TOP ATOM (ATAGB10)",
+        "oem": "GIGABYTE",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 5.5,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10212,
+          "exhaust_voxels": 9908,
+          "exhaust_reached_voxels": 9880,
+          "total_interior_fluid_voxels": 436726,
+          "through_flow_fluid_voxels": 436670,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.52,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 23.03,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 46.4,
+          "useful_cooling_cfm": 46.4,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.45,
+          "filter_40ppi_clean_dp_pa": 6.12,
+          "filter_40ppi_clean_cfm": 39.81,
+          "filter_40ppi_50dust_dp_pa": 9.02,
+          "filter_40ppi_50dust_cfm": 36.32,
+          "mean_plenum_velocity_mps": 3.871,
+          "peak_velocity_mps": 12.18,
+          "velocity_uniformity_pct": 60.7,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000198,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            62.79,
+            63.17
+          ],
+          "bay_chassis_temps_c": [
+            46.27,
+            46.64
+          ],
+          "peak_die_c": 63.17,
+          "peak_die_40ppi_clean_c": 65.54,
+          "peak_die_40ppi_50dust_c": 67.07,
+          "bay_to_bay_delta_t_c": 0.38,
+          "peak_exhaust_air_c": 41.64,
+          "margin_below_85c": 21.83,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_standalone",
+        "enclosure_label": "Desktop 2x Duo Standalone (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "nvidia_dgx_spark_fe",
+        "partner_name": "NVIDIA DGX Spark (Founders Edition)",
+        "oem": "NVIDIA",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 4.3,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10208,
+          "exhaust_voxels": 10064,
+          "exhaust_reached_voxels": 10032,
+          "total_interior_fluid_voxels": 445465,
+          "through_flow_fluid_voxels": 445401,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.04,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 21.56,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 47.36,
+          "useful_cooling_cfm": 47.36,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.14,
+          "filter_40ppi_clean_dp_pa": 6.29,
+          "filter_40ppi_clean_cfm": 40.42,
+          "filter_40ppi_50dust_dp_pa": 9.23,
+          "filter_40ppi_50dust_cfm": 36.79,
+          "mean_plenum_velocity_mps": 3.85,
+          "peak_velocity_mps": 12.05,
+          "velocity_uniformity_pct": 60.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000206,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            62.56,
+            62.77
+          ],
+          "bay_chassis_temps_c": [
+            46.03,
+            46.25
+          ],
+          "peak_die_c": 62.77,
+          "peak_die_40ppi_clean_c": 65.18,
+          "peak_die_40ppi_50dust_c": 66.73,
+          "bay_to_bay_delta_t_c": 0.21,
+          "peak_exhaust_air_c": 41.47,
+          "margin_below_85c": 22.23,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_standalone",
+        "enclosure_label": "Desktop 2x Duo Standalone (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "asus_ascent_gx10",
+        "partner_name": "ASUS Ascent GX10",
+        "oem": "ASUS",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 3.8,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10208,
+          "exhaust_voxels": 10064,
+          "exhaust_reached_voxels": 10032,
+          "total_interior_fluid_voxels": 445465,
+          "through_flow_fluid_voxels": 445401,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.04,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 21.56,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 47.27,
+          "useful_cooling_cfm": 47.27,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.16,
+          "filter_40ppi_clean_dp_pa": 6.27,
+          "filter_40ppi_clean_cfm": 40.37,
+          "filter_40ppi_50dust_dp_pa": 9.21,
+          "filter_40ppi_50dust_cfm": 36.75,
+          "mean_plenum_velocity_mps": 3.843,
+          "peak_velocity_mps": 12.061,
+          "velocity_uniformity_pct": 60.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000206,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            62.59,
+            62.8
+          ],
+          "bay_chassis_temps_c": [
+            46.05,
+            46.28
+          ],
+          "peak_die_c": 62.8,
+          "peak_die_40ppi_clean_c": 65.21,
+          "peak_die_40ppi_50dust_c": 66.75,
+          "bay_to_bay_delta_t_c": 0.21,
+          "peak_exhaust_air_c": 41.5,
+          "margin_below_85c": 22.2,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_standalone",
+        "enclosure_label": "Desktop 2x Duo Standalone (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "dell_pro_max_gb10",
+        "partner_name": "Dell Pro Max with GB10 (FCM1253)",
+        "oem": "Dell",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 3.8,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10208,
+          "exhaust_voxels": 10064,
+          "exhaust_reached_voxels": 10032,
+          "total_interior_fluid_voxels": 445465,
+          "through_flow_fluid_voxels": 445401,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.04,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 21.56,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 47.27,
+          "useful_cooling_cfm": 47.27,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.16,
+          "filter_40ppi_clean_dp_pa": 6.27,
+          "filter_40ppi_clean_cfm": 40.37,
+          "filter_40ppi_50dust_dp_pa": 9.21,
+          "filter_40ppi_50dust_cfm": 36.75,
+          "mean_plenum_velocity_mps": 3.843,
+          "peak_velocity_mps": 12.061,
+          "velocity_uniformity_pct": 60.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000206,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            62.59,
+            62.8
+          ],
+          "bay_chassis_temps_c": [
+            46.05,
+            46.28
+          ],
+          "peak_die_c": 62.8,
+          "peak_die_40ppi_clean_c": 65.21,
+          "peak_die_40ppi_50dust_c": 66.75,
+          "bay_to_bay_delta_t_c": 0.21,
+          "peak_exhaust_air_c": 41.5,
+          "margin_below_85c": 22.2,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_standalone",
+        "enclosure_label": "Desktop 2x Duo Standalone (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "hp_zgx_nano_g1n_bare",
+        "partner_name": "HP ZGX Nano G1n AI Station (without feet)",
+        "oem": "HP",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 3.8,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10208,
+          "exhaust_voxels": 10064,
+          "exhaust_reached_voxels": 10032,
+          "total_interior_fluid_voxels": 445465,
+          "through_flow_fluid_voxels": 445401,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.04,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 21.57,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 47.17,
+          "useful_cooling_cfm": 47.17,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.2,
+          "filter_40ppi_clean_dp_pa": 6.26,
+          "filter_40ppi_clean_cfm": 40.3,
+          "filter_40ppi_50dust_dp_pa": 9.18,
+          "filter_40ppi_50dust_cfm": 36.7,
+          "mean_plenum_velocity_mps": 3.835,
+          "peak_velocity_mps": 12.076,
+          "velocity_uniformity_pct": 60.0,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000206,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            62.62,
+            62.84
+          ],
+          "bay_chassis_temps_c": [
+            46.09,
+            46.31
+          ],
+          "peak_die_c": 62.84,
+          "peak_die_40ppi_clean_c": 65.24,
+          "peak_die_40ppi_50dust_c": 66.78,
+          "bay_to_bay_delta_t_c": 0.22,
+          "peak_exhaust_air_c": 41.53,
+          "margin_below_85c": 22.16,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_standalone",
+        "enclosure_label": "Desktop 2x Duo Standalone (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "hp_zgx_nano_g1n_with_feet",
+        "partner_name": "HP ZGX Nano G1n AI Station (with feet)",
+        "oem": "HP",
+        "dims_mm": [
+          150.0,
+          150.0,
+          54.5
+        ],
+        "foot_height_mm": 3.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 0.3,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10208,
+          "exhaust_voxels": 10064,
+          "exhaust_reached_voxels": 10032,
+          "total_interior_fluid_voxels": 439765,
+          "through_flow_fluid_voxels": 439701,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 31.2,
+          "wetted_chassis_surface_pct": 98.69,
+          "stagnation_dead_zone_pct": 22.74,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 45.32,
+          "useful_cooling_cfm": 45.32,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.8,
+          "filter_40ppi_clean_dp_pa": 5.94,
+          "filter_40ppi_clean_cfm": 39.11,
+          "filter_40ppi_50dust_dp_pa": 8.8,
+          "filter_40ppi_50dust_cfm": 35.78,
+          "mean_plenum_velocity_mps": 3.597,
+          "peak_velocity_mps": 12.3,
+          "velocity_uniformity_pct": 55.0,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000146,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            68.26,
+            68.51
+          ],
+          "bay_chassis_temps_c": [
+            51.69,
+            51.96
+          ],
+          "peak_die_c": 68.51,
+          "peak_die_40ppi_clean_c": 71.12,
+          "peak_die_40ppi_50dust_c": 72.8,
+          "bay_to_bay_delta_t_c": 0.25,
+          "peak_exhaust_air_c": 48.3,
+          "margin_below_85c": 16.49,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_standalone",
+        "enclosure_label": "Desktop 2x Duo Standalone (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "lenovo_thinkstation_pgx",
+        "partner_name": "Lenovo ThinkStation PGX",
+        "oem": "Lenovo",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 4.3,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10208,
+          "exhaust_voxels": 10064,
+          "exhaust_reached_voxels": 10032,
+          "total_interior_fluid_voxels": 445465,
+          "through_flow_fluid_voxels": 445401,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.04,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 21.56,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 47.36,
+          "useful_cooling_cfm": 47.36,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.14,
+          "filter_40ppi_clean_dp_pa": 6.29,
+          "filter_40ppi_clean_cfm": 40.42,
+          "filter_40ppi_50dust_dp_pa": 9.23,
+          "filter_40ppi_50dust_cfm": 36.79,
+          "mean_plenum_velocity_mps": 3.85,
+          "peak_velocity_mps": 12.05,
+          "velocity_uniformity_pct": 60.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000206,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            62.56,
+            62.77
+          ],
+          "bay_chassis_temps_c": [
+            46.03,
+            46.25
+          ],
+          "peak_die_c": 62.77,
+          "peak_die_40ppi_clean_c": 65.18,
+          "peak_die_40ppi_50dust_c": 66.73,
+          "bay_to_bay_delta_t_c": 0.21,
+          "peak_exhaust_air_c": 41.47,
+          "margin_below_85c": 22.23,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_standalone",
+        "enclosure_label": "Desktop 2x Duo Standalone (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "acer_veriton_gn100",
+        "partner_name": "Acer Veriton GN100 / Altos BrainSphere GB10 F1",
+        "oem": "Acer",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 4.3,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10208,
+          "exhaust_voxels": 10064,
+          "exhaust_reached_voxels": 10032,
+          "total_interior_fluid_voxels": 445465,
+          "through_flow_fluid_voxels": 445401,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.04,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 21.56,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 47.36,
+          "useful_cooling_cfm": 47.36,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.14,
+          "filter_40ppi_clean_dp_pa": 6.29,
+          "filter_40ppi_clean_cfm": 40.42,
+          "filter_40ppi_50dust_dp_pa": 9.23,
+          "filter_40ppi_50dust_cfm": 36.79,
+          "mean_plenum_velocity_mps": 3.85,
+          "peak_velocity_mps": 12.05,
+          "velocity_uniformity_pct": 60.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000206,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            62.56,
+            62.77
+          ],
+          "bay_chassis_temps_c": [
+            46.03,
+            46.25
+          ],
+          "peak_die_c": 62.77,
+          "peak_die_40ppi_clean_c": 65.18,
+          "peak_die_40ppi_50dust_c": 66.73,
+          "bay_to_bay_delta_t_c": 0.21,
+          "peak_exhaust_air_c": 41.47,
+          "margin_below_85c": 22.23,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_standalone",
+        "enclosure_label": "Desktop 2x Duo Standalone (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "msi_edgexpert_ms_c931",
+        "partner_name": "MSI EdgeXpert (MS-C931)",
+        "oem": "MSI",
+        "dims_mm": [
+          151.0,
+          151.0,
+          52.0
+        ],
+        "foot_height_mm": 1.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 2.0,
+          "min_depth_clearance_mm": 5.0,
+          "min_height_clearance_mm": 2.8,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10208,
+          "exhaust_voxels": 10064,
+          "exhaust_reached_voxels": 10032,
+          "total_interior_fluid_voxels": 441665,
+          "through_flow_fluid_voxels": 441601,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 31.46,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 22.06,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 46.83,
+          "useful_cooling_cfm": 46.83,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.31,
+          "filter_40ppi_clean_dp_pa": 6.2,
+          "filter_40ppi_clean_cfm": 40.08,
+          "filter_40ppi_50dust_dp_pa": 9.11,
+          "filter_40ppi_50dust_cfm": 36.53,
+          "mean_plenum_velocity_mps": 3.566,
+          "peak_velocity_mps": 12.112,
+          "velocity_uniformity_pct": 58.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.00019,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            63.85,
+            63.8
+          ],
+          "bay_chassis_temps_c": [
+            47.26,
+            47.22
+          ],
+          "peak_die_c": 63.85,
+          "peak_die_40ppi_clean_c": 66.29,
+          "peak_die_40ppi_50dust_c": 67.86,
+          "bay_to_bay_delta_t_c": 0.05,
+          "peak_exhaust_air_c": 45.36,
+          "margin_below_85c": 21.15,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "2x_duo_standalone",
+        "enclosure_label": "Desktop 2x Duo Standalone (280 W, 1x NF-A14x25 G2)",
+        "partner_id": "gigabyte_ai_top_atom",
+        "partner_name": "GIGABYTE AI TOP ATOM (ATAGB10)",
+        "oem": "GIGABYTE",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 2,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 4.3,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 10208,
+          "exhaust_voxels": 10064,
+          "exhaust_reached_voxels": 10032,
+          "total_interior_fluid_voxels": 445465,
+          "through_flow_fluid_voxels": 445401,
+          "channel_continuity_pct": 99.99,
+          "hydraulic_diameter_mm": 32.04,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 21.56,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "Noctua NF-A14x25 G2 140x25mm",
+          "fan_count": 1,
+          "pwm_pct": 75.0,
+          "intake_cfm": 47.36,
+          "useful_cooling_cfm": 47.36,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 15.14,
+          "filter_40ppi_clean_dp_pa": 6.29,
+          "filter_40ppi_clean_cfm": 40.42,
+          "filter_40ppi_50dust_dp_pa": 9.23,
+          "filter_40ppi_50dust_cfm": 36.79,
+          "mean_plenum_velocity_mps": 3.85,
+          "peak_velocity_mps": 12.05,
+          "velocity_uniformity_pct": 60.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000206,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 280.0,
+          "cluster_load_w": 280.0,
+          "bay_die_temps_c": [
+            62.56,
+            62.77
+          ],
+          "bay_chassis_temps_c": [
+            46.03,
+            46.25
+          ],
+          "peak_die_c": 62.77,
+          "peak_die_40ppi_clean_c": 65.18,
+          "peak_die_40ppi_50dust_c": 66.73,
+          "bay_to_bay_delta_t_c": 0.21,
+          "peak_exhaust_air_c": 41.47,
+          "margin_below_85c": 22.23,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "4x_quad",
+        "enclosure_label": "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
+        "partner_id": "nvidia_dgx_spark_fe",
+        "partner_name": "NVIDIA DGX Spark (Founders Edition)",
+        "oem": "NVIDIA",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 4,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 4.8,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 17612,
+          "exhaust_voxels": 17840,
+          "exhaust_reached_voxels": 17784,
+          "total_interior_fluid_voxels": 732882,
+          "through_flow_fluid_voxels": 732770,
+          "channel_continuity_pct": 99.98,
+          "hydraulic_diameter_mm": 28.4,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 25.46,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x Phanteks T30 120x30mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 80.99,
+          "useful_cooling_cfm": 80.99,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 19.03,
+          "filter_40ppi_clean_dp_pa": 8.26,
+          "filter_40ppi_clean_cfm": 68.76,
+          "filter_40ppi_50dust_dp_pa": 12.05,
+          "filter_40ppi_50dust_cfm": 62.47,
+          "mean_plenum_velocity_mps": 4.237,
+          "peak_velocity_mps": 13.398,
+          "velocity_uniformity_pct": 50.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000294,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 560.0,
+          "cluster_load_w": 560.0,
+          "bay_die_temps_c": [
+            65.53,
+            66.22,
+            69.55,
+            73.02
+          ],
+          "bay_chassis_temps_c": [
+            48.95,
+            49.68,
+            52.99,
+            56.45
+          ],
+          "peak_die_c": 73.02,
+          "peak_die_40ppi_clean_c": 76.33,
+          "peak_die_40ppi_50dust_c": 78.42,
+          "bay_to_bay_delta_t_c": 7.49,
+          "peak_exhaust_air_c": 53.06,
+          "margin_below_85c": 11.98,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "4x_quad",
+        "enclosure_label": "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
+        "partner_id": "asus_ascent_gx10",
+        "partner_name": "ASUS Ascent GX10",
+        "oem": "ASUS",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 4,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 4.3,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 17612,
+          "exhaust_voxels": 17840,
+          "exhaust_reached_voxels": 17784,
+          "total_interior_fluid_voxels": 732882,
+          "through_flow_fluid_voxels": 732770,
+          "channel_continuity_pct": 99.98,
+          "hydraulic_diameter_mm": 28.18,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 25.3,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x Phanteks T30 120x30mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 80.78,
+          "useful_cooling_cfm": 80.78,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 19.08,
+          "filter_40ppi_clean_dp_pa": 8.24,
+          "filter_40ppi_clean_cfm": 68.63,
+          "filter_40ppi_50dust_dp_pa": 12.02,
+          "filter_40ppi_50dust_cfm": 62.38,
+          "mean_plenum_velocity_mps": 4.345,
+          "peak_velocity_mps": 13.413,
+          "velocity_uniformity_pct": 53.4,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000228,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 560.0,
+          "cluster_load_w": 560.0,
+          "bay_die_temps_c": [
+            67.88,
+            65.98,
+            69.19,
+            63.63
+          ],
+          "bay_chassis_temps_c": [
+            51.33,
+            49.44,
+            52.63,
+            47.03
+          ],
+          "peak_die_c": 69.19,
+          "peak_die_40ppi_clean_c": 72.24,
+          "peak_die_40ppi_50dust_c": 74.18,
+          "bay_to_bay_delta_t_c": 5.56,
+          "peak_exhaust_air_c": 50.38,
+          "margin_below_85c": 15.81,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "4x_quad",
+        "enclosure_label": "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
+        "partner_id": "dell_pro_max_gb10",
+        "partner_name": "Dell Pro Max with GB10 (FCM1253)",
+        "oem": "Dell",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 4,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 4.3,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 17612,
+          "exhaust_voxels": 17840,
+          "exhaust_reached_voxels": 17784,
+          "total_interior_fluid_voxels": 732882,
+          "through_flow_fluid_voxels": 732770,
+          "channel_continuity_pct": 99.98,
+          "hydraulic_diameter_mm": 28.18,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 25.3,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x Phanteks T30 120x30mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 80.78,
+          "useful_cooling_cfm": 80.78,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 19.08,
+          "filter_40ppi_clean_dp_pa": 8.24,
+          "filter_40ppi_clean_cfm": 68.63,
+          "filter_40ppi_50dust_dp_pa": 12.02,
+          "filter_40ppi_50dust_cfm": 62.38,
+          "mean_plenum_velocity_mps": 4.345,
+          "peak_velocity_mps": 13.413,
+          "velocity_uniformity_pct": 53.4,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000228,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 560.0,
+          "cluster_load_w": 560.0,
+          "bay_die_temps_c": [
+            67.88,
+            65.98,
+            69.19,
+            63.63
+          ],
+          "bay_chassis_temps_c": [
+            51.33,
+            49.44,
+            52.63,
+            47.03
+          ],
+          "peak_die_c": 69.19,
+          "peak_die_40ppi_clean_c": 72.24,
+          "peak_die_40ppi_50dust_c": 74.18,
+          "bay_to_bay_delta_t_c": 5.56,
+          "peak_exhaust_air_c": 50.38,
+          "margin_below_85c": 15.81,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "4x_quad",
+        "enclosure_label": "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
+        "partner_id": "hp_zgx_nano_g1n_bare",
+        "partner_name": "HP ZGX Nano G1n AI Station (without feet)",
+        "oem": "HP",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 4,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 4.3,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 17612,
+          "exhaust_voxels": 17840,
+          "exhaust_reached_voxels": 17784,
+          "total_interior_fluid_voxels": 727182,
+          "through_flow_fluid_voxels": 727070,
+          "channel_continuity_pct": 99.98,
+          "hydraulic_diameter_mm": 28.16,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 25.59,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x Phanteks T30 120x30mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 79.27,
+          "useful_cooling_cfm": 79.27,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 19.46,
+          "filter_40ppi_clean_dp_pa": 8.04,
+          "filter_40ppi_clean_cfm": 67.68,
+          "filter_40ppi_50dust_dp_pa": 11.77,
+          "filter_40ppi_50dust_cfm": 61.65,
+          "mean_plenum_velocity_mps": 4.341,
+          "peak_velocity_mps": 13.546,
+          "velocity_uniformity_pct": 50.2,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000294,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 560.0,
+          "cluster_load_w": 560.0,
+          "bay_die_temps_c": [
+            67.54,
+            65.71,
+            68.99,
+            72.55
+          ],
+          "bay_chassis_temps_c": [
+            50.99,
+            49.17,
+            52.43,
+            55.99
+          ],
+          "peak_die_c": 72.55,
+          "peak_die_40ppi_clean_c": 75.73,
+          "peak_die_40ppi_50dust_c": 77.76,
+          "bay_to_bay_delta_t_c": 6.84,
+          "peak_exhaust_air_c": 52.77,
+          "margin_below_85c": 12.45,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "4x_quad",
+        "enclosure_label": "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
+        "partner_id": "hp_zgx_nano_g1n_with_feet",
+        "partner_name": "HP ZGX Nano G1n AI Station (with feet)",
+        "oem": "HP",
+        "dims_mm": [
+          150.0,
+          150.0,
+          54.5
+        ],
+        "foot_height_mm": 3.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 4,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 0.8,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 17612,
+          "exhaust_voxels": 17840,
+          "exhaust_reached_voxels": 17784,
+          "total_interior_fluid_voxels": 727182,
+          "through_flow_fluid_voxels": 727070,
+          "channel_continuity_pct": 99.98,
+          "hydraulic_diameter_mm": 27.58,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 26.39,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x Phanteks T30 120x30mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 77.81,
+          "useful_cooling_cfm": 77.81,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 19.82,
+          "filter_40ppi_clean_dp_pa": 7.84,
+          "filter_40ppi_clean_cfm": 66.76,
+          "filter_40ppi_50dust_dp_pa": 11.54,
+          "filter_40ppi_50dust_cfm": 60.94,
+          "mean_plenum_velocity_mps": 4.174,
+          "peak_velocity_mps": 13.661,
+          "velocity_uniformity_pct": 52.2,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000141,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 560.0,
+          "cluster_load_w": 560.0,
+          "bay_die_temps_c": [
+            68.82,
+            67.13,
+            68.24,
+            68.2
+          ],
+          "bay_chassis_temps_c": [
+            52.22,
+            50.56,
+            51.67,
+            51.61
+          ],
+          "peak_die_c": 68.82,
+          "peak_die_40ppi_clean_c": 71.7,
+          "peak_die_40ppi_50dust_c": 73.54,
+          "bay_to_bay_delta_t_c": 1.69,
+          "peak_exhaust_air_c": 50.33,
+          "margin_below_85c": 16.18,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "4x_quad",
+        "enclosure_label": "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
+        "partner_id": "lenovo_thinkstation_pgx",
+        "partner_name": "Lenovo ThinkStation PGX",
+        "oem": "Lenovo",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 4,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 4.8,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 17612,
+          "exhaust_voxels": 17840,
+          "exhaust_reached_voxels": 17784,
+          "total_interior_fluid_voxels": 732882,
+          "through_flow_fluid_voxels": 732770,
+          "channel_continuity_pct": 99.98,
+          "hydraulic_diameter_mm": 28.4,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 25.46,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x Phanteks T30 120x30mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 80.99,
+          "useful_cooling_cfm": 80.99,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 19.03,
+          "filter_40ppi_clean_dp_pa": 8.26,
+          "filter_40ppi_clean_cfm": 68.76,
+          "filter_40ppi_50dust_dp_pa": 12.05,
+          "filter_40ppi_50dust_cfm": 62.47,
+          "mean_plenum_velocity_mps": 4.237,
+          "peak_velocity_mps": 13.398,
+          "velocity_uniformity_pct": 50.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000294,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 560.0,
+          "cluster_load_w": 560.0,
+          "bay_die_temps_c": [
+            65.53,
+            66.22,
+            69.55,
+            73.02
+          ],
+          "bay_chassis_temps_c": [
+            48.95,
+            49.68,
+            52.99,
+            56.45
+          ],
+          "peak_die_c": 73.02,
+          "peak_die_40ppi_clean_c": 76.33,
+          "peak_die_40ppi_50dust_c": 78.42,
+          "bay_to_bay_delta_t_c": 7.49,
+          "peak_exhaust_air_c": 53.06,
+          "margin_below_85c": 11.98,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "4x_quad",
+        "enclosure_label": "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
+        "partner_id": "acer_veriton_gn100",
+        "partner_name": "Acer Veriton GN100 / Altos BrainSphere GB10 F1",
+        "oem": "Acer",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 4,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 4.8,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 17612,
+          "exhaust_voxels": 17840,
+          "exhaust_reached_voxels": 17784,
+          "total_interior_fluid_voxels": 732882,
+          "through_flow_fluid_voxels": 732770,
+          "channel_continuity_pct": 99.98,
+          "hydraulic_diameter_mm": 28.4,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 25.46,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x Phanteks T30 120x30mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 80.99,
+          "useful_cooling_cfm": 80.99,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 19.03,
+          "filter_40ppi_clean_dp_pa": 8.26,
+          "filter_40ppi_clean_cfm": 68.76,
+          "filter_40ppi_50dust_dp_pa": 12.05,
+          "filter_40ppi_50dust_cfm": 62.47,
+          "mean_plenum_velocity_mps": 4.237,
+          "peak_velocity_mps": 13.398,
+          "velocity_uniformity_pct": 50.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000294,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 560.0,
+          "cluster_load_w": 560.0,
+          "bay_die_temps_c": [
+            65.53,
+            66.22,
+            69.55,
+            73.02
+          ],
+          "bay_chassis_temps_c": [
+            48.95,
+            49.68,
+            52.99,
+            56.45
+          ],
+          "peak_die_c": 73.02,
+          "peak_die_40ppi_clean_c": 76.33,
+          "peak_die_40ppi_50dust_c": 78.42,
+          "bay_to_bay_delta_t_c": 7.49,
+          "peak_exhaust_air_c": 53.06,
+          "margin_below_85c": 11.98,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "4x_quad",
+        "enclosure_label": "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
+        "partner_id": "msi_edgexpert_ms_c931",
+        "partner_name": "MSI EdgeXpert (MS-C931)",
+        "oem": "MSI",
+        "dims_mm": [
+          151.0,
+          151.0,
+          52.0
+        ],
+        "foot_height_mm": 1.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 4,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 2.0,
+          "min_depth_clearance_mm": 5.0,
+          "min_height_clearance_mm": 3.3,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 17612,
+          "exhaust_voxels": 17840,
+          "exhaust_reached_voxels": 17784,
+          "total_interior_fluid_voxels": 719582,
+          "through_flow_fluid_voxels": 719470,
+          "channel_continuity_pct": 99.98,
+          "hydraulic_diameter_mm": 27.47,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 26.08,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x Phanteks T30 120x30mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 78.49,
+          "useful_cooling_cfm": 78.49,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 19.66,
+          "filter_40ppi_clean_dp_pa": 7.93,
+          "filter_40ppi_clean_cfm": 67.19,
+          "filter_40ppi_50dust_dp_pa": 11.65,
+          "filter_40ppi_50dust_cfm": 61.28,
+          "mean_plenum_velocity_mps": 4.25,
+          "peak_velocity_mps": 13.6,
+          "velocity_uniformity_pct": 53.9,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000211,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 560.0,
+          "cluster_load_w": 560.0,
+          "bay_die_temps_c": [
+            67.7,
+            65.77,
+            65.12,
+            65.51
+          ],
+          "bay_chassis_temps_c": [
+            51.1,
+            49.19,
+            48.52,
+            48.9
+          ],
+          "peak_die_c": 67.7,
+          "peak_die_40ppi_clean_c": 70.55,
+          "peak_die_40ppi_50dust_c": 72.37,
+          "bay_to_bay_delta_t_c": 2.58,
+          "peak_exhaust_air_c": 48.43,
+          "margin_below_85c": 17.3,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "4x_quad",
+        "enclosure_label": "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
+        "partner_id": "gigabyte_ai_top_atom",
+        "partner_name": "GIGABYTE AI TOP ATOM (ATAGB10)",
+        "oem": "GIGABYTE",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 4,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 3.0,
+          "min_depth_clearance_mm": 6.0,
+          "min_height_clearance_mm": 4.8,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 17612,
+          "exhaust_voxels": 17840,
+          "exhaust_reached_voxels": 17784,
+          "total_interior_fluid_voxels": 732882,
+          "through_flow_fluid_voxels": 732770,
+          "channel_continuity_pct": 99.98,
+          "hydraulic_diameter_mm": 28.4,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 25.46,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x Phanteks T30 120x30mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 80.99,
+          "useful_cooling_cfm": 80.99,
+          "parasitic_leak_pct": 0.0,
+          "operating_dp_pa": 19.03,
+          "filter_40ppi_clean_dp_pa": 8.26,
+          "filter_40ppi_clean_cfm": 68.76,
+          "filter_40ppi_50dust_dp_pa": 12.05,
+          "filter_40ppi_50dust_cfm": 62.47,
+          "mean_plenum_velocity_mps": 4.237,
+          "peak_velocity_mps": 13.398,
+          "velocity_uniformity_pct": 50.1,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000294,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 560.0,
+          "cluster_load_w": 560.0,
+          "bay_die_temps_c": [
+            65.53,
+            66.22,
+            69.55,
+            73.02
+          ],
+          "bay_chassis_temps_c": [
+            48.95,
+            49.68,
+            52.99,
+            56.45
+          ],
+          "peak_die_c": 73.02,
+          "peak_die_40ppi_clean_c": 76.33,
+          "peak_die_40ppi_50dust_c": 78.42,
+          "bay_to_bay_delta_t_c": 7.49,
+          "peak_exhaust_air_c": 53.06,
+          "margin_below_85c": 11.98,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "tower_gb10",
+        "enclosure_label": "12U Tower GB10 Shroud Bay (140 W/bay, 750 W Cluster, 2x ARCTIC P8)",
+        "partner_id": "nvidia_dgx_spark_fe",
+        "partner_name": "NVIDIA DGX Spark (Founders Edition)",
+        "oem": "NVIDIA",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 2.0,
+          "min_depth_clearance_mm": 2.5,
+          "min_height_clearance_mm": 6.0,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 6292,
+          "exhaust_voxels": 7259,
+          "exhaust_reached_voxels": 7259,
+          "total_interior_fluid_voxels": 205821,
+          "through_flow_fluid_voxels": 205665,
+          "channel_continuity_pct": 99.92,
+          "hydraulic_diameter_mm": 28.36,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 11.57,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 29.5,
+          "useful_cooling_cfm": 26.77,
+          "parasitic_leak_pct": 9.26,
+          "operating_dp_pa": 3.09,
+          "filter_40ppi_clean_dp_pa": 4.83,
+          "filter_40ppi_clean_cfm": 21.65,
+          "filter_40ppi_50dust_dp_pa": 6.42,
+          "filter_40ppi_50dust_cfm": 18.55,
+          "mean_plenum_velocity_mps": 2.813,
+          "peak_velocity_mps": 8.581,
+          "velocity_uniformity_pct": 57.8,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000204,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 750.1,
+          "bay_die_temps_c": [
+            61.02
+          ],
+          "bay_chassis_temps_c": [
+            44.42
+          ],
+          "peak_die_c": 61.02,
+          "peak_die_40ppi_clean_c": 65.36,
+          "peak_die_40ppi_50dust_c": 67.86,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 41.47,
+          "margin_below_85c": 23.98,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "tower_gb10",
+        "enclosure_label": "12U Tower GB10 Shroud Bay (140 W/bay, 750 W Cluster, 2x ARCTIC P8)",
+        "partner_id": "asus_ascent_gx10",
+        "partner_name": "ASUS Ascent GX10",
+        "oem": "ASUS",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 2.0,
+          "min_depth_clearance_mm": 2.5,
+          "min_height_clearance_mm": 5.5,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 6292,
+          "exhaust_voxels": 7259,
+          "exhaust_reached_voxels": 7259,
+          "total_interior_fluid_voxels": 205821,
+          "through_flow_fluid_voxels": 205665,
+          "channel_continuity_pct": 99.92,
+          "hydraulic_diameter_mm": 28.36,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 11.57,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 29.49,
+          "useful_cooling_cfm": 26.76,
+          "parasitic_leak_pct": 9.26,
+          "operating_dp_pa": 3.1,
+          "filter_40ppi_clean_dp_pa": 4.83,
+          "filter_40ppi_clean_cfm": 21.64,
+          "filter_40ppi_50dust_dp_pa": 6.42,
+          "filter_40ppi_50dust_cfm": 18.54,
+          "mean_plenum_velocity_mps": 2.811,
+          "peak_velocity_mps": 8.59,
+          "velocity_uniformity_pct": 57.8,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000204,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 750.1,
+          "bay_die_temps_c": [
+            61.02
+          ],
+          "bay_chassis_temps_c": [
+            44.43
+          ],
+          "peak_die_c": 61.02,
+          "peak_die_40ppi_clean_c": 65.36,
+          "peak_die_40ppi_50dust_c": 67.85,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 41.47,
+          "margin_below_85c": 23.98,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "tower_gb10",
+        "enclosure_label": "12U Tower GB10 Shroud Bay (140 W/bay, 750 W Cluster, 2x ARCTIC P8)",
+        "partner_id": "dell_pro_max_gb10",
+        "partner_name": "Dell Pro Max with GB10 (FCM1253)",
+        "oem": "Dell",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 2.0,
+          "min_depth_clearance_mm": 2.5,
+          "min_height_clearance_mm": 5.5,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 6292,
+          "exhaust_voxels": 7259,
+          "exhaust_reached_voxels": 7259,
+          "total_interior_fluid_voxels": 205821,
+          "through_flow_fluid_voxels": 205665,
+          "channel_continuity_pct": 99.92,
+          "hydraulic_diameter_mm": 28.36,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 11.57,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 29.49,
+          "useful_cooling_cfm": 26.76,
+          "parasitic_leak_pct": 9.26,
+          "operating_dp_pa": 3.1,
+          "filter_40ppi_clean_dp_pa": 4.83,
+          "filter_40ppi_clean_cfm": 21.64,
+          "filter_40ppi_50dust_dp_pa": 6.42,
+          "filter_40ppi_50dust_cfm": 18.54,
+          "mean_plenum_velocity_mps": 2.811,
+          "peak_velocity_mps": 8.59,
+          "velocity_uniformity_pct": 57.8,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000204,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 750.1,
+          "bay_die_temps_c": [
+            61.02
+          ],
+          "bay_chassis_temps_c": [
+            44.43
+          ],
+          "peak_die_c": 61.02,
+          "peak_die_40ppi_clean_c": 65.36,
+          "peak_die_40ppi_50dust_c": 67.85,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 41.47,
+          "margin_below_85c": 23.98,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "tower_gb10",
+        "enclosure_label": "12U Tower GB10 Shroud Bay (140 W/bay, 750 W Cluster, 2x ARCTIC P8)",
+        "partner_id": "hp_zgx_nano_g1n_bare",
+        "partner_name": "HP ZGX Nano G1n AI Station (without feet)",
+        "oem": "HP",
+        "dims_mm": [
+          150.0,
+          150.0,
+          51.0
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 2.0,
+          "min_depth_clearance_mm": 2.5,
+          "min_height_clearance_mm": 5.5,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 6292,
+          "exhaust_voxels": 7259,
+          "exhaust_reached_voxels": 7259,
+          "total_interior_fluid_voxels": 205821,
+          "through_flow_fluid_voxels": 205665,
+          "channel_continuity_pct": 99.92,
+          "hydraulic_diameter_mm": 28.36,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 11.57,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 29.47,
+          "useful_cooling_cfm": 26.74,
+          "parasitic_leak_pct": 9.26,
+          "operating_dp_pa": 3.11,
+          "filter_40ppi_clean_dp_pa": 4.82,
+          "filter_40ppi_clean_cfm": 21.64,
+          "filter_40ppi_50dust_dp_pa": 6.42,
+          "filter_40ppi_50dust_cfm": 18.54,
+          "mean_plenum_velocity_mps": 2.81,
+          "peak_velocity_mps": 8.602,
+          "velocity_uniformity_pct": 57.8,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000204,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 750.1,
+          "bay_die_temps_c": [
+            61.03
+          ],
+          "bay_chassis_temps_c": [
+            44.44
+          ],
+          "peak_die_c": 61.03,
+          "peak_die_40ppi_clean_c": 65.37,
+          "peak_die_40ppi_50dust_c": 67.86,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 41.48,
+          "margin_below_85c": 23.97,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "tower_gb10",
+        "enclosure_label": "12U Tower GB10 Shroud Bay (140 W/bay, 750 W Cluster, 2x ARCTIC P8)",
+        "partner_id": "hp_zgx_nano_g1n_with_feet",
+        "partner_name": "HP ZGX Nano G1n AI Station (with feet)",
+        "oem": "HP",
+        "dims_mm": [
+          150.0,
+          150.0,
+          54.5
+        ],
+        "foot_height_mm": 3.5,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 2.0,
+          "min_depth_clearance_mm": 2.5,
+          "min_height_clearance_mm": 2.0,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 6292,
+          "exhaust_voxels": 7259,
+          "exhaust_reached_voxels": 7259,
+          "total_interior_fluid_voxels": 200196,
+          "through_flow_fluid_voxels": 200040,
+          "channel_continuity_pct": 99.92,
+          "hydraulic_diameter_mm": 27.32,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 11.98,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 28.94,
+          "useful_cooling_cfm": 26.02,
+          "parasitic_leak_pct": 10.09,
+          "operating_dp_pa": 3.36,
+          "filter_40ppi_clean_dp_pa": 4.74,
+          "filter_40ppi_clean_cfm": 21.42,
+          "filter_40ppi_50dust_dp_pa": 6.34,
+          "filter_40ppi_50dust_cfm": 18.4,
+          "mean_plenum_velocity_mps": 2.909,
+          "peak_velocity_mps": 8.916,
+          "velocity_uniformity_pct": 59.0,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000204,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 750.1,
+          "bay_die_temps_c": [
+            59.72
+          ],
+          "bay_chassis_temps_c": [
+            43.17
+          ],
+          "peak_die_c": 59.72,
+          "peak_die_40ppi_clean_c": 63.8,
+          "peak_die_40ppi_50dust_c": 66.17,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 39.77,
+          "margin_below_85c": 25.28,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "tower_gb10",
+        "enclosure_label": "12U Tower GB10 Shroud Bay (140 W/bay, 750 W Cluster, 2x ARCTIC P8)",
+        "partner_id": "lenovo_thinkstation_pgx",
+        "partner_name": "Lenovo ThinkStation PGX",
+        "oem": "Lenovo",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 2.0,
+          "min_depth_clearance_mm": 2.5,
+          "min_height_clearance_mm": 6.0,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 6292,
+          "exhaust_voxels": 7259,
+          "exhaust_reached_voxels": 7259,
+          "total_interior_fluid_voxels": 205821,
+          "through_flow_fluid_voxels": 205665,
+          "channel_continuity_pct": 99.92,
+          "hydraulic_diameter_mm": 28.36,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 11.57,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 29.5,
+          "useful_cooling_cfm": 26.77,
+          "parasitic_leak_pct": 9.26,
+          "operating_dp_pa": 3.09,
+          "filter_40ppi_clean_dp_pa": 4.83,
+          "filter_40ppi_clean_cfm": 21.65,
+          "filter_40ppi_50dust_dp_pa": 6.42,
+          "filter_40ppi_50dust_cfm": 18.55,
+          "mean_plenum_velocity_mps": 2.813,
+          "peak_velocity_mps": 8.581,
+          "velocity_uniformity_pct": 57.8,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000204,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 750.1,
+          "bay_die_temps_c": [
+            61.02
+          ],
+          "bay_chassis_temps_c": [
+            44.42
+          ],
+          "peak_die_c": 61.02,
+          "peak_die_40ppi_clean_c": 65.36,
+          "peak_die_40ppi_50dust_c": 67.86,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 41.47,
+          "margin_below_85c": 23.98,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "tower_gb10",
+        "enclosure_label": "12U Tower GB10 Shroud Bay (140 W/bay, 750 W Cluster, 2x ARCTIC P8)",
+        "partner_id": "acer_veriton_gn100",
+        "partner_name": "Acer Veriton GN100 / Altos BrainSphere GB10 F1",
+        "oem": "Acer",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 2.0,
+          "min_depth_clearance_mm": 2.5,
+          "min_height_clearance_mm": 6.0,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 6292,
+          "exhaust_voxels": 7259,
+          "exhaust_reached_voxels": 7259,
+          "total_interior_fluid_voxels": 205821,
+          "through_flow_fluid_voxels": 205665,
+          "channel_continuity_pct": 99.92,
+          "hydraulic_diameter_mm": 28.36,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 11.57,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 29.5,
+          "useful_cooling_cfm": 26.77,
+          "parasitic_leak_pct": 9.26,
+          "operating_dp_pa": 3.09,
+          "filter_40ppi_clean_dp_pa": 4.83,
+          "filter_40ppi_clean_cfm": 21.65,
+          "filter_40ppi_50dust_dp_pa": 6.42,
+          "filter_40ppi_50dust_cfm": 18.55,
+          "mean_plenum_velocity_mps": 2.813,
+          "peak_velocity_mps": 8.581,
+          "velocity_uniformity_pct": 57.8,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000204,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 750.1,
+          "bay_die_temps_c": [
+            61.02
+          ],
+          "bay_chassis_temps_c": [
+            44.42
+          ],
+          "peak_die_c": 61.02,
+          "peak_die_40ppi_clean_c": 65.36,
+          "peak_die_40ppi_50dust_c": 67.86,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 41.47,
+          "margin_below_85c": 23.98,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "tower_gb10",
+        "enclosure_label": "12U Tower GB10 Shroud Bay (140 W/bay, 750 W Cluster, 2x ARCTIC P8)",
+        "partner_id": "msi_edgexpert_ms_c931",
+        "partner_name": "MSI EdgeXpert (MS-C931)",
+        "oem": "MSI",
+        "dims_mm": [
+          151.0,
+          151.0,
+          52.0
+        ],
+        "foot_height_mm": 1.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 1.0,
+          "min_depth_clearance_mm": 1.5,
+          "min_height_clearance_mm": 4.5,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 6292,
+          "exhaust_voxels": 7259,
+          "exhaust_reached_voxels": 7259,
+          "total_interior_fluid_voxels": 202046,
+          "through_flow_fluid_voxels": 201890,
+          "channel_continuity_pct": 99.92,
+          "hydraulic_diameter_mm": 27.82,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 12.33,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 29.26,
+          "useful_cooling_cfm": 26.72,
+          "parasitic_leak_pct": 8.69,
+          "operating_dp_pa": 3.21,
+          "filter_40ppi_clean_dp_pa": 4.79,
+          "filter_40ppi_clean_cfm": 21.55,
+          "filter_40ppi_50dust_dp_pa": 6.39,
+          "filter_40ppi_50dust_cfm": 18.49,
+          "mean_plenum_velocity_mps": 2.863,
+          "peak_velocity_mps": 8.723,
+          "velocity_uniformity_pct": 57.2,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000204,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 750.1,
+          "bay_die_temps_c": [
+            61.19
+          ],
+          "bay_chassis_temps_c": [
+            44.59
+          ],
+          "peak_die_c": 61.19,
+          "peak_die_40ppi_clean_c": 65.51,
+          "peak_die_40ppi_50dust_c": 68.0,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 41.65,
+          "margin_below_85c": 23.81,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "enclosure_id": "tower_gb10",
+        "enclosure_label": "12U Tower GB10 Shroud Bay (140 W/bay, 750 W Cluster, 2x ARCTIC P8)",
+        "partner_id": "gigabyte_ai_top_atom",
+        "partner_name": "GIGABYTE AI TOP ATOM (ATAGB10)",
+        "oem": "GIGABYTE",
+        "dims_mm": [
+          150.0,
+          150.0,
+          50.5
+        ],
+        "foot_height_mm": 0.0,
+        "soc_tdp_w": 140.0,
+        "fit": {
+          "bays_checked": 1,
+          "body_colliding_triangles": 0,
+          "min_width_clearance_mm": 2.0,
+          "min_depth_clearance_mm": 2.5,
+          "min_height_clearance_mm": 6.0,
+          "fit_pass": true,
+          "failure_reasons": []
+        },
+        "water_test": {
+          "unobstructed_path": true,
+          "intake_voxels": 6292,
+          "exhaust_voxels": 7259,
+          "exhaust_reached_voxels": 7259,
+          "total_interior_fluid_voxels": 205821,
+          "through_flow_fluid_voxels": 205665,
+          "channel_continuity_pct": 99.92,
+          "hydraulic_diameter_mm": 28.36,
+          "wetted_chassis_surface_pct": 100.0,
+          "stagnation_dead_zone_pct": 11.57,
+          "enclosure_hardware_overlap_voxels": 0,
+          "pass": true
+        },
+        "airflow_test": {
+          "fan_model": "2x ARCTIC P8 PWM PST 80x25mm",
+          "fan_count": 2,
+          "pwm_pct": 75.0,
+          "intake_cfm": 29.5,
+          "useful_cooling_cfm": 26.77,
+          "parasitic_leak_pct": 9.26,
+          "operating_dp_pa": 3.09,
+          "filter_40ppi_clean_dp_pa": 4.83,
+          "filter_40ppi_clean_cfm": 21.65,
+          "filter_40ppi_50dust_dp_pa": 6.42,
+          "filter_40ppi_50dust_cfm": 18.55,
+          "mean_plenum_velocity_mps": 2.813,
+          "peak_velocity_mps": 8.581,
+          "velocity_uniformity_pct": 57.8,
+          "pressure_solver_iters": 240,
+          "pressure_residual": 0.000204,
+          "pass": true
+        },
+        "thermal_test": {
+          "ambient_c": 24.0,
+          "enclosure_tdp_w": 140.0,
+          "cluster_load_w": 750.1,
+          "bay_die_temps_c": [
+            61.02
+          ],
+          "bay_chassis_temps_c": [
+            44.42
+          ],
+          "peak_die_c": 61.02,
+          "peak_die_40ppi_clean_c": 65.36,
+          "peak_die_40ppi_50dust_c": 67.86,
+          "bay_to_bay_delta_t_c": 0.0,
+          "peak_exhaust_air_c": 41.47,
+          "margin_below_85c": 23.98,
+          "throttled": false,
+          "cht_solver_iters": 220,
+          "pass": true
+        },
         "pass": true
       }
     ]

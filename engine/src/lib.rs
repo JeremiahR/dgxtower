@@ -1,4 +1,5 @@
 pub mod stl;
 pub mod slicer_ci;
 pub mod fluid_thermal;
+pub mod partners;
 pub mod cluster;

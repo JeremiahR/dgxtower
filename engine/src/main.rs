@@ -3,6 +3,7 @@ use dgx_ci::cluster::run_cluster_shards;
 use dgx_ci::fluid_thermal::{
     default_enclosure_specs, verify_enclosure_physics, EnclosurePhysicsSummary,
 };
+use dgx_ci::partners::{run_partner_matrix, PartnerMatrixReport};
 use dgx_ci::slicer_ci::{audit_slicer_zero_support, SlicerConfig, SlicerReport};
 use dgx_ci::stl::{ManifoldSummary, StlMesh};
 use rayon::prelude::*;
@@ -53,18 +54,34 @@ enum Commands {
         #[arg(long)]
         enclosures: Option<String>,
     },
-    /// Run full Geometry + Physics CI and write deterministic SHA-256-fingerprinted ci_report.json
+    /// Run full Geometry + Physics + OEM Partner Matrix CI and write deterministic ci_report.json
     VerifyAll {
         #[arg(long, default_value = "..")]
         repo: PathBuf,
         #[arg(long, default_value = "../ci_report.json")]
         out: PathBuf,
+        #[arg(long, default_value = "partner_models.json")]
+        partners: PathBuf,
         #[arg(long, default_value_t = 0.20)]
         layer_height: f64,
         #[arg(long, default_value_t = 0.25)]
         xy_res: f64,
         #[arg(long, default_value_t = 2.0)]
         dx: f64,
+    },
+    /// Verify exact CAD fit (0 colliding triangles) and 3D Water/Air/CHT thermal performance across all GB10 OEM partner models
+    VerifyPartners {
+        #[arg(long, default_value = "..")]
+        repo: PathBuf,
+        #[arg(long, default_value = "partner_models.json")]
+        partners: PathBuf,
+        #[arg(long)]
+        out: Option<PathBuf>,
+        #[arg(long, default_value_t = 2.0)]
+        dx: f64,
+        /// Optional comma-separated subset of GB10 enclosure IDs (e.g. 1x_solo,4x_quad,tower_gb10)
+        #[arg(long)]
+        enclosures: Option<String>,
     },
     /// Dispatch parallel verification shards across remote cluster nodes via SSH (e.g. spark-1,spark-4)
     ClusterRun {
@@ -125,6 +142,7 @@ struct FullCiReport {
     all_pass: bool,
     geometry: GeometryReport,
     physics: PhysicsReport,
+    partner_matrix: PartnerMatrixReport,
 }
 
 fn collect_stls(dir: &Path) -> Vec<PathBuf> {
@@ -422,6 +440,62 @@ fn print_physics_table(rep: &PhysicsReport) {
     );
 }
 
+fn print_partner_table(rep: &PartnerMatrixReport) {
+    println!(
+        "\n=== DGX-CI GB10 OEM PARTNER FIT & THERMAL MATRIX ({} models x {} enclosures = {} cases, dx = {:.1} mm) ===",
+        rep.partner_models_count, rep.enclosures_count, rep.total_combinations, rep.grid_dx_mm
+    );
+    println!(
+        "{:<18} | {:<26} | {:<13} | {:>5} | {:>5} | {:>5} | {:>4} | {:>6} | {:>7} | {:>7} | {}",
+        "Enclosure",
+        "Partner Model",
+        "W×D×H (mm)",
+        "ΔX",
+        "ΔY",
+        "ΔZ",
+        "Hit",
+        "CFM",
+        "Tdie°C",
+        "+40PPI",
+        "Status"
+    );
+    println!("{}", "-".repeat(134));
+    for e in &rep.entries {
+        let dim_s = format!("{:.0}x{:.0}x{:.1}", e.dims_mm[0], e.dims_mm[1], e.dims_mm[2]);
+        let short_p: String = e.partner_name.chars().take(26).collect();
+        let status = if e.pass {
+            "PASS".to_string()
+        } else if !e.fit.fit_pass {
+            format!("FIT FAIL: {}", e.fit.failure_reasons.join("; "))
+        } else {
+            "THERMAL FAIL".to_string()
+        };
+        println!(
+            "{:<18} | {:<26} | {:<13} | {:>5.1} | {:>5.1} | {:>5.1} | {:>4} | {:>6.1} | {:>7.2} | {:>7.2} | {}",
+            e.enclosure_id,
+            short_p,
+            dim_s,
+            e.fit.min_width_clearance_mm,
+            e.fit.min_depth_clearance_mm,
+            e.fit.min_height_clearance_mm,
+            e.fit.body_colliding_triangles,
+            e.airflow_test.intake_cfm,
+            e.thermal_test.peak_die_c,
+            e.thermal_test.peak_die_40ppi_clean_c,
+            status
+        );
+    }
+    println!(
+        "\nPartner Matrix Summary ({:.2}s, {} unique 3D CHT solves): {}/{} PASS  (registry: {}, SHA-256: {})",
+        rep.elapsed_s,
+        rep.unique_physics_solves,
+        rep.passed_combinations,
+        rep.total_combinations,
+        rep.registry_file,
+        &rep.registry_sha256[..16]
+    );
+}
+
 fn main() -> ExitCode {
     let cli = Cli::parse();
 
@@ -484,9 +558,39 @@ fn main() -> ExitCode {
             }
         },
 
+        Commands::VerifyPartners {
+            repo,
+            partners,
+            out,
+            dx,
+            enclosures,
+        } => match run_partner_matrix(&repo, &partners, dx, enclosures.as_deref()) {
+            Ok(rep) => {
+                print_partner_table(&rep);
+                if let Some(out_path) = out {
+                    if let Ok(js) = serde_json::to_string_pretty(&rep) {
+                        if let Err(e) = fs::write(&out_path, js) {
+                            eprintln!("Error writing {}: {}", out_path.display(), e);
+                            return ExitCode::FAILURE;
+                        }
+                    }
+                }
+                if rep.all_pass {
+                    ExitCode::SUCCESS
+                } else {
+                    ExitCode::FAILURE
+                }
+            }
+            Err(e) => {
+                eprintln!("ERROR (partners): {}", e);
+                ExitCode::FAILURE
+            }
+        },
+
         Commands::VerifyAll {
             repo,
             out,
+            partners,
             layer_height,
             xy_res,
             dx,
@@ -509,8 +613,17 @@ fn main() -> ExitCode {
             };
             print_physics_table(&phys);
 
-            let all_pass = geo.all_pass && phys.all_pass;
-            // Compute deterministic fingerprint over sorted STL SHA-256s + geometry/physics pass status
+            let pmat = match run_partner_matrix(&repo, &partners, dx, None) {
+                Ok(m) => m,
+                Err(e) => {
+                    eprintln!("ERROR (partners): {}", e);
+                    return ExitCode::FAILURE;
+                }
+            };
+            print_partner_table(&pmat);
+
+            let all_pass = geo.all_pass && phys.all_pass && pmat.all_pass;
+            // Compute deterministic fingerprint over sorted STL SHA-256s + geometry/physics/partner results
             let mut hasher = Sha256::new();
             for s in &geo.stls {
                 hasher.update(s.file.as_bytes());
@@ -522,6 +635,22 @@ fn main() -> ExitCode {
                 hasher.update(e.enclosure_id.as_bytes());
                 hasher.update(format!(":{:.2}:{:.2}\n", e.airflow_test.intake_cfm, e.thermal_test.peak_die_c).as_bytes());
             }
+            hasher.update(b"partners:");
+            hasher.update(pmat.registry_sha256.as_bytes());
+            hasher.update(b"\n");
+            for pe in &pmat.entries {
+                hasher.update(
+                    format!(
+                        "{}:{}:{}:{:.2}:{:.2}\n",
+                        pe.enclosure_id,
+                        pe.partner_id,
+                        pe.fit.body_colliding_triangles,
+                        pe.airflow_test.intake_cfm,
+                        pe.thermal_test.peak_die_c
+                    )
+                    .as_bytes(),
+                );
+            }
             let report_sha256 = format!("{:x}", hasher.finalize());
 
             let full = FullCiReport {
@@ -530,6 +659,7 @@ fn main() -> ExitCode {
                 all_pass,
                 geometry: geo,
                 physics: phys,
+                partner_matrix: pmat,
             };
 
             match serde_json::to_string_pretty(&full) {
@@ -567,12 +697,13 @@ fn main() -> ExitCode {
                 println!("\n=== DGX-CI CLUSTER RUN ({:?}) ===", rep.hosts);
                 for s in &rep.shards {
                     println!(
-                        "\n[{}] arch={} rustc=\"{}\" shard={}/{} elapsed={:.2}s geo_rc={} phys_rc={}",
+                        "\n[{}] arch={} rustc=\"{}\" shard={}/{} elapsed={:.2}s geo_rc={} phys_rc={} part_rc={}",
                         s.host, s.arch, s.rustc_version, s.shard_index + 1, s.shard_total,
-                        s.elapsed_s, s.geometry_exit_code, s.physics_exit_code
+                        s.elapsed_s, s.geometry_exit_code, s.physics_exit_code, s.partners_exit_code
                     );
                     println!("{}", s.geometry_stdout_summary);
                     println!("{}", s.physics_stdout_summary);
+                    println!("{}", s.partners_stdout_summary);
                 }
                 if let Some(out_path) = out {
                     if let Ok(js) = serde_json::to_string_pretty(&rep) {
@@ -699,5 +830,64 @@ mod tests {
         assert!(open_rep.unobstructed_path, "Open pipe must pass water test");
         assert!((open_rep.channel_continuity_pct - 100.0).abs() < 1e-6);
         assert!(open_rep.pass);
+    }
+
+    #[test]
+    fn test_partner_fit_check_passes_valid_and_fails_oversized_models() {
+        use dgx_ci::fluid_thermal::HardwareBaySpec;
+        use dgx_ci::partners::{audit_partner_fit_on_mesh, PartnerModel};
+
+        // Synthetic hollow bay: floor at Z=[0, 10], ceiling at Z=[65.3, 70],
+        // left wall X=[0, 5], right wall X=[158, 163] -> inner cavity 153.0 x 156.0 x 55.3 mm!
+        let mut tris = Vec::new();
+        tris.extend(make_box_triangles(0.0, 163.0, 0.0, 210.0, 0.0, 10.0)); // floor
+        tris.extend(make_box_triangles(0.0, 163.0, 0.0, 210.0, 65.3, 70.0)); // ceiling
+        tris.extend(make_box_triangles(0.0, 5.0, 0.0, 210.0, 10.0, 65.3)); // left wall
+        tris.extend(make_box_triangles(158.0, 163.0, 0.0, 210.0, 10.0, 65.3)); // right wall
+        let mesh = StlMesh::from_triangles("synthetic_bay.stl".into(), tris);
+
+        let bay = HardwareBaySpec {
+            label: "Test Bay".to_string(),
+            tdp_w: 140.0,
+            size_mm: [150.0, 150.0, 50.5],
+            foot_height_mm: 0.0,
+            center_rel_x: 81.5,
+            y_start_mm: 54.0,
+            z_start_mm: 10.0,
+            bay_ceil_z_mm: 65.3,
+            bay_rear_y_mm: 210.0,
+            bay_cav_w_mm: 153.0,
+            desktop_coords: true,
+        };
+
+        let make_partner = |w: f64, d: f64, h: f64| PartnerModel {
+            id: "test".into(),
+            name: "Test".into(),
+            oem: "Test".into(),
+            width_mm: w,
+            depth_mm: d,
+            height_mm: h,
+            foot_height_mm: 0.0,
+            weight_kg: 1.2,
+            soc_tdp_w: 140.0,
+            psu_w: 240.0,
+            intake_notes: String::new(),
+            source_url: String::new(),
+        };
+
+        // 1. Worst-case union (151 x 151 x 54.5 mm) MUST PASS with 0 colliding triangles
+        let ok = audit_partner_fit_on_mesh(&mesh, &[bay.clone()], &make_partner(151.0, 151.0, 54.5));
+        assert!(ok.fit_pass, "151x151x54.5 must fit 153x156x55.3 bay: {:?}", ok);
+        assert_eq!(ok.body_colliding_triangles, 0);
+
+        // 2. Oversized width (155 mm > 153 mm cavity) MUST FAIL with colliding triangles > 0
+        let too_wide = audit_partner_fit_on_mesh(&mesh, &[bay.clone()], &make_partner(155.0, 150.0, 50.5));
+        assert!(!too_wide.fit_pass, "155 mm wide model MUST fail fit check");
+        assert!(too_wide.body_colliding_triangles > 0);
+
+        // 3. Oversized height (56.5 mm > 55.3 mm ceiling) MUST FAIL with colliding triangles > 0
+        let too_tall = audit_partner_fit_on_mesh(&mesh, &[bay], &make_partner(150.0, 150.0, 56.5));
+        assert!(!too_tall.fit_pass, "56.5 mm tall model MUST fail fit check");
+        assert!(too_tall.body_colliding_triangles > 0);
     }
 }
