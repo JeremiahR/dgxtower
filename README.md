@@ -3,25 +3,25 @@
 3D-printable cooling enclosures for NVIDIA DGX Spark / GB10 systems (*DGX Spark FE, ASUS Ascent GX10, Dell Pro Max GB10, Lenovo ThinkStation PGX, Acer Veriton GN100, MSI EdgeXpert, HP ZGX Nano*).
 
 Two architectures are included in this repository:
-1. **[12U 10-Inch Rack System (`stls/`)](#1-12u-10-inch-rack-system-stls)** — for a DeskPi RackMate T2 (`DP-0048`) holding 4× GB10 + 1× Minisforum MS-A2 + 1× TP-Link TL-SG108 + 1× Noctua NA-FC1 (`750.1 W`).
+1. **[12U 10-Inch Rack System (`tower/`)](#1-12u-10-inch-rack-system-tower)** — for a DeskPi RackMate T2 (`DP-0048`) holding 4× GB10 + 1× Minisforum MS-A2 + 1× TP-Link TL-SG108 + 1× Noctua NA-FC1 (`750.1 W`).
 2. **[Stackable Desktop Series (`desktop_stack/`)](#2-stackable-desktop-series-desktop_stack)** — modular `1×`, `2×`, and `4×` desktop enclosures using a single side intake fan, full rear port access, optional `40 PPI` foam filter, and interlocking stacking feet.
 
 All thermal numbers below come from 3D finite-volume Conjugate Heat Transfer (CHT) GPU simulations at `24°C` ambient.
 
 ---
 
-## 1. 12U 10-Inch Rack System (`stls/`)
+## 1. 12U 10-Inch Rack System (`tower/`)
 
 ### Launch Video (`1080p @ 24fps`)
 
-https://github.com/JeremiahR/dgxtower/raw/main/media/videos/dgxtower_launch_1080p.mp4
+https://github.com/JeremiahR/dgxtower/raw/main/tower/media/videos/dgxtower_launch_1080p.mp4
 
-- [Launch video (`media/videos/dgxtower_launch_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/media/videos/dgxtower_launch_1080p.mp4)
-- [3-column 750 W thermal soak video (`media/videos/06_VIDEO_SATURATION_THERMAL_SOAK_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/media/videos/06_VIDEO_SATURATION_THERMAL_SOAK_1080p.mp4)
-- [Parts list / BOM (`docs/PARTS_LIST_BOM.md`)](docs/PARTS_LIST_BOM.md)
+- [Launch video (`tower/media/videos/dgxtower_launch_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/tower/media/videos/dgxtower_launch_1080p.mp4)
+- [3-column 750 W thermal soak video (`tower/media/videos/06_VIDEO_SATURATION_THERMAL_SOAK_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/tower/media/videos/06_VIDEO_SATURATION_THERMAL_SOAK_1080p.mp4)
+- [Parts list / BOM (`tower/docs/PARTS_LIST_BOM.md`)](tower/docs/PARTS_LIST_BOM.md)
 
 <p align="center">
-  <img src="media/posters/01_FEATURE_POSTER.jpg" alt="12U Rack System Overview" width="100%">
+  <img src="tower/media/posters/01_FEATURE_POSTER.jpg" alt="12U Rack System Overview" width="100%">
 </p>
 
 ### Simulated `750.1 W` Thermal Soak (`10× ARCTIC P8 @ 75% PWM`, `0 → 120 min`)
@@ -30,10 +30,10 @@ https://github.com/JeremiahR/dgxtower/raw/main/media/videos/dgxtower_launch_1080
 | :--- | :---: | :---: | :---: | :---: |
 | Bare shelves (no fans) | `85.0°C` *(throttles @ 24m)* | `70.2%` | `77.0°C` / `72.0°C` | Passive |
 | Open front fan trays (no shrouds) | `85.0°C` *(throttles @ 52m)* | `86.4%` | `76.2°C` / `70.0°C` | `24.1 dBA` |
-| Sealed airflow shrouds (`stls/`) | **`61.6°C`** | **`100.0%`** | **`57.5°C` / `47.5°C`** | `23.8 dBA` |
+| Sealed airflow shrouds (`tower/stls/`) | **`61.6°C`** | **`100.0%`** | **`57.5°C` / `47.5°C`** | `23.8 dBA` |
 
 <p align="center">
-  <img src="media/posters/02_CLUSTER_SAFETY_AND_THERMALS.jpg" alt="12U Thermal Saturation Charts" width="100%">
+  <img src="tower/media/posters/02_CLUSTER_SAFETY_AND_THERMALS.jpg" alt="12U Thermal Saturation Charts" width="100%">
 </p>
 
 ### Optional `40 PPI` Dust Filter Front Plates (No Shroud Body Changes)
@@ -42,7 +42,7 @@ Uses cut-to-fit `40 PPI` open-cell reticulated polyurethane foam (`9.4 mm` thick
 
 | Behind-the-Fan Option | Front Slide-Out Cassette Option |
 | :---: | :---: |
-| <img src="media/renders/25_optional_behindfan_40ppi_dust_filter_retrofit.jpg" alt="Behind-the-Fan 40 PPI Filter" width="100%"> | <img src="media/renders/26_optional_front_cassette_40ppi_dust_filter.jpg" alt="Front Slide-Out 40 PPI Filter" width="100%"> |
+| <img src="tower/media/renders/25_optional_behindfan_40ppi_dust_filter_retrofit.jpg" alt="Behind-the-Fan 40 PPI Filter" width="100%"> | <img src="tower/media/renders/26_optional_front_cassette_40ppi_dust_filter.jpg" alt="Front Slide-Out 40 PPI Filter" width="100%"> |
 
 | Configuration (`75% PWM` unless noted) | Airflow | Pressure Drop | Top GB10 Die | Noise | Dust Capture |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -52,27 +52,27 @@ Uses cut-to-fit `40 PPI` open-cell reticulated polyurethane foam (`9.4 mm` thick
 | Behind-the-fan `40 PPI × 9.4 mm` (`82% PWM`) | `24.2 CFM` | `5.8 Pa` | `65.0°C` | `24.6 dBA` | `94.5%` |
 | Front slide-out cassette `40 PPI × 9.4 mm` | `22.0 CFM` | `5.0 Pa` | `66.8°C` | `24.5 dBA` | `95.0%` |
 
-### 12U Rack STLs (`stls/`) & Zero-Support Print Orientation
+### 12U Rack STLs (`tower/stls/`) & Zero-Support Print Orientation
 
 Recommended print settings: **ASA** (`Tg = 100°C`) or **PETG-CF**, `0.20 mm` layer height, `3` perimeters, `15–20%` gyroid infill, **supports disabled**. Fits any `220 mm+` bed.
 
 | STL File | Qty | Place Flat On Build Plate | Notes |
 | :--- | :---: | :--- | :--- |
-| [`stls/GB10_Airflow_Case_Body_x4.stl`](stls/GB10_Airflow_Case_Body_x4.stl) | `×4` | **Front face down** (`+Y` up) | Internal ridges, 45° chevrons & diamond mixers self-support vertically |
-| [`stls/GB10_Airflow_Case_Rear_LockBar_x4.stl`](stls/GB10_Airflow_Case_Rear_LockBar_x4.stl) | `×4` | **Rear face flat on bed** | Prints flat; snaps onto rear lip to enclose side cable channels |
-| [`stls/MSA2_Airflow_Case_Body_x1.stl`](stls/MSA2_Airflow_Case_Body_x1.stl) | `×1` | **Front face down** (`+Y` up) | Dual-plenum body for MS-A2 (U1–2 or U10–11) |
-| [`stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl`](stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl) | `×1` | **Rear face flat on bed** | Companion MS-A2 rear lockbar |
-| [`stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl`](stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl) | `×5` | **Outer louver face flat on bed** | Standard 6-bolt front plate (no filter) |
-| [`stls/ROUTER_TL-SG108_1U_RackMount_x1.stl`](stls/ROUTER_TL-SG108_1U_RackMount_x1.stl) | `×1` | **Front faceplate flat on bed** | 1U clip-in mount for TP-Link TL-SG108 |
-| [`stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl`](stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl) | `×1` | **Front faceplate flat on bed** | 1U clip-in mount + retention clip for Noctua NA-FC1 |
-| [`stls/OPTIONAL_Front_Plate_BehindFan_Filter_x5.stl`](stls/OPTIONAL_Front_Plate_BehindFan_Filter_x5.stl) | *Opt* | **Outer louver face flat on bed** | Behind-fan `40 PPI` filter front collar |
-| [`stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl`](stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl) | *Opt* | **Rear grid flat on bed** | Foam retention cage (`×2` per bay, `75×75×9.4 mm` pad) |
-| [`stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl`](stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl) | *Opt* | **Outer louver face flat on bed** | Front slide-out `40 PPI` cassette plate |
-| [`stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl`](stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl) / [`Right.stl`](stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl) | *Opt* | **Flat side on bed** | Rear rack rail brackets for 4-post mounting |
+| [`tower/stls/GB10_Airflow_Case_Body_x4.stl`](tower/stls/GB10_Airflow_Case_Body_x4.stl) | `×4` | **Front face down** (`+Y` up) | Internal ridges, 45° chevrons & diamond mixers self-support vertically |
+| [`tower/stls/GB10_Airflow_Case_Rear_LockBar_x4.stl`](tower/stls/GB10_Airflow_Case_Rear_LockBar_x4.stl) | `×4` | **Rear face flat on bed** | Prints flat; snaps onto rear lip to enclose side cable channels |
+| [`tower/stls/MSA2_Airflow_Case_Body_x1.stl`](tower/stls/MSA2_Airflow_Case_Body_x1.stl) | `×1` | **Front face down** (`+Y` up) | Dual-plenum body for MS-A2 (U1–2 or U10–11) |
+| [`tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl`](tower/stls/MSA2_Airflow_Case_Rear_LockBar_x1.stl) | `×1` | **Rear face flat on bed** | Companion MS-A2 rear lockbar |
+| [`tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl`](tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl) | `×5` | **Outer louver face flat on bed** | Standard 6-bolt front plate (no filter) |
+| [`tower/stls/ROUTER_TL-SG108_1U_RackMount_x1.stl`](tower/stls/ROUTER_TL-SG108_1U_RackMount_x1.stl) | `×1` | **Front faceplate flat on bed** | 1U clip-in mount for TP-Link TL-SG108 |
+| [`tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl`](tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl) | `×1` | **Front faceplate flat on bed** | 1U clip-in mount + retention clip for Noctua NA-FC1 |
+| [`tower/stls/OPTIONAL_Front_Plate_BehindFan_Filter_x5.stl`](tower/stls/OPTIONAL_Front_Plate_BehindFan_Filter_x5.stl) | *Opt* | **Outer louver face flat on bed** | Behind-fan `40 PPI` filter front collar |
+| [`tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl`](tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl) | *Opt* | **Rear grid flat on bed** | Foam retention cage (`×2` per bay, `75×75×9.4 mm` pad) |
+| [`tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl`](tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter_x5.stl) | *Opt* | **Outer louver face flat on bed** | Front slide-out `40 PPI` cassette plate |
+| [`tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl`](tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl) / [`Right.stl`](tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl) | *Opt* | **Flat side on bed** | Rear rack rail brackets for 4-post mounting |
 
 | Front 12U Assembly | Rear Cabling | Volumetric Airflow (Sim) | Top Cutaway |
 | :---: | :---: | :---: | :---: |
-| <img src="media/renders/16_12u_cluster_minimalist_clear_acrylic_front_34.jpg" width="100%"> | <img src="media/renders/23_12u_cluster_all_cabled_architecture.jpg" width="100%"> | <img src="media/renders/12_12u_cluster_8h_volumetric_airflow_side.jpg" width="100%"> | <img src="media/renders/22_internal_cross_section_heatflow_top_iso.jpg" width="100%"> |
+| <img src="tower/media/renders/16_12u_cluster_minimalist_clear_acrylic_front_34.jpg" width="100%"> | <img src="tower/media/renders/23_12u_cluster_all_cabled_architecture.jpg" width="100%"> | <img src="tower/media/renders/12_12u_cluster_8h_volumetric_airflow_side.jpg" width="100%"> | <img src="tower/media/renders/22_internal_cross_section_heatflow_top_iso.jpg" width="100%"> |
 
 ---
 
@@ -146,5 +146,5 @@ Pick the folder for the build you want — each folder contains the complete pri
 ---
 
 ## 3. Simulation & Audit Data
-- **12U Rack Audits:** [`docs/`](docs/) (`CUDA_THERMAL_AND_INTEGRATION_AUDIT.json`, `REV32_DUST_FILTER_AUDIT.json`, `BRAUN_MINIMALIST_MONOLITH_AUDIT.json`, `PARTS_LIST_BOM.md`)
+- **12U Rack Audits:** [`tower/docs/`](tower/docs/) (`CUDA_THERMAL_AND_INTEGRATION_AUDIT.json`, `REV32_DUST_FILTER_AUDIT.json`, `BRAUN_MINIMALIST_MONOLITH_AUDIT.json`, `PARTS_LIST_BOM.md`)
 - **Desktop Stack Audits:** [`desktop_stack/docs/`](desktop_stack/docs/) (`FDM_ZERO_SUPPORT_PRINT_AUDIT.json`, `EVOLUTION_100_GPU_CHT_RESULTS.json`, `DUST_FILTER_40PPI_AUDIT.json`, `STACKING_THERMAL_SIM.json`)
