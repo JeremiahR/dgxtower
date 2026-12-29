@@ -215,6 +215,14 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
         p_max_pa: 24.6,
         face_area_m2: std::f64::consts::PI * 0.068 * 0.068,
     };
+    let fan_t30_1 = FanSpec {
+        model: "Phanteks T30 120x30mm",
+        count: 1,
+        pwm_pct: 75.0,
+        q_max_cfm: 71.0,
+        p_max_pa: 31.5,
+        face_area_m2: std::f64::consts::PI * 0.058 * 0.058,
+    };
     let fan_t30_2 = FanSpec {
         model: "2x Phanteks T30 120x30mm",
         count: 2,
@@ -294,12 +302,12 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
         },
         EnclosureSpec {
             id: "msa2_switch_head",
-            label: "Desktop MS-A2 + Switch/NIC Stackable Head-Unit (175 W, 1x NF-A14x25 G2)",
+            label: "Desktop MS-A2 + Switch/NIC Stackable Head-Unit (175 W, 1x Phanteks T30 120mm)",
             stl_rel_path: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
             rear_gate_rel_path: Some("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl"),
             supports_gb10_partners: false,
             intake_side: IntakeSide::LeftX,
-            fan: fan_a14,
+            fan: fan_t30_1,
             total_tdp_w: 175.0,
             cluster_total_w: 735.0, // 4x GB10 (560 W) + MS-A2 (150 W) + Switch (25 W)
             nu_boost: 1.42,

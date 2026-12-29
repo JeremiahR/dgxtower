@@ -13,28 +13,32 @@ All `17` STL files are located in [`../stls/`](../stls/) and fit straight within
 | **Solo** (`solo/`) | `1×` | `80 × 25 mm` ARCTIC P8 PWM PST | 12V 4-pin PWM adapter or Noctua NA-FC1 | `140 W` single-node load (`85%` PWM) |
 | **Duo** (`duo/`) | `1×` | `140 × 25 mm` Noctua NF-A14x25 G2 *(or ARCTIC P14 Max)* | 12V 4-pin PWM adapter or Noctua NA-FC1 | Interlocks vertically (`Duo + Duo`, `Duo + Solo`, `Duo + MS-A2/Switch`) |
 | **Quad** (`quad/`) | `2×` | `120 × 30 mm` Phanteks T30 *(or `2× 120 × 25 mm` fans)* | 12V 4-pin PWM adapter + 2-way PWM splitter | `560 W` four-node load in a single printed body (`249.8 mm`) |
-| **MS-A2 + Switch/NIC Head** (`msa2_switch_head/`) | `1×` | `140 × 25 mm` Noctua NF-A14x25 G2 *(or ARCTIC P14 Max)* | 12V 4-pin PWM adapter or Noctua NA-FC1 | `175 W` (`150 W` MS-A2 + `25 W` switch); stacks on top of Solo, Duo, or Quad |
+| **MS-A2 + Switch/NIC Head** (`msa2_switch_head/`) | `1×` | `120 × 30 mm` Phanteks T30 *(or `120 × 25 mm` Noctua NF-A12x25)* | Integrated hidden rear `Noctua NA-FC1` bay (built into every monolith!) | `175 W` (`150 W` MS-A2 + `25 W` switch); matches `Quad` `120 mm` aperture (1× T30 3-pack!) |
 
 ---
 
 ## 2. Fasteners & Optional `40 PPI` Dust Filter Media
 
-### Screws (Black Oxide / Black Stainless Steel)
+### Screws & Slide-In Captive Hex Nuts (Black Oxide / Stainless Steel — Zero Heat-Set Inserts Required)
 
-| Module | Qty | Fastener Spec | Purpose |
-| :--- | :---: | :--- | :--- |
-| **Solo** | `4×` + `2×` | `4× M4 × 45 mm` (fan) + `2× M4 × 20 mm` (rear fascia cheek) | Clamps full-length louvered bezel + retainer + `25 mm` fan into body M4 bores |
-| **Duo** | `4×` + `2×` | `4× M4 × 45 mm` (fan) + `2× M4 × 20 mm` (rear fascia cheek) | Clamps full-length louvered bezel + retainer + `25 mm` fan into body M4 bores |
-| **Quad** | `8×` + `3×` | `8× M4 × 50 mm` (fans; `45 mm` for `25 mm` fans) + `3× M4 × 20 mm` (rear cheek) | Clamps full-length louvered bezel + retainer + dual `120 × 30 mm` fans |
-| **MS-A2 + Switch/NIC Head** | `4×` + `2×` | `4× M4 × 45 mm` (fan) + `2× M4 × 20 mm` (rear fascia cheek) | Clamps full-length louvered bezel + retainer + `140 × 25 mm` fan |
-| *(Optional)* | `6–11×` | `M4 × 6 mm × Ø6 mm` brass heat-set inserts | Optional for repeated fan swaps; M4 screws also direct-tap into ASA |
+Every mounting point across all 4 desktop modules features a **zero-support slide-in captive M4 hex-nut slot** (`3.6 × 7.4 mm`, opening upward along `+Y`) directly behind a `2.4 mm` solid clamping wall. Simply drop standard steel **ISO 4032 M4 hex nuts (`7.0 mm` AF × `3.2 mm` thick)** into each slot before bolting the `Bezel` (`10.8 mm`) + `Retainer` (`2.0 mm` recessed fan pocket / `4.0 mm` rear plate) + fan frame together — **no plastic self-tapping and no brass heat-set inserts required**.
+
+| Module | Fan Bolts (ISO 4762 SHCS) | Rear-Cheek Bolts | Captive M4 Hex Nuts | Clamped Stack-Up |
+| :--- | :---: | :---: | :---: | :--- |
+| **Solo** (`80 × 25 mm`) | `4× M4 × 45 mm` | `2× M4 × 25 mm` | **`6×` M4 hex nuts** | `10.8` Bezel + `2.0` Retainer + `25.0` Fan + `2.4` Wall + `3.2` Nut = `43.4 mm` |
+| **Duo** (`140 × 25 mm`) | `4× M4 × 45 mm` | `2× M4 × 25 mm` | **`6×` M4 hex nuts** | `10.8` Bezel + `2.0` Retainer + `25.0` Fan + `2.4` Wall + `3.2` Nut = `43.4 mm` |
+| **Quad** (`2× 120 × 30 mm` T30) | `8× M4 × 50 mm` | `3× M4 × 25 mm` | **`11×` M4 hex nuts** | `10.8` Bezel + `2.0` Retainer + `30.0` Fan + `2.4` Wall + `3.2` Nut = `48.4 mm` |
+| **MS-A2 + Switch Head** (`120 × 30 mm` T30) | `4× M4 × 50 mm` | `2× M4 × 25 mm` | **`6×` M4 hex nuts** | `10.8` Bezel + `2.0` Retainer + `30.0` Fan + `2.4` Wall + `3.2` Nut = `48.4 mm` |
+
+*Rear-cheek stack-up (all 4 modules): `10.8` Bezel + `4.0` Retainer + `2.4` Body wall + `3.2` M4 nut = `20.4 mm` (`M4 × 25 mm` gives full thread engagement + `4.6 mm` blind relief).*
 
 ### Optional Dust Filter Foam
 
-- **Material:** `40 PPI` washable open-cell reticulated polyurethane foam sheet, `9.4 mm` (`0.37"`) thick (standard `24.5" × 12" × 0.37"` sheet, `~$23` — one sheet covers multiple builds).
+- **Material:** `40 PPI` washable open-cell reticulated polyurethane foam sheet, `8–10 mm` (`0.31–0.37"`) thick (snugly compressed in the `8.0 mm` top-loading Bezel cassette — one `24.5" × 12"` sheet covers multiple builds).
 - **Cut-to-fit pad dimensions:**
   - Solo: `74 × 74 × 9.4 mm` (`1` pad)
-  - Duo / MS-A2 + Switch Head: `134 × 134 × 9.4 mm` (`1` pad; one sheet yields `8+` pads)
+  - Duo: `134 × 134 × 9.4 mm` (`1` pad; one sheet yields `8+` pads)
+  - MS-A2 + Switch Head: `118 × 118 × 9.4 mm` (`1` pad)
   - Quad: `140 × 234 × 9.4 mm` (`1` strip)
 
 ---
@@ -42,7 +46,7 @@ All `17` STL files are located in [`../stls/`](../stls/) and fit straight within
 ## 3. 3D-Printed Parts (`desktop_stack/stls/`)
 
 Recommended filament: **ASA** (`Tg ≈ 100°C`) or **PETG-CF** (`Tg ≈ 80°C`). Do not use PLA (softens near `55–60°C`).  
-Recommended slicer baseline: `0.20 mm` layer height, `3` perimeters, `18%` gyroid infill, **supports disabled** (optional `5 mm` outer brim for ASA warp control on tall bodies). All `17` desktop STLs are **pre-oriented flat on `Z = 0` (`+Z` up)** — drop directly into your slicer without rotating. Every monolith body includes a dedicated `8.0 × 13.0 mm` rear-left PWM fan-cable chase hidden behind the flush louvered side fascia.
+Recommended slicer baseline: `0.20 mm` layer height, `3` perimeters, `18%` gyroid infill, **supports disabled** (optional `5 mm` outer brim for ASA warp control on tall bodies). All `17` desktop STLs are **pre-oriented flat on `Z = 0` (`+Z` up)** — drop directly into your slicer without rotating. Every monolith body includes a dedicated `8.0 × 13.0 mm` rear-left PWM fan-cable chase bridged directly into an **integrated hidden rear slide-in pocket for a Noctua NA-FC1 PWM fan controller** (no extra printed parts needed).
 
 ### Solo (`desktop_stack/stls/solo/`) — `~600 g` Total (`1×` 1 kg spool)
 | STL File | Qty | Notes |
@@ -88,4 +92,4 @@ Recommended slicer baseline: `0.20 mm` layer height, `3` perimeters, `18%` gyroi
 | **Solo** | `~$15` | `~$20` | `~$5` | `+$23` *(multi-build sheet)* | `~$40–$63` |
 | **Duo** (`140 mm`) | `~$20` | `~$40–$50` | `~$6` | `+$23` *(multi-build sheet)* | `~$66–$99` |
 | **Quad** (`2× 120 mm`) | `~$32` | `~$75–$90` | `~$8` | `+$23` *(multi-build sheet)* | `~$115–$153` |
-| **MS-A2 + Switch/NIC Head** (`140 mm`) | `~$21` | `~$40–$50` | `~$6` | `+$23` *(multi-build sheet)* | `~$67–$100` |
+| **MS-A2 + Switch/NIC Head** (`120 mm` T30) | `~$21` | `~$35–$45` | `~$6` | `+$23` *(multi-build sheet)* | `~$62–$95` |

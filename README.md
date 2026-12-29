@@ -82,7 +82,27 @@ Recommended print settings: **ASA** (`Tg ≈ 100°C`) or **PETG-CF** (`Tg ≈ 80
 
 ## 2. Stackable Desktop Series (`desktop_stack/`)
 
-Modular stackable desktop enclosures for **1, 2, or 4 NVIDIA DGX Sparks** plus a matching **2-bay `MS-A2 + Switch/NIC` top head-unit** (`Minisforum MS-A2` with internal PCIe NIC + universal desktop switch bay up to `190 × 196 × 48 mm`). Every module shares the identical `232 × 236 mm` interlocking footprint, pressurized side-intake co-flow, 4 curved turning vanes, `45°` floor chevrons/diamonds, full-length continuous horizontal louvered side fascia, optional `40 PPI` foam filter, and `45°` pyramidal stacking feet/sockets.
+Modular stackable desktop enclosures for **1, 2, or 4 NVIDIA DGX Sparks** plus a matching **2-bay `MS-A2 + Switch/NIC` top head-unit** (`Minisforum MS-A2` with internal PCIe NIC + universal desktop switch bay up to `190 × 196 × 48 mm`). Every module shares the identical `232 × 236 mm` (`246.8 × 236.0 mm` w/ fascia) interlocking footprint, pressurized side-intake co-flow, 4 curved turning vanes, `45°` floor chevrons/diamonds, full-length continuous horizontal louvered side fascia, tool-free top-loading `40 PPI` foam filtration, captive slide-in steel M4 hex-nut slots, a hidden rear `Noctua NA-FC1` bay, 3-lane aerodynamic rear cable-management lock gates, and `45°` pyramidal stacking feet/sockets.
+
+### 10-Page Visual Catalog (`desktop_stack/media/catalog/`)
+
+<p align="center">
+  <img src="desktop_stack/media/catalog/CAT_01_cover_desk_reveal.jpg" alt="DGX Stack — 10-Page Monograph Cover & Wide Desk Reveal" width="100%">
+</p>
+
+| Architecture & Dimensions | Material & Filament Colorways |
+| :---: | :---: |
+| <a href="desktop_stack/media/catalog/CAT_02_hero_architecture_dims.jpg"><img src="desktop_stack/media/catalog/CAT_02_hero_architecture_dims.jpg" alt="Page 02 — Hero Architecture & Dimensions" width="100%"></a> | <a href="desktop_stack/media/catalog/CAT_03_colorways_swatch_spread.jpg"><img src="desktop_stack/media/catalog/CAT_03_colorways_swatch_spread.jpg" alt="Page 03 — Four Print-Ready Colorways" width="100%"></a> |
+| **Modular Family (Solo · Duo · Quad · Head-Unit)** | **Stackability & 45° Pyramidal Interlock** |
+| <a href="desktop_stack/media/catalog/CAT_04_modular_family_matrix.jpg"><img src="desktop_stack/media/catalog/CAT_04_modular_family_matrix.jpg" alt="Page 04 — Four Modular Building Blocks & Spec Matrix" width="100%"></a> | <a href="desktop_stack/media/catalog/CAT_05_stacking_and_interlock.jpg"><img src="desktop_stack/media/catalog/CAT_05_stacking_and_interlock.jpg" alt="Page 05 — 5 Stacking Configurations & 45-Degree Interlock" width="100%"></a> |
+| **Internal Airflow I & 3D CHT Thermal Chart** | **Internal Airflow II & III + Open 3×120 Fan Plenum** |
+| <a href="desktop_stack/media/catalog/CAT_06_airflow_and_thermals.jpg"><img src="desktop_stack/media/catalog/CAT_06_airflow_and_thermals.jpg" alt="Page 06 — Internal Airflow Cutaway & 3D CHT Thermal Chart" width="100%"></a> | <a href="desktop_stack/media/catalog/CAT_07_airflow_deep_dive_bento.jpg"><img src="desktop_stack/media/catalog/CAT_07_airflow_deep_dive_bento.jpg" alt="Page 07 — Rear Exhaust Plumes, Horizontal Section A-A & Open Plenum" width="100%"></a> |
+| **Tool-Free Filter Cleaning, M4 Fastening & Teardown** | **Rear I/O, 3-Lane Lock Gate & Hidden NA-FC1** |
+| <a href="desktop_stack/media/catalog/CAT_08_maintenance_fastening_teardown.jpg"><img src="desktop_stack/media/catalog/CAT_08_maintenance_fastening_teardown.jpg" alt="Page 08 — Filter Cleaning, Captive M4 Fastening & Teardown" width="100%"></a> | <a href="desktop_stack/media/catalog/CAT_09_rear_cable_and_io.jpg"><img src="desktop_stack/media/catalog/CAT_09_rear_cable_and_io.jpg" alt="Page 09 — Rear Cable Management, Switch & MS-A2 I/O & Hidden NA-FC1" width="100%"></a> |
+
+<p align="center">
+  <a href="desktop_stack/media/catalog/CAT_10_craft_and_colophon.jpg"><img src="desktop_stack/media/catalog/CAT_10_craft_and_colophon.jpg" alt="Page 10 — 0.20 mm FDM Layer Craft & Rust CI Verification Colophon" width="100%"></a>
+</p>
 
 <p align="center">
   <img src="desktop_stack/media/renders/sci_04_quad_plus_msa2_switch_stack.jpg" alt="Unified Stackable Desktop Monolith — 4x GB10 Quad plus MS-A2 and Switch/NIC Head-Unit" width="100%">
@@ -125,17 +145,17 @@ Evaluated across 100 evolutionary designs (`19.86M` 3D CHT cells — full JSON d
 | Stackable `1×` Solo | `140 W` | `1× 80×25 mm` P8 | **`66.2°C`** | Single-Spark desktop enclosure | `18.2 dBA` |
 | Interlocked `2× + 2×` stack | `560 W` | `2× 140×25 mm` | **`63.7 → 65.7°C`** | `+2.0°C` bottom-to-top rise (`Bare 4×: 84.7°C`) | `26.2 dBA` |
 | Stackable `4×` Quad | `560 W` | `2× 120×30 mm` T30 | **`67.7–73.0°C`** | Universal 9-SKU GB10 fit • `249.8 mm` (fits `250 mm` bed) | `24.7 dBA` |
-| Stackable `MS-A2 + Switch` Head | `175 W` | `1× 140×25 mm` A14 G2 | **`64.4°C`** *(MS-A2)* | `68.4 CFM` • `68.1°C` w/ `40 PPI` filter • stacks on `1×/2×/4×` | `23.2 dBA` |
+| Stackable `MS-A2 + Switch` Head | `175 W` | `1× 120×30 mm` T30 | **`65.5°C`** *(MS-A2)* | `62.4 CFM` • `70.0°C` w/ `40 PPI` filter • matches `Quad` `120 mm` fan (1× 3-pack!) | `23.5 dBA` |
 
 ### Zero-Support Printing (`17 / 17` Desktop STLs Pre-Oriented & Layer-Audited)
 
 Every STL in [`desktop_stack/stls/`](desktop_stack/stls/) is **pre-oriented flat on the build plate (`Z = 0`, `+Z` up)** — drag directly into Bambu Studio, OrcaSlicer, or PrusaSlicer and slice without rotating. All `17` files are watertight, fit straight on a `250 × 250 × 250 mm` bed (`max 249.8 mm`), and pass the Rust `dgx-ci` `0.20 mm` layer-by-layer gate ([`FDM_ZERO_SUPPORT_PRINT_AUDIT.json`](desktop_stack/docs/FDM_ZERO_SUPPORT_PRINT_AUDIT.json), independently reproducible via `cargo run --release --manifest-path engine/Cargo.toml -- verify-all --repo .`) with **`0` floating mid-air islands, `0` thin-air cantilevers, and `<= 0.08 cm²` surface area over `48°`**.
 
 **Design details enabling support-free printing:**
-- **Bodies:** Exported standing upright on their flat front wall (`Z = 0`). The side-fan window closes upward via a **`45°` triangular Gothic/V-arch** and matching `45°` inner divider ramp (so the `120–140 mm` fan opening closes with `0 mm` horizontal bridging and zero supports), internal chevrons and diamond mixers have `45°` lead-in ramps, inter-bay dividers start on the build plate, M4 screw bosses are wall-anchored `45°` gussets with teardrop bores, and interlocking stacking feet/sockets are `45°` pyramids.
+- **Bodies & Captive M4 Hex-Nut Fasteners:** Exported standing upright on their flat front wall (`Z = 0`). The side-fan window closes upward via a **`45°` triangular Gothic/V-arch** and matching `45°` inner divider ramp (`0 mm` bridging), internal chevrons and diamond mixers have `45°` lead-in ramps, inter-bay dividers start on the build plate, and interlocking stacking feet/sockets are `45°` pyramids. Every fan boss (positioned strictly behind the full `25 mm` or `30 mm` fan frame) and every rear-cheek bore includes an **open-top `+Y` slide-in captive ISO 4032 M4 hex-nut slot** (`3.6 × 7.4 mm`, `0.00 cm²` overhang) — standard steel M4 hex nuts slide straight in for full metal-on-metal clamping (`M4 × 45 mm` for `25 mm` fans, `M4 × 50 mm` for `30 mm` T30 fans, `M4 × 25 mm` for rear cheek; zero plastic tapping, zero heat-set inserts).
 - **Why the printed body has a triangular cutout — and how the unified louvered fascia hides & seals it:** When sliced upright on its flat front face, a square fan opening would force a `120–140 mm` horizontal bridge into thin air. Using a `45°` V-arch lets the body print with zero supports. Once printed, the companion flat-printed **Full-Length `232 mm` Louvered Side Fascia** (`*_Side40PPI_Retainer.stl` + `*_Side40PPI_Bezel.stl`) spans the **entire left wall front-to-rear with zero step-down shelf** — open `7.2 mm` horizontal louver slats over the fan circles seamlessly continued by matching `45°` V-grooves (`0.00 cm²` overhang) across the rear half, completely hiding the V-arch and sealing it airtightly (`0.0%` side bypass leak).
 - **`40 PPI` Filter Cassettes:** Split into **two flat pieces** (`Bezel` + `Retainer`) so there is no bridged filter slot. Both pieces print flat on `Z = 0` (`0.00 cm² > 48°`) and clamp around the washable foam using the M4 side screws.
-- **All-Ports Rear Covers, Switch Tray & Fan PWM Chase:** Rear covers print flat rear-face-down on `Z = 0` (`0°` overhang); the `MS-A2 + Switch` rear gate leaves a flush `188.0 mm` opening (`0.0 mm` bottom lip) for 100% access to the MS-A2 `19V DC-IN` power jack, `2× 10G SFP+`, `2× 2.5GbE`, USB-C/HDMI/USB-A, and top PCIe NIC slot, plus tray drop-through & `140 × 6.5 mm` under-tray DC cord exit slots for opposite-side-power switches. Every monolith body includes a vertical-print `8.0 × 13.0 mm` rear-left PWM cable chase (`0.00 cm²` overhang, hidden behind the flush louvered side fascia) so 4-pin PWM fan plugs route straight out the back.
+- **All-Ports Rear Covers, Switch Tray, Fan PWM Chase & Hidden `NA-FC1` Mount:** Rear covers print flat rear-face-down on `Z = 0` (`0°` overhang); the `MS-A2 + Switch` rear gate leaves a flush `188.0 mm` opening (`0.0 mm` bottom lip) for 100% access to the MS-A2 `19V DC-IN` power jack, `2× 10G SFP+`, `2× 2.5GbE`, USB-C/HDMI/USB-A, and top PCIe NIC slot, plus tray drop-through & `140 × 6.5 mm` under-tray DC cord exit slots for opposite-side-power switches. Every monolith body includes a vertical-print `8.0 × 13.0 mm` rear-left PWM cable chase (`0.00 cm²` overhang, hidden behind the flush louvered side fascia) bridged directly into an **integrated zero-extra-part slide-in rear pocket for a Noctua NA-FC1 PWM fan controller** (`47.5 × 24.5 × 13.5 mm`, tool-free friction ribs, completely hidden from front/sides/top with fingertip dial access from the rear).
 
 <p align="center">
   <img src="desktop_stack/media/renders/sci_03_side_arch_zero_support_seal.jpg" alt="Why the Side-Fan Window Has a 45-Degree Triangular Cutout — Zero-Support Arch and Unified Louvered Fascia" width="100%">
@@ -145,9 +165,9 @@ Every STL in [`desktop_stack/stls/`](desktop_stack/stls/) is **pre-oriented flat
 
 | Part Type | Exported Orientation (`Z = 0` on Bed) | Print Height (`Z`) | Audited `> 48°` Area | Floating Islands (`0.20 mm` Rust CI) |
 | :--- | :--- | :---: | :---: | :---: |
-| **`*_Monolith_Body.stl`** (`1×`, `2×`, `4×`, `MSA2Switch`) | Flat front wall on bed (rear open side facing `+Z`) | `236.0 mm` | `0.08 cm²` | `0` |
-| **`*_Side40PPI_Bezel.stl`** (Full-length `232 mm` louvered fascia) | Outer louver face flat on bed (`+Z` up) | `12.4 mm` | `0.00 cm²` | `0` |
-| **`*_Side40PPI_Retainer.stl`** (Full-length `232 mm` seal plate) | Anti-suck grid flat on bed (`+Z` up) | `9.4 mm` | `0.00 cm²` | `0` |
+| **`*_Monolith_Body.stl`** (`1×`, `2×`, `4×`, `MSA2Switch`) | Flat front wall on bed (rear open side facing `+Z`) | `236.0 mm` | `0.10–0.12 cm²` | `0` |
+| **`*_Side40PPI_Bezel.stl`** (Full-length `236 mm` louvered fascia) | Outer louver face flat on bed (`+Z` up) | `10.8 mm` | `0.00 cm²` | `0` |
+| **`*_Side40PPI_Retainer.stl`** (Full-length `236 mm` seal plate) | Anti-suck grid flat on bed (`+Z` up) | `6.0 mm` | `0.00 cm²` | `0` |
 | **`*_Rear_Cable_Gate.stl`** / **`*_Rear_Gate.stl`** | Flat rear port face on bed (snap clips pointing `+Z`) | `10.5–26.0 mm` | `0.00 cm²` | `0` |
 | **`DGX_Stack_MSA2Switch_Tray_Insert.stl`** | Flat ventilated diamond shelf (`+Z` up) | `2.6 mm` | `0.00 cm²` | `0` |
 
@@ -160,7 +180,7 @@ Every desktop module is stackable and shares the same `232 × 236 mm` interlocki
 | [`desktop_stack/stls/solo/`](desktop_stack/stls/solo/) | `4` | Stackable `1×` GB10 Body (`80mm` fan), Full-Length Louvered `40 PPI` Bezel + Retainer, All-Ports Rear Gate |
 | [`desktop_stack/stls/duo/`](desktop_stack/stls/duo/) | `4` | Stackable `2×` GB10 Body (`140mm` fan), Full-Length Louvered `40 PPI` Bezel + Retainer, All-Ports Rear Gate |
 | [`desktop_stack/stls/quad/`](desktop_stack/stls/quad/) | `4` | Stackable `4×` GB10 Body (`2× 120mm` T30, `249.8 mm`), Full-Length Louvered `40 PPI` Bezel + Retainer, Rear Gate |
-| [`desktop_stack/stls/msa2_switch_head/`](desktop_stack/stls/msa2_switch_head/) | `5` | Stackable `MS-A2 + Switch/NIC` Top Head-Unit (`140mm` A14 G2), Full-Length Louvered Bezel + Retainer, Open-Port Rear Gate, Ventilated Diamond Switch Tray |
+| [`desktop_stack/stls/msa2_switch_head/`](desktop_stack/stls/msa2_switch_head/) | `5` | Stackable `MS-A2 + Switch/NIC` Top Head-Unit (`120×30mm` T30 / `120×25mm`, matches `Quad`), Full-Length Louvered Bezel + Retainer, Open-Port Rear Gate, Ventilated Diamond Switch Tray |
 
 <p align="center">
   <img src="desktop_stack/media/figures/fig1_overhang_and_print_proof.png" alt="34-STL FDM Overhang-Angle Distribution and Zero-Support Printability Audit" width="100%">
