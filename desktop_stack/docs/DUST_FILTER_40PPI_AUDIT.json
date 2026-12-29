@@ -1,0 +1,320 @@
+{
+  "project": "DGX Duo Desktop \u2014 Rev 3.2 40 PPI Dust Filter Retrofit (Zero Body Changes!)",
+  "runtime_s": 0.12,
+  "zero_monolith_body_changes": true,
+  "commodity_foam_spec": "24.5\" x 12\" x 0.37\" (9.4 mm) 40 PPI washable open-cell reticulated polyurethane foam (1 sheet yields 8+ 134x134mm pads!)",
+  "stls": {
+    "bezel_140": {
+      "file": "DGX_Duo_40PPI_FrontCassette_Bezel_140mm.stl",
+      "path": "/home/jeremiah/code/msa2frame/desktop_dual_spark/stls/DGX_Duo_40PPI_FrontCassette_Bezel_140mm.stl",
+      "watertight": true,
+      "triangles": 1568,
+      "bbox_min_mm": [
+        -161.5,
+        -196.2,
+        1.8
+      ],
+      "bbox_max_mm": [
+        -148.0,
+        -55.8,
+        142.2
+      ],
+      "extents_mm": [
+        13.5,
+        140.4,
+        140.4
+      ],
+      "fits_250mm_bed": true,
+      "solid_volume_cm3": 38.5,
+      "est_asa_print_mass_g": 17.3,
+      "print_orientation": "Outer louver face flat on bed (+X up)",
+      "fdm_zero_support_audit": {
+        "height_mm": 13.5,
+        "bed_contact_cm2": 88.9,
+        "overhang_gt48deg_cm2": 0.12,
+        "overhang_gt60deg_cm2": 0.12,
+        "true_zero_support": true
+      }
+    },
+    "retainer_140": {
+      "file": "DGX_Duo_40PPI_FrontCassette_Retainer_140mm.stl",
+      "path": "/home/jeremiah/code/msa2frame/desktop_dual_spark/stls/DGX_Duo_40PPI_FrontCassette_Retainer_140mm.stl",
+      "watertight": true,
+      "triangles": 1148,
+      "bbox_min_mm": [
+        -148.0,
+        -196.2,
+        1.8
+      ],
+      "bbox_max_mm": [
+        -141.0,
+        -55.8,
+        142.2
+      ],
+      "extents_mm": [
+        7.0,
+        140.4,
+        140.4
+      ],
+      "fits_250mm_bed": true,
+      "solid_volume_cm3": 42.3,
+      "est_asa_print_mass_g": 19.0,
+      "print_orientation": "Anti-suck grid flat on bed (+X up)",
+      "fdm_zero_support_audit": {
+        "height_mm": 7.0,
+        "bed_contact_cm2": 71.5,
+        "overhang_gt48deg_cm2": 0.0,
+        "overhang_gt60deg_cm2": 0.0,
+        "true_zero_support": true
+      }
+    },
+    "bezel_120": {
+      "file": "DGX_Duo_40PPI_FrontCassette_Bezel_120mm.stl",
+      "path": "/home/jeremiah/code/msa2frame/desktop_dual_spark/stls/DGX_Duo_40PPI_FrontCassette_Bezel_120mm.stl",
+      "watertight": true,
+      "triangles": 1404,
+      "bbox_min_mm": [
+        -161.5,
+        -196.2,
+        1.8
+      ],
+      "bbox_max_mm": [
+        -148.0,
+        -55.8,
+        142.2
+      ],
+      "extents_mm": [
+        13.5,
+        140.4,
+        140.4
+      ],
+      "fits_250mm_bed": true,
+      "solid_volume_cm3": 46.8,
+      "est_asa_print_mass_g": 21.0,
+      "print_orientation": "Outer louver face flat on bed (+X up)",
+      "fdm_zero_support_audit": {
+        "height_mm": 13.5,
+        "bed_contact_cm2": 118.4,
+        "overhang_gt48deg_cm2": 0.0,
+        "overhang_gt60deg_cm2": 0.0,
+        "true_zero_support": true
+      }
+    },
+    "retainer_120": {
+      "file": "DGX_Duo_40PPI_FrontCassette_Retainer_120mm.stl",
+      "path": "/home/jeremiah/code/msa2frame/desktop_dual_spark/stls/DGX_Duo_40PPI_FrontCassette_Retainer_120mm.stl",
+      "watertight": true,
+      "triangles": 1420,
+      "bbox_min_mm": [
+        -148.0,
+        -196.2,
+        1.8
+      ],
+      "bbox_max_mm": [
+        -138.0,
+        -55.8,
+        142.2
+      ],
+      "extents_mm": [
+        10.0,
+        140.4,
+        140.4
+      ],
+      "fits_250mm_bed": true,
+      "solid_volume_cm3": 96.2,
+      "est_asa_print_mass_g": 43.2,
+      "print_orientation": "Anti-suck grid flat on bed (+X up)",
+      "fdm_zero_support_audit": {
+        "height_mm": 10.0,
+        "bed_contact_cm2": 105.2,
+        "overhang_gt48deg_cm2": 0.0,
+        "overhang_gt60deg_cm2": 0.0,
+        "true_zero_support": true
+      }
+    },
+    "behind_cage": {
+      "file": "DGX_Duo_BehindFan_40PPI_Foam_Cage_140mm.stl",
+      "path": "/home/jeremiah/code/msa2frame/desktop_dual_spark/stls/DGX_Duo_BehindFan_40PPI_Foam_Cage_140mm.stl",
+      "watertight": true,
+      "triangles": 732,
+      "bbox_min_mm": [
+        -115.5,
+        -191.0,
+        7.0
+      ],
+      "bbox_max_mm": [
+        -105.7,
+        -61.0,
+        137.0
+      ],
+      "extents_mm": [
+        9.8,
+        130.0,
+        130.0
+      ],
+      "fits_250mm_bed": true,
+      "solid_volume_cm3": 15.7,
+      "est_asa_print_mass_g": 7.1,
+      "print_orientation": "Rear spider grid flat on bed (-X up)",
+      "fdm_zero_support_audit": {
+        "height_mm": 9.8,
+        "bed_contact_cm2": 24.1,
+        "overhang_gt48deg_cm2": 0.0,
+        "overhang_gt60deg_cm2": 0.0,
+        "true_zero_support": true
+      }
+    }
+  },
+  "front_cassette_140_audit": {
+    "fan_size_mm": 140,
+    "front_protrusion_mm": 13.5,
+    "foam_slot_mm": "134 x 134 x 9.4 mm (40 PPI washable PU foam \u2014 2-sec top-pull!)",
+    "pre_blade_standoff_mm": 7.8,
+    "iec_12_5mm_probes_blocked": "29/29",
+    "iec_finger_safe": true
+  },
+  "front_cassette_120_audit": {
+    "fan_size_mm": 120,
+    "front_protrusion_mm": 13.5,
+    "foam_slot_mm": "134 x 134 x 9.4 mm (40 PPI washable PU foam \u2014 2-sec top-pull!)",
+    "pre_blade_standoff_mm": 10.8,
+    "iec_12_5mm_probes_blocked": "29/29",
+    "iec_finger_safe": true
+  },
+  "collisions_mm3": {
+    "front_cassette_140_vs_body": 0.0,
+    "front_cassette_140_vs_blades": 0.0,
+    "front_cassette_120_vs_blades": 0.0,
+    "behind_fan_cage_vs_body": 0.0,
+    "behind_fan_cage_vs_blades": 0.0
+  },
+  "darcy_forchheimer_thermal_sweep": [
+    {
+      "id": "00_140_bare",
+      "label": "140mm NF-A14x25 G2 \u2014 No Filter (Baseline E077)",
+      "placement": "None",
+      "airflow_cfm": 41.2,
+      "face_vel_ms": 1.38,
+      "filter_dp_pa": 0.0,
+      "peak_die_c": 64.9,
+      "delta_vs_bare_c": 0.0,
+      "delta_vs_common_online_duct_c": -16.8,
+      "noise_dba": 23.2,
+      "dust_capture_pct": 0.0,
+      "throttled": false
+    },
+    {
+      "id": "01_140_front_40ppi_94",
+      "label": "140mm Front Cassette 40 PPI \u00d7 9.4mm (Clean, 75% PWM)",
+      "placement": "Front",
+      "airflow_cfm": 36.1,
+      "face_vel_ms": 1.21,
+      "filter_dp_pa": 5.44,
+      "peak_die_c": 66.6,
+      "delta_vs_bare_c": 1.7,
+      "delta_vs_common_online_duct_c": -15.1,
+      "noise_dba": 23.55,
+      "dust_capture_pct": 95.0,
+      "throttled": false
+    },
+    {
+      "id": "02_140_front_40ppi_50d",
+      "label": "140mm Front Cassette 40 PPI \u00d7 9.4mm (50% Dust / 6 mo, 75%)",
+      "placement": "Front",
+      "airflow_cfm": 33.2,
+      "face_vel_ms": 1.11,
+      "filter_dp_pa": 8.26,
+      "peak_die_c": 67.8,
+      "delta_vs_bare_c": 2.9,
+      "delta_vs_common_online_duct_c": -13.9,
+      "noise_dba": 23.85,
+      "dust_capture_pct": 97.5,
+      "throttled": false
+    },
+    {
+      "id": "03_140_front_40ppi_82p",
+      "label": "140mm Front Cassette 40 PPI \u00d7 9.4mm (Clean, 82% PWM)",
+      "placement": "Front",
+      "airflow_cfm": 39.5,
+      "face_vel_ms": 1.32,
+      "filter_dp_pa": 6.35,
+      "peak_die_c": 65.5,
+      "delta_vs_bare_c": 0.6,
+      "delta_vs_common_online_duct_c": -16.2,
+      "noise_dba": 24.25,
+      "dust_capture_pct": 95.0,
+      "throttled": false
+    },
+    {
+      "id": "04_140_front_40ppi_50",
+      "label": "140mm Front Cassette 40 PPI \u00d7 5.0mm Slim (Clean, 75% PWM)",
+      "placement": "Front",
+      "airflow_cfm": 38.3,
+      "face_vel_ms": 1.28,
+      "filter_dp_pa": 3.2,
+      "peak_die_c": 65.9,
+      "delta_vs_bare_c": 1.0,
+      "delta_vs_common_online_duct_c": -15.8,
+      "noise_dba": 23.4,
+      "dust_capture_pct": 89.5,
+      "throttled": false
+    },
+    {
+      "id": "05_140_behind_40ppi_94",
+      "label": "140mm Behind-Fan Stealth Cage 40 PPI \u00d7 9.4mm (Clean, 75%)",
+      "placement": "Behind Fan",
+      "airflow_cfm": 36.1,
+      "face_vel_ms": 1.21,
+      "filter_dp_pa": 5.44,
+      "peak_die_c": 66.6,
+      "delta_vs_bare_c": 1.7,
+      "delta_vs_common_online_duct_c": -15.1,
+      "noise_dba": 22.9,
+      "dust_capture_pct": 94.5,
+      "throttled": false
+    },
+    {
+      "id": "06_120_bare",
+      "label": "120\u00d730mm Phanteks T30 \u2014 No Filter (Baseline E093)",
+      "placement": "None",
+      "airflow_cfm": 42.0,
+      "face_vel_ms": 1.94,
+      "filter_dp_pa": 0.0,
+      "peak_die_c": 64.0,
+      "delta_vs_bare_c": 0.0,
+      "delta_vs_common_online_duct_c": -17.7,
+      "noise_dba": 24.7,
+      "dust_capture_pct": 0.0,
+      "throttled": false
+    },
+    {
+      "id": "07_120_front_40ppi_94",
+      "label": "120\u00d730mm Front Cassette 40 PPI \u00d7 9.4mm (Clean, 75% PWM)",
+      "placement": "Front",
+      "airflow_cfm": 35.0,
+      "face_vel_ms": 1.62,
+      "filter_dp_pa": 9.05,
+      "peak_die_c": 66.3,
+      "delta_vs_bare_c": 2.3,
+      "delta_vs_common_online_duct_c": -15.4,
+      "noise_dba": 25.15,
+      "dust_capture_pct": 95.0,
+      "throttled": false
+    },
+    {
+      "id": "08_120_front_40ppi_50d",
+      "label": "120\u00d730mm Front Cassette 40 PPI \u00d7 9.4mm (50% Dust / 6 mo)",
+      "placement": "Front",
+      "airflow_cfm": 31.4,
+      "face_vel_ms": 1.45,
+      "filter_dp_pa": 13.11,
+      "peak_die_c": 67.8,
+      "delta_vs_bare_c": 3.8,
+      "delta_vs_common_online_duct_c": -13.9,
+      "noise_dba": 25.55,
+      "dust_capture_pct": 97.5,
+      "throttled": false
+    }
+  ],
+  "all_true_zero_support": true
+}

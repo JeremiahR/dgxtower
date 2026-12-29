@@ -1,0 +1,363 @@
+{
+  "total_stls": 21,
+  "all_true_zero_support": true,
+  "stls": [
+    {
+      "file": "DGX_Duo_40PPI_FrontCassette_Bezel_120mm.stl",
+      "watertight": true,
+      "extents_mm": [
+        13.5,
+        140.4,
+        140.4
+      ],
+      "best_orient": {
+        "up": "+X",
+        "h_mm": 13.5,
+        "bed_cm2": 118.4,
+        "ov48_cm2": 0.0,
+        "ov60_cm2": 0.0
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Duo_40PPI_FrontCassette_Bezel_140mm.stl",
+      "watertight": true,
+      "extents_mm": [
+        13.5,
+        140.4,
+        140.4
+      ],
+      "best_orient": {
+        "up": "+X",
+        "h_mm": 13.5,
+        "bed_cm2": 88.9,
+        "ov48_cm2": 0.12,
+        "ov60_cm2": 0.12
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Duo_40PPI_FrontCassette_Retainer_120mm.stl",
+      "watertight": true,
+      "extents_mm": [
+        10.0,
+        140.4,
+        140.4
+      ],
+      "best_orient": {
+        "up": "+X",
+        "h_mm": 10.0,
+        "bed_cm2": 105.2,
+        "ov48_cm2": 0.0,
+        "ov60_cm2": 0.0
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Duo_40PPI_FrontCassette_Retainer_140mm.stl",
+      "watertight": true,
+      "extents_mm": [
+        7.0,
+        140.4,
+        140.4
+      ],
+      "best_orient": {
+        "up": "+X",
+        "h_mm": 7.0,
+        "bed_cm2": 71.5,
+        "ov48_cm2": 0.0,
+        "ov60_cm2": 0.0
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Duo_BehindFan_40PPI_Foam_Cage_140mm.stl",
+      "watertight": true,
+      "extents_mm": [
+        9.8,
+        130.0,
+        130.0
+      ],
+      "best_orient": {
+        "up": "-X",
+        "h_mm": 9.8,
+        "bed_cm2": 24.1,
+        "ov48_cm2": 0.0,
+        "ov60_cm2": 0.0
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Duo_Monolith_Body.stl",
+      "watertight": true,
+      "extents_mm": [
+        232.0,
+        236.0,
+        144.0
+      ],
+      "best_orient": {
+        "up": "+Y",
+        "h_mm": 236.0,
+        "bed_cm2": 333.8,
+        "ov48_cm2": 0.0,
+        "ov60_cm2": 0.0
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Duo_Rear_Cable_Gate.stl",
+      "watertight": true,
+      "extents_mm": [
+        167.0,
+        26.0,
+        97.0
+      ],
+      "best_orient": {
+        "up": "-Y",
+        "h_mm": 26.0,
+        "bed_cm2": 42.3,
+        "ov48_cm2": 0.0,
+        "ov60_cm2": 0.0
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Duo_Side_Fan_Plate_120mm.stl",
+      "watertight": true,
+      "extents_mm": [
+        10.0,
+        140.4,
+        140.4
+      ],
+      "best_orient": {
+        "up": "+X",
+        "h_mm": 10.0,
+        "bed_cm2": 117.8,
+        "ov48_cm2": 0.0,
+        "ov60_cm2": 0.0
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Duo_Side_Fan_Plate_140mm.stl",
+      "watertight": true,
+      "extents_mm": [
+        7.0,
+        140.4,
+        140.4
+      ],
+      "best_orient": {
+        "up": "+X",
+        "h_mm": 7.0,
+        "bed_cm2": 88.9,
+        "ov48_cm2": 0.0,
+        "ov60_cm2": 0.0
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Stack_1x_Monolith_Body.stl",
+      "watertight": true,
+      "extents_mm": [
+        232.0,
+        236.0,
+        87.8
+      ],
+      "best_orient": {
+        "up": "+Y",
+        "h_mm": 236.0,
+        "bed_cm2": 194.8,
+        "ov48_cm2": 0.09,
+        "ov60_cm2": 0.09
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Stack_1x_Rear_Cable_Gate.stl",
+      "watertight": true,
+      "extents_mm": [
+        167.0,
+        26.0,
+        28.0
+      ],
+      "best_orient": {
+        "up": "-Y",
+        "h_mm": 26.0,
+        "bed_cm2": 19.2,
+        "ov48_cm2": 0.0,
+        "ov60_cm2": 0.0
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Stack_1x_Side40PPI_Bezel.stl",
+      "watertight": true,
+      "extents_mm": [
+        13.5,
+        81.2,
+        79.4
+      ],
+      "best_orient": {
+        "up": "+X",
+        "h_mm": 13.5,
+        "bed_cm2": 30.4,
+        "ov48_cm2": 0.05,
+        "ov60_cm2": 0.05
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Stack_1x_Side40PPI_Retainer.stl",
+      "watertight": true,
+      "extents_mm": [
+        7.0,
+        81.2,
+        79.4
+      ],
+      "best_orient": {
+        "up": "+X",
+        "h_mm": 7.0,
+        "bed_cm2": 25.0,
+        "ov48_cm2": 0.0,
+        "ov60_cm2": 0.0
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Stack_2x_Monolith_Body.stl",
+      "watertight": true,
+      "extents_mm": [
+        232.0,
+        236.0,
+        147.8
+      ],
+      "best_orient": {
+        "up": "+Y",
+        "h_mm": 236.0,
+        "bed_cm2": 333.8,
+        "ov48_cm2": 0.09,
+        "ov60_cm2": 0.09
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Stack_2x_Rear_Cable_Gate.stl",
+      "watertight": true,
+      "extents_mm": [
+        167.0,
+        26.0,
+        97.0
+      ],
+      "best_orient": {
+        "up": "-Y",
+        "h_mm": 26.0,
+        "bed_cm2": 42.0,
+        "ov48_cm2": 0.0,
+        "ov60_cm2": 0.0
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Stack_2x_Side40PPI_Bezel.stl",
+      "watertight": true,
+      "extents_mm": [
+        13.5,
+        140.4,
+        140.4
+      ],
+      "best_orient": {
+        "up": "+X",
+        "h_mm": 13.5,
+        "bed_cm2": 89.0,
+        "ov48_cm2": 0.14,
+        "ov60_cm2": 0.14
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Stack_2x_Side40PPI_Retainer.stl",
+      "watertight": true,
+      "extents_mm": [
+        7.0,
+        140.4,
+        140.4
+      ],
+      "best_orient": {
+        "up": "+X",
+        "h_mm": 7.0,
+        "bed_cm2": 71.6,
+        "ov48_cm2": 0.0,
+        "ov60_cm2": 0.0
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Stack_4x_Monolith_Body.stl",
+      "watertight": true,
+      "extents_mm": [
+        232.0,
+        236.0,
+        249.8
+      ],
+      "best_orient": {
+        "up": "+Y",
+        "h_mm": 236.0,
+        "bed_cm2": 570.2,
+        "ov48_cm2": 0.08,
+        "ov60_cm2": 0.08
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Stack_4x_Rear_Cable_Gate.stl",
+      "watertight": true,
+      "extents_mm": [
+        167.0,
+        26.0,
+        208.9
+      ],
+      "best_orient": {
+        "up": "-Y",
+        "h_mm": 26.0,
+        "bed_cm2": 84.3,
+        "ov48_cm2": 0.0,
+        "ov60_cm2": 0.0
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Stack_4x_Side40PPI_Bezel.stl",
+      "watertight": true,
+      "extents_mm": [
+        13.5,
+        147.7,
+        241.2
+      ],
+      "best_orient": {
+        "up": "+X",
+        "h_mm": 13.5,
+        "bed_cm2": 199.3,
+        "ov48_cm2": 0.05,
+        "ov60_cm2": 0.05
+      },
+      "true_zero_support": true
+    },
+    {
+      "file": "DGX_Stack_4x_Side40PPI_Retainer.stl",
+      "watertight": true,
+      "extents_mm": [
+        7.0,
+        147.7,
+        241.2
+      ],
+      "best_orient": {
+        "up": "+X",
+        "h_mm": 7.0,
+        "bed_cm2": 174.1,
+        "ov48_cm2": 0.0,
+        "ov60_cm2": 0.0
+      },
+      "true_zero_support": true
+    }
+  ]
+}
