@@ -23,7 +23,7 @@ Two open-hardware architectures ship in this repository — **consolidated acros
 - **Multi-Million-Solve GPU-Evolved 3D Interior (`3.75M+` CUDA Solves on `spark-1..3`):**
   - **16-Station 3D Swept Scimitar/Crescent Turbine Fins:** Dramatic floor-to-ceiling `(X, Z)` lean (`+9.4 to +10.7 mm`) + parabolic C-bow + alternating bay-to-bay S-wave counter-swirl + curved in-and-out `(Y, Z)` crescent trailing edges (up to `13 mm` scoop) + staggered leading edges — cutting turning pressure loss, breaking blade-pass tones (**`-1.89 to -2.59 dBA`**), and shaving `-44 g` on `Quad` with **`0.00 cm²` overhang** along the `+Y` print axis!
   - **Crease-Free 28-Station 3D Cove-Airfoil Entry Fairings + Organic S-Curved Variable-Height Floor & Counter-Inflected Ceiling Relief:** Unified sweeping `18 mm`-radius cove-airfoils (zero `90°` L-bracket seams) feeding progressive boundary-layer S-curved floor chevrons, counter-inflected upward-coffered `40°` ceiling soffits, and streamlined `2.67×` NACA-teardrop hydrofoil petal islands.
-- **Bauhaus Exterior Craft & Pure Circular `Ø 4.4 mm` M4 Bolt Bores:** `38°` minimal diagonal top/bottom deck pinstripes (framed inside a `16 mm` smooth stacking perimeter), continuous `45°` horizontal V-grooves wrapping cleanly around the exterior S-curve alcove, matching staggered interior horizontal sidewall V-channels (`>= 5.5 mm` wall thickness), sleek continuous 32-segment M4 nut pods, and **zero teardrop bolt holes** (validated by `slicer_ci.rs`'s real two-sided `<= 2.6 mm` micro-bore bridge physics — `8/8` Rust unit tests PASS!).
+- **Bauhaus Exterior Craft & Pure Circular `Ø 4.4 mm` M4 Bolt Bores:** `38°` minimal diagonal top/bottom deck pinstripes (framed inside a `16 mm` smooth stacking perimeter), continuous `45°` horizontal V-grooves wrapping cleanly around the exterior S-curve alcove, matching staggered interior horizontal sidewall V-channels (`>= 5.5 mm` wall thickness), sleek continuous 32-segment M4 nut pods, **gravity-stopped blind-bottom `45°` undercut `NA-FC1` rail on `Duo` (`Z = 44–96 mm`) & `Quad` (`Z = 94–146 mm`) with widened `18.6 mm` dial window**, and **zero teardrop bolt holes** (validated by `slicer_ci.rs`'s real two-sided `<= 2.6 mm` micro-bore bridge physics + `12/12` Rust unit & gravity/orientation integration tests PASS!).
 
 ---
 
@@ -94,7 +94,7 @@ https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_st
   <img src="desktop_stack/media/figures/fig2_ortho_section_dimensions.png" alt="True Orthographic Cross-Sections Sliced from v2.3 Production STLs" width="100%">
 </p>
 
-### Live Rust `dgx-ci` 3D Voxelized CHT & Psychoacoustics Scorecard (`24°C` Ambient, SHA-256 `ae6e3f20f4a7d552`)
+### Live Rust `dgx-ci` 3D Voxelized CHT & Psychoacoustics Scorecard (`24°C` Ambient, SHA-256 `42c7d543429cd5c9`)
 
 Measured directly on the exported `v2.3` production STL meshes (`dx = 2.0 mm` 3D CHT + `RPM⁵` psychoacoustics; full evolutionary optimization artifacts in [`desktop_stack/docs/`](desktop_stack/docs/)):
 
@@ -120,7 +120,7 @@ Every STL in [`desktop_stack/stls/`](desktop_stack/stls/) is **pre-oriented flat
 | [`desktop_stack/stls/duo/`](desktop_stack/stls/duo/) | `4` | Compact `2×` GB10 Body (`128 mm` H, `1× 120mm` T30 — `-16 mm` slimmer & cooler!), `6.6 mm` Bellmouth Bezel, `3.4 mm` Orange Anti-Suck Filter-Guard (`91%` open), Rigid Drop-In Rear Gate (`870.2 g` — **1 spool!**) |
 | [`desktop_stack/stls/quad/`](desktop_stack/stls/quad/) | `4` | `4×` GB10 Monolith Body (`246.6 mm` H, `2× 120mm` T30, 3D Scimitar Fins + Organic S-Lattice + Cove-Airfoils + `38°` Top Deck), `6.6 mm` Bellmouth Bezel, `3.4 mm` Orange Anti-Suck Filter-Guard, Rigid Drop-In Rear Gate (`1,534.2 g`) |
 | [`desktop_stack/stls/msa2_switch_head/`](desktop_stack/stls/msa2_switch_head/) | `5` | Stackable `MS-A2 + Switch/NIC` Head (`144 mm` H, `1× 120mm` T30), `6.6 mm` Bellmouth Bezel, `3.4 mm` Orange Anti-Suck Filter-Guard, Rigid Drop-In Open-Port Rear Gate, Ventilated Switch Tray (`919.6 g` — **1 spool!**) |
-| [`desktop_stack/stls/optional/`](desktop_stack/stls/optional/) | `1` | Optional Zero-Flex Vertical-Slide `Noctua NA-FC1` Rear Clip (`11.1 g`, slides down `45°` undercut keyway tucked flush inside the S-curve rear-left alcove with `0%` plenum leak) |
+| [`desktop_stack/stls/optional/`](desktop_stack/stls/optional/) | `1` | Optional Zero-Flex Gravity-Stopped Vertical-Slide `Noctua NA-FC1` Rear Clip (`11.1 g`, slides down `3.5 mm`-deep `45°` undercut keyway onto solid blind bottom stop on `Duo` @ `Z=44–96 mm` & `Quad` @ `Z=94–146 mm`, widened `18.6 mm` dial window, `0%` plenum leak) |
 
 <p align="center">
   <img src="desktop_stack/media/figures/fig1_overhang_and_print_proof.png" alt="27-STL FDM Overhang-Angle Distribution and Zero-Support Printability Audit" width="100%">
@@ -238,7 +238,7 @@ Every GB10 enclosure in this repository (`Solo`, `Duo`, `Quad`, and `12U Tower G
 | **MSI EdgeXpert (MS-C931)** | `151.0 × 151.0 × 52.0` | `68.0°C` *(`72.6°C` +F)* | `63.0°C` *(`65.1°C` +F)* | `63.6°C` *(`65.6°C` +F)* | `60.5°C` *(`64.1°C` +F)* | `0` |
 | **GIGABYTE AI TOP ATOM** | `150.0 × 150.0 × 50.5` | `68.3°C` *(`72.9°C` +F)* | `62.4°C` *(`64.4°C` +F)* | `66.6°C` *(`68.8°C` +F)* | `60.3°C` *(`64.0°C` +F)* | `0` |
 
-*Notes: Table reports deterministic Rust `dgx-ci` voxelized CHT (`dx = 2.0 mm`, direct STL meshes, SHA-256 `488636dbf5c3eb28`). `+F` denotes clean expanded `40 PPI × 9.4 mm` reticulated PU foam filter (`dgx-ci` also verifies `50%` dust loading stays `< 85.0°C` on all `36/36` combinations).*
+*Notes: Table reports deterministic Rust `dgx-ci` voxelized CHT (`dx = 2.0 mm`, direct STL meshes, SHA-256 `42c7d543429cd5c9`). `+F` denotes clean expanded `40 PPI × 9.4 mm` reticulated PU foam filter (`dgx-ci` also verifies `50%` dust loading stays `< 85.0°C` on all `36/36` combinations).*
 
 ---
 
@@ -276,10 +276,10 @@ flowchart LR
 ### Reproduce Everything Locally or Across a DGX Cluster
 
 ```bash
-# 1. Run all Rust unit tests from repo root (slicer + micro-bore bridge, zero-flex drop-in, PWM tightness, ISO M4 lengths + wrenchless nut anti-rotation, acoustics, DAG)
+# 1. Run all 12 Rust unit & gravity/orientation/stacking integration tests from repo root
 cargo test --release --locked
 
-# 2. Run the complete 27-STL + 8-Assembly Mechanics + 6-Thermal + 6-Acoustics + 36-OEM CI gate
+# 2. Run the complete 31-STL + 8-Assembly Mechanics/Gravity/Orientation + 6-Thermal + 6-Acoustics + 36-OEM CI gate
 cargo run --release --locked -- verify-all --repo . --layer-height 0.20 --out ci_report.json
 
 # 3. Inspect individual verification gates
@@ -297,13 +297,13 @@ cargo run --release --locked -- dag build --repo . --target ci:partners --cluste
 ### Repository Architecture
 
 - **Declarative Specs:** [`hardware_spec.json`](hardware_spec.json) (v2.3 Option B dimensions, 2-fan unified ecosystem, 100% M4 policy, standard 26 AWG 4-pin PWM cable spec, zero-flex drop-in policy, acoustic limits), [`partner_models.json`](partner_models.json) (9 GB10 OEM partner SKUs), [`hardware_dag.json`](hardware_dag.json) (16-node content-addressed DAG).
-- **Rust CI & DAG Engine ([`engine/`](engine/)):** `stl.rs`, `slicer_ci.rs` (`0.20 mm` zero-support gate + real two-sided `<= 2.6 mm` circular micro-bore bridge verification), `mechanics_ci.rs` (`8/8` assemblies: `57/57` captive M4 nuts `30°` anti-rotation occluded, `69/69` ISO M4/EIA bolts, `4/4` zero-flex rigid drop-in L-hook sweeps, `4/4` narrow `<= 49 mm²` PWM wire groove checks, `MS-A2 + PCIe NIC` full slide-out, `39/39` 3D routed cable splines, `0` leak rays), `fluid_thermal.rs` (`dx = 2.0 mm` water/air/3D CHT), `acoustics.rs` (`RPM⁵` + 8-band octave SPL), `partners.rs` (`36/36` SAT + CHT), `dag.rs` (SHA-256 cache + multi-host SSH/rsync cluster fan-out). Automated via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+- **Rust CI & DAG Engine ([`engine/`](engine/)):** `stl.rs`, `slicer_ci.rs` (`0.20 mm` zero-support gate + real two-sided `<= 2.6 mm` circular micro-bore bridge verification), `mechanics_ci.rs` (`8/8` assemblies: `57/57` captive M4 nuts `30°` anti-rotation occluded, `69/69` ISO M4/EIA bolts, `4/4` zero-flex rigid drop-in L-hook sweeps + `-Z` gravity support, `2/2` gravity-stopped `NA-FC1` rail connectors on `Duo` & `Quad` w/ `5-DOF` lock & `Ø 17 mm` dial clearance, `4/4` top-drop `40 PPI` filter orientation/gravity checks, `4/4` narrow `<= 49 mm²` PWM wire grooves, `MS-A2 + PCIe NIC` full slide-out, `39/39` 3D routed cable splines, `0` leak rays), `tests/assembly_gravity_orientation_integration.rs` (cross-module 7-pair stacking gravity/4-way shear + full 3-tier `2× Duo + Head` world integration), `fluid_thermal.rs` (`dx = 2.0 mm` water/air/3D CHT), `acoustics.rs` (`RPM⁵` + 8-band octave SPL), `partners.rs` (`36/36` SAT + CHT), `dag.rs` (SHA-256 cache + multi-host SSH/rsync cluster fan-out). Automated via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 - **End-to-End Pipeline Scripts ([`pipeline/`](pipeline/)):**
-  - [`pipeline/cad/`](pipeline/cad/) — Manifold3D zero-support CAD builders for all `14` Desktop & `13` Tower STLs
+  - [`pipeline/cad/`](pipeline/cad/) — Manifold3D zero-support CAD builders for all `18` Desktop & `13` Tower STLs
   - [`pipeline/thermal/`](pipeline/thermal/) — Multi-million-solve GPU evolutionary aerodynamic optimizers (`500`-gen Pareto, `1,000`-gen Gaudí/Risers/Cascade, `200×1,024` 3D Scimitar Fins, `250×1,024` Organic S-Lattice & Cove-Airfoils)
   - [`pipeline/scientific/`](pipeline/scientific/) — 240 DPI matplotlib scientific figure suite (`fig1`–`fig6` + Tower soak/P-Q)
   - [`pipeline/slr/`](pipeline/slr/) — Blender Cycles OptiX studio pipelines (`render_interior_cad.py`, `render_quad_hasselblad_30.py`, `render_v22_vs_v23_comparison.py`, `cluster_render_stream.py`, `render_hyperreal_4k.py`, `render_tower_slr.py`, `render_fit_test_suite.py`, `hardware_ports_and_cables.py`, `cable_occlusion_validator.py`, [`SLR_STUDIO_GUIDE.md`](pipeline/slr/SLR_STUDIO_GUIDE.md))
   - [`pipeline/brochure/`](pipeline/brochure/) — 11-page Desktop monograph (with `v2.2 → v2.3` side-by-side evolution), 10-page 12U Tower monograph, and Instagram carousel generators
   - [`pipeline/video/`](pipeline/video/) — 1080p/4K technical flyaround & thermal showcase film pipeline
-- **Verified CI Report & Field Slices:** [`ci_report.json`](ci_report.json) (**`31/31` STLs PASS, `8/8` Mechanics/0-Flex/M4/Wires PASS, `6/6` Physics PASS, `6/6` Acoustics PASS, `36/36` OEM Partner Matrix PASS — SHA-256 `ae6e3f20f4a7d552`**) & [`ci_artifacts/fields/`](ci_artifacts/fields/)
+- **Verified CI Report & Field Slices:** [`ci_report.json`](ci_report.json) (**`31/31` STLs PASS, `12/12` Rust Unit & Gravity/Orientation Integration Tests PASS, `8/8` Mechanics/0-Flex/M4/Wires PASS, `6/6` Physics PASS, `6/6` Acoustics PASS, `36/36` OEM Partner Matrix PASS — SHA-256 `42c7d543429cd5c9`**) & [`ci_artifacts/fields/`](ci_artifacts/fields/)
 - **Methodology & License:** [`METHODOLOGY.md`](METHODOLOGY.md) · [`LICENSE`](LICENSE) (MIT)

@@ -476,7 +476,7 @@ def ig_09_one_cord():
     # Just 3 crystal-clear, separate, large pill tags with generous right margin!
     draw_pill_tag(dfg, dsh, 0, 0, S, S, cb, 0.595, 0.195, 0.675, 0.190, "left", "8-PORT SWITCH")
     draw_pill_tag(dfg, dsh, 0, 0, S, S, cb, 0.595, 0.312, 0.675, 0.320, "left", "MS-A2 + PCIE NIC")
-    draw_pill_tag(dfg, dsh, 0, 0, S, S, cb, 0.655, 0.615, 0.685, 0.615, "left", "SLIDE-ON NA-FC1")
+    draw_pill_tag(dfg, dsh, 0, 0, S, S, cb, 0.655, 0.745, 0.685, 0.745, "left", "SLIDE-ON NA-FC1")
 
     save_ig(base, ov_sh, ov_fg, "IG_09_one_cord.png")
 

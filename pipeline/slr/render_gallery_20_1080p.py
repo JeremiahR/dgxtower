@@ -362,7 +362,7 @@ def run_batch(batch: int, samples: int, res=(1920, 1080), verify_only: bool = Fa
         if want("12"):
             shoot(sc, cam_o, cam_d, "12_rear_umbilical_drop_1080p.png",         (-0.36, -1.26, 0.25), (+0.03, -0.28, 0.16), lens_mm=45.0)
         if want("13"):
-            shoot(sc, cam_o, cam_d, "13_macro_hidden_nafc1_and_pwm_1080p.png",  (+0.42, -0.76, 0.14), (+0.135, -0.335, 0.096), lens_mm=70.0)
+            shoot(sc, cam_o, cam_d, "13_macro_hidden_nafc1_and_pwm_1080p.png",  (+0.42, -0.76, 0.115), (+0.135, -0.335, 0.072), lens_mm=70.0)
         if want("14"):
             shoot(sc, cam_o, cam_d, "14_macro_qsfp28_and_trunk_1080p.png",      (+0.02, -0.88, 0.16), (+0.02, -0.32, 0.14), lens_mm=62.0)
         if want("15"):

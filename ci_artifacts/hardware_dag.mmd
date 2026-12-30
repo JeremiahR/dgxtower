@@ -3,22 +3,22 @@ flowchart LR
   classDef dirty fill:#4a2b11,stroke:#d29922,color:#e6edf3;
   classDef cluster fill:#162d4c,stroke:#58a6ff,color:#e6edf3;
 
-  spec["spec | local | DIRTY (5a9e91c9)"]
-  cad_desktop["cad:desktop | local | DIRTY (5aff93f3)"]
-  cad_tower["cad:tower | local | DIRTY (02de2dc8)"]
-  ci_geometry["ci:geometry | cluster_shard | DIRTY (d5ef23bf)"]
-  ci_mechanics["ci:mechanics | local | DIRTY (e4d9d564)"]
-  ci_thermals["ci:thermals | cluster_gpu | DIRTY (c8e486b7)"]
-  ci_acoustics["ci:acoustics | local | DIRTY (102b953f)"]
-  ci_partners["ci:partners | cluster_shard | DIRTY (41b707a0)"]
-  sci_figures["sci:figures | local | DIRTY (c8e31f23)"]
-  slr_interior["slr:interior | cluster_shard | DIRTY (cfb6657e)"]
-  slr_fit_tests["slr:fit_tests | cluster_shard | DIRTY (e81a312d)"]
-  slr_desktop["slr:desktop | cluster_shard | DIRTY (ba58a55e)"]
-  slr_tower["slr:tower | cluster_shard | DIRTY (f2a50af0)"]
-  magazine_desktop["magazine:desktop | local | DIRTY (44d8594b)"]
-  magazine_tower["magazine:tower | local | DIRTY (17958829)"]
-  video_launch["video:launch | cluster_gpu | DIRTY (343119d1)"]
+  spec["spec | local | DIRTY (2a5d4901)"]
+  cad_desktop["cad:desktop | local | DIRTY (9d51ec66)"]
+  cad_tower["cad:tower | local | DIRTY (06f93d0f)"]
+  ci_geometry["ci:geometry | cluster_shard | DIRTY (5a4de846)"]
+  ci_mechanics["ci:mechanics | local | DIRTY (c5fb554d)"]
+  ci_thermals["ci:thermals | cluster_gpu | DIRTY (677151e4)"]
+  ci_acoustics["ci:acoustics | local | DIRTY (e7c87d69)"]
+  ci_partners["ci:partners | cluster_shard | DIRTY (f7513cb5)"]
+  sci_figures["sci:figures | local | DIRTY (cacb39ba)"]
+  slr_interior["slr:interior | cluster_shard | DIRTY (4044ffa2)"]
+  slr_fit_tests["slr:fit_tests | cluster_shard | DIRTY (ad22ef10)"]
+  slr_desktop["slr:desktop | cluster_shard | DIRTY (cd869fb0)"]
+  slr_tower["slr:tower | cluster_shard | DIRTY (f9be9377)"]
+  magazine_desktop["magazine:desktop | local | DIRTY (9a195f68)"]
+  magazine_tower["magazine:tower | local | DIRTY (4488b827)"]
+  video_launch["video:launch | cluster_gpu | DIRTY (ab4a9820)"]
 
   spec --> cad_desktop
   spec --> cad_tower
@@ -34,6 +34,7 @@ flowchart LR
   sci_figures --> slr_desktop
   sci_figures --> slr_tower
   slr_desktop --> magazine_desktop
+  slr_interior --> magazine_desktop
   slr_tower --> magazine_tower
   magazine_desktop --> video_launch
   magazine_tower --> video_launch

@@ -23,7 +23,7 @@
     {
       "id": "cad:desktop",
       "stage": "cad",
-      "description": "Generate all 14 zero-support v2.3 Option B Stackable Desktop Monolith STLs (2-fan ecosystem: Solo P8, 128mm T30 Duo, Quad, MS-A2+Switch, NA-FC1 Clip)",
+      "description": "Generate all 18 zero-support v2.3 Option B Stackable Desktop Monolith STLs (2-fan ecosystem: Solo P8, 128mm T30 Duo, Quad, MS-A2+Switch, Orange Filter-Guards, Gravity-Stopped NA-FC1 Clip)",
       "deps": ["spec"],
       "inputs": [
         "hardware_spec.json",
@@ -61,7 +61,7 @@
     {
       "id": "ci:geometry",
       "stage": "ci",
-      "description": "Rust 0.20 mm zero-support slicer, watertight manifold, bed-fit & cantilever CI across all 27 STLs (14 Desktop + 13 Tower)",
+      "description": "Rust 0.20 mm zero-support slicer, watertight manifold, bed-fit & cantilever CI across all 31 STLs (18 Desktop + 13 Tower)",
       "deps": ["cad:desktop", "cad:tower"],
       "inputs": [
         "desktop_stack/stls/**/*.stl",

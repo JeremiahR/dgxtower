@@ -122,8 +122,9 @@
         "fan": "1x Phanteks T30 120x30mm @ 75% PWM",
         "m4_nuts": 6,
         "m4_bolts": "4x M4x45 + 2x M4x20",
-        "real_asa_mass_g": 860.2,
-        "spools_1kg": 1
+        "real_asa_mass_g": 870.7,
+        "spools_1kg": 1,
+        "optional_accessory": "DGX_Stack_Optional_NAFC1_Rear_Clip.stl (blind-bottom gravity stop @ Z=44.0..96.0 mm)"
       },
       {
         "id": "4x_quad",
@@ -133,9 +134,9 @@
         "fan": "2x Phanteks T30 120x30mm @ 75% PWM",
         "m4_nuts": 11,
         "m4_bolts": "8x M4x45 + 3x M4x20",
-        "real_asa_mass_g": 1515.6,
+        "real_asa_mass_g": 1535.5,
         "spools_1kg": 2,
-        "optional_accessory": "DGX_Stack_Optional_NAFC1_Rear_Clip.stl"
+        "optional_accessory": "DGX_Stack_Optional_NAFC1_Rear_Clip.stl (blind-bottom gravity stop @ Z=94.0..146.0 mm)"
       },
       {
         "id": "msa2_switch_head",

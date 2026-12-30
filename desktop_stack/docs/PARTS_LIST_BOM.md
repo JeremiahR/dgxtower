@@ -93,7 +93,7 @@ Recommended slicer baseline: **`0.20 mm` layer height, `3` walls (`1.26 mm`), `1
 ### Optional Back-Mount Accessory (`desktop_stack/stls/optional/`) — **`11.1 g`** Real ASA
 | STL File | Qty | Real ASA (`3w+18%`) | Notes |
 | :--- | :---: | :---: | :--- |
-| [`DGX_Stack_Optional_NAFC1_Rear_Clip.stl`](../stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl) | *Opt* | `11.1 g` | Prints flat `+Z` up (`0.03 cm² > 48°`); zero-flex vertical `-Z` slide into Rear Gate Left Spine `45°` undercut keyway (`X = -83.5..-81.0`), tucked cleanly inside the rear-left alcove |
+| [`DGX_Stack_Optional_NAFC1_Rear_Clip.stl`](../stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl) | *Opt* | `11.1 g` | Prints flat `+Z` up (`0.03 cm² > 48°`); zero-flex vertical `-Z` slide into `Duo` (`Z = 44–96 mm`) or `Quad` (`Z = 94–146 mm`) Rear Gate Left Spine blind-bottom gravity-stopped `45°` undercut keyway (`X = -83.5..-80.0`), widened `18.6 mm` dial window, tucked cleanly inside the rear-left alcove |
 
 ---
 

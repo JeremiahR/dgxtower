@@ -389,7 +389,7 @@ def get_desktop_module_cables(mod_key, z_base=0.0, include_nafc1=False):
     px = sp["pwm_x"]
     for pi, pz in enumerate(sp["pwm_zs"]):
         if include_nafc1 and mod_key == "quad":
-            z_tgt = 99.5 if pi == 0 else 149.0
+            z_tgt = 95.5 if pi == 0 else 145.0
             pts = [
                 (px, -30.0, z_base + pz), (px, +16.0, z_base + pz),
                 (px, +34.0, z_base + pz), (px, +42.0, z_base + pz),
@@ -517,7 +517,7 @@ def get_desktop_module_cables(mod_key, z_base=0.0, include_nafc1=False):
         cables.append({
             "name": "Quad_PWM_12V", "radius": 1.45, "mat": "pwm", "boot": "blk", "tab": False,
             "pts": [
-                (-95.0, +44.0, z_base + 99.5), (-95.0, +42.0, z_base + 62.0), (-95.0, +36.2, z_base + 22.0),
+                (-95.0, +44.0, z_base + 95.5), (-95.0, +42.0, z_base + 62.0), (-95.0, +36.2, z_base + 22.0),
                 (-95.0, +36.2, z_base + 4.6), (-86.0, +36.2, z_base + 4.6), (-76.0, +36.2, z_base + 4.6),
                 (-10.0, +36.2, z_base + 4.6), (+64.0, +36.2, z_base + 4.6), (+70.0, +36.2, z_base + 4.6),
                 (+71.5, +46.0, z_base + 5.5), (+72.0, +68.0, z_base + 6.8),
@@ -539,11 +539,11 @@ def add_desktop_module_cables(mod_key, mats, pm, parent, z_base=0.0, include_naf
             boot_mat=boot_map[c["boot"]], pull_tab_mat=(pm["pull_tab"] if c["tab"] else None),
         )
     if include_nafc1 and mod_key == "quad":
-        clip_m = HR.load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, +30.2, 98.0)
+        clip_m = HR.load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, +30.2, 94.0)
         HR.add_mesh("Quad_NAFC1_Clip", clip_m, mats["clip_slate"], (0.0, 0.0, z_base)).parent = parent
-        TWR.mk_box("Quad_NAFC1_Body", -101.2, +32.4, z_base + 100.6, 13.5, 24.5, 47.5, pm["boot_blk"], parent, bevel_mm=0.8)
-        TWR.mk_cyl_axis("Quad_NAFC1_Dial", -101.2, +44.6, z_base + 124.3, 8.5, 8.0, "X", mats["noctua_brn"], parent, verts=28)
-        TWR.mk_box("Quad_NAFC1_LED", -95.5, +56.8, z_base + 138.0, 2.0, 2.0, 2.0, mats["led_green"], parent)
+        TWR.mk_box("Quad_NAFC1_Body", -101.2, +32.4, z_base + 96.6, 13.5, 24.5, 47.5, pm["boot_blk"], parent, bevel_mm=0.8)
+        TWR.mk_cyl_axis("Quad_NAFC1_Dial", -101.2, +44.65, z_base + 120.35, 8.5, 8.0, "X", mats["noctua_brn"], parent, verts=28)
+        TWR.mk_box("Quad_NAFC1_LED", -95.5, +56.8, z_base + 134.0, 2.0, 2.0, 2.0, mats["led_green"], parent)
 
 
 def place_desktop_fit_unit(tag, mod_key, mats, pm, loc_mm=(0, 0, 3.2), rot_z_deg=214.0,
@@ -607,10 +607,10 @@ def place_desktop_fit_unit(tag, mod_key, mats, pm, loc_mm=(0, 0, 3.2), rot_z_deg
                 add_desktop_gb10(f"{tag}_GB{bi}", zs, mats, pm, mloc, dy_slide=+24.0)
         if with_nafc1 and mod_key == "quad":
             # Show optional slide-on NA-FC1 Rear Clip hovering +22 mm UP along its zero-flex vertical slide-on axis!
-            clip_m = HR.load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, +30.2, 98.0)
+            clip_m = HR.load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, +30.2, 94.0)
             HR.add_mesh(f"{tag}_ClipExp", clip_m, mats["clip_slate"], (0.0, +58.0, +36.0)).parent = mloc
-            TWR.mk_box(f"{tag}_NC_Exp", -101.2, +90.4, 136.6, 13.5, 24.5, 47.5, pm["boot_blk"], mloc, bevel_mm=0.8)
-            TWR.mk_cyl_axis(f"{tag}_NCD_Exp", -101.2, +102.6, 160.3, 8.5, 8.0, "X", mats["noctua_brn"], mloc, verts=24)
+            TWR.mk_box(f"{tag}_NC_Exp", -101.2, +90.4, 132.6, 13.5, 24.5, 47.5, pm["boot_blk"], mloc, bevel_mm=0.8)
+            TWR.mk_cyl_axis(f"{tag}_NCD_Exp", -101.2, +102.65, 156.35, 8.5, 8.0, "X", mats["noctua_brn"], mloc, verts=24)
 
     return root
 

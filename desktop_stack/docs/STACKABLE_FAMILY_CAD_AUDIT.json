@@ -1,7 +1,7 @@
 {
   "version": "v2.3",
   "variant": "Option B ULTIMATE \u2014 Consolidated 2-Fan Ecosystem (P8 + T30), 3.4 mm Orange PETG Anti-Suck Filter-Guard Sandwich, Bauhaus 38\u00b0 Decks, 3D Scimitar Fins, Crease-Free Cove-Airfoils & Organic S-Lattice",
-  "runtime_s": 7.1,
+  "runtime_s": 7.34,
   "stl_count": 18,
   "all_true_zero_support": true,
   "footprint_mm": {
@@ -34,21 +34,21 @@
   "real_fdm_mass_3wall_18infill_vs_v22": {
     "1x": {
       "v22_g": 812.8,
-      "v23_g": 614.9,
-      "delta_g": -197.9,
+      "v23_g": 615.6,
+      "delta_g": -197.2,
       "delta_pct": -24.3
     },
     "2x": {
       "v22_g": 1201.6,
-      "v23_g": 870.2,
-      "delta_g": -331.4,
-      "delta_pct": -27.6
+      "v23_g": 870.7,
+      "delta_g": -330.9,
+      "delta_pct": -27.5
     },
     "4x": {
       "v22_g": 1944.1,
-      "v23_g": 1534.2,
-      "delta_g": -409.9,
-      "delta_pct": -21.1
+      "v23_g": 1535.5,
+      "delta_g": -408.6,
+      "delta_pct": -21.0
     },
     "msa2_switch_head": {
       "v22_g": 1200.0,
@@ -261,16 +261,16 @@
         "path": "desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
         "watertight": true,
         "pre_oriented_print_z_up": true,
-        "triangles": 996,
+        "triangles": 958,
         "extents_mm": [
           166.7,
           41.7,
           29.0
         ],
         "fits_250mm_bed": true,
-        "solid_volume_cm3": 24.1,
-        "surface_area_cm2": 246.9,
-        "est_asa_mass_g": 25.8,
+        "solid_volume_cm3": 24.8,
+        "surface_area_cm2": 245.5,
+        "est_asa_mass_g": 26.5,
         "print_orientation": "Rear face flat on bed (-Y up)",
         "fdm_zero_support_audit": {
           "height_mm": 29.0,
@@ -455,16 +455,16 @@
         "path": "desktop_stack/stls/duo/DGX_Stack_Duo_Rear_Cable_Gate.stl",
         "watertight": true,
         "pre_oriented_print_z_up": true,
-        "triangles": 1768,
+        "triangles": 1746,
         "extents_mm": [
           166.7,
           95.8,
           29.0
         ],
         "fits_250mm_bed": true,
-        "solid_volume_cm3": 43.8,
-        "surface_area_cm2": 425.1,
-        "est_asa_mass_g": 46.9,
+        "solid_volume_cm3": 44.3,
+        "surface_area_cm2": 424.8,
+        "est_asa_mass_g": 47.4,
         "print_orientation": "Rear face flat on bed (-Y up)",
         "fdm_zero_support_audit": {
           "height_mm": 29.0,
@@ -684,16 +684,16 @@
         "path": "desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
         "watertight": true,
         "pre_oriented_print_z_up": true,
-        "triangles": 3284,
+        "triangles": 3262,
         "extents_mm": [
           166.7,
           214.9,
           29.0
         ],
         "fits_250mm_bed": true,
-        "solid_volume_cm3": 89.4,
-        "surface_area_cm2": 827.0,
-        "est_asa_mass_g": 95.6,
+        "solid_volume_cm3": 90.6,
+        "surface_area_cm2": 825.0,
+        "est_asa_mass_g": 96.9,
         "print_orientation": "Rear face flat on bed (-Y up)",
         "fdm_zero_support_audit": {
           "height_mm": 29.0,
@@ -937,13 +937,13 @@
       "pre_oriented_print_z_up": true,
       "triangles": 156,
       "extents_mm": [
-        22.75,
+        23.75,
         28.8,
         52.0
       ],
       "fits_250mm_bed": true,
       "solid_volume_cm3": 10.4,
-      "surface_area_cm2": 83.2,
+      "surface_area_cm2": 82.2,
       "est_asa_mass_g": 11.1,
       "print_orientation": "Bottom shelf flat on bed (+Z up)",
       "fdm_zero_support_audit": {

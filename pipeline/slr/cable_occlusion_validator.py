@@ -369,7 +369,7 @@ def get_desktop_rear_cable_specs(z_gap_mm: float = 0.0) -> list[dict]:
         "name": "PWM_Quad_Bot",
         "pts": [
             (-86.9, -30.0, 32.35), (-86.9, +20.0, 32.35), (-86.9, +32.0, 32.35), (-86.9, +39.0, 32.35),
-            (-92.0, +43.5, 56.0), (-94.5, +44.0, 99.5),
+            (-92.0, +43.5, 56.0), (-94.5, +44.0, 95.5),
         ],
         "radius": 1.55,
         "mat_key": "pwm",
@@ -382,7 +382,7 @@ def get_desktop_rear_cable_specs(z_gap_mm: float = 0.0) -> list[dict]:
         "name": "PWM_Quad_Top",
         "pts": [
             (-86.9, -30.0, 153.35), (-86.9, +20.0, 153.35), (-86.9, +32.0, 153.35), (-86.9, +37.0, 153.35),
-            (-92.5, +42.5, 152.5), (-96.5, +44.0, 149.0),
+            (-92.5, +42.5, 150.5), (-96.5, +44.0, 145.0),
         ],
         "radius": 1.55,
         "mat_key": "pwm",
@@ -398,7 +398,7 @@ def get_desktop_rear_cable_specs(z_gap_mm: float = 0.0) -> list[dict]:
         "pts": [
             (-119.3, -40.0, zh + 38.80), (-119.3, +20.0, zh + 38.80), (-119.3, +32.0, zh + 38.80), (-119.3, +39.5, zh + 38.80),
             (-120.5, +44.5, zh + 18.0), (-120.5, +44.5, zh + 0.0),
-            (-112.0, +45.0, 212.0), (-99.0, +45.0, 174.0), (-92.5, +45.0, 149.0),
+            (-112.0, +45.0, 212.0), (-99.0, +45.0, 174.0), (-92.5, +45.0, 145.0),
         ],
         "radius": 1.55,
         "mat_key": "pwm",
@@ -412,7 +412,7 @@ def get_desktop_rear_cable_specs(z_gap_mm: float = 0.0) -> list[dict]:
     specs.append({
         "name": "PWM_12V",
         "pts": [
-            (-95.0, +44.0, 99.5), (-95.0, +42.0, 62.0), (-95.0, +36.2, 22.0),
+            (-95.0, +44.0, 95.5), (-95.0, +42.0, 62.0), (-95.0, +36.2, 22.0),
             (-95.0, +36.2, 4.6), (-86.0, +36.2, 4.6), (-76.0, +36.2, 4.6),
             (-10.0, +36.2, 4.6), (+64.0, +36.2, 4.6), (+70.0, +36.2, 4.6),
             (+71.5, +46.0, 5.5), (+72.0, +62.0, 6.8),
@@ -601,7 +601,7 @@ def get_duo2_head_rear_cable_specs(z_gap_mm: float = 0.6) -> list[dict]:
     zc_a2 = z_a2 + 15.0
     z_sw = zh + 87.7
     zc_sw = z_sw + 12.5
-    z_clip = 68.0  # NA-FC1 rear holster mounted on Duo #1 Left Spine (Z = 68..120 mm -> controller 70.6..118.1)
+    z_clip = 44.0  # NA-FC1 rear holster gravity-stopped on Duo #1 Left Spine (Z = 44..96 mm, 100% gate engaged!)
 
     specs = []
 
@@ -610,7 +610,7 @@ def get_duo2_head_rear_cable_specs(z_gap_mm: float = 0.6) -> list[dict]:
         "name": "PWM_Duo1",
         "pts": [
             (-86.9, -30.0, 33.0), (-86.9, +20.0, 33.0), (-86.9, +32.0, 33.0), (-86.9, +39.0, 33.0),
-            (-92.0, +43.5, 50.0), (-94.5, +44.0, z_clip + 1.5),
+            (-92.0, +43.5, 39.0), (-94.5, +44.0, z_clip + 1.5),
         ],
         "radius": 1.55, "mat_key": "pwm", "boot_key": "boot_blk", "pull_tab_key": None,
         "hw_trim_start_mm": 0.0, "hw_trim_end_mm": 6.0,
@@ -619,7 +619,7 @@ def get_duo2_head_rear_cable_specs(z_gap_mm: float = 0.6) -> list[dict]:
         "name": "PWM_Duo2",
         "pts": [
             (-86.9, -30.0, z_d2 + 33.0), (-86.9, +20.0, z_d2 + 33.0), (-86.9, +32.0, z_d2 + 33.0), (-86.9, +39.0, z_d2 + 33.0),
-            (-94.0, +44.0, z_d2 + 14.0), (-96.5, +44.0, z_clip + 51.0),
+            (-94.5, +44.0, z_d2 + 10.0), (-96.5, +44.0, z_clip + 51.0),
         ],
         "radius": 1.55, "mat_key": "pwm", "boot_key": "boot_blk", "pull_tab_key": None,
         "hw_trim_start_mm": 0.0, "hw_trim_end_mm": 6.0,
@@ -629,7 +629,7 @@ def get_duo2_head_rear_cable_specs(z_gap_mm: float = 0.6) -> list[dict]:
         "pts": [
             (-119.3, -40.0, zh + 38.80), (-119.3, +20.0, zh + 38.80), (-119.3, +32.0, zh + 38.80), (-119.3, +39.5, zh + 38.80),
             (-120.5, +44.5, zh + 18.0), (-120.5, +44.5, zh),
-            (-112.0, +45.0, z_d2 + 80.0), (-102.0, +45.0, z_d2 + 25.0), (-92.5, +45.0, z_clip + 51.0),
+            (-112.0, +45.0, z_d2 + 80.0), (-102.0, +45.0, z_d2 + 15.0), (-92.5, +45.0, z_clip + 51.0),
         ],
         "radius": 1.55, "mat_key": "pwm", "boot_key": "boot_blk", "pull_tab_key": None,
         "hw_trim_start_mm": 0.0, "hw_trim_end_mm": 6.0,
@@ -637,7 +637,7 @@ def get_duo2_head_rear_cable_specs(z_gap_mm: float = 0.6) -> list[dict]:
     specs.append({
         "name": "PWM_12V",
         "pts": [
-            (-95.0, +44.0, z_clip + 1.5), (-95.0, +41.5, 42.0), (-95.0, +36.2, 18.0),
+            (-95.0, +44.0, z_clip + 1.5), (-95.0, +41.5, 28.0), (-95.0, +36.2, 14.0),
             (-95.0, +36.2, 4.6), (-86.0, +36.2, 4.6), (-76.0, +36.2, 4.6),
             (-10.0, +36.2, 4.6), (+64.0, +36.2, 4.6), (+70.0, +36.2, 4.6),
             (+71.5, +46.0, 5.5), (+72.0, +62.0, 6.8),
@@ -810,7 +810,7 @@ def _load_duo2_head_stack_meshes(repo_root: str, z_gap_mm: float = 0.6) -> tuple
         tm.vertices = v
         return tm
 
-    def load_clip(rel, x_min_asm=-104.0, y_min_asm=30.2, z_min_asm=68.0):
+    def load_clip(rel, x_min_asm=-104.0, y_min_asm=30.2, z_min_asm=44.0):
         tm = trimesh.load(desk_p(rel), force="mesh").copy()
         v = tm.vertices.copy()
         v[:, 0] += x_min_asm - v[:, 0].min()
@@ -835,7 +835,7 @@ def _load_duo2_head_stack_meshes(repo_root: str, z_gap_mm: float = 0.6) -> tuple
         "Head_Guard": load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl", -151.4, 144.0, zh),
         "Head_Gate":  load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, zh + 7.5),
         "Head_Tray":  load_tray("msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl", -16.5, -68.5, zh + 85.5),
-        "NAFC1_Clip": load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, 30.2, 68.0),
+        "NAFC1_Clip": load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, 30.2, 44.0),
     }
     hw_aabbs = {
         "GB0":   ((-75.0, -148.0, 7.0),           (+75.0, +2.0, 57.5)),
@@ -844,7 +844,7 @@ def _load_duo2_head_stack_meshes(repo_root: str, z_gap_mm: float = 0.6) -> tuple
         "GB3":   ((-75.0, -148.0, z_d2 + 68.6),   (+75.0, +2.0, z_d2 + 119.1)),
         "MSA2":  ((-111.0, -166.5, zh + 14.5),    (+78.0, +29.5, zh + 62.5)),
         "SW":    ((-95.5, -73.5, zh + 87.7),      (+62.5, +27.5, zh + 112.7)),
-        "NAFC1": ((-101.2, +32.4, 70.6),          (-87.7, +56.9, 118.1)),
+        "NAFC1": ((-101.2, +32.4, 46.6),          (-87.7, +56.9, 94.1)),
     }
     return meshes, hw_aabbs
 
@@ -896,7 +896,7 @@ def _load_desktop_stack_meshes(repo_root: str, z_gap_mm: float = 0.0) -> tuple[d
         tm.vertices = v
         return tm
 
-    def load_clip(rel, x_min_asm=-104.0, y_min_asm=30.2, z_min_asm=98.0):
+    def load_clip(rel, x_min_asm=-104.0, y_min_asm=30.2, z_min_asm=94.0):
         tm = trimesh.load(desk_p(rel), force="mesh").copy()
         v = tm.vertices.copy()
         v[:, 0] += x_min_asm - v[:, 0].min()
@@ -914,7 +914,7 @@ def _load_desktop_stack_meshes(repo_root: str, z_gap_mm: float = 0.0) -> tuple[d
         "Head_Bezel": load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -158.0, 144.0, zh),
         "Head_Gate":  load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, zh + 7.5),
         "Head_Tray":  load_tray("msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl", -16.5, -68.5, zh + 85.5),
-        "NAFC1_Clip": load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, 30.2, 98.0),
+        "NAFC1_Clip": load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, 30.2, 94.0),
     }
 
     hw_aabbs = {
@@ -924,7 +924,7 @@ def _load_desktop_stack_meshes(repo_root: str, z_gap_mm: float = 0.0) -> tuple[d
         "GB3":   ((-75.0, -148.0, 187.7), (+75.0, +2.0, 238.2)),
         "MSA2":  ((-111.0, -166.5, zh + 14.5), (+78.0, +29.5, zh + 62.5)),
         "SW":    ((-95.5, -73.5, zh + 87.7),   (+62.5, +27.5, zh + 112.7)),
-        "NAFC1": ((-101.2, +32.4, 100.6),      (-87.7, +56.9, 148.1)),
+        "NAFC1": ((-101.2, +32.4, 96.6),       (-87.7, +56.9, 144.1)),
     }
     return meshes, hw_aabbs
 
@@ -976,7 +976,7 @@ def _validate_fit_test_modules(repo_root: str, step_mm: float = 2.0, clearance_m
         tm.vertices = v
         return tm
 
-    def load_clip(rel, x_min_asm=-104.0, y_min_asm=30.2, z_min_asm=98.0):
+    def load_clip(rel, x_min_asm=-104.0, y_min_asm=30.2, z_min_asm=94.0):
         tm = trimesh.load(desk_p(rel), force="mesh").copy()
         v = tm.vertices.copy()
         v[:, 0] += x_min_asm - v[:, 0].min()
@@ -1003,8 +1003,8 @@ def _validate_fit_test_modules(repo_root: str, step_mm: float = 2.0, clearance_m
             for bi, zs in enumerate(sp["bays"]):
                 hw[f"GB{bi}"] = ((-75.0, -148.0, zs), (+75.0, +2.0, zs + 50.5))
         if mk == "quad":
-            meshes["NAFC1_Clip"] = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl")
-            hw["NAFC1"] = ((-101.2, +32.4, 100.6), (-87.7, +56.9, 148.1))
+            meshes["NAFC1_Clip"] = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, 30.2, 94.0)
+            hw["NAFC1"] = ((-101.2, +32.4, 96.6), (-87.7, +56.9, 144.1))
         cables = FIT.get_desktop_module_cables(mk, z_base=0.0, include_nafc1=(mk == "quad"))
         for c in cables:
             if c["name"] == "Quad_PWM_12V":

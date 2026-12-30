@@ -112,7 +112,7 @@ struct DesktopModuleSpec {
     fan_bolt_len_mm: f64,
     boss_pts: Vec<(f64, f64)>,
     rear_bolt_pts: Vec<(f64, f64)>,
-    check_nafc1_clip: bool,
+    nafc1_clip_z_mount: Option<f64>,
 }
 
 fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
@@ -146,7 +146,7 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
                 (-96.25, 77.75),
             ],
             rear_bolt_pts: vec![(-38.5, 14.0), (-38.5, 70.0)],
-            check_nafc1_clip: false,
+            nafc1_clip_z_mount: None,
         },
         DesktopModuleSpec {
             id: "2x_duo",
@@ -169,7 +169,7 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
                 (-68.5, 116.5),
             ],
             rear_bolt_pts: vec![(-18.5, 14.0), (-18.5, 114.0)],
-            check_nafc1_clip: false,
+            nafc1_clip_z_mount: Some(44.0),
         },
         DesktopModuleSpec {
             id: "4x_quad",
@@ -192,7 +192,7 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
             fan_bolt_len_mm: 45.0,
             boss_pts: quad_boss,
             rear_bolt_pts: vec![(-18.5, 14.0), (-18.5, 123.3), (-18.5, 232.6)],
-            check_nafc1_clip: true,
+            nafc1_clip_z_mount: Some(94.0),
         },
         DesktopModuleSpec {
             id: "msa2_switch_head",
@@ -215,7 +215,7 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
                 (-68.5, 124.5),
             ],
             rear_bolt_pts: vec![(-18.5, 14.0), (-18.5, 130.0)],
-            check_nafc1_clip: false,
+            nafc1_clip_z_mount: None,
         },
     ]
 }
@@ -225,7 +225,7 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
 // =============================================================================
 
 /// Desktop Body (`print_up = (0, 1, 0)`): `X=[-148.0,+83.2]`, `Y=[-186.0,+30.0]`, `Z=[-3.2, z_top]`.
-fn restore_desktop_body(mesh: &StlMesh) -> StlMesh {
+pub fn restore_desktop_body(mesh: &StlMesh) -> StlMesh {
     let rot = mesh.transformed(|p| [p[0], p[2], -p[1]]);
     let dx = -148.0 - rot.bbox_min[0];
     let dy = -186.0 - rot.bbox_min[1];
@@ -234,7 +234,7 @@ fn restore_desktop_body(mesh: &StlMesh) -> StlMesh {
 }
 
 /// Desktop Rear Gate (`print_up = (0, -1, 0)`): `X_max = +83.2`, `Y_max = +45.0`, `Z_min = z_gate_min`.
-fn restore_desktop_gate(mesh: &StlMesh, z_gate_min: f64) -> StlMesh {
+pub fn restore_desktop_gate(mesh: &StlMesh, z_gate_min: f64) -> StlMesh {
     let rot = mesh.transformed(|p| [p[0], -p[2], p[1]]);
     let dx = 83.2 - rot.bbox_max[0];
     let dy = 45.0 - rot.bbox_max[1];
@@ -245,7 +245,7 @@ fn restore_desktop_gate(mesh: &StlMesh, z_gate_min: f64) -> StlMesh {
 /// Desktop Single-Piece Merged Side 40PPI Bezel (`print_up = (1, 0, 0)` -> `rotate([0, -90, 0])`):
 /// Inverse maps `(x, y, z)_stl -> (z, y, -x)_asm`, anchored at `X_min = -158.0`,
 /// `Y_mid = 0.5 * (-186.0 + y_bez_end)`, `Z_mid = 0.5 * z_top`.
-fn restore_desktop_bezel(mesh: &StlMesh, x_min_asm: f64, y_bez_end: f64, z_top: f64) -> StlMesh {
+pub fn restore_desktop_bezel(mesh: &StlMesh, x_min_asm: f64, y_bez_end: f64, z_top: f64) -> StlMesh {
     let rot = mesh.transformed(|p| [p[2], p[1], -p[0]]);
     let dx = x_min_asm - rot.bbox_min[0];
     let y_mid = 0.5 * (-186.0 + y_bez_end);
@@ -255,7 +255,7 @@ fn restore_desktop_bezel(mesh: &StlMesh, x_min_asm: f64, y_bez_end: f64, z_top: 
 }
 
 /// Desktop Optional NA-FC1 Rear Clip (`print_up = (0, 0, 1)`).
-fn restore_clip_assembly(mesh: &StlMesh, z_mount: f64) -> StlMesh {
+pub fn restore_clip_assembly(mesh: &StlMesh, z_mount: f64) -> StlMesh {
     let dx = -104.0 - mesh.bbox_min[0];
     let dy = 30.2 - mesh.bbox_min[1];
     let dz = z_mount - mesh.bbox_min[2];
@@ -1154,8 +1154,7 @@ fn audit_desktop_module(
     }
     joining_checks.push(guard_bezel_join);
 
-    // 2. Desktop Stacking-Interlock Joining Test (stacked at Z = +z_top + 0.05 mm -> 0 collisions;
-    //    shifted laterally +2.5 mm in X -> positive engagement proving pyramidal feet lock into top sockets!)
+    // 2. Desktop Stacking-Interlock Joining, Gravity (-Z) & 4-Way Lateral Shear Test!
     let upper_seated = body.transformed(|p| [p[0], p[1], p[2] + spec.z_top + 0.05]);
     let stack_seated_hits = count_mesh_intersections_in_roi(
         &body,
@@ -1163,24 +1162,49 @@ fn audit_desktop_module(
         [-149.0, -187.0, spec.z_top - 4.0],
         [84.5, 31.0, spec.z_top + 1.0],
     );
-    let upper_shifted = body.transformed(|p| [p[0] + 2.5, p[1], p[2] + spec.z_top + 0.05]);
-    let stack_lock_hits = count_mesh_intersections_in_roi(
+    let upper_grav = body.transformed(|p| [p[0], p[1], p[2] + spec.z_top - 0.6]);
+    let stack_grav_hits = count_mesh_intersections_in_roi(
         &body,
-        &upper_shifted,
+        &upper_grav,
+        [-149.0, -187.0, spec.z_top - 4.5],
+        [84.5, 31.0, spec.z_top + 1.0],
+    );
+    let stack_lock_px = count_mesh_intersections_in_roi(
+        &body,
+        &body.transformed(|p| [p[0] + 2.5, p[1], p[2] + spec.z_top + 0.05]),
         [-149.0, -187.0, spec.z_top - 4.0],
         [87.0, 31.0, spec.z_top + 1.0],
     );
-    let stacking_pass = stack_seated_hits == 0 && stack_lock_hits > 0;
+    let stack_lock_nx = count_mesh_intersections_in_roi(
+        &body,
+        &body.transformed(|p| [p[0] - 2.5, p[1], p[2] + spec.z_top + 0.05]),
+        [-151.5, -187.0, spec.z_top - 4.0],
+        [84.5, 31.0, spec.z_top + 1.0],
+    );
+    let stack_lock_py = count_mesh_intersections_in_roi(
+        &body,
+        &body.transformed(|p| [p[0], p[1] + 2.5, p[2] + spec.z_top + 0.05]),
+        [-149.0, -187.0, spec.z_top - 4.0],
+        [84.5, 33.5, spec.z_top + 1.0],
+    );
+    let stack_lock_ny = count_mesh_intersections_in_roi(
+        &body,
+        &body.transformed(|p| [p[0], p[1] - 2.5, p[2] + spec.z_top + 0.05]),
+        [-149.0, -189.5, spec.z_top - 4.0],
+        [84.5, 31.0, spec.z_top + 1.0],
+    );
+    let stack_lock_hits = stack_lock_px.min(stack_lock_nx).min(stack_lock_py).min(stack_lock_ny);
+    let stacking_pass = stack_seated_hits == 0 && stack_grav_hits > 0 && stack_lock_hits > 0;
     joining_checks.push(CableCorridorResult {
-        name: format!("Pyramidal Stacking Interlock @ Z={:.1} mm", spec.z_top),
-        direction: "vertical stack (+Z) & lateral shear lock".to_string(),
+        name: format!("Pyramidal Stacking Interlock + Gravity (-Z) & 4-Way Shear @ Z={:.1} mm", spec.z_top),
+        direction: "vertical stack (-Z gravity & +/-X, +/-Y shear lock)".to_string(),
         colliding_triangles: stack_seated_hits,
         pass: stacking_pass,
     });
     if !stacking_pass {
         reasons.push(format!(
-            "Stacking interlock failed @ Z={:.1} (seated_hits={}, lateral_lock_hits={})",
-            spec.z_top, stack_seated_hits, stack_lock_hits
+            "Stacking interlock/gravity failed @ Z={:.1} (seated_hits={}, grav_hits={}, min_4way_lock_hits={})",
+            spec.z_top, stack_seated_hits, stack_grav_hits, stack_lock_hits
         ));
     }
 
@@ -1219,11 +1243,65 @@ fn audit_desktop_module(
     let left_hits = count_mesh_intersections_in_roi(&body, &gate_pulled, left_roi.0, left_roi.1);
     let right_hits = count_mesh_intersections_in_roi(&body, &gate_pulled, right_roi.0, right_roi.1);
     let min_hits_per_side = 4 * spec.bays.len();
-    let hooks_lock_pass = left_hits >= min_hits_per_side && right_hits >= min_hits_per_side;
+    let gate_grav = gate.transformed(|p| [p[0], p[1], p[2] - 2.0]);
+    let gate_grav_l = count_mesh_intersections_in_roi(&body, &gate_grav, left_roi.0, left_roi.1);
+    let gate_grav_r = count_mesh_intersections_in_roi(&body, &gate_grav, right_roi.0, right_roi.1);
+    let hooks_lock_pass = left_hits >= min_hits_per_side
+        && right_hits >= min_hits_per_side
+        && gate_grav_l > 0
+        && gate_grav_r > 0;
+    joining_checks.push(CableCorridorResult {
+        name: "Rear Gate Gravity (-Z) Support on Body L-Hook Pockets".to_string(),
+        direction: "downward gravity (-Z 2.0 mm)".to_string(),
+        colliding_triangles: 0,
+        pass: gate_grav_l > 0 && gate_grav_r > 0,
+    });
     if !hooks_lock_pass {
         reasons.push(format!(
-            "Rigid 45-deg drop-in L-hooks failed +2.2 mm pull-out lock (left={}, right={}, need >={} each)",
-            left_hits, right_hits, min_hits_per_side
+            "Rigid 45-deg drop-in L-hooks failed lock/gravity (pullout L={}, R={}, need >={} each; grav_-Z L={}, R={})",
+            left_hits, right_hits, min_hits_per_side, gate_grav_l, gate_grav_r
+        ));
+    }
+
+    // 3b. Top-Loading 40 PPI Washable Filter Orientation, Gravity (-Z) Floor Stop & Anti-Suck Guard (+X)!
+    let (f_cy, f_clear_w, f_z_bot) = if spec.id == "1x_solo" {
+        (-132.0, 61.0, 6.0)
+    } else if spec.is_head {
+        (-121.0, 94.4, 13.5)
+    } else {
+        (-121.0, 94.4, 6.0)
+    };
+    let f_z_top = spec.z_top - 4.0;
+    let mut filter_slide_hits = 0usize;
+    for dz_f in [0.0_f64, 15.0, 30.0, 45.0, 60.0] {
+        filter_slide_hits += count_box_hits(
+            &bezel,
+            [-155.4, f_cy - 0.5 * f_clear_w, f_z_bot + dz_f],
+            [-151.6, f_cy + 0.5 * f_clear_w, f_z_top + dz_f],
+        );
+    }
+    let filter_grav_hits = count_box_hits(
+        &bezel,
+        [-155.4, f_cy - 0.5 * f_clear_w, f_z_bot - 5.0],
+        [-151.6, f_cy + 0.5 * f_clear_w, f_z_top - 5.0],
+    );
+    let filter_antisuck_hits = count_box_hits(
+        &guard,
+        [-153.4, f_cy - 0.5 * f_clear_w, f_z_bot],
+        [-149.6, f_cy + 0.5 * f_clear_w, f_z_top],
+    );
+    let filter_ok = filter_slide_hits == 0 && filter_grav_hits > 0 && filter_antisuck_hits > 0;
+    joining_checks.push(CableCorridorResult {
+        name: "40 PPI Filter Top-Drop Orientation (+Z), Gravity (-Z) Stop & Anti-Suck Guard (+X)"
+            .to_string(),
+        direction: "top slide-in, bottom floor gravity stop, +X orange guard".to_string(),
+        colliding_triangles: filter_slide_hits,
+        pass: filter_ok,
+    });
+    if !filter_ok {
+        reasons.push(format!(
+            "40 PPI filter orientation/gravity failed (slide_hits={}, grav_-Z_hits={}, antisuck_+X_hits={})",
+            filter_slide_hits, filter_grav_hits, filter_antisuck_hits
         ));
     }
 
@@ -1318,21 +1396,95 @@ fn audit_desktop_module(
         ));
     }
 
-    // 5. Rack in full hardware models & check 0 collisions against BOTH Body AND Rear Gate!
+    // 5. Rack in full hardware models & check 0 collisions + GRAVITY (-Z) & Front/Rear (-Y/+Y) Retention!
     let mut hw_hits = 0usize;
     let eps = 0.05;
     if spec.is_head {
+        let tray_raw = StlMesh::load(
+            &repo.join("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl"),
+        )?;
+        let tray_dx = -16.5 - 0.5 * (tray_raw.bbox_min[0] + tray_raw.bbox_max[0]);
+        let tray_dy = 0.5 * (-166.5 + 29.5) - 0.5 * (tray_raw.bbox_min[1] + tray_raw.bbox_max[1]);
+        let tray_dz = spec.bays[1].1 - tray_raw.bbox_min[2];
+        let tray = tray_raw.transformed(|p| [p[0] + tray_dx, p[1] + tray_dy, p[2] + tray_dz]);
+        let tray_seated_hits = count_mesh_intersections_in_roi(
+            &body,
+            &tray,
+            [-115.0, -170.0, spec.bays[1].1 - 1.0],
+            [82.0, 32.0, spec.bays[1].1 + 4.0],
+        );
+        let tray_grav_hits = count_mesh_intersections_in_roi(
+            &body,
+            &tray.transformed(|p| [p[0], p[1], p[2] - 2.0]),
+            [-115.0, -170.0, spec.bays[1].1 - 3.0],
+            [82.0, 32.0, spec.bays[1].1 + 2.0],
+        );
+        if tray_seated_hits > 0 || tray_grav_hits == 0 {
+            reasons.push(format!(
+                "Head Switch Tray fit/gravity failed (seated_hits={}, grav_-Z_hits={})",
+                tray_seated_hits, tray_grav_hits
+            ));
+        }
+
         let msa2_mn = [-16.5 - 94.5 + eps, -166.5 + eps, spec.bays[0].1 + eps];
         let msa2_mx = [-16.5 + 94.5 - eps, 29.5 - eps, spec.bays[0].1 + 48.0 - eps];
         hw_hits += count_box_hits(&body, msa2_mn, msa2_mx) + count_box_hits(&gate, msa2_mn, msa2_mx);
+        let msa2_grav = count_box_hits(
+            &body,
+            [msa2_mn[0], msa2_mn[1], msa2_mn[2] - 2.0],
+            [msa2_mx[0], msa2_mx[1], msa2_mx[2] - 2.0],
+        );
+        let msa2_rear_stop = count_box_hits(
+            &gate,
+            [msa2_mn[0], msa2_mn[1] + 15.0, msa2_mn[2]],
+            [msa2_mx[0], msa2_mx[1] + 15.0, msa2_mx[2]],
+        );
+        if msa2_grav == 0 || msa2_rear_stop == 0 {
+            reasons.push(format!(
+                "Head MS-A2 gravity/rear retention failed (grav_-Z={}, rear_+Y_stop={})",
+                msa2_grav, msa2_rear_stop
+            ));
+        }
+
         let sw_mn = [-16.5 - 90.0 + eps, 27.5 - 145.0 + eps, spec.bays[1].1 + 2.2 + eps];
         let sw_mx = [-16.5 + 90.0 - eps, 27.5 - eps, spec.bays[1].1 + 2.2 + 34.0 - eps];
-        hw_hits += count_box_hits(&body, sw_mn, sw_mx) + count_box_hits(&gate, sw_mn, sw_mx);
+        hw_hits += count_box_hits(&body, sw_mn, sw_mx)
+            + count_box_hits(&gate, sw_mn, sw_mx)
+            + count_box_hits(&tray, sw_mn, sw_mx);
+        let sw_grav = count_box_hits(
+            &tray,
+            [sw_mn[0], sw_mn[1], sw_mn[2] - 2.0],
+            [sw_mx[0], sw_mx[1], sw_mx[2] - 2.0],
+        );
+        if sw_grav == 0 {
+            reasons.push("Head Switch failed -Z gravity support on Tray_Insert".to_string());
+        }
     } else {
-        for &(_, z_seat, _) in &spec.bays {
+        for (bi, &(_, z_seat, _)) in spec.bays.iter().enumerate() {
             let spk_mn = [-75.5 + eps, -148.0 + eps, z_seat + eps];
             let spk_mx = [75.5 - eps, 3.0 - eps, z_seat + 54.5 - eps];
             hw_hits += count_box_hits(&body, spk_mn, spk_mx) + count_box_hits(&gate, spk_mn, spk_mx);
+            let spk_grav = count_box_hits(
+                &body,
+                [spk_mn[0], spk_mn[1], spk_mn[2] - 2.0],
+                [spk_mx[0], spk_mx[1], spk_mx[2] - 2.0],
+            );
+            let spk_front_stop = count_box_hits(
+                &body,
+                [spk_mn[0], spk_mn[1] - 6.0, spk_mn[2]],
+                [spk_mx[0], spk_mx[1] - 6.0, spk_mx[2]],
+            );
+            let spk_rear_stop = count_box_hits(
+                &gate,
+                [spk_mn[0], spk_mn[1] + 20.0, spk_mn[2]],
+                [spk_mx[0], spk_mx[1] + 20.0, spk_mx[2]],
+            );
+            if spk_grav == 0 || spk_front_stop == 0 || spk_rear_stop == 0 {
+                reasons.push(format!(
+                    "Bay {} GB10 gravity/retention failed (grav_-Z={}, front_-Y={}, rear_+Y={})",
+                    bi + 1, spk_grav, spk_front_stop, spk_rear_stop
+                ));
+            }
         }
     }
     if hw_hits > 0 {
@@ -1559,44 +1711,138 @@ fn audit_desktop_module(
         }
     }
 
-    // 8. Optional External Back-Mount Noctua NA-FC1 Rear Clip Verification (on Quad Left Spine!)
-    //    Includes ZERO-FLEX vertical slide-on sweep (dz = +60 -> 0 mm, 0 collisions at EVERY step!)
+    // 8. Optional External Back-Mount Noctua NA-FC1 Rear Clip Verification (on Duo @ Z=44 & Quad @ Z=94!)
+    //    Checks: 100% gate vertical engagement (zero floating overhang!), zero-flex vertical slide-on,
+    //    blind-bottom GRAVITY (-Z) stop, 5-DOF retention (-X/+X/+Y/-Y/diag), NA-FC1 body + Ø17mm dial
+    //    top-drop-in & gravity floor stop, bottom 4-pin Molex pass-through, and Gate+Clip combined drop-in!
     let mut optional_clip_pass = None;
     let mut clip_mesh_opt: Option<StlMesh> = None;
-    if spec.check_nafc1_clip {
+    if let Some(z_clip) = spec.nafc1_clip_z_mount {
         let clip_path =
             repo.join("desktop_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl");
         let clip_raw = StlMesh::load(&clip_path)?;
-        let clip = restore_clip_assembly(&clip_raw, 98.0);
+        let clip = restore_clip_assembly(&clip_raw, z_clip);
+
+        // 8a. 100% Vertical Gate Engagement (clip MUST stay strictly inside [gate.bbox_min[2], gate.bbox_max[2]]!)
+        let vertical_engaged =
+            clip.bbox_min[2] >= gate.bbox_min[2] - 0.05 && clip.bbox_max[2] <= gate.bbox_max[2] + 0.05;
+
+        // 8b. Zero-Flex Vertical Slide-On Path (dz = +60 -> 0 mm, 0 collisions at EVERY step!)
         let mut slide_hits = 0usize;
         for dz in [60.0_f64, 45.0, 30.0, 20.0, 12.0, 6.0, 2.0, 0.0] {
             let cs = clip.transformed(|p| [p[0], p[1], p[2] + dz]);
             slide_hits += count_mesh_intersections_in_roi(
                 &body,
                 &cs,
-                [-106.0, 28.0, 96.0 + dz],
-                [-72.0, 62.0, 154.0 + dz],
+                [-106.0, 28.0, z_clip - 2.0 + dz],
+                [-72.0, 62.0, z_clip + 56.0 + dz],
             );
             slide_hits += count_mesh_intersections_in_roi(
                 &gate,
                 &cs,
-                [-106.0, 28.0, 96.0 + dz],
-                [-72.0, 62.0, 154.0 + dz],
+                [-106.0, 28.0, z_clip - 2.0 + dz],
+                [-72.0, 62.0, z_clip + 56.0 + dz],
             );
         }
-        let na_hits = count_box_hits(&clip, [-101.2, 32.4, 100.6], [-87.7, 56.9, 148.1]);
-        let ok = slide_hits == 0 && na_hits == 0;
+
+        // 8c. GRAVITY (-Z) Blind Bottom Stop + 5-DOF Retention Lock (-X, +X, +Y, -Y, diag -X/-Y)!
+        let clip_roi_min = [-106.0, 26.0, z_clip - 6.0];
+        let clip_roi_max = [-74.0, 64.0, z_clip + 56.0];
+        let grav_hits = count_mesh_intersections_in_roi(
+            &gate,
+            &clip.transformed(|p| [p[0], p[1], p[2] - 2.0]),
+            clip_roi_min,
+            clip_roi_max,
+        );
+        let lock_nx_hits = count_mesh_intersections_in_roi(
+            &gate,
+            &clip.transformed(|p| [p[0] - 1.5, p[1], p[2]]),
+            clip_roi_min,
+            clip_roi_max,
+        );
+        let lock_px_hits = count_mesh_intersections_in_roi(
+            &gate,
+            &clip.transformed(|p| [p[0] + 1.5, p[1], p[2]]),
+            clip_roi_min,
+            clip_roi_max,
+        );
+        let lock_py_hits = count_mesh_intersections_in_roi(
+            &gate,
+            &clip.transformed(|p| [p[0], p[1] + 2.0, p[2]]),
+            clip_roi_min,
+            clip_roi_max,
+        );
+        let lock_diag_hits = count_mesh_intersections_in_roi(
+            &body,
+            &clip.transformed(|p| [p[0] - 2.0, p[1] - 2.0, p[2]]),
+            clip_roi_min,
+            clip_roi_max,
+        );
+
+        // 8d. Noctua NA-FC1 Body (13.5x24.5x47.5 mm) + Ø17.0 mm Rotary Dial (r=8.5 mm) Top Drop-In,
+        //     Gravity (-Z) Floor Stop, -X Retaining Lips & Bottom 4-Pin Molex Plug Pass-Through!
+        let mut na_drop_hits = 0usize;
+        for dz_d in [45.0_f64, 30.0, 15.0, 5.0, 0.0] {
+            na_drop_hits += count_box_hits(
+                &clip,
+                [-101.2 + eps, 32.4 + eps, z_clip + 2.6 + dz_d + eps],
+                [-87.7 - eps, 56.9 - eps, z_clip + 50.1 + dz_d - eps],
+            );
+            let dial = make_prism_mesh_rot(
+                "nafc1_dial",
+                0,
+                -110.0,
+                -101.1,
+                44.65,
+                z_clip + 26.35 + dz_d,
+                8.45,
+                24,
+                0.0,
+            );
+            na_drop_hits += check_fastener_collisions(&[&clip], &dial);
+        }
+        let na_grav_hits = count_box_hits(
+            &clip,
+            [-101.2 + eps, 32.4 + eps, z_clip + 0.6],
+            [-87.7 - eps, 56.9 - eps, z_clip + 48.1],
+        );
+        let na_ret_nx_hits = count_box_hits(
+            &clip,
+            [-103.2, 32.4 + eps, z_clip + 2.6 + eps],
+            [-89.7, 56.9 - eps, z_clip + 50.1 - eps],
+        );
+        let molex_bot_hits = count_box_hits(
+            &clip,
+            [-97.65, 38.9, z_clip - 10.0],
+            [-91.15, 50.4, z_clip + 3.0],
+        );
+
+        let ok = vertical_engaged
+            && slide_hits == 0
+            && grav_hits > 0
+            && lock_nx_hits > 0
+            && lock_px_hits > 0
+            && lock_py_hits > 0
+            && lock_diag_hits > 0
+            && na_drop_hits == 0
+            && na_grav_hits > 0
+            && na_ret_nx_hits > 0
+            && molex_bot_hits == 0;
         optional_clip_pass = Some(ok);
         joining_checks.push(CableCorridorResult {
-            name: "Optional NA-FC1 Rear Clip Zero-Flex Vertical Slide-On (dz=+60->0)".to_string(),
-            direction: "straight vertical slide onto Quad Left Spine (-Z)".to_string(),
-            colliding_triangles: slide_hits + na_hits,
+            name: format!(
+                "Optional NA-FC1 Rear Clip @ Z={:.1}..{:.1} mm (Slide-On, Gravity -Z Stop, 5-DOF Lock, Ø17mm Dial)",
+                z_clip,
+                z_clip + 52.0
+            ),
+            direction: "100% gate engaged, blind -Z gravity stop, top drop-in controller".to_string(),
+            colliding_triangles: slide_hits + na_drop_hits + molex_bot_hits,
             pass: ok,
         });
         if !ok {
             reasons.push(format!(
-                "Optional NA-FC1 Rear Clip zero-flex slide/fit failed (slide_hits={}, na_dev={})",
-                slide_hits, na_hits
+                "Optional NA-FC1 Rear Clip failed @ Z={:.1} (engaged={}, slide={}, grav_-Z={}, lock[-X={},+X={},+Y={},diag={}], na_drop={}, na_grav={}, na_lip={}, molex_bot={})",
+                z_clip, vertical_engaged, slide_hits, grav_hits, lock_nx_hits, lock_px_hits, lock_py_hits, lock_diag_hits, na_drop_hits, na_grav_hits, na_ret_nx_hits, molex_bot_hits
             ));
         }
         clip_mesh_opt = Some(clip);
@@ -1650,11 +1896,11 @@ fn audit_desktop_module(
             let (z_flr_p, _, z_ceil_p) = spec.bays[pbi];
             let z_pwm_mid = 0.5 * (z_flr_p + z_ceil_p); // Exact 6.2 x 6.4 mm groove centerline (Quad: 32.35 & 153.35 mm)!
             let mut wps = vec![[-86.9, fy1 - 2.0, z_pwm_mid], [-86.9, 35.0, z_pwm_mid]];
-            if spec.check_nafc1_clip {
-                // Route directly outboard of Left Spine into Quad NA-FC1 Rear Clip bottom (Z=95) or top (Z=154)!
-                let z_target = if pbi == 0 { 95.0 } else { 154.0 };
-                wps.push([-91.0, 35.0, z_pwm_mid]);
-                wps.push([-91.0, 35.0, z_target]);
+            if let Some(z_clip) = spec.nafc1_clip_z_mount {
+                // Route cleanly outboard of Left Spine into NA-FC1 Rear Clip bottom (z_clip - 3) or top (z_clip + 56)!
+                let z_target = if pbi == 0 { z_clip - 3.0 } else { z_clip + 56.0 };
+                wps.push([-94.5, 42.0, z_pwm_mid]);
+                wps.push([-94.5, 44.0, z_target]);
             }
             routed_cables.push(check_routed_cable_spline(
                 &format!(
@@ -1913,10 +2159,15 @@ fn audit_tower_shroud(
     });
 
     if is_msa2 {
-        // Seated 189 x 196 x 50.0 mm MS-A2 (with rubber feet + low-profile PCIe NIC) against Body + LockBar
+        // Seated 189 x 196 x 50.0 mm MS-A2 (with rubber feet + low-profile PCIe NIC) against Body + LockBar + Gravity/Retention
         let msa2_mn = [32.5 + eps, 42.5 + eps, 19.5 + eps];
         let msa2_mx = [221.5 - eps, 238.5 - eps, 69.5 - eps];
         let seated_dev = count_box_hits(&body, msa2_mn, msa2_mx) + count_box_hits(&lockbar, msa2_mn, msa2_mx);
+        let dev_grav = count_box_hits(&body, [msa2_mn[0], msa2_mn[1], msa2_mn[2] - 2.0], [msa2_mx[0], msa2_mx[1], msa2_mx[2] - 2.0]);
+        let dev_rear_stop = count_box_hits(&lockbar, [msa2_mn[0], msa2_mn[1] + 8.0, msa2_mn[2]], [msa2_mx[0], msa2_mx[1] + 8.0, msa2_mx[2]]);
+        if dev_grav == 0 || dev_rear_stop == 0 {
+            reasons.push(format!("Tower MS-A2 gravity/lockbar retention failed (grav_-Z={}, rear_+Y={})", dev_grav, dev_rear_stop));
+        }
         hw_hits += seated_dev;
         corridors.push(CableCorridorResult {
             name: "MS-A2 + Feet + Low-Profile PCIe NIC (189x196x50.0 mm)".to_string(),
@@ -1948,10 +2199,15 @@ fn audit_tower_shroud(
             [219.0, 288.6, 70.0],
         ));
     } else {
-        // Worst-case OEM GB10 union (`151.0 x 151.0 x 54.5 mm`) against Body + LockBar
+        // Worst-case OEM GB10 union (`151.0 x 151.0 x 54.5 mm`) against Body + LockBar + Gravity/Retention
         let gb_mn = [127.0 - 75.5 + eps, 48.5 + eps, 15.5 + eps];
         let gb_mx = [127.0 + 75.5 - eps, 48.5 + 151.0 - eps, 15.5 + 54.5 - eps];
         let gb_hits = count_box_hits(&body, gb_mn, gb_mx) + count_box_hits(&lockbar, gb_mn, gb_mx);
+        let gb_grav = count_box_hits(&body, [gb_mn[0], gb_mn[1], gb_mn[2] - 2.0], [gb_mx[0], gb_mx[1], gb_mx[2] - 2.0]);
+        let gb_rear_stop = count_box_hits(&lockbar, [gb_mn[0], gb_mn[1] + 8.0, gb_mn[2]], [gb_mx[0], gb_mx[1] + 8.0, gb_mx[2]]);
+        if gb_grav == 0 || gb_rear_stop == 0 {
+            reasons.push(format!("Tower GB10 gravity/lockbar retention failed (grav_-Z={}, rear_+Y={})", gb_grav, gb_rear_stop));
+        }
         hw_hits += gb_hits;
         corridors.push(CableCorridorResult {
             name: "Worst-Case OEM GB10 Union (151x151x54.5 mm)".to_string(),
@@ -2270,12 +2526,17 @@ fn audit_tower_router_sg108(repo: &Path) -> Result<ModuleMechanicsReport, String
     let mut corridors = Vec::new();
     let eps = 0.05;
 
-    // 1. TP-Link TL-SG108 device fit (`158 x 101 x 25 mm` at X=48..206, Y=35.5..136.5, Z=9.1..34.1)
+    // 1. TP-Link TL-SG108 device fit (`158 x 101 x 25 mm` at X=48..206, Y=35.5..136.5, Z=9.1..34.1) + Gravity & Retention
     let sg_hits = count_box_hits(
         &router,
         [48.0 + eps, 35.5 + eps, 9.1 + eps],
         [206.0 - eps, 136.5 - eps, 34.1 - eps],
     );
+    let sg_grav = count_box_hits(&router, [48.0 + eps, 35.5 + eps, 7.1], [206.0 - eps, 136.5 - eps, 32.1]);
+    let sg_rear = count_box_hits(&router, [48.0 + eps, 40.5, 9.1 + eps], [206.0 - eps, 141.5, 34.1 - eps]);
+    if sg_grav == 0 || sg_rear == 0 {
+        reasons.push(format!("TL-SG108 gravity/rear retention failed (grav_-Z={}, rear_+Y={})", sg_grav, sg_rear));
+    }
     corridors.push(CableCorridorResult {
         name: "TP-Link TL-SG108 Switch Fit (158x101x25 mm)".to_string(),
         direction: "1U cradle bay (Y=35.5..136.5)".to_string(),
@@ -2444,32 +2705,53 @@ fn audit_tower_nafc1_1u(repo: &Path) -> Result<ModuleMechanicsReport, String> {
     let mut corridors = Vec::new();
     let eps = 0.05;
 
-    // 1. Joining check: 1U Panel vs Drop-In Snap Retainer Clip
+    // 1. Joining check: 1U Panel vs Drop-In Snap Retainer Clip + Gravity (-Z) & +Y/-Y Lock
     let panel_clip_hits = count_mesh_intersections_in_roi(
         &panel,
         &clip,
         [95.0, 16.0, 0.0],
         [159.0, 26.0, U1_H],
     );
+    let clip_grav_1u = count_mesh_intersections_in_roi(
+        &panel,
+        &clip.transformed(|p| [p[0], p[1], p[2] - 2.0]),
+        [95.0, 16.0, -2.0],
+        [159.0, 26.0, U1_H],
+    );
+    let clip_py_1u = count_mesh_intersections_in_roi(
+        &panel,
+        &clip.transformed(|p| [p[0], p[1] + 2.0, p[2]]),
+        [95.0, 16.0, 0.0],
+        [159.0, 28.0, U1_H],
+    );
     joining_checks.push(CableCorridorResult {
-        name: "1U Panel vs Drop-In Snap Retainer Clip".to_string(),
+        name: "1U Panel vs Drop-In Snap Retainer Clip (Fit + Gravity -Z + Rear Lock)".to_string(),
         direction: "rear cradle clip slots (Y=19.1..22.1)".to_string(),
         colliding_triangles: panel_clip_hits,
-        pass: panel_clip_hits == 0,
+        pass: panel_clip_hits == 0 && clip_grav_1u > 0 && clip_py_1u > 0,
     });
-    if panel_clip_hits > 0 {
+    if panel_clip_hits > 0 || clip_grav_1u == 0 || clip_py_1u == 0 {
         reasons.push(format!(
-            "NA-FC1 1U panel collides with retainer clip ({} hits)",
-            panel_clip_hits
+            "NA-FC1 1U panel vs retainer clip failed (hits={}, grav_-Z={}, lock_+Y={})",
+            panel_clip_hits, clip_grav_1u, clip_py_1u
         ));
     }
 
-    // 2. Noctua NA-FC1 device fit (`47.5 x 13.5 x 24.5 mm`) + front rotary dial (`r = 8.4 mm`, `Y=-3..5`)
+    // 2. Noctua NA-FC1 device fit (`47.5 x 13.5 x 24.5 mm`) + front rotary dial (`r = 8.4 mm`, `Y=-3..5`) + Gravity & Retention
     let cx = 0.5 * RACK_W;
     let cz = 0.5 * U1_H;
     let dev_mn = [cx - 23.75 + eps, PANEL_T + eps, cz - 12.25 + eps];
     let dev_mx = [cx + 23.75 - eps, PANEL_T + 13.5 - eps, cz + 12.25 - eps];
     let dev_body_hits = count_box_hits(&panel, dev_mn, dev_mx) + count_box_hits(&clip, dev_mn, dev_mx);
+    let dev_grav_1u = count_box_hits(&panel, [dev_mn[0], dev_mn[1], dev_mn[2] - 2.0], [dev_mx[0], dev_mx[1], dev_mx[2] - 2.0]);
+    let dev_rear_1u = count_box_hits(&clip, [dev_mn[0], dev_mn[1] + 2.0, dev_mn[2]], [dev_mx[0], dev_mx[1] + 2.0, dev_mx[2]]);
+    let dev_front_1u = count_box_hits(&panel, [dev_mn[0], dev_mn[1] - 2.0, dev_mn[2]], [dev_mx[0], dev_mx[1] - 2.0, dev_mx[2]]);
+    if dev_grav_1u == 0 || dev_rear_1u == 0 || dev_front_1u == 0 {
+        reasons.push(format!(
+            "NA-FC1 1U device gravity/retention failed (grav_-Z={}, rear_+Y={}, front_-Y={})",
+            dev_grav_1u, dev_rear_1u, dev_front_1u
+        ));
+    }
     let dial_mesh = make_bolt_shank_y(cx - 6.0, -3.0, PANEL_T, cz, 8.35);
     let dial_hits = check_fastener_collisions(&[&panel, &clip], &dial_mesh);
     let hw_hits = dev_body_hits + dial_hits;

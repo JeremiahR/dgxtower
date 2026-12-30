@@ -129,7 +129,7 @@ def load_tray(rel, cx_asm, y_mid_asm, z_min_asm):
     return tm
 
 
-def load_clip(rel, x_min_asm=-104.0, y_min_asm=30.2, z_min_asm=98.0):
+def load_clip(rel, x_min_asm=-104.0, y_min_asm=30.2, z_min_asm=94.0):
     tm = trimesh.load(desk_p(rel), force="mesh").copy()
     v = tm.vertices.copy()
     v[:, 0] += x_min_asm - v[:, 0].min()
@@ -1207,15 +1207,15 @@ def add_desktop_rear_ports_and_cables(tag, ox, oy, root, z_gap_mm=0.0):
 
     # 4. v2.1 OPTIONAL EXTERNAL SNAP-ON NOCTUA NA-FC1 REAR CLIP (snapped onto Quad Rear Gate Left Spine X=-83.5..-77.5,
     #    Z=98..150 mm -> 100% SOLID AIRTIGHT REAR-LEFT PLENUM WALL, 0% empty-remote leak!)
-    clip_m = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, +30.2, 98.0)
+    clip_m = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, +30.2, 94.0)
     m_clip = make_hyper_fdm_mat(f"{tag}_ClipASA", (56, 60, 68), rough=0.40)
     add_mesh(f"{tag}_NAFC1_Clip", clip_m, m_clip, (ox, oy, 0.0)).parent = root
-    # Noctua NA-FC1 controller seated snugly inside the snap-on rear holster (-101.2..-87.7, +32.4..+56.9, 100.6..148.1)
-    mk_box(f"{tag}_NAFC1", (13.5, 24.5, 47.5), (-101.2, +32.4, 100.6), pm["boot_blk"])
+    # Noctua NA-FC1 controller seated snugly inside the gravity-stopped rear holster (-101.2..-87.7, +32.4..+56.9, 96.6..144.1)
+    mk_box(f"{tag}_NAFC1", (13.5, 24.5, 47.5), (-101.2, +32.4, 96.6), pm["boot_blk"])
     dial = add_cyl(f"{tag}_NAFC1_Dial", 0, 0, 0, 8.5, 8.0, m_nc_d, verts=28)
     dial.rotation_euler = (0.0, math.radians(-90.0), 0.0)
-    dial.location = ((-101.2 + ox) * MM, (+44.6 + oy) * MM, 124.3 * MM); dial.parent = root
-    mk_box(f"{tag}_NAFC1_LED", (2.0, 2.0, 2.0), (-95.5, +56.8, 138.0), pm["led_green"])
+    dial.location = ((-101.2 + ox) * MM, (+44.65 + oy) * MM, 120.35 * MM); dial.parent = root
+    mk_box(f"{tag}_NAFC1_LED", (2.0, 2.0, 2.0), (-95.5, +56.8, 134.0), pm["led_green"])
 
     # 5. ALL 21 VALIDATED 0-CLIPPING DESKTOP REAR CABLES (single source of truth from cable_occlusion_validator.py!)
     #    Every spline is verified via trimesh signed_distance + raycast at 1.0 mm steps against ALL 10 STL meshes
@@ -1377,14 +1377,14 @@ def add_duo2_head_rear_ports_and_cables(tag, ox, oy, root, z_gap_mm=0.6):
         if pi < 5 or pi == 7:
             mk_box(f"{tag}_SWLD{pi}", (1.6, 1.5, 1.6), (px - 4.5, y_sw + 1.4, zc_sw + 3.2), pm["led_green"])
 
-    clip_m = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, +30.2, 68.0)
+    clip_m = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, +30.2, 44.0)
     m_clip = make_hyper_fdm_mat(f"{tag}_ClipASA", (56, 60, 68), rough=0.40)
     add_mesh(f"{tag}_NAFC1_Clip", clip_m, m_clip, (ox, oy, 0.0)).parent = root
-    mk_box(f"{tag}_NAFC1", (13.5, 24.5, 47.5), (-101.2, +32.4, 70.6), pm["boot_blk"])
+    mk_box(f"{tag}_NAFC1", (13.5, 24.5, 47.5), (-101.2, +32.4, 46.6), pm["boot_blk"])
     dial = add_cyl(f"{tag}_NAFC1_Dial", 0, 0, 0, 8.5, 8.0, m_nc_d, verts=28)
     dial.rotation_euler = (0.0, math.radians(-90.0), 0.0)
-    dial.location = ((-101.2 + ox) * MM, (+44.6 + oy) * MM, 94.3 * MM); dial.parent = root
-    mk_box(f"{tag}_NAFC1_LED", (2.0, 2.0, 2.0), (-95.5, +56.8, 108.0), pm["led_green"])
+    dial.location = ((-101.2 + ox) * MM, (+44.65 + oy) * MM, 70.35 * MM); dial.parent = root
+    mk_box(f"{tag}_NAFC1_LED", (2.0, 2.0, 2.0), (-95.5, +56.8, 84.0), pm["led_green"])
 
     m_uplink = make_simple_mat(f"{tag}_Cat6Uplink", (175, 184, 196), rough=0.38)
     mat_lookup  = {"pwm": m_pwm, "cbl_ring": pm["cbl_ring"], "cbl_25g": pm["cbl_25g"], "uplink": m_uplink, "cbl_pwr": pm["cbl_pwr"]}

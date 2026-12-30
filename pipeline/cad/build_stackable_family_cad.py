@@ -1182,19 +1182,24 @@ def build_optional_nafc1_rear_clip() -> m3d.Manifold:
     """
     Zero-Support Vertical Slide-On External Holster for Noctua NA-FC1 PWM Fan Controller!
     Tucks cleanly inside the v2.3 Option B 45° rear-left alcove (X = -104.0 .. -81.25, Y = +30.2 .. +59.0,
-    44 mm recessed inside the -148.0 left profile!) on the Rear Gate Left Spine's 45° undercut keyway.
+    44 mm recessed inside the -148.0 left profile!) on the Duo/Quad Rear Gate Left Spine's
+    blind-bottom gravity-stopped 45° undercut keyway (Duo @ Z=44.0..96.0 mm, Quad @ Z=94.0..146.0 mm).
+      - Uniform 0.25 mm sliding clearance on all 3 keyway faces -> effortless zero-flex slide-in + >45 mm³ -X lock
+      - Widened 18.6 mm dial window (Y=+35.4..+54.0) clears Ø17.0 mm rotary dial by +0.8 mm/side while keeping
+        solid 3.2 mm front/rear retaining cheeks against -X pull-out
+      - Bottom shelf supports NA-FC1 body against gravity (-Z) with 10.4x14.0 mm 4-pin Molex pass-through cutout
     """
     shell_2d = m3d.CrossSection.square([20.2, 28.8]).translate([-104.0, +30.2])
     dovetail_tongue_2d = ccw_cs([
-        (-84.2,  +32.70),
-        (-83.5,  +32.70),
-        (-81.25, +34.95),
-        (-81.25, +42.80),
-        (-83.5,  +40.55),
-        (-84.2,  +40.55),
+        (-84.2,  +32.35),
+        (-83.5,  +32.35),
+        (-80.25, +35.60),
+        (-80.25, +42.90),
+        (-83.5,  +39.65),
+        (-84.2,  +39.65),
     ])
     na_cav_2d   = m3d.CrossSection.square([14.4, 25.0]).translate([-101.6, +32.2])
-    dial_win_2d = m3d.CrossSection.square([6.5, 16.0]).translate([-105.0, +36.5])
+    dial_win_2d = m3d.CrossSection.square([6.5, 18.6]).translate([-105.0, +35.4])
     rear_op_2d  = m3d.CrossSection.square([10.0, 5.0]).translate([-99.4, +55.5])
     wall_2d = (shell_2d + dovetail_tongue_2d) - na_cav_2d - dial_win_2d - rear_op_2d
 
@@ -1941,15 +1946,24 @@ def build_zero_support_rear_gate(bays) -> m3d.Manifold:
         m3d.Manifold.cube([14.5, 22.0, 19.0]).translate([+63.0, Y_REAR - 1.0, z_min - 0.5]),
         m3d.Manifold.cube([14.5, 16.0, 12.0]).translate([+63.0, Y_REAR - 1.0, z_max - 8.0]),
         m3d.Manifold.cube([162.5, 12.4, (z_tr_top - 1.2) - (z_min + 1.4)]).translate([-85.0, Y_REAR, z_min + 1.4]),
-        m3d.Manifold.extrude(ccw_cs([
-            (-84.5, +32.2),
-            (-83.5, +32.2),
-            (-81.0, +34.7),
-            (-81.0, +43.5),
-            (-83.5, +41.0),
-            (-84.5, +41.0),
-        ]), (z_max - z_min) + 4.0).translate([0.0, 0.0, z_min - 2.0]),
     ]
+    # Blind-bottom gravity-stopped 45° undercut keyway on Duo (Z=44.0..96.6) & Quad (Z=94.0..215.7)!
+    # Because the Rear Gate prints flat rear-face-down (-Y UP), Z lies horizontally on the build plate, so the
+    # solid blind bottom floor at z_clip_stop - 0.20 mm is a pure 0° vertical wall (0.00 cm² overhang!) that
+    # physically supports the Noctua NA-FC1 Rear Clip against gravity (-Z) with 100% vertical gate engagement!
+    z_clip_stop = {2: 44.0, 4: 94.0}.get(len(bays), None)
+    if z_clip_stop is not None:
+        z_slot_bot = z_clip_stop - 0.20
+        final_cuts.append(
+            m3d.Manifold.extrude(ccw_cs([
+                (-84.5, +32.0),
+                (-83.5, +32.0),
+                (-80.0, +35.5),
+                (-80.0, +43.5),
+                (-83.5, +40.0),
+                (-84.5, +40.0),
+            ]), (z_max - z_slot_bot) + 2.0).translate([0.0, 0.0, z_slot_bot])
+        )
     # v2.3 Gaudí Catenary-Arched Lightweighting Arcades punched through non-sealing comb divider ribs (X=-20.4..-18.0 & +17.0..+19.4)!
     # Gate prints -Y UP -> arches open toward +Y (bed) and close in a true <=43° cosh catenary peak toward -Y (0.00 cm² overhang!)
     for bi, (_, z_seat, _) in enumerate(bays):
@@ -2361,16 +2375,46 @@ def main():
     mass_summary["msa2_switch_head"] = {"v22_g": v22_h, "v23_g": round(tot_h, 1), "delta_g": round(tot_h - v22_h, 1), "delta_pct": round(dh_pct, 1)}
     print(f"  >>> head     TOTAL REAL FDM (3w+18%): {v22_h:.1f}g -> {tot_h:.1f}g ({dh_pct:+.1f}%) | Bezel L={head['bezel_meta']['length_mm']}mm, Open={head['bezel_meta']['louver_open_pct']}%")
 
-    # Optional Zero-Flex Vertical Slide-On NA-FC1 Rear Clip tucked inside the 45° rear-left alcove!
+    # Optional Zero-Flex Gravity-Stopped Vertical Slide-On NA-FC1 Rear Clip tucked inside the rear-left alcove!
     clip_m = build_optional_nafc1_rear_clip()
     na_dev = m3d.Manifold.cube([13.5, 24.5, 47.5]).translate([-101.2, +32.4, 2.6])
-    assert float((clip_m ^ na_dev).volume()) < 1e-3, "Optional NA-FC1 rear clip device collision!"
-    quad_asm = mods["4x"]["body_m"] + mods["4x"]["gate_m"]
-    for dz_c in np.linspace(120.0, 0.0, 25):
-        cv_c = float((quad_asm ^ clip_m.translate([0.0, 0.0, 98.0 + float(dz_c)])).volume())
-        assert cv_c == 0.0, f"Optional NA-FC1 clip vertical slide-on failed at dz=+{dz_c:.1f}mm: {cv_c:.4f} mm³!"
-    clip_lock_x = float((mods["4x"]["gate_m"] ^ clip_m.translate([-1.5, 0.0, 98.0])).volume())
-    assert clip_lock_x > 25.0, f"Optional NA-FC1 dovetail rail failed -X lock: {clip_lock_x:.1f} mm³!"
+    na_dial = m3d.Manifold.cylinder(10.0, 8.5, 8.5, 32).rotate([0, -90, 0]).translate([-101.0, +44.65, 26.35])
+    na_plug_bot = m3d.Manifold.cube([6.5, 11.5, 20.0]).translate([-97.65, +38.9, -10.0])
+    # Top-down drop-in of NA-FC1 body + Ø17.0 mm rotary dial, gravity floor stop, -X lip retention & bottom Molex plug!
+    for dz_d in np.linspace(50.0, 0.0, 15):
+        assert float((clip_m ^ (na_dev + na_dial).translate([0.0, 0.0, float(dz_d)])).volume()) < 1e-3, f"NA-FC1 body+dial drop-in collision at dz=+{dz_d:.1f}mm!"
+    assert float((clip_m ^ na_plug_bot).volume()) < 1e-3, "NA-FC1 bottom 4-pin Molex plug blocked by clip floor!"
+    assert float((clip_m ^ na_dev.translate([0.0, 0.0, -2.0])).volume()) > 250.0, "NA-FC1 body failed -Z gravity floor stop!"
+    assert float((clip_m ^ na_dev.translate([-2.0, 0.0, 0.0])).volume()) > 400.0, "NA-FC1 body failed -X retaining lips!"
+
+    # Verify clip fit, 100% gate vertical engagement, zero-flex slide-on, gravity (-Z) stop & 5-DOF lock on BOTH Duo AND Quad!
+    for mod_k, z_clip_stop in [("2x", 44.0), ("4x", 94.0)]:
+        mod_body = mods[mod_k]["body_m"]
+        mod_gate = mods[mod_k]["gate_m"]
+        mod_asm = mod_body + mod_gate
+        gate_z_max = mods[mod_k]["bays"][-1][1] + 28.0
+        assert z_clip_stop >= 0.8 and (z_clip_stop + 52.0) <= gate_z_max, (
+            f"{mod_k} NA-FC1 clip Z=[{z_clip_stop}, {z_clip_stop+52.0}] overhangs gate Z=[0.8, {gate_z_max}]!"
+        )
+        for dz_c in np.linspace(100.0, 0.0, 25):
+            cv_c = float((mod_asm ^ clip_m.translate([0.0, 0.0, z_clip_stop + float(dz_c)])).volume())
+            assert cv_c == 0.0, f"{mod_k} NA-FC1 clip vertical slide-on failed at dz=+{dz_c:.1f}mm: {cv_c:.4f} mm³!"
+        clip_seated = clip_m.translate([0.0, 0.0, z_clip_stop])
+        clip_grav_z = float((mod_gate ^ clip_seated.translate([0.0, 0.0, -2.0])).volume())
+        assert clip_grav_z > 25.0, f"{mod_k} NA-FC1 clip failed -Z GRAVITY stop: {clip_grav_z:.1f} mm³!"
+        clip_lock_x = float((mod_gate ^ clip_seated.translate([-1.5, 0.0, 0.0])).volume())
+        assert clip_lock_x > 80.0, f"{mod_k} NA-FC1 keyway failed -X pull-out lock: {clip_lock_x:.1f} mm³!"
+        clip_lock_y = float((mod_gate ^ clip_seated.translate([0.0, +2.0, 0.0])).volume())
+        assert clip_lock_y > 100.0, f"{mod_k} NA-FC1 keyway failed +Y pull-out lock: {clip_lock_y:.1f} mm³!"
+        clip_lock_diag = float((mod_asm ^ clip_seated.translate([-2.0, -2.0, 0.0])).volume())
+        assert clip_lock_diag > 400.0, f"{mod_k} NA-FC1 clip failed (-X,-Y) body-blocked lock: {clip_lock_diag:.1f} mm³!"
+        print(f"  [NA-FC1 CONNECTOR {mod_k} @ Z={z_clip_stop:.1f}..{z_clip_stop+52.0:.1f}mm] grav_-Z={clip_grav_z:.1f}mm³ | lock_-X={clip_lock_x:.1f}mm³ | lock_+Y={clip_lock_y:.1f}mm³ | lock_diag={clip_lock_diag:.1f}mm³")
+        # Also verify Gate + seated Clip can drop in together onto Body without unstacking!
+        gate_plus_clip = mod_gate + clip_seated
+        for dy_gc in np.linspace(22.0, 0.0, 10):
+            assert float((mod_body ^ gate_plus_clip.translate([0.0, float(dy_gc), +5.0])).volume()) == 0.0, f"{mod_k} Gate+Clip insert collision!"
+        for dz_gc in np.linspace(5.0, 0.0, 8):
+            assert float((mod_body ^ gate_plus_clip.translate([0.0, 0.0, float(dz_gc)])).volume()) == 0.0, f"{mod_k} Gate+Clip drop collision!"
     clip_stl = save_fam_stl(clip_m, "DGX_Stack_Optional_NAFC1_Rear_Clip.stl", (0, 0, 1), "Bottom shelf flat on bed (+Z up)")
     assert clip_stl["watertight"] and clip_stl["fdm_zero_support_audit"]["true_zero_support"], f"Clip audit failed: {clip_stl}"
     print(f"  {clip_stl['file']:44s} | ext={str(clip_stl['extents_mm']):24s} | >48°={clip_stl['fdm_zero_support_audit']['overhang_gt48deg_cm2']:4.2f}cm² | {clip_stl['est_asa_mass_g']:5.1f}g | ZERO-SUP=True")

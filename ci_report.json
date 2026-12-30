@@ -1,6 +1,6 @@
 {
   "engine_version": "1.0.0",
-  "report_sha256": "ae6e3f20f4a7d552da4b0530dd799c535a2e6b0ba00c0c9e0c5d1961dd290fcc",
+  "report_sha256": "42c7d543429cd5c98bd4ee75db134e85974c918d93f3049064a24059996b15d4",
   "all_pass": true,
   "geometry": {
     "engine_version": "1.0.0",
@@ -13,7 +13,7 @@
     "desktop_stack_total": 18,
     "tower_passed": 13,
     "tower_total": 13,
-    "elapsed_s": 0.22,
+    "elapsed_s": 0.26,
     "all_pass": true,
     "stls": [
       {
@@ -161,10 +161,10 @@
       {
         "file": "desktop_stack/stls/duo/DGX_Stack_Duo_Rear_Cable_Gate.stl",
         "group": "desktop_stack",
-        "sha256": "1a5e94207116e2cb71638576bff81527f53733ffb334d875286f6ef4109aaf99",
+        "sha256": "a1948ad050d3822c01688bcb8f8d9f8d89184a98fd67e0b68a3a4ce15f11ade1",
         "manifold": {
-          "triangles": 1768,
-          "unique_vertices": 866,
+          "triangles": 1746,
+          "unique_vertices": 855,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -187,10 +187,10 @@
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 43.81,
-          "surface_area_cm2": 425.13,
-          "est_asa_solid_mass_g": 46.9,
-          "est_asa_fdm_mass_g": 19.7,
+          "volume_cm3": 44.32,
+          "surface_area_cm2": 424.76,
+          "est_asa_solid_mass_g": 47.4,
+          "est_asa_fdm_mass_g": 19.9,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -207,15 +207,15 @@
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 59.35,
-            "deg_0_30_cm2": 359.06,
+            "deg_0_30_cm2": 359.27,
             "deg_30_45_cm2": 2.82,
-            "deg_45_48_cm2": 3.89,
+            "deg_45_48_cm2": 3.31,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.0,
             "overhang_gt48_cm2": 0.0,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 0.0,
-            "total_area_cm2": 425.13
+            "total_area_cm2": 424.76
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -658,7 +658,7 @@
       {
         "file": "desktop_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
         "group": "desktop_stack",
-        "sha256": "6a05b8f6e2434a6363338c00ee4e95cc09b9987007149d1e1285c56dbfce8e8a",
+        "sha256": "1df2c7c3db9ebfaf662a60cf134fb43a7c0c2f41630dfa32ebe2009712e52ddc",
         "manifold": {
           "triangles": 156,
           "unique_vertices": 78,
@@ -668,24 +668,24 @@
           "mismatched_winding_edges": 0,
           "connected_shells": 1,
           "bbox_min_mm": [
-            -11.375,
+            -11.875,
             -14.4,
             0.0
           ],
           "bbox_max_mm": [
-            11.375,
+            11.875,
             14.4,
             52.0
           ],
           "extents_mm": [
-            22.75,
+            23.75,
             28.8,
             52.0
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
           "volume_cm3": 10.41,
-          "surface_area_cm2": 83.18,
+          "surface_area_cm2": 82.19,
           "est_asa_solid_mass_g": 11.1,
           "est_asa_fdm_mass_g": 4.7,
           "bed_fit": {
@@ -703,8 +703,8 @@
           "height_mm": 52.0,
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
-            "bed_contact_cm2": 4.56,
-            "deg_0_30_cm2": 78.59,
+            "bed_contact_cm2": 4.62,
+            "deg_0_30_cm2": 77.54,
             "deg_30_45_cm2": 0.0,
             "deg_45_48_cm2": 0.0,
             "deg_48_60_cm2": 0.0,
@@ -712,7 +712,7 @@
             "overhang_gt48_cm2": 0.03,
             "overhang_gt48_pct": 0.03,
             "micro_bore_bridge_cm2": 0.0,
-            "total_area_cm2": 83.18
+            "total_area_cm2": 82.19
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -871,10 +871,10 @@
       {
         "file": "desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
         "group": "desktop_stack",
-        "sha256": "dbd76ba39d5c40859ed71a4502e922e4057aef81ef3653eefd328bbd3e646aa4",
+        "sha256": "0c868fb9ff9a7e6ab3c0974ab1bac7b5642588b3087fbdb8e11c2c3dc588a4c0",
         "manifold": {
-          "triangles": 3284,
-          "unique_vertices": 1604,
+          "triangles": 3262,
+          "unique_vertices": 1593,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -897,10 +897,10 @@
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 89.38,
-          "surface_area_cm2": 827.0,
-          "est_asa_solid_mass_g": 95.6,
-          "est_asa_fdm_mass_g": 40.2,
+          "volume_cm3": 90.59,
+          "surface_area_cm2": 825.0,
+          "est_asa_solid_mass_g": 96.9,
+          "est_asa_fdm_mass_g": 40.7,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -917,15 +917,15 @@
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 119.44,
-            "deg_0_30_cm2": 693.08,
-            "deg_30_45_cm2": 5.7,
-            "deg_45_48_cm2": 8.78,
+            "deg_0_30_cm2": 692.48,
+            "deg_30_45_cm2": 5.65,
+            "deg_45_48_cm2": 7.44,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.0,
             "overhang_gt48_cm2": 0.0,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 0.0,
-            "total_area_cm2": 827.0
+            "total_area_cm2": 825.0
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -1155,10 +1155,10 @@
       {
         "file": "desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
         "group": "desktop_stack",
-        "sha256": "122b2b7acce94857d06ec99171df401cf1c6aa1dd4114758c756b10d11469ec4",
+        "sha256": "1ba71a6122ce6fc63dee42d60bd6ebfdfc5f4164b1069af2ea4de38700ad4c06",
         "manifold": {
-          "triangles": 996,
-          "unique_vertices": 490,
+          "triangles": 958,
+          "unique_vertices": 471,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -1181,10 +1181,10 @@
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 24.12,
-          "surface_area_cm2": 246.87,
-          "est_asa_solid_mass_g": 25.8,
-          "est_asa_fdm_mass_g": 10.8,
+          "volume_cm3": 24.75,
+          "surface_area_cm2": 245.51,
+          "est_asa_solid_mass_g": 26.5,
+          "est_asa_fdm_mass_g": 11.1,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -1201,15 +1201,15 @@
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 40.55,
-            "deg_0_30_cm2": 203.55,
-            "deg_30_45_cm2": 2.42,
+            "deg_0_30_cm2": 203.21,
+            "deg_30_45_cm2": 1.41,
             "deg_45_48_cm2": 0.35,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.0,
             "overhang_gt48_cm2": 0.0,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 0.0,
-            "total_area_cm2": 246.87
+            "total_area_cm2": 245.51
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -2232,7 +2232,7 @@
     "total_m4_nuts_anti_rotation_occluded": 57,
     "total_m4_bolts_verified": 69,
     "total_routed_cables_verified": 39,
-    "elapsed_s": 1.48,
+    "elapsed_s": 1.99,
     "all_pass": true,
     "modules": [
       {
@@ -2257,7 +2257,7 @@
         "rear_plenum_sealed_pass": true,
         "optional_nafc1_clip_pass": null,
         "stacking_interlock_collisions": 0,
-        "stacking_interlock_lock_hits": 120,
+        "stacking_interlock_lock_hits": 116,
         "stacking_interlock_pass": true,
         "m4_nuts_checked": 6,
         "m4_nut_collisions": 0,
@@ -2288,14 +2288,26 @@
             "pass": true
           },
           {
-            "name": "Pyramidal Stacking Interlock @ Z=84.0 mm",
-            "direction": "vertical stack (+Z) & lateral shear lock",
+            "name": "Pyramidal Stacking Interlock + Gravity (-Z) & 4-Way Shear @ Z=84.0 mm",
+            "direction": "vertical stack (-Z gravity & +/-X, +/-Y shear lock)",
             "colliding_triangles": 0,
             "pass": true
           },
           {
             "name": "Zero-Flex Rigid Drop-In Path (dy=+22->0 @ dz=+5, drop dz=+5->0)",
             "direction": "0.00 mm plastic flex rigid assembly",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Rear Gate Gravity (-Z) Support on Body L-Hook Pockets",
+            "direction": "downward gravity (-Z 2.0 mm)",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "40 PPI Filter Top-Drop Orientation (+Z), Gravity (-Z) Stop & Anti-Suck Guard (+X)",
+            "direction": "top slide-in, bottom floor gravity stop, +X orange guard",
             "colliding_triangles": 0,
             "pass": true
           }
@@ -2424,9 +2436,9 @@
         "pwm_cable_spec_ok": true,
         "rear_plenum_leak_rays": 0,
         "rear_plenum_sealed_pass": true,
-        "optional_nafc1_clip_pass": null,
+        "optional_nafc1_clip_pass": true,
         "stacking_interlock_collisions": 0,
-        "stacking_interlock_lock_hits": 120,
+        "stacking_interlock_lock_hits": 116,
         "stacking_interlock_pass": true,
         "m4_nuts_checked": 6,
         "m4_nut_collisions": 0,
@@ -2457,14 +2469,32 @@
             "pass": true
           },
           {
-            "name": "Pyramidal Stacking Interlock @ Z=128.0 mm",
-            "direction": "vertical stack (+Z) & lateral shear lock",
+            "name": "Pyramidal Stacking Interlock + Gravity (-Z) & 4-Way Shear @ Z=128.0 mm",
+            "direction": "vertical stack (-Z gravity & +/-X, +/-Y shear lock)",
             "colliding_triangles": 0,
             "pass": true
           },
           {
             "name": "Zero-Flex Rigid Drop-In Path (dy=+22->0 @ dz=+5, drop dz=+5->0)",
             "direction": "0.00 mm plastic flex rigid assembly",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Rear Gate Gravity (-Z) Support on Body L-Hook Pockets",
+            "direction": "downward gravity (-Z 2.0 mm)",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "40 PPI Filter Top-Drop Orientation (+Z), Gravity (-Z) Stop & Anti-Suck Guard (+X)",
+            "direction": "top slide-in, bottom floor gravity stop, +X orange guard",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Optional NA-FC1 Rear Clip @ Z=44.0..96.0 mm (Slide-On, Gravity -Z Stop, 5-DOF Lock, Ø17mm Dial)",
+            "direction": "100% gate engaged, blind -Z gravity stop, top drop-in controller",
             "colliding_triangles": 0,
             "pass": true
           }
@@ -2558,7 +2588,7 @@
         "routed_cables": [
           {
             "name": "Spline: PWM_Bay1 (Fan -> 6.2x6.4 mm Groove Z=33.0 -> Rear Spine)",
-            "direction": "3D routed spline (2 pts, 50 samples, r=1.8 mm, 0 wall clips)",
+            "direction": "3D routed spline (4 pts, 63 samples, r=1.8 mm, 0 wall clips)",
             "colliding_triangles": 0,
             "pass": true
           },
@@ -2625,7 +2655,7 @@
         "rear_plenum_sealed_pass": true,
         "optional_nafc1_clip_pass": true,
         "stacking_interlock_collisions": 0,
-        "stacking_interlock_lock_hits": 120,
+        "stacking_interlock_lock_hits": 116,
         "stacking_interlock_pass": true,
         "m4_nuts_checked": 11,
         "m4_nut_collisions": 0,
@@ -2656,8 +2686,8 @@
             "pass": true
           },
           {
-            "name": "Pyramidal Stacking Interlock @ Z=246.6 mm",
-            "direction": "vertical stack (+Z) & lateral shear lock",
+            "name": "Pyramidal Stacking Interlock + Gravity (-Z) & 4-Way Shear @ Z=246.6 mm",
+            "direction": "vertical stack (-Z gravity & +/-X, +/-Y shear lock)",
             "colliding_triangles": 0,
             "pass": true
           },
@@ -2668,8 +2698,20 @@
             "pass": true
           },
           {
-            "name": "Optional NA-FC1 Rear Clip Zero-Flex Vertical Slide-On (dz=+60->0)",
-            "direction": "straight vertical slide onto Quad Left Spine (-Z)",
+            "name": "Rear Gate Gravity (-Z) Support on Body L-Hook Pockets",
+            "direction": "downward gravity (-Z 2.0 mm)",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "40 PPI Filter Top-Drop Orientation (+Z), Gravity (-Z) Stop & Anti-Suck Guard (+X)",
+            "direction": "top slide-in, bottom floor gravity stop, +X orange guard",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Optional NA-FC1 Rear Clip @ Z=94.0..146.0 mm (Slide-On, Gravity -Z Stop, 5-DOF Lock, Ø17mm Dial)",
+            "direction": "100% gate engaged, blind -Z gravity stop, top drop-in controller",
             "colliding_triangles": 0,
             "pass": true
           }
@@ -2817,13 +2859,13 @@
         "routed_cables": [
           {
             "name": "Spline: PWM_Bay1 (Fan -> 6.2x6.4 mm Groove Z=32.4 -> Rear Spine)",
-            "direction": "3D routed spline (4 pts, 87 samples, r=1.8 mm, 0 wall clips)",
+            "direction": "3D routed spline (4 pts, 88 samples, r=1.8 mm, 0 wall clips)",
             "colliding_triangles": 0,
             "pass": true
           },
           {
             "name": "Spline: PWM_Bay3 (Fan -> 6.2x6.4 mm Groove Z=153.3 -> Rear Spine)",
-            "direction": "3D routed spline (4 pts, 56 samples, r=1.8 mm, 0 wall clips)",
+            "direction": "3D routed spline (4 pts, 60 samples, r=1.8 mm, 0 wall clips)",
             "colliding_triangles": 0,
             "pass": true
           },
@@ -2945,14 +2987,26 @@
             "pass": true
           },
           {
-            "name": "Pyramidal Stacking Interlock @ Z=144.0 mm",
-            "direction": "vertical stack (+Z) & lateral shear lock",
+            "name": "Pyramidal Stacking Interlock + Gravity (-Z) & 4-Way Shear @ Z=144.0 mm",
+            "direction": "vertical stack (-Z gravity & +/-X, +/-Y shear lock)",
             "colliding_triangles": 0,
             "pass": true
           },
           {
             "name": "Zero-Flex Rigid Drop-In Path (dy=+22->0 @ dz=+5, drop dz=+5->0)",
             "direction": "0.00 mm plastic flex rigid assembly",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Rear Gate Gravity (-Z) Support on Body L-Hook Pockets",
+            "direction": "downward gravity (-Z 2.0 mm)",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "40 PPI Filter Top-Drop Orientation (+Z), Gravity (-Z) Stop & Anti-Suck Guard (+X)",
+            "direction": "top slide-in, bottom floor gravity stop, +X orange guard",
             "colliding_triangles": 0,
             "pass": true
           }
@@ -3410,7 +3464,7 @@
         "m4_fasteners_pass": true,
         "joining_checks": [
           {
-            "name": "1U Panel vs Drop-In Snap Retainer Clip",
+            "name": "1U Panel vs Drop-In Snap Retainer Clip (Fit + Gravity -Z + Rear Lock)",
             "direction": "rear cradle clip slots (Y=19.1..22.1)",
             "colliding_triangles": 0,
             "pass": true
@@ -3467,7 +3521,7 @@
     "grid_dx_mm": 2.0,
     "total_enclosures": 6,
     "passed_enclosures": 6,
-    "elapsed_s": 4.91,
+    "elapsed_s": 5.12,
     "all_pass": true,
     "enclosures": [
       {
@@ -4923,7 +4977,7 @@
     "passed_combinations": 36,
     "failed_combinations": 0,
     "unique_physics_solves": 20,
-    "elapsed_s": 16.05,
+    "elapsed_s": 16.21,
     "all_pass": true,
     "entries": [
       {
