@@ -38,10 +38,11 @@ import hardware_ports_and_cables as HPC
 
 
 def load_all_stls():
+    """Loads the flagship `2x Duo (128 mm T30) + MS-A2/Switch Head (144 mm T30)` STL set!"""
     return (
-        HR.load_body("quad/DGX_Stack_Quad_Monolith_Body.stl", 246.6),
-        HR.load_fascia("quad/DGX_Stack_Quad_Side40PPI_Bezel.stl", -158.0, 246.6),
-        HR.load_gate("quad/DGX_Stack_Quad_Rear_Cable_Gate.stl", +83.2, 45.0, 0.8),
+        HR.load_body("duo/DGX_Stack_Duo_Monolith_Body.stl", 128.0),
+        HR.load_fascia("duo/DGX_Stack_Duo_Side40PPI_Bezel.stl", -158.0, 128.0),
+        HR.load_gate("duo/DGX_Stack_Duo_Rear_Cable_Gate.stl", +83.2, 45.0, 0.8),
         HR.load_body("msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl", 144.0),
         HR.load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -158.0, 144.0),
         HR.load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, 7.5),
@@ -81,7 +82,7 @@ def shoot(sc, cam_o, cam_d, fname, loc_m, tgt_m, lens_mm=45.0, focus_m=None):
 
 
 def place_stacked_with_gap(tag, stls, preset, x_desk_mm, y_desk_mm, rot_z_deg=32.0, z_gap_mm=0.6, full_rear_cables=False):
-    """Places Quad + MS-A2/Switch with controllable stacking gap (0.6 mm crisp reveal OR 28 mm hover-stack!)."""
+    """Places flagship `2x Duo (128 mm) + MS-A2/Switch Head (144 mm)` = 401.2 mm stack w/ 2 crisp 0.6 mm seams!"""
     m_b, m_f, m_r, m_g, m_t = HR.make_colorway_mats(preset)
     m_al   = HR.make_metal_mat(f"{tag}_Al",   (188, 170, 134), rough=0.22, metal=0.88)
     m_a2   = HR.make_metal_mat(f"{tag}_A2",   (32, 35, 42),    rough=0.28, metal=0.80)
@@ -100,16 +101,19 @@ def place_stacked_with_gap(tag, stls, preset, x_desk_mm, y_desk_mm, rot_z_deg=32
         obj.parent = root
         return obj
 
-    q4_b, q4_f, q4_g, hd_b, hd_f, hd_g, hd_t = stls
+    duo_b, duo_f, duo_g, hd_b, hd_f, hd_g, hd_t = stls
 
-    attach(HR.add_mesh(f"{tag}_Q4B", q4_b, m_b, (ox, oy, 0.0)))
-    attach(HR.add_bezel_two_tone(f"{tag}_Q4F", q4_f, m_f, m_r, (ox, oy, 0.0)))
-    attach(HR.add_mesh(f"{tag}_Q4G", q4_g, m_g, (ox, oy, 0.0)))
-    attach(HR.add_box(f"{tag}_Fm4", -153.0 + ox, -121.0 + oy, 6.0, 5.4, 122.0, 234.0, m_foam))
-    for fz in (63.0, 183.0):
-        HR.add_real_t30_fan(f"{tag}_F4_{int(fz)}", -133.0 + ox, -121.0 + oy, fz, m_fan, m_fan, root)
+    # Lower Duo #1 (Z = 0.0 .. 128.0) & Upper Duo #2 (Z = z_d2 .. z_d2 + 128.0)
+    z_d2 = 128.0 + (0.6 if z_gap_mm > 5.0 else z_gap_mm)
+    for di, zd in enumerate((0.0, z_d2)):
+        attach(HR.add_mesh(f"{tag}_D{di}B", duo_b, m_b, (ox, oy, zd)))
+        attach(HR.add_bezel_two_tone(f"{tag}_D{di}F", duo_f, m_f, m_r, (ox, oy, zd)))
+        attach(HR.add_mesh(f"{tag}_D{di}G", duo_g, m_g, (ox, oy, zd)))
+        attach(HR.add_box(f"{tag}_FmD{di}", -153.0 + ox, -121.0 + oy, zd + 6.0, 5.4, 122.0, 116.0, m_foam))
+        HR.add_real_t30_fan(f"{tag}_FD{di}", -133.0 + ox, -121.0 + oy, zd + 64.0, m_fan, m_fan, root)
 
-    zh = 246.6 + z_gap_mm
+    # Top Head-Unit (MS-A2 + Switch, Z = zh .. zh + 144.0)
+    zh = z_d2 + 128.0 + z_gap_mm
     attach(HR.add_mesh(f"{tag}_HDB", hd_b, m_b, (ox, oy, zh)))
     attach(HR.add_bezel_two_tone(f"{tag}_HDF", hd_f, m_f, m_r, (ox, oy, zh)))
     attach(HR.add_mesh(f"{tag}_HDG", hd_g, m_g, (ox, oy, zh)))
@@ -117,11 +121,12 @@ def place_stacked_with_gap(tag, stls, preset, x_desk_mm, y_desk_mm, rot_z_deg=32
     attach(HR.add_box(f"{tag}_FmH", -153.0 + ox, -121.0 + oy, zh + 11.0, 5.4, 122.0, 122.0, m_foam))
     HR.add_real_t30_fan(f"{tag}_FH", -133.0 + ox, -121.0 + oy, zh + 72.0, m_fan, m_fan, root)
 
-    # Real black-oxide M4 bolts shifted cleanly with z_gap_mm (v2.3 Option B coordinates!)
+    # All 18 real black-oxide M4 socket-head screws (6 per module: 4x M4x45 + 2x M4x20)!
     x_head = -158.6 + ox
-    q_pts = [(-121.0 + dy, cz + dz) for cz in (63.0, 183.0) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, 14.0), (-18.5, 123.3), (-18.5, 232.6)]
-    h_pts = [(-121.0 + dy, zh + 72.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, zh + 14.0), (-18.5, zh + 130.0)]
-    for i, (by, bz) in enumerate(q_pts + h_pts):
+    d1_pts = [(-121.0 + dy, 64.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, 14.0), (-18.5, 114.0)]
+    d2_pts = [(-121.0 + dy, z_d2 + 64.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, z_d2 + 14.0), (-18.5, z_d2 + 114.0)]
+    h_pts  = [(-121.0 + dy, zh + 72.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, zh + 14.0), (-18.5, zh + 130.0)]
+    for i, (by, bz) in enumerate(d1_pts + d2_pts + h_pts):
         sc_o = HR.add_cyl(f"{tag}_M4_{i}", 0, 0, 0, 3.5, 3.2, m_bolt, verts=20)
         sc_o.rotation_euler = (0.0, math.radians(90.0), 0.0)
         sc_o.location = (x_head * MM, (by + oy) * MM, bz * MM); sc_o.parent = root
@@ -130,9 +135,9 @@ def place_stacked_with_gap(tag, stls, preset, x_desk_mm, y_desk_mm, rot_z_deg=32
         hx.location = ((x_head - 1.3) * MM, (by + oy) * MM, bz * MM); hx.parent = root
 
     if full_rear_cables:
-        HR.add_desktop_rear_ports_and_cables(tag, ox, oy, root, z_gap_mm=z_gap_mm)
+        HR.add_duo2_head_rear_ports_and_cables(tag, ox, oy, root, z_gap_mm=z_gap_mm)
     else:
-        for i, zs in enumerate([6.2, 66.7, 127.2, 187.7]):
+        for i, zs in enumerate([7.0, 68.6, z_d2 + 7.0, z_d2 + 68.6]):
             attach(HR.add_box(f"{tag}_Spk{i}", 0.0 + ox, -73.0 + oy, zs, 150.0, 150.0, 50.5, m_al, bevel_mm=1.8))
         attach(HR.add_box(f"{tag}_A2", -16.5 + ox, -68.5 + oy, zh + 14.5, 189.0, 196.0, 48.0, m_a2, bevel_mm=1.5))
         attach(HR.add_box(f"{tag}_SW", -16.5 + ox, -23.0 + oy, zh + 87.7, 158.0, 101.0, 25.0, m_al, bevel_mm=1.0))
@@ -315,6 +320,9 @@ def run_batch(batch: int, samples: int, res=(1920, 1080), verify_only: bool = Fa
                 shoot(sc, cam_o, cam_d, "05_hero_top_down_architectural_1080p.png", (-0.22, -1.18, 0.96), (+0.08, -0.02, 0.16), lens_mm=36.0, focus_m=(+0.185, +0.015, 0.22))
 
     elif batch == 2:
+        def want(sid):
+            return (only_shots is None) or (sid in only_shots)
+
         # Shots 06–10: Macro details, raking light & wide editorial penthouse
         sc, cam_o, cam_d = init_scene(samples, res=res)
         HR.build_penthouse_studio("front_winner")
@@ -322,11 +330,16 @@ def run_batch(batch: int, samples: int, res=(1920, 1080), verify_only: bool = Fa
         HR.setup_optical_compositor(sc)
         place_stacked_with_gap("Hero2", stls, "twotone_dark_gray_orange", +185.0, +15.0, rot_z_deg=32.0, z_gap_mm=0.6)
 
-        shoot(sc, cam_o, cam_d, "06_macro_fascia_bolts_seam_1080p.png",       (-0.16, -0.62, 0.27), (+0.12, -0.02, 0.24), lens_mm=65.0)
-        shoot(sc, cam_o, cam_d, "07_macro_stacking_joint_reveal_1080p.png",   (+0.02, -0.58, 0.26), (+0.17, -0.02, 0.25), lens_mm=85.0)
-        shoot(sc, cam_o, cam_d, "08_macro_coke_can_scale_1080p.png",          (+0.68, -0.44, 0.11), (+0.24, -0.02, 0.18), lens_mm=50.0, focus_m=(+0.45, -0.095, 0.08))
-        shoot(sc, cam_o, cam_d, "09_macro_louver_raking_light_1080p.png",     (-0.46, -0.46, 0.20), (+0.10, +0.01, 0.20), lens_mm=58.0)
-        shoot(sc, cam_o, cam_d, "10_hero_wide_penthouse_workspace_1080p.png", (-0.10, -2.05, 0.44), (+0.05, +0.06, 0.22), lens_mm=32.0, focus_m=(+0.185, +0.015, 0.20))
+        if want("06"):
+            shoot(sc, cam_o, cam_d, "06_macro_fascia_bolts_seam_1080p.png",       (-0.16, -0.62, 0.27), (+0.12, -0.02, 0.24), lens_mm=65.0)
+        if want("07"):
+            shoot(sc, cam_o, cam_d, "07_macro_stacking_joint_reveal_1080p.png",   (+0.02, -0.58, 0.26), (+0.17, -0.02, 0.25), lens_mm=85.0)
+        if want("08"):
+            shoot(sc, cam_o, cam_d, "08_macro_coke_can_scale_1080p.png",          (+0.68, -0.44, 0.11), (+0.24, -0.02, 0.18), lens_mm=50.0, focus_m=(+0.45, -0.095, 0.08))
+        if want("09"):
+            shoot(sc, cam_o, cam_d, "09_macro_louver_raking_light_1080p.png",     (-0.46, -0.46, 0.20), (+0.10, +0.01, 0.20), lens_mm=58.0)
+        if want("10"):
+            shoot(sc, cam_o, cam_d, "10_hero_wide_penthouse_workspace_1080p.png", (-0.10, -2.08, 0.45), (+0.05, +0.06, 0.225), lens_mm=32.0, focus_m=(+0.185, +0.015, 0.205))
 
     elif batch == 3:
         # Shots 11–15: Full cabled rear views + Integrated Aerodynamic Cable-Management Lock Gate + Floor PSU!
@@ -345,15 +358,15 @@ def run_batch(batch: int, samples: int, res=(1920, 1080), verify_only: bool = Fa
             return (only_shots is None) or (sid in only_shots)
 
         if want("11"):
-            shoot(sc, cam_o, cam_d, "11_rear_34_full_cabled_1080p.png",         (-0.34, -1.42, 0.34), (+0.04, -0.24, 0.19), lens_mm=48.0)
+            shoot(sc, cam_o, cam_d, "11_rear_34_full_cabled_1080p.png",         (-0.34, -1.44, 0.35), (+0.04, -0.24, 0.20), lens_mm=47.0)
         if want("12"):
-            shoot(sc, cam_o, cam_d, "12_rear_umbilical_drop_1080p.png",         (-0.36, -1.24, 0.25), (+0.03, -0.28, 0.16), lens_mm=45.0)
+            shoot(sc, cam_o, cam_d, "12_rear_umbilical_drop_1080p.png",         (-0.36, -1.26, 0.25), (+0.03, -0.28, 0.16), lens_mm=45.0)
         if want("13"):
-            shoot(sc, cam_o, cam_d, "13_macro_hidden_nafc1_and_pwm_1080p.png",  (+0.42, -0.76, 0.17), (+0.135, -0.335, 0.126), lens_mm=70.0)
+            shoot(sc, cam_o, cam_d, "13_macro_hidden_nafc1_and_pwm_1080p.png",  (+0.42, -0.76, 0.14), (+0.135, -0.335, 0.096), lens_mm=70.0)
         if want("14"):
             shoot(sc, cam_o, cam_d, "14_macro_qsfp28_and_trunk_1080p.png",      (+0.02, -0.88, 0.16), (+0.02, -0.32, 0.14), lens_mm=62.0)
         if want("15"):
-            shoot(sc, cam_o, cam_d, "15_macro_msa2_switch_rear_ports_1080p.png",(+0.18, -0.90, 0.34), (+0.02, -0.32, 0.31), lens_mm=65.0)
+            shoot(sc, cam_o, cam_d, "15_macro_msa2_switch_rear_ports_1080p.png",(+0.18, -0.90, 0.35), (+0.02, -0.32, 0.32), lens_mm=65.0)
 
     elif batch == 4:
         def want(sid):
@@ -369,7 +382,7 @@ def run_batch(batch: int, samples: int, res=(1920, 1080), verify_only: bool = Fa
             if want("16"):
                 shoot(sc, cam_o, cam_d, "16_disassembled_full_tabletop_1080p.png",    (+0.04, -1.78, 0.62), (+0.06, -0.02, 0.13), lens_mm=38.0)
             if want("17"):
-                shoot(sc, cam_o, cam_d, "17_macro_exploded_bolts_and_nuts_1080p.png", (-0.18, -0.96, 0.30), (-0.28, +0.04, 0.13), lens_mm=58.0)
+                shoot(sc, cam_o, cam_d, "17_macro_exploded_bolts_and_nuts_1080p.png", (-0.18, -0.96, 0.36), (-0.28, +0.04, 0.195), lens_mm=58.0)
 
         if not (want("18") or want("19") or want("20")):
             return

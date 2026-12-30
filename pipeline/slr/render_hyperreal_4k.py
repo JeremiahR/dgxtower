@@ -85,6 +85,29 @@ def load_fascia(rel, x_min_asm, z_top, z_shift=0.0):
     return tm
 
 
+def load_fascia_parts(rel, x_min_asm, z_top, z_shift=0.0):
+    """Loads outer 6.6 mm PETG-CF Bezel and 3.4 mm Signal-Orange PETG Filter-Guard separately for exploded shots."""
+    tm = trimesh.load(desk_p(rel), force="mesh").copy()
+    v = tm.vertices
+    va = np.column_stack([v[:, 2], v[:, 1], -v[:, 0]])
+    va[:, 0] += x_min_asm - va[:, 0].min()
+    va[:, 1] += -186.0 - va[:, 1].min()
+    va[:, 2] += (0.5 * z_top + z_shift) - 0.5 * (va[:, 2].min() + va[:, 2].max())
+    tm.vertices = va
+    tg = None
+    guard_rel = rel.replace("_Side40PPI_Bezel.stl", "_Orange_FilterGuard.stl")
+    guard_p = desk_p(guard_rel)
+    if guard_rel != rel and os.path.exists(guard_p):
+        tg = trimesh.load(guard_p, force="mesh").copy()
+        vg = tg.vertices
+        vga = np.column_stack([vg[:, 2], vg[:, 1], -vg[:, 0]])
+        vga[:, 0] += (x_min_asm + 6.6) - vga[:, 0].min()
+        vga[:, 1] += -186.0 - vga[:, 1].min()
+        vga[:, 2] += (0.5 * z_top + z_shift) - 0.5 * (vga[:, 2].min() + vga[:, 2].max())
+        tg.vertices = vga
+    return tm, tg
+
+
 def load_gate(rel, x_max_asm, y_max_asm, z_min_asm):
     tm = trimesh.load(desk_p(rel), force="mesh").copy()
     v = tm.vertices
@@ -1247,6 +1270,149 @@ def add_desktop_rear_ports_and_cables(tag, ox, oy, root, z_gap_mm=0.0):
     ], 4.2, pm["cbl_pwr"], boot_mat=pm["boot_blk"])
 
 
+def add_duo2_head_rear_ports_and_cables(tag, ox, oy, root, z_gap_mm=0.6):
+    """
+    Flagship `2x Duo + MS-A2/Switch Head` rear hardware I/O + 21/21 occlusion-verified zero-clip cables:
+      - 4x Champagne-Gold NVIDIA DGX Sparks (Duo #1 @ 7.0, 68.6 + Duo #2 @ z_d2+7.0, z_d2+68.6)
+      - Minisforum MS-A2 + PCIe x16 NIC + TP-Link TL-SG108 Switch on Orange Tray (Head @ zh=256+2*z_gap)
+      - Zero-flex slide-on Noctua NA-FC1 on Duo #1 Left Spine (Z=68..120 mm) w/ all 3 PWM leads
+      - Closed 4-node 200GbE QSFP28 Twinax ring, 5x Cat6a + Uplink, 6x Power leads -> 1 sleeved umbilical!
+    """
+    col = bpy.context.scene.collection
+    pm = HPC.make_port_and_cable_mats()
+    m_gold = make_metal_mat(f"{tag}_SparkGold", (188, 162, 120), rough=0.22, metal=0.90)
+    m_gun  = make_metal_mat(f"{tag}_MSA2Gun",   (36, 40, 48),    rough=0.26, metal=0.84)
+    m_sw   = make_metal_mat(f"{tag}_SwitchBlk", (26, 28, 34),    rough=0.30, metal=0.78)
+    m_pwm  = make_simple_mat(f"{tag}_NoctuaPWM",(20, 20, 22),    rough=0.46)
+    m_nc_d = make_metal_mat(f"{tag}_NoctuaDial",(118, 62, 36),   rough=0.26, metal=0.65)
+
+    def mk_box(nm, sz, pos, mat):
+        ob = add_box(nm, pos[0] + ox + 0.5 * sz[0], pos[1] + oy + 0.5 * sz[1], pos[2], sz[0], sz[1], sz[2], mat, bevel_mm=min(1.5, min(sz) * 0.15))
+        ob.parent = root
+        return ob
+
+    def mk_cyl_y(nm, r, d, loc, mat):
+        ob = add_cyl(nm, 0, 0, 0, r, d, mat, verts=18)
+        ob.rotation_euler = (math.radians(90.0), 0.0, 0.0)
+        ob.location = ((loc[0] + ox) * MM, (loc[1] + oy) * MM, loc[2] * MM)
+        ob.parent = root
+        return ob
+
+    def mk_cable(nm, pts_local, rad, mat, boot_mat=None, pull_tab=None):
+        pts_shifted = [(p[0] + ox, p[1] + oy, p[2]) for p in pts_local]
+        cd = bpy.data.curves.new(nm, type="CURVE"); cd.dimensions = "3D"; cd.resolution_u = 28
+        cd.bevel_depth = rad * MM; cd.bevel_resolution = 8
+        sp = cd.splines.new("NURBS"); sp.points.add(len(pts_shifted) - 1)
+        for i, (x, y, z) in enumerate(pts_shifted):
+            sp.points[i].co = (x * MM, y * MM, z * MM, 1.0)
+        sp.order_u = min(4, len(pts_shifted)); sp.use_endpoint_u = True
+        ob = bpy.data.objects.new(nm, cd); ob.data.materials.append(mat); col.objects.link(ob); ob.parent = root
+
+        if boot_mat is not None and len(pts_shifted) >= 2:
+            for stg, ip, inx in [("S", 0, 1), ("E", -1, -2)]:
+                p0 = Vector(pts_shifted[ip]) * MM; p1 = Vector(pts_shifted[inx]) * MM
+                dv = p1 - p0
+                if dv.length > 1e-4:
+                    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=rad * MM * 1.52, depth=0.015, location=p0 + dv.normalized() * 0.006)
+                    bt = bpy.context.active_object; bt.name = f"{nm}_B{stg}"
+                    bt.rotation_euler = dv.to_track_quat("Z", "Y").to_euler()
+                    bt.data.materials.append(boot_mat); bt.parent = root
+                    if pull_tab is not None:
+                        bpy.ops.mesh.primitive_cube_add(size=1.0, location=p0 + dv.normalized() * 0.015 + Vector((0, 0, 0.004)))
+                        tb = bpy.context.active_object; tb.name = f"{nm}_T{stg}"
+                        tb.scale = (0.0042, 0.013, 0.0015); tb.data.materials.append(pull_tab); tb.parent = root
+        return ob
+
+    z_d2 = 128.0 + z_gap_mm
+    zh   = 256.0 + 2.0 * z_gap_mm
+    gb_zs = [7.0, 68.6, z_d2 + 7.0, z_d2 + 68.6]
+    for bi, zs in enumerate(gb_zs):
+        mk_box(f"{tag}_GB{bi}", (150.0, 150.0, 50.5), (-75.0, -148.0, zs), m_gold)
+        y_io = +1.8
+        zc = zs + 17.5
+        mk_box(f"{tag}_GBIO{bi}", (142.0, 1.8, 20.0), (-71.0, y_io, zc - 10.0), pm["io_bezel"])
+        for vx in range(-66, 68, 7):
+            mk_box(f"{tag}_GV{bi}_{vx}", (4.2, 1.4, 9.5), (vx, y_io + 0.3, zc + 13.0), pm["port_hole"])
+        mk_cyl_y(f"{tag}_GPB{bi}", 3.2, 2.2, (+62.0, y_io + 1.4, zc), pm["cage_metal"])
+        for ui, ux in enumerate([+51.0, +42.0, +33.0, +24.0]):
+            mk_box(f"{tag}_GUC{bi}_{ui}", (7.6, 1.8, 3.6), (ux - 3.8, y_io + 0.8, zc - 1.8), pm["cage_metal"])
+            mk_box(f"{tag}_GUH{bi}_{ui}", (5.8, 1.6, 2.0), (ux - 2.9, y_io + 1.3, zc - 1.0), pm["port_hole"])
+        mk_box(f"{tag}_GHD{bi}", (14.5, 1.8, 5.5), (+9.0 - 7.25, y_io + 0.8, zc - 2.75), pm["cage_metal"])
+        mk_box(f"{tag}_GRJ{bi}", (14.0, 2.0, 12.2), (-8.0 - 7.0, y_io + 0.8, zc - 6.1), pm["cage_metal"])
+        mk_box(f"{tag}_GRL{bi}", (1.8, 1.6, 1.8), (-13.0, y_io + 1.6, zc + 3.5), pm["led_green"])
+        mk_box(f"{tag}_GRA{bi}", (1.8, 1.6, 1.8), (-4.0,  y_io + 1.6, zc + 3.5), pm["led_amber"])
+        for qi, qx in enumerate([-32.0, -55.0]):
+            mk_box(f"{tag}_GQC{bi}_{qi}", (19.0, 2.6, 10.8), (qx - 9.5, y_io + 0.8, zc - 5.4), pm["cage_metal"])
+            mk_box(f"{tag}_GQH{bi}_{qi}", (16.4, 2.2, 8.2),  (qx - 8.2, y_io + 1.5, zc - 4.1), pm["port_hole"])
+            mk_box(f"{tag}_GQL{bi}_{qi}", (2.0, 1.6, 1.8),   (qx - 1.0, y_io + 1.8, zc + 5.8), pm["led_green"])
+
+    z_a2 = zh + 14.5
+    mk_box(f"{tag}_MSA2", (189.0, 196.0, 48.0), (-111.0, -166.5, z_a2), m_gun)
+    y_a2 = +29.3
+    zc_a2 = z_a2 + 15.0
+    mk_box(f"{tag}_A2IO", (178.0, 1.8, 22.0), (-105.5, y_a2, zc_a2 - 11.0), pm["io_bezel"])
+    mk_box(f"{tag}_A2PCIe", (92.0, 2.0, 14.0), (-62.0, y_a2 + 0.4, z_a2 + 30.0), pm["cage_metal"])
+    for pi, px in enumerate([-38.0, -10.0]):
+        mk_box(f"{tag}_A2PQ{pi}", (18.0, 2.4, 9.5), (px - 9.0, y_a2 + 0.8, z_a2 + 32.2), pm["port_hole"])
+    mk_cyl_y(f"{tag}_A2DC",  5.2, 2.4, (+60.0, y_a2 + 1.4, zc_a2), pm["cage_metal"])
+    mk_cyl_y(f"{tag}_A2DCP", 1.2, 2.8, (+60.0, y_a2 + 1.6, zc_a2), pm["gold_pin"])
+    for si, sx in enumerate([+36.0, +18.0]):
+        mk_box(f"{tag}_A2SFP{si}", (14.5, 2.4, 10.0), (sx - 7.25, y_a2 + 0.8, zc_a2 - 5.0), pm["cage_metal"])
+    for ri, rx in enumerate([-4.0, -22.0]):
+        mk_box(f"{tag}_A2RJ{ri}", (14.0, 2.0, 12.0), (rx - 7.0, y_a2 + 0.8, zc_a2 - 6.0), pm["cage_metal"])
+        mk_box(f"{tag}_A2RL{ri}", (1.8, 1.6, 1.8), (rx - 4.5, y_a2 + 1.6, zc_a2 + 3.5), pm["led_green"])
+    mk_box(f"{tag}_A2HD", (14.5, 1.8, 5.5), (-46.0 - 7.25, y_a2 + 0.8, zc_a2 - 2.75), pm["cage_metal"])
+    for ui, ux in enumerate([-64.0, -78.0, -92.0]):
+        mk_box(f"{tag}_A2U{ui}", (11.5, 1.8, 5.4), (ux - 5.75, y_a2 + 0.8, zc_a2 - 2.7), pm["cage_metal"])
+
+    z_sw = zh + 87.7
+    mk_box(f"{tag}_SW", (158.0, 101.0, 25.0), (-95.5, -73.5, z_sw), m_sw)
+    y_sw = +27.3
+    zc_sw = z_sw + 12.5
+    mk_box(f"{tag}_SWIO", (148.0, 1.6, 18.0), (-90.5, y_sw, zc_sw - 9.0), pm["io_bezel"])
+    for pi in range(8):
+        px = -78.5 + pi * 16.0
+        mk_box(f"{tag}_SWRJ{pi}", (13.0, 1.8, 11.2), (px - 6.5, y_sw + 0.6, zc_sw - 5.6), pm["cage_metal"])
+        mk_box(f"{tag}_SWRH{pi}", (10.5, 1.6, 8.6),  (px - 5.25, y_sw + 1.1, zc_sw - 4.3), pm["port_hole"])
+        if pi < 5 or pi == 7:
+            mk_box(f"{tag}_SWLD{pi}", (1.6, 1.5, 1.6), (px - 4.5, y_sw + 1.4, zc_sw + 3.2), pm["led_green"])
+
+    clip_m = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, +30.2, 68.0)
+    m_clip = make_hyper_fdm_mat(f"{tag}_ClipASA", (56, 60, 68), rough=0.40)
+    add_mesh(f"{tag}_NAFC1_Clip", clip_m, m_clip, (ox, oy, 0.0)).parent = root
+    mk_box(f"{tag}_NAFC1", (13.5, 24.5, 47.5), (-101.2, +32.4, 70.6), pm["boot_blk"])
+    dial = add_cyl(f"{tag}_NAFC1_Dial", 0, 0, 0, 8.5, 8.0, m_nc_d, verts=28)
+    dial.rotation_euler = (0.0, math.radians(-90.0), 0.0)
+    dial.location = ((-101.2 + ox) * MM, (+44.6 + oy) * MM, 94.3 * MM); dial.parent = root
+    mk_box(f"{tag}_NAFC1_LED", (2.0, 2.0, 2.0), (-95.5, +56.8, 108.0), pm["led_green"])
+
+    m_uplink = make_simple_mat(f"{tag}_Cat6Uplink", (175, 184, 196), rough=0.38)
+    mat_lookup  = {"pwm": m_pwm, "cbl_ring": pm["cbl_ring"], "cbl_25g": pm["cbl_25g"], "uplink": m_uplink, "cbl_pwr": pm["cbl_pwr"]}
+    boot_lookup = {None: None, "boot_blk": pm["boot_blk"], "boot_cop": pm["boot_cop"]}
+    tab_lookup  = {None: None, "pull_tab": pm["pull_tab"]}
+    for spec in COV.get_duo2_head_rear_cable_specs(z_gap_mm=z_gap_mm):
+        mk_cable(
+            f"{tag}_{spec['name']}", spec["pts"], spec["radius"],
+            mat_lookup[spec["mat_key"]], boot_mat=boot_lookup[spec["boot_key"]], pull_tab=tab_lookup[spec["pull_tab_key"]],
+        )
+    mk_cable(f"{tag}_Uplink_Floor", [
+        (+72.0, +135.0, -616.0), (+15.0, +136.0, -638.0), (-145.0, +136.0, -640.0), (-1450.0, +136.0, -640.0),
+    ], 1.75, m_uplink)
+    mk_cyl_y(f"{tag}_SleeveCollar", 8.2, 24.0, (+72.0, +58.0, 6.8), pm["boot_blk"])
+    m_psu_al = make_metal_mat(f"{tag}_PSUAlu", (42, 46, 54), rough=0.28, metal=0.86)
+    m_psu_ft = make_simple_mat(f"{tag}_PSURub", (14, 15, 18), rough=0.82)
+    mk_box(f"{tag}_FloorPSU", (240.0, 125.0, 62.0), (-48.0, +68.0, -640.0), m_psu_al)
+    mk_box(f"{tag}_FloorPSU_Face", (224.0, 2.0, 48.0), (-40.0, +192.5, -633.0), pm["io_bezel"])
+    mk_box(f"{tag}_FloorPSU_LED", (10.0, 2.5, 4.0), (-26.0, +193.5, -598.0), pm["led_green"])
+    mk_box(f"{tag}_FloorPSU_Sw",  (14.0, 4.0, 20.0), (+156.0, +193.0, -616.0), pm["boot_blk"])
+    for fx in (-36.0, +166.0):
+        for fy in (+80.0, +176.0):
+            mk_box(f"{tag}_PSUFt_{int(fx)}_{int(fy)}", (16.0, 16.0, 6.0), (fx, fy, -646.0), m_psu_ft)
+    mk_cable(f"{tag}_FloorPSU_AC", [
+        (-50.0, +130.0, -612.0), (-145.0, +130.0, -638.0), (-1450.0, +130.0, -638.0),
+    ], 4.2, pm["cbl_pwr"], boot_mat=pm["boot_blk"])
+
+
 def place_quad_plus_head(tag, stls, preset, x_desk_mm, y_desk_mm, rot_z_deg=0.0, full_rear_cables=False):
     m_b, m_f, m_r, m_g, m_t = make_colorway_mats(preset)
     m_al   = make_metal_mat(f"{tag}_Al",   (188, 170, 134), rough=0.22, metal=0.88)
@@ -1297,10 +1463,11 @@ def place_quad_plus_head(tag, stls, preset, x_desk_mm, y_desk_mm, rot_z_deg=0.0,
 
 def place_disassembled_winner_showcase(stls):
     """
-    v2.3 Option B tabletop industrial-design teardown & stacking showcase ON the oiled walnut desk:
-      - Single-piece merged Bezel (NO separate Retainer STL!), expanded 40 PPI foam, 2x Phanteks T30,
-        M4x45 fan bolts + M4x20 rear cheek bolts + captive ISO 4032 steel M4 hex nuts!
-      - Sculpted Bezier rear-left alcove + optional vertical slide-on NA-FC1 Rear Clip!
+    v2.3.1 Flagship `Duo (870 g, 1 Spool!) + MS-A2/Switch Head (920 g, 1 Spool!)` tabletop teardown:
+      - Shows the REAL two-piece 10 mm intake stack exploded cleanly along -X:
+        6.6 mm Matte Black PETG-CF Outer Bezel + 40 PPI Foam + 3.4 mm Signal-Orange PETG Anti-Suck Filter-Guard
+        + Phanteks T30-120 + 4x M4x45 + 2x M4x20 + 6x captive ISO 4032 steel M4 hex nuts!
+      - Second Duo stacked beside or Head-Unit right beside it + Switch, MS-A2, Orange Tray & NA-FC1 on walnut!
     """
     m_b, m_f, m_r, m_g, m_t = make_colorway_mats("twotone_dark_gray_orange")
     m_al   = make_metal_mat("Dis_SparkGold", (188, 162, 120), rough=0.22, metal=0.90)
@@ -1314,11 +1481,12 @@ def place_disassembled_winner_showcase(stls):
     m_nc   = make_simple_mat("Dis_NAFC1",    (22, 22, 24),    rough=0.42)
     m_dial = make_metal_mat("Dis_NocDial",   (118, 62, 36),   rough=0.26, metal=0.65)
 
-    q4_b, q4_f, q4_g, hd_b, hd_f, hd_g, hd_t = stls
+    duo_b, duo_f, duo_g, hd_b, hd_f, hd_g, hd_t = stls
+    duo_bez_only, duo_guard_only = load_fascia_parts("duo/DGX_Stack_Duo_Side40PPI_Bezel.stl", -158.0, 128.0)
     ox, oy = +32.0, +76.0
 
-    # 1. LEFT-CENTER: QUAD MONOLITH BODY + EXPLODED SIDE-FAN / CAPTIVE-NUT / SINGLE-PIECE MERGED BEZEL!
-    q_root = bpy.data.objects.new("Dis_Quad_Root", None)
+    # 1. LEFT-CENTER: 2x DUO STACK (lower Duo assembled + upper Duo exploded along -X showing Orange Guard & Bezel!)
+    q_root = bpy.data.objects.new("Dis_Duo2_Root", None)
     bpy.context.scene.collection.objects.link(q_root)
     q_root.location = (-135.0 * MM, +75.0 * MM, 3.2 * MM)
     q_root.rotation_euler = (0.0, 0.0, math.radians(26.0))
@@ -1327,27 +1495,40 @@ def place_disassembled_winner_showcase(stls):
         obj.parent = q_root
         return obj
 
-    qa(add_mesh("Dis_Q4B", q4_b, m_b, (ox, oy, 0.0)))
-    qa(add_mesh("Dis_Q4G", q4_g, m_g, (ox, oy, 0.0)))
-    for i, zs in enumerate([6.2, 66.7, 127.2, 187.7]):
-        qa(add_box(f"Dis_Spk{i}", 0.0 + ox, -73.0 + oy, zs, 150.0, 150.0, 50.5, m_al, bevel_mm=1.8))
+    # Lower Duo #1 assembled (shows the crisp 3.4 mm Signal-Orange Filter-Guard stripe in-situ!)
+    qa(add_mesh("Dis_D1B", duo_b, m_b, (ox, oy, 0.0)))
+    qa(add_bezel_two_tone("Dis_D1F", duo_f, m_f, m_r, (ox, oy, 0.0)))
+    qa(add_mesh("Dis_D1G", duo_g, m_g, (ox, oy, 0.0)))
+    add_real_t30_fan("Dis_D1_T30", -133.0 + ox, -121.0 + oy, 64.0, m_fan, m_fan, q_root)
+    qa(add_box("Dis_D1Fm", -153.0 + ox, -121.0 + oy, 6.0, 5.4, 122.0, 116.0, m_foam))
+    for i, zs in enumerate([7.0, 68.6]):
+        qa(add_box(f"Dis_SpkLo{i}", 0.0 + ox, -73.0 + oy, zs, 150.0, 150.0, 50.5, m_al, bevel_mm=1.8))
+    for i, (by, bz) in enumerate([(-121.0 + dy, 64.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, 14.0), (-18.5, 114.0)]):
+        sc_o = add_cyl(f"Dis_D1M4_{i}", 0, 0, 0, 3.5, 3.2, m_bolt, verts=20)
+        sc_o.rotation_euler = (0.0, math.radians(90.0), 0.0)
+        sc_o.location = ((-158.6 + ox) * MM, (by + oy) * MM, bz * MM); sc_o.parent = q_root
+        hx = add_cyl(f"Dis_D1M4H_{i}", 0, 0, 0, 1.75, 1.0, m_hex, verts=6)
+        hx.rotation_euler = (0.0, math.radians(90.0), 0.0)
+        hx.location = ((-159.9 + ox) * MM, (by + oy) * MM, bz * MM); hx.parent = q_root
 
-    # Exploded along -X (3-part v2.3 architecture — ZERO Retainer!):
-    #   - Captive steel M4 hex nuts hovering outside sculpted teardrop nut bosses
-    #   - 2x Phanteks T30-120 full frames at dx = -56 mm
-    #   - Expanded 40 PPI Charcoal Filter Foam at dx = -124 mm
-    #   - Single-Piece Merged Louvered Bezel (w/ Signal-Orange mating collar) at dx = -176 mm
-    #   - Real M4x45 & M4x20 black-oxide socket bolts aligned outside the bezel at dx = -226 mm!
-    for fz in (63.0, 183.0):
-        add_real_t30_fan(f"Dis_T30_{int(fz)}", -133.0 - 56.0 + ox, -121.0 + oy, fz, m_fan, m_fan, q_root, include_square_frame=True)
-    qa(add_box("Dis_Q4Fm", -153.0 - 124.0 + ox, -121.0 + oy, 6.0, 5.4, 122.0, 234.0, m_foam))
-    qa(add_bezel_two_tone("Dis_Q4F", q4_f, m_f, m_r, (ox - 176.0, oy, 0.0)))
+    # Upper Duo #2 (z_d2 = 128.6 mm) EXPLODED along -X:
+    #   Captive M4 nuts -> Phanteks T30 -> 3.4 mm Signal-Orange Filter-Guard -> 40 PPI Foam -> 6.6 mm PETG-CF Bezel -> M4 bolts!
+    z_d2 = 128.6
+    qa(add_mesh("Dis_D2B", duo_b, m_b, (ox, oy, z_d2)))
+    qa(add_mesh("Dis_D2G", duo_g, m_g, (ox, oy, z_d2)))
+    for i, zs in enumerate([z_d2 + 7.0, z_d2 + 68.6]):
+        qa(add_box(f"Dis_SpkHi{i}", 0.0 + ox, -73.0 + oy, zs, 150.0, 150.0, 50.5, m_al, bevel_mm=1.8))
+    add_real_t30_fan("Dis_D2_T30", -133.0 - 52.0 + ox, -121.0 + oy, z_d2 + 64.0, m_fan, m_fan, q_root, include_square_frame=True)
+    if duo_guard_only is not None:
+        qa(add_mesh("Dis_D2Guard", duo_guard_only, m_r, (ox - 102.0, oy, z_d2)))
+    qa(add_box("Dis_D2Fm", -153.0 - 144.0 + ox, -121.0 + oy, z_d2 + 6.0, 5.4, 122.0, 116.0, m_foam))
+    qa(add_mesh("Dis_D2Bez", duo_bez_only, m_f, (ox - 186.0, oy, z_d2)))
 
-    q_fan_pts = [(-121.0 + dy, cz + dz) for cz in (63.0, 183.0) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)]
-    for i, (by, bz) in enumerate(q_fan_pts):
-        add_full_m4_bolt_and_nut(f"Dis_FBolt_{i}", -158.0 - 224.0 + ox, by + oy, bz, 45.0, m_bolt, m_hex, m_nut, q_root, nut_x_mm=-115.6 - 18.0 + ox)
-    for i, (by, bz) in enumerate([(-18.5, 14.0), (-18.5, 123.3), (-18.5, 232.6)]):
-        add_full_m4_bolt_and_nut(f"Dis_RBolt_{i}", -158.0 - 216.0 + ox, by + oy, bz, 20.0, m_bolt, m_hex, m_nut, q_root, nut_x_mm=-143.8 - 18.0 + ox)
+    d2_fan_pts = [(-121.0 + dy, z_d2 + 64.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)]
+    for i, (by, bz) in enumerate(d2_fan_pts):
+        add_full_m4_bolt_and_nut(f"Dis_FBolt_{i}", -158.0 - 232.0 + ox, by + oy, bz, 45.0, m_bolt, m_hex, m_nut, q_root, nut_x_mm=-115.6 - 18.0 + ox)
+    for i, (by, bz) in enumerate([(-18.5, z_d2 + 14.0), (-18.5, z_d2 + 114.0)]):
+        add_full_m4_bolt_and_nut(f"Dis_RBolt_{i}", -158.0 - 224.0 + ox, by + oy, bz, 20.0, m_bolt, m_hex, m_nut, q_root, nut_x_mm=-143.8 - 18.0 + ox)
 
     # 2. RIGHT-CENTER (SIDE-BY-SIDE!): MS-A2 + SWITCH HEAD-UNIT
     h_root = bpy.data.objects.new("Dis_Head_Root", None)

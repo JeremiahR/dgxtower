@@ -205,8 +205,9 @@ def add_3d_airflow_streamlines(ox, oy, root):
         col.objects.link(ob); ob.parent = root
         return ob
 
-    # Quad 4x GB10 bays (Z_seat = 6.2, 66.7, 127.2, 187.7): 3 streamlines per bay (v2.3 Option B Y_FRONT=-186, Y_SPK_F=-148)!
-    for bi, zs in enumerate([6.2, 66.7, 127.2, 187.7]):
+    # 2x Duo (4x GB10 bays: Duo #1 @ 7.0, 68.6; Duo #2 @ 128.6+7.0, 128.6+68.6) w/ physical thermal break!
+    z_d2 = 128.6
+    for bi, zs in enumerate([7.0, 68.6, z_d2 + 7.0, z_d2 + 68.6]):
         for si, (x_lane, dz_bay) in enumerate([(-48.0, 52.8), (0.0, 53.4), (+46.0, 52.8)]):
             z_in = zs + 24.0 + (si - 1) * 9.0
             pts = [
@@ -221,8 +222,8 @@ def add_3d_airflow_streamlines(ox, oy, root):
             ]
             add_ribbon(f"Flow_GB{bi}_{si}", pts, rad_mm=1.75)
 
-    # Top MS-A2 + Switch Head-Unit (zh = 247.2): MS-A2 upper plenum + Switch diamond-tray updraft!
-    zh = 247.2
+    # Top MS-A2 + Switch Head-Unit (zh = 257.2): MS-A2 upper plenum + Switch diamond-tray updraft!
+    zh = 257.2
     for si, x_lane in enumerate([-62.0, -16.0, +34.0]):
         add_ribbon(f"Flow_A2_{si}", [
             (-172.0, -128.0 + si * 10.0, zh + 54.0),
@@ -325,7 +326,7 @@ def render_plate(plate: str, samples: int, res=(3200, 1800)):
     os.makedirs(OUT_DIR, exist_ok=True)
     G20.GAL_DIR = OUT_DIR
     stls = G20.load_all_stls()
-    q4_b, q4_f, q4_g, hd_b, hd_f, hd_g, hd_t = stls
+    duo_b, duo_f, duo_g, hd_b, hd_f, hd_g, hd_t = stls
 
     sc, cam_o, cam_d = G20.init_scene(samples, res=res, exposure=-0.38)
     studio_mode = (
@@ -337,10 +338,11 @@ def render_plate(plate: str, samples: int, res=(3200, 1800)):
     HR.setup_hdri_and_crosslight(sc, is_rear=(plate == "airflow_rear_exhaust"))
 
     ox, oy = +32.0, +76.0
-    m_body   = make_directional_fdm_mat("Dir_Body",   (84, 90, 98),  print_axis="Y", rough=0.40, cf_speckle=False, layer_strength=0.14)
-    m_fascia = make_directional_fdm_mat("Dir_Fascia", (30, 33, 39),  print_axis="X", rough=0.42, cf_speckle=True,  layer_strength=0.16)
-    m_orange = make_directional_fdm_mat("Dir_Orange", (236, 86, 20), print_axis="X", rough=0.33, cf_speckle=False, layer_strength=0.15)
-    m_tray   = make_directional_fdm_mat("Dir_Tray",   (236, 86, 20), print_axis="Z", rough=0.34, cf_speckle=False, layer_strength=0.12)
+    # Local-Printable Hero Colorway: Neutral Matte Gray ASA Body + Matte Black PETG-CF Bezel/Gate + 3.4 mm Signal-Orange PETG Guard!
+    m_body   = make_directional_fdm_mat("Dir_Body",   (112, 116, 120), print_axis="Y", rough=0.44, cf_speckle=False, layer_strength=0.14)
+    m_fascia = make_directional_fdm_mat("Dir_Fascia", (24, 26, 30),    print_axis="X", rough=0.44, cf_speckle=True,  layer_strength=0.16)
+    m_orange = make_directional_fdm_mat("Dir_Orange", (242, 86, 16),   print_axis="X", rough=0.28, cf_speckle=False, layer_strength=0.15)
+    m_tray   = make_directional_fdm_mat("Dir_Tray",   (242, 86, 16),   print_axis="Z", rough=0.30, cf_speckle=False, layer_strength=0.12)
     m_al     = HR.make_metal_mat("Cut_SparkGold", (188, 162, 120), rough=0.22, metal=0.90)
     m_a2     = HR.make_metal_mat("Cut_MSA2Gun",   (36, 40, 48),    rough=0.26, metal=0.84)
     m_sw     = HR.make_metal_mat("Cut_SwitchBlk", (26, 28, 34),    rough=0.30, metal=0.78)
@@ -355,63 +357,65 @@ def render_plate(plate: str, samples: int, res=(3200, 1800)):
         bpy.context.scene.collection.objects.link(root)
         root.location = (+185.0 * MM, +15.0 * MM, 3.2 * MM)
         root.rotation_euler = (0.0, 0.0, math.radians(38.0))
-        zh = 247.2
+        z_d2, zh = 128.6, 257.2
 
-        # Slice ONLY the 3.0 mm front wall off (keep Y > -180.0 mm in stack local coords!)
-        # exposing all GPU-evolved cubic Bezier turning vanes, Gothic Cathedral floor lattice, 4x GB10s, MS-A2, Switch & 3x T30s!
-        qb = HR.add_mesh("Cut_Q4B", q4_b, m_body, (ox, oy, 0.0)); qb.parent = root
-        slice_mesh_cutaway(qb, x_cut_local_mm=None, y_cut_local_mm=-180.0, keep_y_gt=True)
+        # Slice ONLY the 3.0 mm front wall off `2x Duo + Head`, exposing the double-wall thermal break between Duo #1 & Duo #2!
+        for di, zd in enumerate((0.0, z_d2)):
+            db = HR.add_mesh(f"Cut_D{di}B", duo_b, m_body, (ox, oy, zd)); db.parent = root
+            slice_mesh_cutaway(db, x_cut_local_mm=None, y_cut_local_mm=-180.0, keep_y_gt=True)
+            HR.add_mesh(f"Cut_D{di}G", duo_g, m_fascia, (ox, oy, zd)).parent = root
+            df = HR.add_bezel_two_tone(f"Cut_D{di}F", duo_f, m_fascia, m_orange, (ox, oy, zd)); df.parent = root
+            slice_mesh_cutaway(df, y_cut_local_mm=-140.0, keep_y_gt=True)
+            HR.add_real_t30_fan(f"Cut_T30_D{di}", -133.0 + ox, -121.0 + oy, zd + 64.0, m_fan, m_fan, root, include_square_frame=True)
         hb = HR.add_mesh("Cut_HDB", hd_b, m_body, (ox, oy, zh)); hb.parent = root
         slice_mesh_cutaway(hb, x_cut_local_mm=None, y_cut_local_mm=-180.0, keep_y_gt=True)
-
-        HR.add_mesh("Cut_Q4G", q4_g, m_fascia, (ox, oy, 0.0)).parent = root
         HR.add_mesh("Cut_HDG", hd_g, m_fascia, (ox, oy, zh)).parent = root
         HR.add_mesh("Cut_HDT", hd_t, m_tray,   (ox, oy, zh)).parent = root
-
-        qf = HR.add_bezel_two_tone("Cut_Q4F", q4_f, m_fascia, m_orange, (ox, oy, 0.0)); qf.parent = root
-        slice_mesh_cutaway(qf, y_cut_local_mm=-140.0, keep_y_gt=True)
         hf = HR.add_bezel_two_tone("Cut_HDF", hd_f, m_fascia, m_orange, (ox, oy, zh)); hf.parent = root
         slice_mesh_cutaway(hf, y_cut_local_mm=-140.0, keep_y_gt=True)
-
-        for fz in (63.0, 183.0):
-            HR.add_real_t30_fan(f"Cut_T30_{int(fz)}", -133.0 + ox, -121.0 + oy, fz, m_fan, m_fan, root, include_square_frame=True)
         HR.add_real_t30_fan("Cut_T30_H", -133.0 + ox, -121.0 + oy, zh + 72.0, m_fan, m_fan, root, include_square_frame=True)
-        for i, zs in enumerate([6.2, 66.7, 127.2, 187.7]):
+
+        for i, zs in enumerate([7.0, 68.6, z_d2 + 7.0, z_d2 + 68.6]):
             HR.add_box(f"Cut_Spk{i}", 0.0 + ox, -73.0 + oy, zs, 150.0, 150.0, 50.5, m_al, bevel_mm=1.8).parent = root
         HR.add_box("Cut_A2", -16.5 + ox, -68.5 + oy, zh + 14.5, 189.0, 196.0, 48.0, m_a2, bevel_mm=1.6).parent = root
         HR.add_box("Cut_SW", -16.5 + ox, -23.0 + oy, zh + 87.7, 158.0, 101.0, 25.0, m_sw, bevel_mm=1.2).parent = root
 
         add_3d_airflow_streamlines(ox, oy, root)
 
-        G20.shoot(sc, cam_o, cam_d, "21_internal_cutaway_airflow_slr.png", (+0.12, -1.26, 0.36), (+0.18, +0.02, 0.21), lens_mm=44.0)
+        G20.shoot(sc, cam_o, cam_d, "21_internal_cutaway_airflow_slr.png", (+0.12, -1.28, 0.37), (+0.18, +0.02, 0.215), lens_mm=43.0)
 
     elif plate == "fan_plenum":
-        # Open Fan-Plenum Architectural View (v2.3 Option B: Single-Piece Merged Bezel + 40 PPI Foam cleanly exploded to left, NO Retainer!)
-        # Exposes all 3 T30 blowers, silky-smooth 48-segment Gothic Cathedral fan arches, teardrop M4 nut bosses & Bezier divider ramps!
+        # Open Fan-Plenum Architectural View of `2x Duo + Head`: 3x T30 blowers, 3x Signal-Orange Anti-Suck Guards, 3x Foam, 3x PETG-CF Bezels!
         root = bpy.data.objects.new("FanView_Root", None)
         bpy.context.scene.collection.objects.link(root)
         root.location = (+120.0 * MM, +30.0 * MM, 3.2 * MM)
         root.rotation_euler = (0.0, 0.0, math.radians(18.0))
-        zh = 247.2
+        z_d2, zh = 128.6, 257.2
+        duo_bez_only, duo_guard_only = HR.load_fascia_parts("duo/DGX_Stack_Duo_Side40PPI_Bezel.stl", -158.0, 128.0)
+        hd_bez_only,  hd_guard_only  = HR.load_fascia_parts("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -158.0, 144.0)
 
-        HR.add_mesh("FV_Q4B", q4_b, m_body,   (ox, oy, 0.0)).parent = root
-        HR.add_mesh("FV_Q4G", q4_g, m_fascia, (ox, oy, 0.0)).parent = root
+        for di, zd in enumerate((0.0, z_d2)):
+            HR.add_mesh(f"FV_D{di}B", duo_b, m_body,   (ox, oy, zd)).parent = root
+            HR.add_mesh(f"FV_D{di}G", duo_g, m_fascia, (ox, oy, zd)).parent = root
+            HR.add_real_t30_fan(f"FV_T30_D{di}", -133.0 + ox, -121.0 + oy, zd + 64.0, m_fan, m_fan, root, include_square_frame=True)
+            if duo_guard_only is not None:
+                HR.add_mesh(f"FV_D{di}Grd", duo_guard_only, m_orange, (ox - 82.0, oy, zd)).parent = root
+            HR.add_box(f"FV_FmD{di}", -153.0 - 130.0 + ox, -121.0 + oy, zd + 6.0, 5.4, 122.0, 116.0, m_foam).parent = root
+            HR.add_mesh(f"FV_D{di}Bez", duo_bez_only, m_fascia, (ox - 185.0, oy, zd)).parent = root
+
         HR.add_mesh("FV_HDB", hd_b, m_body,   (ox, oy, zh)).parent = root
         HR.add_mesh("FV_HDG", hd_g, m_fascia, (ox, oy, zh)).parent = root
         HR.add_mesh("FV_HDT", hd_t, m_tray,   (ox, oy, zh)).parent = root
-        for i, zs in enumerate([6.2, 66.7, 127.2, 187.7]):
+        HR.add_real_t30_fan("FV_T30_H", -133.0 - 38.0 + ox, -121.0 + oy, zh + 72.0, m_fan, m_fan, root, include_square_frame=True)
+        if hd_guard_only is not None:
+            HR.add_mesh("FV_HDGrd", hd_guard_only, m_orange, (ox - 82.0, oy, zh)).parent = root
+        HR.add_box("FV_FmH", -153.0 - 130.0 + ox, -121.0 + oy, zh + 11.0, 5.4, 122.0, 122.0, m_foam).parent = root
+        HR.add_mesh("FV_HDBez", hd_bez_only, m_fascia, (ox - 185.0, oy, zh)).parent = root
+
+        for i, zs in enumerate([7.0, 68.6, z_d2 + 7.0, z_d2 + 68.6]):
             HR.add_box(f"FV_Spk{i}", 0.0 + ox, -73.0 + oy, zs, 150.0, 150.0, 50.5, m_al, bevel_mm=1.8).parent = root
         HR.add_box("FV_A2", -16.5 + ox, -68.5 + oy, zh + 14.5, 189.0, 196.0, 48.0, m_a2, bevel_mm=1.6).parent = root
         HR.add_box("FV_SW", -16.5 + ox, -23.0 + oy, zh + 87.7, 158.0, 101.0, 25.0, m_sw, bevel_mm=1.2).parent = root
-
-        HR.add_real_t30_fan("FV_T30_0", -133.0 + ox, -121.0 + oy, 63.0, m_fan, m_fan, root, include_square_frame=True)
-        HR.add_real_t30_fan("FV_T30_1", -133.0 + ox, -121.0 + oy, 183.0, m_fan, m_fan, root, include_square_frame=True)
-        HR.add_real_t30_fan("FV_T30_H", -133.0 - 48.0 + ox, -121.0 + oy, zh + 72.0, m_fan, m_fan, root, include_square_frame=True)
-
-        HR.add_box("FV_Fm4", -153.0 - 125.0 + ox, -121.0 + oy, 6.0, 5.4, 122.0, 234.0, m_foam).parent = root
-        HR.add_box("FV_FmH", -153.0 - 125.0 + ox, -121.0 + oy, zh + 11.0, 5.4, 122.0, 122.0, m_foam).parent = root
-        HR.add_bezel_two_tone("FV_Q4F", q4_f, m_fascia, m_orange, (ox - 185.0, oy, 0.0)).parent = root
-        HR.add_bezel_two_tone("FV_HDF", hd_f, m_fascia, m_orange, (ox - 185.0, oy, zh)).parent = root
 
         for i, (by, bz) in enumerate([(-121.0 + dy, zh + 72.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)]):
             HR.add_full_m4_bolt_and_nut(f"FV_HB_{i}", -158.0 - 225.0 + ox, by + oy, bz, 45.0, m_bolt, m_hex, m_nut, root, nut_x_mm=-115.6 - 12.0 + ox)
@@ -419,69 +423,69 @@ def render_plate(plate: str, samples: int, res=(3200, 1800)):
         if "SodaCan_DisCan" in bpy.data.objects:
             bpy.data.objects["SodaCan_DisCan"].location = (+0.42, -0.14, 0.0)
 
-        G20.shoot(sc, cam_o, cam_d, "22_fan_plenum_intake_view_slr.png", (-0.52, -1.26, 0.34), (-0.02, +0.02, 0.21), lens_mm=44.0)
+        G20.shoot(sc, cam_o, cam_d, "22_fan_plenum_intake_view_slr.png", (-0.52, -1.28, 0.35), (-0.02, +0.02, 0.215), lens_mm=43.0)
 
     elif plate == "printlines":
         root = bpy.data.objects.new("PrintLines_Root", None)
         bpy.context.scene.collection.objects.link(root)
         root.location = (+185.0 * MM, +15.0 * MM, 3.2 * MM)
         root.rotation_euler = (0.0, 0.0, math.radians(32.0))
-        zh = 246.6 + 6.5
+        z_d2 = 128.6
+        zh = z_d2 + 128.0 + 6.5
 
-        HR.add_mesh("PL_Q4B", q4_b, m_body,   (ox, oy, 0.0)).parent = root
-        HR.add_bezel_two_tone("PL_Q4F", q4_f, m_fascia, m_orange, (ox, oy, 0.0)).parent = root
+        for di, zd in enumerate((0.0, z_d2)):
+            HR.add_mesh(f"PL_D{di}B", duo_b, m_body, (ox, oy, zd)).parent = root
+            HR.add_bezel_two_tone(f"PL_D{di}F", duo_f, m_fascia, m_orange, (ox, oy, zd)).parent = root
+            HR.add_real_t30_fan(f"PL_FD{di}", -133.0 + ox, -121.0 + oy, zd + 64.0, m_fan, m_fan, root)
         HR.add_mesh("PL_HDB", hd_b, m_body,   (ox, oy, zh)).parent = root
         HR.add_bezel_two_tone("PL_HDF", hd_f, m_fascia, m_orange, (ox, oy, zh)).parent = root
-        for fz in (63.0, 183.0):
-            HR.add_real_t30_fan(f"PL_F4_{int(fz)}", -133.0 + ox, -121.0 + oy, fz, m_fan, m_fan, root)
         HR.add_real_t30_fan("PL_FH", -133.0 + ox, -121.0 + oy, zh + 72.0, m_fan, m_fan, root)
 
         x_head = -158.6 + ox
-        q_pts = [(-121.0 + dy, cz + dz) for cz in (63.0, 183.0) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, 14.0), (-18.5, 123.3), (-18.5, 232.6)]
-        h_pts = [(-121.0 + dy, zh + 72.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, zh + 14.0), (-18.5, zh + 130.0)]
-        for i, (by, bz) in enumerate(q_pts + h_pts):
+        d2_pts = [(-121.0 + dy, z_d2 + 64.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, z_d2 + 14.0), (-18.5, z_d2 + 114.0)]
+        h_pts  = [(-121.0 + dy, zh + 72.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, zh + 14.0), (-18.5, zh + 130.0)]
+        for i, (by, bz) in enumerate(d2_pts + h_pts):
             s = HR.add_cyl(f"PL_M4_{i}", 0, 0, 0, 3.5, 3.2, m_bolt, verts=24); s.rotation_euler = (0.0, math.radians(90.0), 0.0); s.location = (x_head * MM, (by + oy) * MM, bz * MM); s.parent = root
             h = HR.add_cyl(f"PL_H_{i}",  0, 0, 0, 1.75, 1.0, m_hex, verts=6); h.rotation_euler = (0.0, math.radians(90.0), 0.0); h.location = ((x_head - 1.3) * MM, (by + oy) * MM, bz * MM); h.parent = root
 
         ld = bpy.data.lights.new("LayerRakeRim", type="AREA"); ld.shape = "RECTANGLE"; ld.size = 0.65; ld.size_y = 0.45
         ld.energy = 36.0; ld.color = (1.0, 0.72, 0.42)
         lo = bpy.data.objects.new("LayerRakeRim", ld); sc.collection.objects.link(lo)
-        lo.location = Vector((-0.25, -0.42, 0.36))
-        lo.rotation_euler = (Vector((+0.16, -0.02, 0.25)) - lo.location).to_track_quat("-Z", "Y").to_euler()
+        lo.location = Vector((-0.25, -0.42, 0.37))
+        lo.rotation_euler = (Vector((+0.16, -0.02, 0.26)) - lo.location).to_track_quat("-Z", "Y").to_euler()
 
-        G20.shoot(sc, cam_o, cam_d, "23_print_lines_architectural_detail_slr.png", (+0.01, -0.52, 0.26), (+0.165, -0.02, 0.252), lens_mm=88.0)
+        G20.shoot(sc, cam_o, cam_d, "23_print_lines_architectural_detail_slr.png", (+0.01, -0.52, 0.27), (+0.165, -0.02, 0.262), lens_mm=88.0)
 
     elif plate == "family_4":
-        # v2.3 Magazine Lineup of ALL 4 Consolidated Modular Building Blocks on the oiled walnut desk:
-        #   Solo 80mm (84 mm, P8) | Duo 128mm (128 mm, T30!) | Quad (246.6 mm, 2x T30) | MS-A2 + Switch Head (144 mm, T30)
-        cache = {k: load_module_stls(k) for k in ("solo", "duo", "quad", "head")}
+        # v2.3.1 Modular Family Lineup focusing on Duo-first architecture (Quad de-prioritized):
+        #   Solo (84 mm, P8) | Duo (128 mm, T30, 1 spool!) | 2x Duo Stack (256.6 mm, 64.4°C!) | Head-Unit (144 mm, T30, 1 spool!)
+        cache = {k: load_module_stls(k) for k in ("solo", "duo", "head")}
         mats = (m_body, m_fascia, m_orange, m_tray, m_fan, m_foam, m_bolt, m_hex)
-        for tag, mk, px in [
-            ("Solo80", "solo", -540.0),
-            ("Duo",    "duo",  -180.0),
-            ("Quad",   "quad", +180.0),
-            ("Head",   "head", +540.0),
+        for tag, mks, px in [
+            ("Solo80", ["solo"],        -540.0),
+            ("Duo",    ["duo"],         -180.0),
+            ("Duo2",   ["duo", "duo"],  +180.0),
+            ("Head",   ["head"],        +540.0),
         ]:
-            place_module_stack(tag, [mk], cache, mats, px, +20.0, rot_z_deg=28.0)
+            place_module_stack(tag, mks, cache, mats, px, +20.0, rot_z_deg=28.0)
         if "SodaCan_WideCan" in bpy.data.objects:
             bpy.data.objects["SodaCan_WideCan"].location = (-0.42, -0.22, 0.0)
-        G20.shoot(sc, cam_o, cam_d, "24_family_4_modules_lineup_slr.png", (0.0, -2.20, 0.36), (0.0, +0.04, 0.14), lens_mm=42.0)
+        G20.shoot(sc, cam_o, cam_d, "24_family_4_modules_lineup_slr.png", (0.0, -2.20, 0.36), (0.0, +0.04, 0.145), lens_mm=42.0)
 
     elif plate == "stack_configs":
-        # Magazine Lineup of 5 Real-World Interlocking Stacking Configurations across the wide walnut desk:
-        #   Solo+Solo (2x) | Duo+Solo (3x) | Duo+Duo (4x) | Duo+MS-A2/Switch | Quad+MS-A2/Switch (Flagship 750W!)
-        cache = {k: load_module_stls(k) for k in ("solo", "duo", "quad", "head")}
+        # 5 Real-World Interlocking Stacks leading to the Flagship `2x Duo + Head (750 W · 401 mm · 3x T30)`:
+        #   Solo+Solo (2x) | Duo+Solo (3x) | Duo+Duo (4x) | Duo+Head (2x+MS-A2) | 2x Duo+Head (Flagship 4x+MS-A2!)
+        cache = {k: load_module_stls(k) for k in ("solo", "duo", "head")}
         mats = (m_body, m_fascia, m_orange, m_tray, m_fan, m_foam, m_bolt, m_hex)
         configs = [
-            ("S1_1p1",  ["solo", "solo"], -720.0),
-            ("S2_2p1",  ["duo",  "solo"], -360.0),
-            ("S3_2p2",  ["duo",  "duo"],     0.0),
-            ("S4_2pHD", ["duo",  "head"], +360.0),
-            ("S5_4pHD", ["quad", "head"], +720.0),
+            ("S1_1p1",    ["solo", "solo"],         -720.0),
+            ("S2_2p1",    ["duo",  "solo"],         -360.0),
+            ("S3_2p2",    ["duo",  "duo"],             0.0),
+            ("S4_2pHD",   ["duo",  "head"],         +360.0),
+            ("S5_2x2pHD", ["duo",  "duo", "head"],  +720.0),
         ]
         for tag, mks, px in configs:
             place_module_stack(tag, mks, cache, mats, px, +25.0, rot_z_deg=26.0)
-        # Widen walnut desk slightly & push side plants/lamp gracefully outward to frame all 5 stacks cleanly!
         if "WalnutDesk" in bpy.data.objects:
             bpy.data.objects["WalnutDesk"].scale.x = 1.25
         if "Monstera_RightHero" in bpy.data.objects:
@@ -492,15 +496,12 @@ def render_plate(plate: str, samples: int, res=(3200, 1800)):
             bpy.data.objects["DeskLamp_WideLamp"].location.x = -1.22
         if "SodaCan_WideCan" in bpy.data.objects:
             bpy.data.objects["SodaCan_WideCan"].location = (-0.54, -0.22, 0.0)
-        G20.shoot(sc, cam_o, cam_d, "25_stacking_configurations_desk_slr.png", (0.0, -2.72, 0.44), (0.0, +0.05, 0.21), lens_mm=40.0)
+        G20.shoot(sc, cam_o, cam_d, "25_stacking_configurations_desk_slr.png", (0.0, -2.74, 0.45), (0.0, +0.05, 0.215), lens_mm=40.0)
 
 
     elif plate == "filter_slide":
-        # Magazine Plate: Tool-Free Top-Loading 40 PPI Washable Air Filter Slide-Out Cleaning Process!
-        # Shows BOTH the stacked Quad+Head-Unit (top 118x118 mm 40 PPI foam pad sliding halfway UP out of the top cassette!)
-        # AND a standalone Duo (140 mm) right beside it with its 134x134 mm 40 PPI foam pad sliding halfway UP out of the top slot!
-        cache = {k: load_module_stls(k) for k in ("duo", "quad", "head")}
-        # High-detail open-cell 40 PPI reticulated PU foam shader (true Voronoi pore micro-bump so it looks like real washable filter foam!)
+        # Tool-Free Top-Loading 40 PPI Filter Slide-Out Cleaning: Standalone Duo + Flagship `2x Duo + Head`!
+        cache = {k: load_module_stls(k) for k in ("duo", "head")}
         mat_p40 = bpy.data.materials.new("Real40PPI_Foam")
         mat_p40.use_nodes = True
         nt = mat_p40.node_tree; bsdf = nt.nodes.get("Principled BSDF")
@@ -517,25 +518,23 @@ def render_plate(plate: str, samples: int, res=(3200, 1800)):
 
         mats = (m_body, m_fascia, m_orange, m_tray, m_fan, mat_p40, m_bolt, m_hex)
 
-        # Left-center: Standalone Duo (128 mm T30!) with its expanded 40 PPI foam pad pulled 62 mm straight UP out of the merged bezel slot!
         r_duo = place_module_stack("Flt_Duo", ["duo"], cache, mats, -165.0, +20.0, rot_z_deg=32.0)
         for ch in list(r_duo.children):
             if ch.name.endswith("_Fm"):
                 bpy.data.objects.remove(ch, do_unlink=True)
         HR.add_box("Flt_Duo_SlidingPad", -153.0 + ox, -121.0 + oy, 64.0, 5.4, 122.0, 116.0, mat_p40, bevel_mm=0.8).parent = r_duo
 
-        # Right-center: Stacked Quad + MS-A2/Switch with the top Head-Unit's expanded 40 PPI foam pad pulled 64 mm straight UP!
-        r_stk = place_module_stack("Flt_Stack", ["quad", "head"], cache, mats, +225.0, +20.0, rot_z_deg=26.0)
+        r_stk = place_module_stack("Flt_Stack", ["duo", "duo", "head"], cache, mats, +225.0, +20.0, rot_z_deg=26.0)
         for ch in list(r_stk.children):
-            if ch.name == "Flt_Stack_1_Fm":
+            if ch.name == "Flt_Stack_2_Fm":
                 bpy.data.objects.remove(ch, do_unlink=True)
-        HR.add_box("Flt_Head_SlidingPad", -153.0 + ox, -121.0 + oy, 247.2 + 78.0, 5.4, 122.0, 122.0, mat_p40, bevel_mm=0.8).parent = r_stk
+        HR.add_box("Flt_Head_SlidingPad", -153.0 + ox, -121.0 + oy, 257.2 + 78.0, 5.4, 122.0, 122.0, mat_p40, bevel_mm=0.8).parent = r_stk
 
         HR.add_box("Flt_SparePadDesk", -15.0, -210.0, 0.0, 122.0, 116.0, 6.0, mat_p40, rot_z_deg=-10.0, bevel_mm=0.8)
         if "SodaCan_WideCan" in bpy.data.objects:
             bpy.data.objects["SodaCan_WideCan"].location = (-0.42, -0.18, 0.0)
 
-        G20.shoot(sc, cam_o, cam_d, "26_filter_slide_out_cleaning_slr.png", (-0.08, -1.68, 0.44), (+0.03, +0.02, 0.23), lens_mm=44.0)
+        G20.shoot(sc, cam_o, cam_d, "26_filter_slide_out_cleaning_slr.png", (-0.08, -1.70, 0.45), (+0.03, +0.02, 0.235), lens_mm=43.0)
 
 
     elif plate == "interlock_foot":
@@ -543,54 +542,53 @@ def render_plate(plate: str, samples: int, res=(3200, 1800)):
         bpy.context.scene.collection.objects.link(root)
         root.location = (+185.0 * MM, +15.0 * MM, 3.2 * MM)
         root.rotation_euler = (0.0, 0.0, math.radians(32.0))
-        zh = 246.6 + 44.0
+        z_d2 = 128.6
+        zh = z_d2 + 128.0 + 44.0
 
-        HR.add_mesh("IH_Q4B", q4_b, m_body,   (ox, oy, 0.0)).parent = root
-        HR.add_bezel_two_tone("IH_Q4F", q4_f, m_fascia, m_orange, (ox, oy, 0.0)).parent = root
+        for di, zd in enumerate((0.0, z_d2)):
+            HR.add_mesh(f"IH_D{di}B", duo_b, m_body, (ox, oy, zd)).parent = root
+            HR.add_bezel_two_tone(f"IH_D{di}F", duo_f, m_fascia, m_orange, (ox, oy, zd)).parent = root
+            HR.add_real_t30_fan(f"IH_FD{di}", -133.0 + ox, -121.0 + oy, zd + 64.0, m_fan, m_fan, root)
         HR.add_mesh("IH_HDB", hd_b, m_body,   (ox, oy, zh)).parent = root
         HR.add_bezel_two_tone("IH_HDF", hd_f, m_fascia, m_orange, (ox, oy, zh)).parent = root
-        for fz in (63.0, 183.0):
-            HR.add_real_t30_fan(f"IH_F4_{int(fz)}", -133.0 + ox, -121.0 + oy, fz, m_fan, m_fan, root)
         HR.add_real_t30_fan("IH_FH", -133.0 + ox, -121.0 + oy, zh + 72.0, m_fan, m_fan, root)
 
         x_head = -158.6 + ox
-        q_pts = [(-121.0 + dy, cz + dz) for cz in (63.0, 183.0) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, 14.0), (-18.5, 123.3), (-18.5, 232.6)]
-        h_pts = [(-121.0 + dy, zh + 72.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, zh + 14.0), (-18.5, zh + 130.0)]
-        for i, (by, bz) in enumerate(q_pts + h_pts):
+        d2_pts = [(-121.0 + dy, z_d2 + 64.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, z_d2 + 14.0), (-18.5, z_d2 + 114.0)]
+        h_pts  = [(-121.0 + dy, zh + 72.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, zh + 14.0), (-18.5, zh + 130.0)]
+        for i, (by, bz) in enumerate(d2_pts + h_pts):
             s = HR.add_cyl(f"IH_M4_{i}", 0, 0, 0, 3.5, 3.2, m_bolt, verts=20); s.rotation_euler = (0.0, math.radians(90.0), 0.0); s.location = (x_head * MM, (by + oy) * MM, bz * MM); s.parent = root
             h = HR.add_cyl(f"IH_H_{i}",  0, 0, 0, 1.75, 1.0, m_hex, verts=6); h.rotation_euler = (0.0, math.radians(90.0), 0.0); h.location = ((x_head - 1.3) * MM, (by + oy) * MM, bz * MM); h.parent = root
 
         ld = bpy.data.lights.new("FootGapFill", type="AREA"); ld.shape = "RECTANGLE"; ld.size = 0.65; ld.size_y = 0.30
         ld.energy = 6.5; ld.color = (1.0, 0.86, 0.72)
         lo = bpy.data.objects.new("FootGapFill", ld); sc.collection.objects.link(lo)
-        lo.location = Vector((+0.26, -0.74, 0.20))
-        lo.rotation_euler = (Vector((+0.18, +0.02, 0.275)) - lo.location).to_track_quat("-Z", "Y").to_euler()
+        lo.location = Vector((+0.26, -0.74, 0.21))
+        lo.rotation_euler = (Vector((+0.18, +0.02, 0.285)) - lo.location).to_track_quat("-Z", "Y").to_euler()
 
-        G20.shoot(sc, cam_o, cam_d, "18_stacking_hover_interlock_slr.png", (+0.05, -0.84, 0.365), (+0.185, +0.02, 0.268), lens_mm=50.0)
+        G20.shoot(sc, cam_o, cam_d, "18_stacking_hover_interlock_slr.png", (+0.05, -0.84, 0.375), (+0.185, +0.02, 0.278), lens_mm=50.0)
 
     elif plate == "airflow_rear_exhaust":
         root = bpy.data.objects.new("RearAirflow_Root", None)
         bpy.context.scene.collection.objects.link(root)
         root.location = (+85.0 * MM, +25.0 * MM, 3.2 * MM)
         root.rotation_euler = (0.0, 0.0, math.radians(-136.0))
-        zh = 247.2
+        z_d2, zh = 128.6, 257.2
 
-        qb = HR.add_mesh("RA_Q4B", q4_b, m_body, (ox, oy, 0.0)); qb.parent = root
-        slice_mesh_cutaway(qb, x_cut_local_mm=+68.0, keep_x_lt=True)
+        for di, zd in enumerate((0.0, z_d2)):
+            db = HR.add_mesh(f"RA_D{di}B", duo_b, m_body, (ox, oy, zd)); db.parent = root
+            slice_mesh_cutaway(db, x_cut_local_mm=+68.0, keep_x_lt=True)
+            HR.add_bezel_two_tone(f"RA_D{di}F", duo_f, m_fascia, m_orange, (ox, oy, zd)).parent = root
+            HR.add_mesh(f"RA_D{di}G", duo_g, m_fascia, (ox, oy, zd)).parent = root
+            HR.add_real_t30_fan(f"RA_T30_D{di}", -133.0 + ox, -121.0 + oy, zd + 64.0, m_fan, m_fan, root, include_square_frame=True)
         hb = HR.add_mesh("RA_HDB", hd_b, m_body, (ox, oy, zh)); hb.parent = root
         slice_mesh_cutaway(hb, x_cut_local_mm=+68.0, keep_x_lt=True)
-
-        HR.add_bezel_two_tone("RA_Q4F", q4_f, m_fascia, m_orange, (ox, oy, 0.0)).parent = root
-        HR.add_mesh("RA_Q4G", q4_g, m_fascia, (ox, oy, 0.0)).parent = root
         HR.add_bezel_two_tone("RA_HDF", hd_f, m_fascia, m_orange, (ox, oy, zh)).parent = root
         HR.add_mesh("RA_HDG", hd_g, m_fascia, (ox, oy, zh)).parent = root
         HR.add_mesh("RA_HDT", hd_t, m_tray,   (ox, oy, zh)).parent = root
-
-        for fz in (63.0, 183.0):
-            HR.add_real_t30_fan(f"RA_T30_{int(fz)}", -133.0 + ox, -121.0 + oy, fz, m_fan, m_fan, root, include_square_frame=True)
         HR.add_real_t30_fan("RA_T30_H", -133.0 + ox, -121.0 + oy, zh + 72.0, m_fan, m_fan, root, include_square_frame=True)
 
-        for i, zs in enumerate([6.2, 66.7, 127.2, 187.7]):
+        for i, zs in enumerate([7.0, 68.6, z_d2 + 7.0, z_d2 + 68.6]):
             HR.add_box(f"RA_Spk{i}", 0.0 + ox, -73.0 + oy, zs, 150.0, 150.0, 50.5, m_al, bevel_mm=1.8).parent = root
         HR.add_box("RA_A2", -16.5 + ox, -68.5 + oy, zh + 14.5, 189.0, 196.0, 48.0, m_a2, bevel_mm=1.6).parent = root
         HR.add_box("RA_SW", -16.5 + ox, -23.0 + oy, zh + 87.7, 158.0, 101.0, 25.0, m_sw, bevel_mm=1.2).parent = root
@@ -611,7 +609,7 @@ def render_plate(plate: str, samples: int, res=(3200, 1800)):
             ob = bpy.data.objects.new(nm, cd); ob.data.materials.append(m_flow)
             col.objects.link(ob); ob.parent = root
 
-        for bi, zs in enumerate([6.2, 66.7, 127.2, 187.7]):
+        for bi, zs in enumerate([7.0, 68.6, z_d2 + 7.0, z_d2 + 68.6]):
             for si, (x_lane, dz_bay) in enumerate([(-42.0, 52.8), (+6.0, 53.5), (+56.0, 52.4)]):
                 pts = [
                     (-133.0, -138.0 + si * 6.0, zs + 26.0),
@@ -641,27 +639,25 @@ def render_plate(plate: str, samples: int, res=(3200, 1800)):
                 (x_lane + 10.0, +112.0, zh + 132.0),
             ], rad_mm=1.70)
 
-        G20.shoot(sc, cam_o, cam_d, "27_internal_airflow_rear_exhaust_slr.png", (-0.18, -1.24, 0.36), (+0.08, +0.02, 0.21), lens_mm=44.0)
+        G20.shoot(sc, cam_o, cam_d, "27_internal_airflow_rear_exhaust_slr.png", (-0.18, -1.26, 0.37), (+0.08, +0.02, 0.215), lens_mm=43.0)
 
     elif plate == "airflow_topdown_section":
-        # INTERNAL AIRFLOW SHOT #3: Elevated Top-Down Horizontal Architectural Section Cut!
-        # Exposes Phanteks T30, expanded 40 PPI filter, single-piece merged Bezel w/ 45° bellmouth,
-        # GPU-evolved 48-seg Cubic Bezier Turning Vanes, Gothic Cathedral Floor Lattice, and GB10!
+        # INTERNAL AIRFLOW SHOT #3: Elevated Top-Down Horizontal Architectural Section Cut through Duo Bay 0!
         root = bpy.data.objects.new("TopSection_Root", None)
         bpy.context.scene.collection.objects.link(root)
         root.location = (+80.0 * MM, +10.0 * MM, 3.2 * MM)
         root.rotation_euler = (0.0, 0.0, math.radians(18.0))
-        z_cut = 59.5
+        z_cut = 60.5
 
-        qb = HR.add_mesh("TS_Q4B", q4_b, m_body,   (ox, oy, 0.0)); qb.parent = root
-        slice_mesh_cutaway(qb, z_cut_local_mm=z_cut, keep_z_lt=True)
-        qf = HR.add_bezel_two_tone("TS_Q4F", q4_f, m_fascia, m_orange, (ox, oy, 0.0)); qf.parent = root
-        slice_mesh_cutaway(qf, z_cut_local_mm=z_cut, keep_z_lt=True)
-        qg = HR.add_mesh("TS_Q4G", q4_g, m_fascia, (ox, oy, 0.0)); qg.parent = root
-        slice_mesh_cutaway(qg, z_cut_local_mm=z_cut, keep_z_lt=True)
+        db = HR.add_mesh("TS_D0B", duo_b, m_body,   (ox, oy, 0.0)); db.parent = root
+        slice_mesh_cutaway(db, z_cut_local_mm=z_cut, keep_z_lt=True)
+        df = HR.add_bezel_two_tone("TS_D0F", duo_f, m_fascia, m_orange, (ox, oy, 0.0)); df.parent = root
+        slice_mesh_cutaway(df, z_cut_local_mm=z_cut, keep_z_lt=True)
+        dg = HR.add_mesh("TS_D0G", duo_g, m_fascia, (ox, oy, 0.0)); dg.parent = root
+        slice_mesh_cutaway(dg, z_cut_local_mm=z_cut, keep_z_lt=True)
 
         HR.add_box("TS_Foam", -153.0 + ox, -121.0 + oy, 6.0, 5.4, 122.0, z_cut - 6.0, m_foam).parent = root
-        HR.add_real_t30_fan("TS_T30", -133.0 + ox, -121.0 + oy, 63.0, m_fan, m_fan, root, include_square_frame=True)
+        HR.add_real_t30_fan("TS_T30", -133.0 + ox, -121.0 + oy, 64.0, m_fan, m_fan, root, include_square_frame=True)
         for ch in list(root.children):
             if ch.name.startswith("TS_T30") and ch.type == "MESH":
                 inv = ch.matrix_local.inverted()
@@ -674,7 +670,7 @@ def render_plate(plate: str, samples: int, res=(3200, 1800)):
                 bmesh.ops.bisect_plane(bm, geom=geom, plane_co=p_co, plane_no=p_no, clear_outer=True, clear_inner=False)
                 bmesh.update_edit_mesh(ch.data)
                 bpy.ops.object.mode_set(mode="OBJECT")
-        HR.add_box("TS_Spk0", 0.0 + ox, -73.0 + oy, 6.2, 150.0, 150.0, 50.5, m_al, bevel_mm=1.8).parent = root
+        HR.add_box("TS_Spk0", 0.0 + ox, -73.0 + oy, 7.0, 150.0, 150.0, 50.5, m_al, bevel_mm=1.8).parent = root
 
         col = bpy.context.scene.collection
         m_flow = make_thermal_stream_mat("Airflow_TopSection", y_cold_m=(-166.0 + oy) * MM, y_hot_m=(+82.0 + oy) * MM, strength=6.0)

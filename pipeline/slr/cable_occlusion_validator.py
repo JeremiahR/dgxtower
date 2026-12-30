@@ -583,6 +583,273 @@ def get_desktop_rear_cable_specs(z_gap_mm: float = 0.0) -> list[dict]:
 
 
 # =============================================================================
+# FLAGSHIP 2x DUO + MS-A2/SWITCH HEAD STACK — ZERO-CLIPPING CABLE SPECS
+# =============================================================================
+
+def get_duo2_head_rear_cable_specs(z_gap_mm: float = 0.6) -> list[dict]:
+    """
+    Single source of truth for EVERY `2x Duo + MS-A2/Switch Head` flagship rear cable spline (mm).
+    Modules:
+      - Duo #1 : Z = 0.0 .. 128.0        (GB0 @ 7.0,   GB1 @ 68.6,  PWM @ 33.0)
+      - Duo #2 : Z = z_d2 .. z_d2+128.0  (GB2 @ +7.0,  GB3 @ +68.6, PWM @ +33.0)
+      - Head   : Z = zh .. zh+144.0      (MS-A2 @ +14.5, Switch @ +87.7, PWM @ +38.8)
+    """
+    z_d2 = 128.0 + z_gap_mm
+    zh   = 256.0 + 2.0 * z_gap_mm
+    gb_zs = [7.0, 68.6, z_d2 + 7.0, z_d2 + 68.6]
+    z_a2 = zh + 14.5
+    zc_a2 = z_a2 + 15.0
+    z_sw = zh + 87.7
+    zc_sw = z_sw + 12.5
+    z_clip = 68.0  # NA-FC1 rear holster mounted on Duo #1 Left Spine (Z = 68..120 mm -> controller 70.6..118.1)
+
+    specs = []
+
+    # 1. Three PWM Fan Leads -> routed dead-center through the sleek 6.2 x 6.4 mm PWM grooves!
+    specs.append({
+        "name": "PWM_Duo1",
+        "pts": [
+            (-86.9, -30.0, 33.0), (-86.9, +20.0, 33.0), (-86.9, +32.0, 33.0), (-86.9, +39.0, 33.0),
+            (-92.0, +43.5, 50.0), (-94.5, +44.0, z_clip + 1.5),
+        ],
+        "radius": 1.55, "mat_key": "pwm", "boot_key": "boot_blk", "pull_tab_key": None,
+        "hw_trim_start_mm": 0.0, "hw_trim_end_mm": 6.0,
+    })
+    specs.append({
+        "name": "PWM_Duo2",
+        "pts": [
+            (-86.9, -30.0, z_d2 + 33.0), (-86.9, +20.0, z_d2 + 33.0), (-86.9, +32.0, z_d2 + 33.0), (-86.9, +39.0, z_d2 + 33.0),
+            (-94.0, +44.0, z_d2 + 14.0), (-96.5, +44.0, z_clip + 51.0),
+        ],
+        "radius": 1.55, "mat_key": "pwm", "boot_key": "boot_blk", "pull_tab_key": None,
+        "hw_trim_start_mm": 0.0, "hw_trim_end_mm": 6.0,
+    })
+    specs.append({
+        "name": "PWM_Head",
+        "pts": [
+            (-119.3, -40.0, zh + 38.80), (-119.3, +20.0, zh + 38.80), (-119.3, +32.0, zh + 38.80), (-119.3, +39.5, zh + 38.80),
+            (-120.5, +44.5, zh + 18.0), (-120.5, +44.5, zh),
+            (-112.0, +45.0, z_d2 + 80.0), (-102.0, +45.0, z_d2 + 25.0), (-92.5, +45.0, z_clip + 51.0),
+        ],
+        "radius": 1.55, "mat_key": "pwm", "boot_key": "boot_blk", "pull_tab_key": None,
+        "hw_trim_start_mm": 0.0, "hw_trim_end_mm": 6.0,
+    })
+    specs.append({
+        "name": "PWM_12V",
+        "pts": [
+            (-95.0, +44.0, z_clip + 1.5), (-95.0, +41.5, 42.0), (-95.0, +36.2, 18.0),
+            (-95.0, +36.2, 4.6), (-86.0, +36.2, 4.6), (-76.0, +36.2, 4.6),
+            (-10.0, +36.2, 4.6), (+64.0, +36.2, 4.6), (+70.0, +36.2, 4.6),
+            (+71.5, +46.0, 5.5), (+72.0, +62.0, 6.8),
+        ],
+        "radius": 1.50, "mat_key": "pwm", "boot_key": "boot_blk", "pull_tab_key": None,
+        "hw_trim_start_mm": 6.0, "hw_trim_end_mm": 0.0,
+    })
+
+    # 2. Closed 4-Node 200GbE ConnectX-7 QSFP28 Twinax Ring across Duo #1 & Duo #2!
+    for i in range(3):
+        z_lo = gb_zs[i] + 17.5
+        z_hi = gb_zs[i + 1] + 17.5
+        arc_y = +62.0 + (i % 2) * 4.0
+        specs.append({
+            "name": f"QSFP_{i}to{i+1}",
+            "pts": [
+                (-32.0, +4.0, z_lo), (-32.0, +24.0, z_lo), (-32.0, +44.0, z_lo), (-32.0, +56.0, z_lo),
+                (-43.5, arc_y, 0.5 * (z_lo + z_hi)),
+                (-55.0, +56.0, z_hi), (-55.0, +44.0, z_hi), (-55.0, +24.0, z_hi), (-55.0, +4.0, z_hi),
+            ],
+            "radius": 2.9, "mat_key": "cbl_ring", "boot_key": "boot_cop", "pull_tab_key": "pull_tab",
+        })
+    # Ring closer (#4 P0 -> #1 P1): drops cleanly straight down the aligned Left QSFP28 Vertical Raceway (Y = +36.2)!
+    specs.append({
+        "name": "QSFP_Closer",
+        "pts": [
+            (-32.0, +4.0, gb_zs[3] + 17.5), (-32.0, +24.0, gb_zs[3] + 17.5),
+            (-43.0, +36.2, gb_zs[3] + 17.5), (-43.0, +36.2, z_d2 + 40.0),
+            (-43.0, +36.2, 68.0), (-43.0, +36.2, gb_zs[0] + 17.5),
+            (-55.0, +24.0, gb_zs[0] + 17.5), (-55.0, +4.0, gb_zs[0] + 17.5),
+        ],
+        "radius": 2.8, "mat_key": "cbl_ring", "boot_key": "boot_cop", "pull_tab_key": "pull_tab",
+    })
+
+    # 3. Cobalt-Blue Cat6a Management Ribbon (4x GB10 + MS-A2 -> Top Switch)
+    for gi, zs in enumerate(gb_zs):
+        zp = zs + 17.5
+        px = -78.5 + gi * 16.0
+        lane_x = -5.4 + gi * 3.6
+        pts = [
+            (-8.0, +4.0, zp), (-8.0, +24.0, zp),
+            (lane_x, +36.2, zp),
+            (lane_x, +36.2, z_d2 + 106.0),
+            (lane_x, +51.0, zh),
+            (px, +51.0, zc_sw - 4.0), (px, +51.0, zc_sw),
+            (px, +36.0, zc_sw), (px, +28.5, zc_sw),
+        ]
+        specs.append({
+            "name": f"Cat6_GB{gi}", "pts": pts,
+            "radius": 1.45, "mat_key": "cbl_25g", "boot_key": "boot_blk", "pull_tab_key": None,
+        })
+    specs.append({
+        "name": "Cat6_MSA2",
+        "pts": [
+            (-4.0, +30.5, zc_a2), (-4.0, +51.0, zc_a2),
+            (-14.5, +51.0, zc_sw - 4.0), (-14.5, +51.0, zc_sw),
+            (-14.5, +36.0, zc_sw), (-14.5, +28.5, zc_sw),
+        ],
+        "radius": 1.50, "mat_key": "cbl_25g", "boot_key": "boot_blk", "pull_tab_key": None,
+    })
+    specs.append({
+        "name": "Cat6_Uplink",
+        "pts": [
+            (+33.5, +28.5, zc_sw), (+52.0, +36.0, zc_sw),
+            (+67.5, +36.0, zc_sw), (+67.5, +36.0, zc_sw - 26.0),
+            (+67.5, +36.0, z_d2 + 40.0), (+67.5, +36.0, 24.0),
+            (+67.5, +36.0, 11.5), (+70.0, +48.0, 8.5), (+72.0, +62.0, 6.8),
+        ],
+        "radius": 1.65, "mat_key": "uplink", "boot_key": "boot_blk", "pull_tab_key": None,
+    })
+
+    # 4. Unified Right-Side Power Trunk (`X = +63.0..+77.5, Y = +30.0..+42.4` -> Bottom-Rear Exit Portal `Z = 0.3..19.3`)
+    for gi, zs in enumerate(gb_zs):
+        zp = zs + 17.5
+        z_notch = zs + 10.0
+        tx = +68.0 + (gi % 2) * 3.5
+        ty = +34.5 + (gi // 2) * 2.8
+        if gi == 0:
+            pts = [
+                (+51.0, +4.0, zp), (+51.0, +24.0, zp - 2.0),
+                (+55.0, +36.0, z_notch), (tx, ty, z_notch),
+                (tx, ty, 11.0), (+70.5, +48.0, 8.0), (+72.0, +62.0, 6.8),
+            ]
+        else:
+            pts = [
+                (+51.0, +4.0, zp), (+51.0, +24.0, zp - 2.0),
+                (+55.0, +36.0, z_notch), (tx, ty, z_notch),
+                (tx, ty, z_notch - 16.0), (tx, ty, 24.0), (tx, ty, 11.0),
+                (+70.5, +48.0, 8.0), (+72.0, +62.0, 6.8),
+            ]
+        specs.append({
+            "name": f"Pwr_GB{gi}", "pts": pts,
+            "radius": 1.85, "mat_key": "cbl_pwr", "boot_key": "boot_blk", "pull_tab_key": None,
+        })
+    specs.append({
+        "name": "Pwr_MSA2",
+        "pts": [
+            (+60.0, +30.5, zc_a2), (+60.0, +35.0, zc_a2),
+            (+72.5, +36.2, zc_a2), (+72.5, +36.2, zc_a2 - 20.0),
+            (+72.5, +36.2, z_d2 + 40.0), (+72.5, +36.2, 24.0),
+            (+72.5, +36.2, 10.5), (+72.0, +48.0, 8.0), (+72.0, +62.0, 6.8),
+        ],
+        "radius": 2.15, "mat_key": "cbl_pwr", "boot_key": "boot_blk", "pull_tab_key": None,
+    })
+    specs.append({
+        "name": "Pwr_Switch",
+        "pts": [
+            (+36.0, +18.0, zh + 81.2), (+36.0, +38.0, zh + 81.2), (+36.0, +51.0, zh + 81.2),
+            (+44.0, +52.5, zh + 76.0), (+66.0, +51.0, zh + 50.0), (+74.0, +50.0, zh + 16.0),
+            (+74.0, +50.0, zh - 4.0), (+74.0, +36.2, z_d2 + 104.0), (+74.0, +36.2, z_d2 + 24.0), (+74.0, +36.2, 24.0),
+            (+74.0, +36.2, 11.0), (+73.0, +48.0, 8.0), (+72.0, +62.0, 6.8),
+        ],
+        "radius": 1.45, "mat_key": "cbl_pwr", "boot_key": "boot_blk", "pull_tab_key": None,
+    })
+
+    # 5. Unified Sleeved Umbilical exiting the collar cleanly off the desk
+    specs.append({
+        "name": "UnifiedTrunk",
+        "pts": [
+            (+72.0, +52.0, 6.8), (+72.0, +115.0, 6.8), (+72.0, +158.0, 3.0),
+            (+72.0, +176.0, -32.0), (+72.0, +168.0, -180.0),
+            (+72.0, +148.0, -450.0), (+72.0, +135.0, -612.0),
+        ],
+        "radius": 6.4, "mat_key": "pwm", "boot_key": None, "pull_tab_key": None,
+        "hw_trim_start_mm": 0.0, "hw_trim_end_mm": 8.0,
+    })
+    return specs
+
+
+def _load_duo2_head_stack_meshes(repo_root: str, z_gap_mm: float = 0.6) -> tuple[dict, dict]:
+    def desk_p(rel):
+        return os.path.join(repo_root, "desktop_stack", "stls", rel)
+
+    def load_body(rel, z_top, z_shift=0.0):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices
+        va = np.column_stack([v[:, 0], v[:, 2], -v[:, 1]])
+        va[:, 0] += -148.0 - va[:, 0].min()
+        va[:, 1] += -186.0 - va[:, 1].min()
+        va[:, 2] += (z_top + z_shift) - va[:, 2].max()
+        tm.vertices = va
+        return tm
+
+    def load_fascia(rel, x_min_asm, z_top, z_shift=0.0):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices
+        va = np.column_stack([v[:, 2], v[:, 1], -v[:, 0]])
+        va[:, 0] += x_min_asm - va[:, 0].min()
+        va[:, 1] += -186.0 - va[:, 1].min()
+        va[:, 2] += (0.5 * z_top + z_shift) - 0.5 * (va[:, 2].min() + va[:, 2].max())
+        tm.vertices = va
+        return tm
+
+    def load_gate(rel, x_max_asm, y_max_asm, z_min_asm):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices
+        va = np.column_stack([v[:, 0], -v[:, 2], v[:, 1]])
+        va[:, 0] += x_max_asm - va[:, 0].max()
+        va[:, 1] += y_max_asm - va[:, 1].max()
+        va[:, 2] += z_min_asm - va[:, 2].min()
+        tm.vertices = va
+        return tm
+
+    def load_tray(rel, cx_asm, y_mid_asm, z_min_asm):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices.copy()
+        v[:, 0] += cx_asm - 0.5 * (v[:, 0].min() + v[:, 0].max())
+        v[:, 1] += y_mid_asm - 0.5 * (v[:, 1].min() + v[:, 1].max())
+        v[:, 2] += z_min_asm - v[:, 2].min()
+        tm.vertices = v
+        return tm
+
+    def load_clip(rel, x_min_asm=-104.0, y_min_asm=30.2, z_min_asm=68.0):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices.copy()
+        v[:, 0] += x_min_asm - v[:, 0].min()
+        v[:, 1] += y_min_asm - v[:, 1].min()
+        v[:, 2] += z_min_asm - v[:, 2].min()
+        tm.vertices = v
+        return tm
+
+    z_d2 = 128.0 + z_gap_mm
+    zh   = 256.0 + 2.0 * z_gap_mm
+    meshes = {
+        "Duo1_Body":  load_body("duo/DGX_Stack_Duo_Monolith_Body.stl", 128.0, 0.0),
+        "Duo1_Bezel": load_fascia("duo/DGX_Stack_Duo_Side40PPI_Bezel.stl", -158.0, 128.0, 0.0),
+        "Duo1_Guard": load_fascia("duo/DGX_Stack_Duo_Orange_FilterGuard.stl", -151.4, 128.0, 0.0),
+        "Duo1_Gate":  load_gate("duo/DGX_Stack_Duo_Rear_Cable_Gate.stl", +83.2, 45.0, 0.8),
+        "Duo2_Body":  load_body("duo/DGX_Stack_Duo_Monolith_Body.stl", 128.0, z_d2),
+        "Duo2_Bezel": load_fascia("duo/DGX_Stack_Duo_Side40PPI_Bezel.stl", -158.0, 128.0, z_d2),
+        "Duo2_Guard": load_fascia("duo/DGX_Stack_Duo_Orange_FilterGuard.stl", -151.4, 128.0, z_d2),
+        "Duo2_Gate":  load_gate("duo/DGX_Stack_Duo_Rear_Cable_Gate.stl", +83.2, 45.0, z_d2 + 0.8),
+        "Head_Body":  load_body("msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl", 144.0, zh),
+        "Head_Bezel": load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -158.0, 144.0, zh),
+        "Head_Guard": load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl", -151.4, 144.0, zh),
+        "Head_Gate":  load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, zh + 7.5),
+        "Head_Tray":  load_tray("msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl", -16.5, -68.5, zh + 85.5),
+        "NAFC1_Clip": load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, 30.2, 68.0),
+    }
+    hw_aabbs = {
+        "GB0":   ((-75.0, -148.0, 7.0),           (+75.0, +2.0, 57.5)),
+        "GB1":   ((-75.0, -148.0, 68.6),          (+75.0, +2.0, 119.1)),
+        "GB2":   ((-75.0, -148.0, z_d2 + 7.0),    (+75.0, +2.0, z_d2 + 57.5)),
+        "GB3":   ((-75.0, -148.0, z_d2 + 68.6),   (+75.0, +2.0, z_d2 + 119.1)),
+        "MSA2":  ((-111.0, -166.5, zh + 14.5),    (+78.0, +29.5, zh + 62.5)),
+        "SW":    ((-95.5, -73.5, zh + 87.7),      (+62.5, +27.5, zh + 112.7)),
+        "NAFC1": ((-101.2, +32.4, 70.6),          (-87.7, +56.9, 118.1)),
+    }
+    return meshes, hw_aabbs
+
+
+# =============================================================================
 # DESKTOP STACK v2.3 OPTION B STL LOADER (NO RETAINER STL — SINGLE-PIECE BEZEL!)
 # =============================================================================
 
@@ -752,12 +1019,26 @@ def _validate_fit_test_modules(repo_root: str, step_mm: float = 2.0, clearance_m
 
 def main():
     ap = argparse.ArgumentParser(description="Strict 3D Cable-Spline Occlusion & Zero Wall-Clipping Validator")
-    ap.add_argument("--mode", choices=["desktop", "fit", "tower", "all"], default="desktop")
+    ap.add_argument("--mode", choices=["desktop", "duo2", "fit", "tower", "all"], default="desktop")
     ap.add_argument("--repo", default=REPO_ROOT)
     ap.add_argument("--z-gap", type=float, default=0.6, help="Stacking gap in mm (default 0.6 matches gallery renders)")
     ap.add_argument("--step", type=float, default=2.0, help="Arc-length sample step in mm")
     ap.add_argument("--clearance", type=float, default=0.0, help="Extra required surface clearance in mm")
     args = ap.parse_args()
+
+    if args.mode in ("duo2", "all"):
+        print(f"=== FLAGSHIP 2x DUO + HEAD v2.3 CABLE OCCLUSION AUDIT (z_gap={args.z_gap}mm, step={args.step}mm) ===", flush=True)
+        meshes, hw_aabbs = _load_duo2_head_stack_meshes(args.repo, z_gap_mm=args.z_gap)
+        cables = get_duo2_head_rear_cable_specs(z_gap_mm=args.z_gap)
+        validate_cables(
+            cables,
+            meshes,
+            hardware_aabbs=hw_aabbs,
+            step_mm=args.step,
+            clearance_mm=args.clearance,
+            raise_on_fail=True,
+            verbose=True,
+        )
 
     if args.mode in ("desktop", "all"):
         print(f"=== DESKTOP STACK v2.3 CABLE OCCLUSION AUDIT (z_gap={args.z_gap}mm, step={args.step}mm) ===", flush=True)

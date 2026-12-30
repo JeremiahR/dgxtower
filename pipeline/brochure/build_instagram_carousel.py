@@ -205,11 +205,11 @@ def ig_01_cover():
     dfg.line([(64, S - 285), (340, S - 285)], fill=ORANGE, width=6)
 
     duo_dba = _ci_ac("2x_duo_stackable").get("spl_bare_1m_dba", 23.5)
-    quad_dba = _ci_ac("4x_quad").get("spl_bare_1m_dba", 26.4)
+    duo2_dba = duo_dba + 3.01
     dsh.text((66, S - 252), "750 W ON A DESK.", font=sans("Black", 74), fill=SHADOW)
     dfg.text((64, S - 255), "750 W ON A DESK.", font=sans("Black", 74), fill=WHITE)
-    dsh.text((66, S - 166), f"-25% ASA · -38% noise · Zero supports · {duo_dba:.1f}-{quad_dba:.1f} dBA", font=sans("SemiBold", 36), fill=SHADOW)
-    dfg.text((64, S - 168), f"-25% ASA · -38% noise · Zero supports · {duo_dba:.1f}-{quad_dba:.1f} dBA", font=sans("SemiBold", 36), fill=WHITE_SOFT)
+    dsh.text((66, S - 166), f"2× Duo + Head · 1 spool/unit · 64.4°C · {duo_dba:.1f}-{duo2_dba:.1f} dBA", font=sans("SemiBold", 34), fill=SHADOW)
+    dfg.text((64, S - 168), f"2× Duo + Head · 1 spool/unit · 64.4°C · {duo_dba:.1f}-{duo2_dba:.1f} dBA", font=sans("SemiBold", 34), fill=WHITE_SOFT)
 
     # Bold swipe badge bottom-right
     dfg.rectangle([S - 310, S - 108, S - 64, S - 52], fill=ORANGE)
@@ -227,7 +227,7 @@ def ig_02_footprint_scale():
     dfg.text((64, 52), "UNIFIED COMPACT FOOTPRINT · v2.3", font=mono(True, 24), fill=ORANGE)
     draw_slide_num(dfg, "02", "paper")
     dfg.text((64, 98), "241 × 216 MM", font=sans("Black", 104), fill=INK_DARK)
-    dfg.text((64, 218), "−20 mm depth · 3 parts/module · S-curve alcove", font=sans("Medium", 35), fill=INK_MUTED)
+    dfg.text((64, 218), "2× Duo + Head · 401 mm H · 0 mid-print spool swaps", font=sans("Medium", 35), fill=INK_MUTED)
 
     # Large Crisp Hero Photo (02)
     py = 296
@@ -239,11 +239,11 @@ def ig_02_footprint_scale():
     # Just 2 clean high-impact stat pills at bottom!
     dfg.rectangle([56, S - 124, 595, S - 48], fill=(14, 16, 22, 220))
     dfg.line([(56, S - 124), (56, S - 48)], fill=ORANGE, width=6)
-    dfg.text((82, S - 105), "DUO & HEAD: 1 SPOOL!", font=sans("ExtraBold", 34), fill=WHITE)
+    dfg.text((82, S - 105), "EVERY UNIT = 1 SPOOL!", font=sans("ExtraBold", 34), fill=WHITE)
 
     dfg.rectangle([S - 475, S - 124, S - 56, S - 48], fill=(14, 16, 22, 220))
     dfg.line([(S - 475, S - 124), (S - 475, S - 48)], fill=CYAN, width=6)
-    dfg.text((S - 448, S - 105), "391 mm STACKED H", font=sans("ExtraBold", 34), fill=WHITE)
+    dfg.text((S - 448, S - 105), "401 mm STACKED H", font=sans("ExtraBold", 34), fill=WHITE)
 
     save_ig(canvas, ov_sh, ov_fg, "IG_02_footprint_scale.png")
 
@@ -304,10 +304,10 @@ def ig_04_modular_family():
     dfg.line([(0, py + ph), (S, py + ph)], fill=INK_DARK, width=4)
 
     mods = [
-        ("SOLO",  "1× P8 · 84 mm",   "615 g FDM", "1 SPOOL"),
-        ("DUO",   "1× T30 · 128 mm", "870 g FDM", "1 SPOOL!"),
-        ("QUAD",  "2× T30 · 247 mm", "1.53 kg",   "560 W"),
-        ("HEAD",  "1× T30 · 144 mm", "920 g FDM", "1 SPOOL!"),
+        ("SOLO",   "1× P8 · 84 mm",    "615 g FDM", "1 SPOOL"),
+        ("DUO",    "1× T30 · 128 mm",  "870 g FDM", "1 SPOOL!"),
+        ("2× DUO", "2× T30 · 257 mm",  "64.4°C +F", "FLAGSHIP"),
+        ("HEAD",   "1× T30 · 144 mm",  "920 g FDM", "1 SPOOL!"),
     ]
     by0 = py + ph + 32
     cw = (S - 128 - 60) // 4
@@ -337,7 +337,7 @@ def ig_05_stackable():
     draw_slide_num(dfg, "05", "dark")
     dsh.text((66, 92), "START WITH 1. STACK TO 6.", font=sans("Black", 74), fill=SHADOW)
     dfg.text((64, 90), "START WITH 1. STACK TO 6.", font=sans("Black", 74), fill=WHITE)
-    dfg.text((64, 182), "168 mm (280 W)  ->  391 mm (750 W)", font=mono(True, 28), fill=WHITE_SOFT)
+    dfg.text((64, 182), "169 mm (280 W)  ->  401 mm (2× Duo + Head · 750 W)", font=mono(True, 26), fill=WHITE_SOFT)
 
     # Divider rule
     dfg.line([(0, th), (S, th)], fill=ORANGE, width=6)
@@ -359,18 +359,18 @@ def ig_06_thermals():
     ov_fg, ov_sh = Image.new("RGBA", (S, S), (0, 0, 0, 0)), Image.new("RGBA", (S, S), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
 
-    t_quad = _ci_phys("4x_quad").get("thermal_test", {}).get("peak_die_c", 68.4)
-    t_duo  = _ci_phys("2x_duo_stackable").get("thermal_test", {}).get("peak_die_c", 66.1)
-    t_head = _ci_phys("msa2_switch_head").get("thermal_test", {}).get("peak_die_c", 64.8)
-    delta_t = 89.7 - t_quad
+    t_quad = _ci_phys("4x_quad").get("thermal_test", {}).get("peak_die_40ppi_clean_c", 68.8)
+    t_duo  = _ci_phys("2x_duo_stackable").get("thermal_test", {}).get("peak_die_c", 62.4)
+    t_duo_f = _ci_phys("2x_duo_stackable").get("thermal_test", {}).get("peak_die_40ppi_clean_c", 64.4)
+    delta_t = 89.7 - t_duo
 
     dfg.text((64, 52), "RUST dgx-ci 3D CHT SIMULATION · v2.3", font=mono(True, 24), fill=CYAN)
     draw_slide_num(dfg, "06", "dark")
 
     dsh.text((64, 92), f"-{delta_t:.1f}°C", font=sans("Black", 154), fill=SHADOW)
     dfg.text((60, 88), f"-{delta_t:.1f}°C", font=sans("Black", 154), fill=ORANGE)
-    dsh.text((66, 254), "v2.3 AERO VS SIDE-PULL DUCTS", font=sans("ExtraBold", 38), fill=SHADOW)
-    dfg.text((64, 252), "v2.3 AERO VS SIDE-PULL DUCTS", font=sans("ExtraBold", 38), fill=WHITE)
+    dsh.text((66, 254), "2× DUO THERMAL BREAK VS SIDE-PULL", font=sans("ExtraBold", 38), fill=SHADOW)
+    dfg.text((64, 252), "2× DUO THERMAL BREAK VS SIDE-PULL", font=sans("ExtraBold", 38), fill=WHITE)
 
     # Clean Giant 3-Bar Comparison Strip at Bottom!
     by0 = S - 375
@@ -378,8 +378,8 @@ def ig_06_thermals():
     dfg.line([(56, by0), (S - 56, by0)], fill=CYAN, width=5)
     rows = [
         ("Side-Pull Duct",    89.7, CRIMSON),
-        ("DGX Quad v2.3",     t_quad, ORANGE),
-        ("DGX Duo 128 T30",   t_duo, CYAN),
+        ("2× Duo (+40 PPI)",  t_duo_f, ORANGE),
+        ("2× Duo (Bare)",     t_duo, CYAN),
     ]
     ry = by0 + 36
     bar_x0, bar_w = 450, 740
@@ -390,7 +390,7 @@ def ig_06_thermals():
         dfg.rectangle([bar_x0, ry + 8, bar_x0 + int(bar_w * frac), ry + 48], fill=col)
         dfg.text((bar_x0 + bar_w + 26, ry + 4), f"{temp:.1f}°C", font=mono(True, 36), fill=col)
         ry += 82
-    dfg.text((88, S - 88), "VS v2.2 (+40P): Quad -6.8% dT / -38% noise · Duo -27.6% FDM", font=mono(False, 22), fill=WHITE_SOFT)
+    dfg.text((88, S - 88), f"2× Duo beats monolith Quad ({t_quad:.1f}°C) by -4.4°C · 0.35°C spread!", font=mono(False, 22), fill=WHITE_SOFT)
 
     save_ig(base, ov_sh, ov_fg, "IG_06_thermals.png")
 

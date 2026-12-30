@@ -29,7 +29,7 @@ Two open-hardware architectures ship in this repository — **consolidated acros
 
 ## 1. Stackable Desktop Series (`desktop_stack/`)
 
-**Architectural compute for the desk.** Four interlocking building blocks (`Solo`, `Duo`, `Quad`, and `MS-A2 + Switch/NIC` Head-Unit) scale from a single `140 W` node to a `750 W` 4-Spark + MS-A2 + 8-Port Switch workstation in one compact `241.2 × 216.0 mm` desk footprint — **one sleeved cord off the back of the desk**, **zero supports**, **zero heat-set inserts**, **zero bendable clips**, and **honest `0.20 mm` perpendicular FDM layer craft**.
+**Architectural compute for the desk — led by the flagship `2× Duo + MS-A2/Switch Head` stack.** Interlocking building blocks (`Solo`, `Duo` [primary], and `MS-A2 + Switch/NIC` Head-Unit — plus an optional monolithic `Quad` STL) scale from a single `140 W` node to a **`750 W` `4× DGX Spark + MS-A2 + 8-Port Switch` flagship stack (`2× Duo + Head`, `401.2 mm` H)** in one compact `241.2 × 216.0 mm` desk footprint. Stacking **`2× Duo`** instead of a single 4-bay chamber physically breaks vertical heat-stacking (**`62.4°C` bare / `64.4°C` +40 PPI, `-4.4°C` cooler than Quad!**), keeps **every body under `800 g` and `147 mm` tall** (1 spool per print, zero mid-print filament swaps, dramatically lower ASA warp risk), uses the exact same **1× `Phanteks T30-120` 3-pack**, and routes **one sleeved cord off the back of the desk** (`21/21` occlusion-verified zero-clip cables) — with zero supports, zero heat-set inserts, zero bendable clips, and honest `0.20 mm` perpendicular FDM layer craft.
 
 ### 11-Page Curated Monograph Catalog (`desktop_stack/media/catalog/`)
 
@@ -103,9 +103,10 @@ Measured directly on the exported `v2.3` production STL meshes (`dx = 2.0 mm` 3D
 | Bare `2×` stack (no fans) | `280 W` | None | `85.0°C` *(74.2%)* | — | Throttles | Passive | — |
 | Conventional side-pull duct | `280 W` | `120×25 mm` | `89.7°C` *(est)* | — | `47.7%` leak | `23.2 dBA` | — |
 | **Solo** (`solo/`, `84.0 mm` H) | `140 W` | `1× 80×25` ARCTIC P8 (`85%`) | `18.9` / **`68.34°C`** | `14.9` / **`72.92°C`** (`-4.85`) | **`75.66°C`** (`-6.14`) | **`18.44 dBA`** (`19.34` +F) | **`614.9 g`** (`1×` spool) |
-| **Duo** (`duo/`, `128.0 mm` H) | `280 W` | `1× 120×30` Phanteks T30 (`75%`) | `43.2` / **`62.35°C`** | `37.9` / **`64.39°C`** (`-1.73`) | **`65.73°C`** (`-1.96`) | **`23.49 dBA`** (`24.24` +F) | **`870.2 g`** (`1×` spool!) |
-| **Quad** (`quad/`, `246.6 mm` H) | `560 W` | `2× 120×30` Phanteks T30 (`75%`) | `84.5` / **`66.59°C`** | `74.4` / **`68.78°C`** (`-3.26`) | **`70.21°C`** (`-3.79`) | **`26.44 dBA`** (`27.16` +F) | **`1,534.2 g`** (`-410 g`!) |
+| **Duo [Primary]** (`duo/`, `128.0 mm` H) | `280 W` | `1× 120×30` Phanteks T30 (`75%`) | `43.2` / **`62.35°C`** | `37.9` / **`64.39°C`** (`-1.73`) | **`65.73°C`** (`-1.96`) | **`23.49 dBA`** (`24.24` +F) | **`870.2 g`** (`1×` spool!) |
+| **`2× Duo` [Recommended 4-Node]** (`256.6 mm` H) | `560 W` | `2× 120×30` Phanteks T30 (`75%`) | `86.4` / **`62.35°C`** | `75.8` / **`64.39°C`** (`-4.4°C vs Q!`) | **`65.73°C`** (`0.35°C` ΔT) | **`26.50 dBA`** (`27.25` +F) | **`2× 870.2 g`** (**0 swaps!**) |
 | **MS-A2 + Switch Head** (`144 mm` H) | `175 W` | `1× 120×30` Phanteks T30 (`75%`) | `64.2` / **`63.37°C`** | `50.9` / **`66.31°C`** (`-3.67`) | **`68.01°C`** (`-4.38`) | **`20.68 dBA`** (`21.60` +F) | **`919.6 g`** (`1×` spool!) |
+| *Quad (Optional Monolith)* (`quad/`, `246.6 mm`) | `560 W` | `2× 120×30` Phanteks T30 (`75%`) | `84.5` / `66.59°C` | `74.4` / `68.78°C` (`-3.26`) | `70.21°C` (`-3.79`) | `26.44 dBA` (`27.16` +F) | `1,534.2 g` (`>1 kg` swap) |
 
 ### Zero-Support Printing (`18 / 18` Desktop STLs Pre-Oriented & Rust CI-Audited)
 
