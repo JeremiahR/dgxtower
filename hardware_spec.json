@@ -2,10 +2,10 @@
   "schema_version": 1,
   "project": "DGX Tower & Stackable Desktop Monolith Hardware Engineering Suite",
   "version": "2.3.0",
-  "variant": "Option B — Bauhaus Exterior x Organic S-Curved & 3D Scimitar Interior (2-Fan Unified Ecosystem, 27 STLs)",
-  "total_stls": 27,
+  "variant": "Option B — Bauhaus Exterior x Sagrada Familia Interior (2-Fan Unified Ecosystem, 3.4 mm Orange PETG Anti-Suck Filter-Guard Sandwich, 31 STLs)",
+  "total_stls": 31,
   "stl_breakdown": {
-    "desktop_stack": 14,
+    "desktop_stack": 18,
     "tower": 13
   },
   "unified_fan_ecosystem": [
@@ -62,7 +62,7 @@
       "evolution_budget": "3,648,000 GPU 3D solves across spark-1..3 (airframe, risers, progressive cascade, 200x1024 scimitar fins, and 250x1024 organic S-curved lattice + cove-airfoil)",
       "intake_louver_open_area_pct": 80.0,
       "intake_bellmouth_spec": "Revolved 16-station true cosh catenary bellmouth intake horns (42.5->0.0 deg G1 throat tangent, 0.00 cm^2 > 48-deg) + 80% IEC louvers (1.45 @ 7.20 mm)",
-      "expanded_40ppi_filter_cassette": "+10 mm wider top-loading 40 PPI slot integrated into single-piece 10.0 mm Side40PPI_Bezel.stl (no separate Retainer)",
+      "expanded_40ppi_filter_cassette": "+10 mm wider top-loading 40 PPI slot in 6.6 mm PETG-CF Side40PPI_Bezel.stl backed by a 3.4 mm Signal-Orange PETG Orange_FilterGuard.stl (91.2% open anti-suck-in mesh; total 10.0 mm, 0.0 mm wider, zero filament swaps)",
       "scimitar_3d_turbine_fins": "16-Z-station x 48-XY-segment 3D swept scimitar/crescent turbine fins with (X,Z) lean+C-bow+S-wave sweep and (Y,Z) recessed crescent trailing edge (up to 13 mm GB10 / 6.5 mm Head; -24.2% to -30.0% K_bend)",
       "crease_free_cove_airfoils": "28-station 3D cubic-Bezier lofted left & right cove-airfoil entry fairings (cove_radius=18 mm, 38 mm chord, tapered 0.52 crest, 35 mm downstream rail feather — zero 90-deg L-creases!)",
       "bauhaus_exterior_and_interior_surfaces": "Option 2 minimal 38-deg straight diagonal top & bottom deck pinstripes (0.65 mm deep, 9.0 mm pitch, 16 mm border), matching staggered recessed 45-deg interior sidewall V-channels, wrapped exterior S-curve 45-deg V-grooves, pure circular M4 bolt bores (zero teardrops), and continuous 32-seg aerodynamic M4 nut pods",
@@ -93,11 +93,11 @@
     "gpu_architecture": "NVIDIA GB10 Grace Blackwell (OptiX / CUDA)"
   },
   "desktop_stack": {
-    "stl_count": 14,
+    "stl_count": 18,
     "footprint_mm": [231.2, 216.0],
     "footprint_with_bezel_mm": [241.2, 216.0],
-    "rear_left_alcove": "48-seg G1 cubic-Bezier S-curve rear-left alcove (X=-96.0 GB10, X=-126.0 Head) tucking NA-FC1 clip inside footprint & saving 22-28% real ASA mass",
-    "single_piece_bezel": "Merged 10.0 mm Side40PPI_Bezel.stl (X=-158.0..-148.0; 80% louvers + revolved cosh bellmouth + expanded 40 PPI slot + 2.0 mm fan seat; zero separate Retainer)",
+    "rear_left_alcove": "48-seg G1 cubic-Bezier S-curve rear-left alcove (X=-96.0 GB10, X=-126.0 Head) tucking NA-FC1 clip inside footprint & saving 21-28% real ASA mass",
+    "two_piece_bezel_and_orange_guard": "6.6 mm Matte Black PETG-CF Side40PPI_Bezel.stl (X=-158.0..-151.4; 80% louvers + revolved cosh bellmouth + top-loading 40 PPI slot) + 3.4 mm Sandwiched Signal-Orange PETG Orange_FilterGuard.stl (X=-151.4..-148.0; 91.2% open anti-suck-in mesh + 2.0 mm fan registration collar; total 10.0 mm, 0.0 mm wider, zero AMS swaps)",
     "stack_pins_xy_mm": [[-98.0, -174.0], [71.0, -174.0], [71.0, 18.0], [-79.5, 18.0]],
     "interlock_system": "45-deg pyramidal bottom feet (3.2 mm) & matching top sockets (3.35 mm) + 0.85 mm perimeter shadow-gap chamfers",
     "rear_retention": "Zero-flex rigid 45-deg French-cleat drop-in L-hook 3-lane cable gate (horizontal insert dy=+22->0 at dz=+5.0 mm, vertical drop dz=+5.0->0.0 mm at dy=0.0 mm, 0.00 mm plastic flex, rigid +2.2 mm pull-out lock)",

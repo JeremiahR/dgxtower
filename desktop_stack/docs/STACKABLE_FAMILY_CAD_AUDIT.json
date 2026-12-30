@@ -1,8 +1,8 @@
 {
   "version": "v2.3",
-  "variant": "Option B ULTIMATE \u2014 Consolidated 2-Fan Ecosystem (P8 + T30), Bauhaus 38\u00b0 Decks, 3D Scimitar Fins, Crease-Free Cove-Airfoils & Organic S-Lattice + 2.67x Hydrofoil Petals",
-  "runtime_s": 7.8,
-  "stl_count": 14,
+  "variant": "Option B ULTIMATE \u2014 Consolidated 2-Fan Ecosystem (P8 + T30), 3.4 mm Orange PETG Anti-Suck Filter-Guard Sandwich, Bauhaus 38\u00b0 Decks, 3D Scimitar Fins, Crease-Free Cove-Airfoils & Organic S-Lattice",
+  "runtime_s": 7.1,
+  "stl_count": 18,
   "all_true_zero_support": true,
   "footprint_mm": {
     "x_out_l": -148.0,
@@ -34,27 +34,27 @@
   "real_fdm_mass_3wall_18infill_vs_v22": {
     "1x": {
       "v22_g": 812.8,
-      "v23_g": 606.9,
-      "delta_g": -205.9,
-      "delta_pct": -25.3
+      "v23_g": 614.9,
+      "delta_g": -197.9,
+      "delta_pct": -24.3
     },
     "2x": {
       "v22_g": 1201.6,
-      "v23_g": 860.2,
-      "delta_g": -341.4,
-      "delta_pct": -28.4
+      "v23_g": 870.2,
+      "delta_g": -331.4,
+      "delta_pct": -27.6
     },
     "4x": {
       "v22_g": 1944.1,
-      "v23_g": 1515.6,
-      "delta_g": -428.5,
-      "delta_pct": -22.0
+      "v23_g": 1534.2,
+      "delta_g": -409.9,
+      "delta_pct": -21.1
     },
     "msa2_switch_head": {
       "v22_g": 1200.0,
-      "v23_g": 902.2,
-      "delta_g": -297.8,
-      "delta_pct": -24.8
+      "v23_g": 919.6,
+      "delta_g": -280.4,
+      "delta_pct": -23.4
     }
   },
   "interlock_stacking_collision_checks": {
@@ -161,7 +161,16 @@
           -158.0,
           -148.0
         ],
+        "bezel_x_bounds_mm": [
+          -158.0,
+          -151.4
+        ],
+        "guard_x_bounds_mm": [
+          -151.4,
+          -148.0
+        ],
         "louver_open_pct": 78.0,
+        "guard_open_pct": 91.0,
         "foam_slot_w_mm": 94.0,
         "foam_slot_area_cm2": 75.6
       },
@@ -198,20 +207,47 @@
         "path": "desktop_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Bezel.stl",
         "watertight": true,
         "pre_oriented_print_z_up": true,
-        "triangles": 4936,
+        "triangles": 4676,
         "extents_mm": [
           82.8,
           156.0,
-          10.0
+          6.6
         ],
         "fits_250mm_bed": true,
-        "solid_volume_cm3": 41.2,
-        "surface_area_cm2": 320.1,
-        "est_asa_mass_g": 43.3,
+        "solid_volume_cm3": 32.6,
+        "surface_area_cm2": 288.1,
+        "est_asa_mass_g": 34.9,
         "print_orientation": "Outer louver face flat on bed (+X up)",
         "fdm_zero_support_audit": {
-          "height_mm": 10.0,
+          "height_mm": 6.6,
           "bed_contact_cm2": 72.3,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "guard_stl": {
+        "file": "DGX_Stack_Solo_Orange_FilterGuard.stl",
+        "path": "desktop_stack/stls/solo/DGX_Stack_Solo_Orange_FilterGuard.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 1192,
+        "extents_mm": [
+          82.8,
+          156.0,
+          3.4
+        ],
+        "fits_250mm_bed": true,
+        "solid_volume_cm3": 15.4,
+        "surface_area_cm2": 161.6,
+        "est_asa_mass_g": 16.4,
+        "print_orientation": "Anti-suck guard mesh flat on bed (+X up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 3.4,
+          "bed_contact_cm2": 59.4,
           "overhang_gt48deg_cm2": 0.0,
           "overhang_gt60deg_cm2": 0.0,
           "true_zero_support": true,
@@ -319,7 +355,16 @@
           -158.0,
           -148.0
         ],
+        "bezel_x_bounds_mm": [
+          -158.0,
+          -151.4
+        ],
+        "guard_x_bounds_mm": [
+          -151.4,
+          -148.0
+        ],
         "louver_open_pct": 79.0,
+        "guard_open_pct": 91.2,
         "foam_slot_w_mm": 123.6,
         "foam_slot_area_cm2": 152.0
       },
@@ -356,20 +401,47 @@
         "path": "desktop_stack/stls/duo/DGX_Stack_Duo_Side40PPI_Bezel.stl",
         "watertight": true,
         "pre_oriented_print_z_up": true,
-        "triangles": 5800,
+        "triangles": 5482,
         "extents_mm": [
           126.8,
           176.0,
-          10.0
+          6.6
         ],
         "fits_250mm_bed": true,
-        "solid_volume_cm3": 58.1,
-        "surface_area_cm2": 488.0,
-        "est_asa_mass_g": 62.2,
+        "solid_volume_cm3": 46.9,
+        "surface_area_cm2": 445.7,
+        "est_asa_mass_g": 50.2,
         "print_orientation": "Outer louver face flat on bed (+X up)",
         "fdm_zero_support_audit": {
-          "height_mm": 10.0,
+          "height_mm": 6.6,
           "bed_contact_cm2": 110.5,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "guard_stl": {
+        "file": "DGX_Stack_Duo_Orange_FilterGuard.stl",
+        "path": "desktop_stack/stls/duo/DGX_Stack_Duo_Orange_FilterGuard.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 1336,
+        "extents_mm": [
+          126.8,
+          176.0,
+          3.4
+        ],
+        "fits_250mm_bed": true,
+        "solid_volume_cm3": 20.5,
+        "surface_area_cm2": 246.5,
+        "est_asa_mass_g": 22.0,
+        "print_orientation": "Anti-suck guard mesh flat on bed (+X up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 3.4,
+          "bed_contact_cm2": 90.7,
           "overhang_gt48deg_cm2": 0.0,
           "overhang_gt60deg_cm2": 0.0,
           "true_zero_support": true,
@@ -512,7 +584,16 @@
           -158.0,
           -148.0
         ],
+        "bezel_x_bounds_mm": [
+          -158.0,
+          -151.4
+        ],
+        "guard_x_bounds_mm": [
+          -151.4,
+          -148.0
+        ],
         "louver_open_pct": 79.0,
+        "guard_open_pct": 91.2,
         "foam_slot_w_mm": 123.6,
         "foam_slot_area_cm2": 299.9
       },
@@ -549,20 +630,47 @@
         "path": "desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
         "watertight": true,
         "pre_oriented_print_z_up": true,
-        "triangles": 11156,
+        "triangles": 10522,
         "extents_mm": [
           245.4,
           176.0,
-          10.0
+          6.6
         ],
         "fits_250mm_bed": true,
-        "solid_volume_cm3": 104.8,
-        "surface_area_cm2": 906.9,
-        "est_asa_mass_g": 112.1,
+        "solid_volume_cm3": 85.6,
+        "surface_area_cm2": 837.3,
+        "est_asa_mass_g": 91.6,
         "print_orientation": "Outer louver face flat on bed (+X up)",
         "fdm_zero_support_audit": {
-          "height_mm": 10.0,
+          "height_mm": 6.6,
           "bed_contact_cm2": 202.5,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "guard_stl": {
+        "file": "DGX_Stack_Quad_Orange_FilterGuard.stl",
+        "path": "desktop_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 2286,
+        "extents_mm": [
+          245.4,
+          176.0,
+          3.4
+        ],
+        "fits_250mm_bed": true,
+        "solid_volume_cm3": 36.5,
+        "surface_area_cm2": 445.1,
+        "est_asa_mass_g": 39.1,
+        "print_orientation": "Anti-suck guard mesh flat on bed (+X up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 3.4,
+          "bed_contact_cm2": 167.3,
           "overhang_gt48deg_cm2": 0.0,
           "overhang_gt60deg_cm2": 0.0,
           "true_zero_support": true,
@@ -672,7 +780,16 @@
           -158.0,
           -148.0
         ],
+        "bezel_x_bounds_mm": [
+          -158.0,
+          -151.4
+        ],
+        "guard_x_bounds_mm": [
+          -151.4,
+          -148.0
+        ],
         "louver_open_pct": 79.0,
+        "guard_open_pct": 91.2,
         "foam_slot_w_mm": 123.6,
         "foam_slot_area_cm2": 161.9
       },
@@ -709,20 +826,47 @@
         "path": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl",
         "watertight": true,
         "pre_oriented_print_z_up": true,
-        "triangles": 5860,
+        "triangles": 5544,
         "extents_mm": [
           142.8,
           176.0,
-          10.0
+          6.6
         ],
         "fits_250mm_bed": true,
-        "solid_volume_cm3": 74.3,
-        "surface_area_cm2": 554.8,
-        "est_asa_mass_g": 75.6,
+        "solid_volume_cm3": 58.6,
+        "surface_area_cm2": 509.8,
+        "est_asa_mass_g": 62.7,
         "print_orientation": "Outer louver face flat on bed (+X up)",
         "fdm_zero_support_audit": {
-          "height_mm": 10.0,
+          "height_mm": 6.6,
           "bed_contact_cm2": 130.2,
+          "overhang_gt48deg_cm2": 0.0,
+          "overhang_gt60deg_cm2": 0.0,
+          "true_zero_support": true,
+          "floating_midair_islands": 0,
+          "thin_air_cantilever_layers": 0,
+          "max_cantilever_mm2": 0.0
+        }
+      },
+      "guard_stl": {
+        "file": "DGX_Stack_MSA2Switch_Orange_FilterGuard.stl",
+        "path": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl",
+        "watertight": true,
+        "pre_oriented_print_z_up": true,
+        "triangles": 1336,
+        "extents_mm": [
+          142.8,
+          176.0,
+          3.4
+        ],
+        "fits_250mm_bed": true,
+        "solid_volume_cm3": 28.3,
+        "surface_area_cm2": 294.6,
+        "est_asa_mass_g": 30.3,
+        "print_orientation": "Anti-suck guard mesh flat on bed (+X up)",
+        "fdm_zero_support_audit": {
+          "height_mm": 3.4,
+          "bed_contact_cm2": 113.7,
           "overhang_gt48deg_cm2": 0.0,
           "overhang_gt60deg_cm2": 0.0,
           "true_zero_support": true,

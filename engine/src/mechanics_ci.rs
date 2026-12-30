@@ -100,6 +100,7 @@ struct DesktopModuleSpec {
     body_rel: &'static str,
     gate_rel: &'static str,
     bezel_rel: &'static str,
+    guard_rel: &'static str,
     is_head: bool,
     z_top: f64,
     z_gate_min: f64,
@@ -129,6 +130,7 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
             body_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
             gate_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
             bezel_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Bezel.stl",
+            guard_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Orange_FilterGuard.stl",
             is_head: false,
             z_top: 84.0,
             z_gate_min: 0.8,
@@ -151,6 +153,7 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
             body_rel: "desktop_stack/stls/duo/DGX_Stack_Duo_Monolith_Body.stl",
             gate_rel: "desktop_stack/stls/duo/DGX_Stack_Duo_Rear_Cable_Gate.stl",
             bezel_rel: "desktop_stack/stls/duo/DGX_Stack_Duo_Side40PPI_Bezel.stl",
+            guard_rel: "desktop_stack/stls/duo/DGX_Stack_Duo_Orange_FilterGuard.stl",
             is_head: false,
             z_top: 128.0,
             z_gate_min: 0.8,
@@ -173,6 +176,7 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
             body_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
             gate_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
             bezel_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
+            guard_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl",
             is_head: false,
             z_top: 246.6,
             z_gate_min: 0.8,
@@ -195,6 +199,7 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
             body_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
             gate_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
             bezel_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl",
+            guard_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl",
             is_head: true,
             z_top: 144.0,
             z_gate_min: 6.6,
@@ -1086,10 +1091,12 @@ fn audit_desktop_module(
     let body_raw = StlMesh::load(&repo.join(spec.body_rel))?;
     let gate_raw = StlMesh::load(&repo.join(spec.gate_rel))?;
     let bezel_raw = StlMesh::load(&repo.join(spec.bezel_rel))?;
+    let guard_raw = StlMesh::load(&repo.join(spec.guard_rel))?;
 
     let body = restore_desktop_body(&body_raw);
     let gate = restore_desktop_gate(&gate_raw, spec.z_gate_min);
     let bezel = restore_desktop_bezel(&bezel_raw, -158.0, spec.y_bez_end, spec.z_top);
+    let guard = restore_desktop_bezel(&guard_raw, -151.4, spec.y_bez_end, spec.z_top);
     let gate_pulled = gate.transformed(|p| [p[0], p[1] + 2.2, p[2]]);
 
     let mut reasons = Vec::new();
@@ -1115,21 +1122,37 @@ fn audit_desktop_module(
         ));
     }
 
-    let body_bezel_join = check_join_pair(
-        "Body vs Single-Piece Side 40PPI Bezel",
-        "X=-148.0 mm merged bezel seam",
+    let body_guard_join = check_join_pair(
+        "Body vs 3.4 mm Orange PETG Filter-Guard Sandwich",
+        "X=-148.0 mm body-to-guard seam",
         &body,
-        &bezel,
-        [-159.0, -187.0, -1.0],
+        &guard,
+        [-152.5, -187.0, -1.0],
         [-147.0, spec.y_bez_end + 1.0, spec.z_top + 1.0],
     );
-    if !body_bezel_join.pass {
+    if !body_guard_join.pass {
         reasons.push(format!(
-            "Body vs Single-Piece Bezel collision ({} hits)",
-            body_bezel_join.colliding_triangles
+            "Body vs Orange Filter-Guard collision ({} hits)",
+            body_guard_join.colliding_triangles
         ));
     }
-    joining_checks.push(body_bezel_join);
+    joining_checks.push(body_guard_join);
+
+    let guard_bezel_join = check_join_pair(
+        "Orange Filter-Guard vs Outer 40PPI Bezel",
+        "X=-151.4 mm guard-to-bezel seam",
+        &guard,
+        &bezel,
+        [-159.0, -187.0, -1.0],
+        [-150.5, spec.y_bez_end + 1.0, spec.z_top + 1.0],
+    );
+    if !guard_bezel_join.pass {
+        reasons.push(format!(
+            "Orange Filter-Guard vs Outer Bezel collision ({} hits)",
+            guard_bezel_join.colliding_triangles
+        ));
+    }
+    joining_checks.push(guard_bezel_join);
 
     // 2. Desktop Stacking-Interlock Joining Test (stacked at Z = +z_top + 0.05 mm -> 0 collisions;
     //    shifted laterally +2.5 mm in X -> positive engagement proving pyramidal feet lock into top sockets!)
@@ -1217,7 +1240,7 @@ fn audit_desktop_module(
     let mut m4_bolts_standard_length_ok = true;
     let mut m4_bolts_engagement_ok = true;
 
-    let fascia_asm = [&body, &bezel];
+    let fascia_asm = [&body, &guard, &bezel];
     for &(by, bz) in &spec.boss_pts {
         m4_nuts_checked += 1;
         let (nhits, occ) = audit_captive_m4_nut_occlusion(

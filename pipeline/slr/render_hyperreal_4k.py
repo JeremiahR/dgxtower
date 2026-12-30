@@ -70,6 +70,18 @@ def load_fascia(rel, x_min_asm, z_top, z_shift=0.0):
     va[:, 1] += -186.0 - va[:, 1].min()
     va[:, 2] += (0.5 * z_top + z_shift) - 0.5 * (va[:, 2].min() + va[:, 2].max())
     tm.vertices = va
+    # Automatically attach the real 3.4 mm Signal-Orange PETG Filter-Guard sandwich plate (`X = -151.4..-148.0 mm`)!
+    guard_rel = rel.replace("_Side40PPI_Bezel.stl", "_Orange_FilterGuard.stl")
+    guard_p = desk_p(guard_rel)
+    if guard_rel != rel and os.path.exists(guard_p):
+        tg = trimesh.load(guard_p, force="mesh").copy()
+        vg = tg.vertices
+        vga = np.column_stack([vg[:, 2], vg[:, 1], -vg[:, 0]])
+        vga[:, 0] += (x_min_asm + 6.6) - vga[:, 0].min()
+        vga[:, 1] += -186.0 - vga[:, 1].min()
+        vga[:, 2] += (0.5 * z_top + z_shift) - 0.5 * (vga[:, 2].min() + vga[:, 2].max())
+        tg.vertices = vga
+        tm = trimesh.util.concatenate([tm, tg])
     return tm
 
 
@@ -400,8 +412,8 @@ def add_mesh(name, tm, mat, loc_mm=(0, 0, 0), rot_z_deg=0.0):
     return obj
 
 
-def add_bezel_two_tone(name, tm, mat_outer, mat_seam, loc_mm=(0, 0, 0), rot_z_deg=0.0, x_seam_mm=-150.15):
-    """Single-piece merged v2.3 Bezel (`X = -158..-148 mm`) with a crisp 2.0 mm AMS/M600 Signal-Orange accent seam at the body mating face."""
+def add_bezel_two_tone(name, tm, mat_outer, mat_seam, loc_mm=(0, 0, 0), rot_z_deg=0.0, x_seam_mm=-151.42):
+    """Two-piece v2.3 Bezel (`X=-158..-151.4` PETG-CF) + 3.4 mm Sandwiched Signal-Orange PETG Filter-Guard (`X=-151.4..-148`)."""
     me = bpy.data.meshes.new(name)
     me.from_pydata((tm.vertices * MM).tolist(), [], tm.faces.tolist())
     me.update()
@@ -976,16 +988,16 @@ def add_monstera(tag, bx_mm, by_mm, bz_mm, mat_pot, scale=1.0, yaw_deg=0.0):
 
 def make_colorway_mats(preset: str):
     p_black     = make_hyper_fdm_mat(f"{preset}_BlackCF",    (20, 22, 26),    rough=0.44, cf_speckle=True)
-    p_darkdark  = make_hyper_fdm_mat(f"{preset}_DarkDarkCF", (30, 33, 39),    rough=0.42, cf_speckle=True)
-    p_darkgray  = make_hyper_fdm_mat(f"{preset}_DarkGray",   (84, 90, 98),    rough=0.40, cf_speckle=False)
-    p_midgray   = make_hyper_fdm_mat(f"{preset}_MidGray",    (128, 134, 142), rough=0.41, cf_speckle=False)
+    p_darkdark  = make_hyper_fdm_mat(f"{preset}_BlackPETGCF",(24, 26, 30),    rough=0.46, cf_speckle=True)
+    p_darkgray  = make_hyper_fdm_mat(f"{preset}_GrayASA",    (112, 116, 120), rough=0.44, cf_speckle=False)
+    p_midgray   = make_hyper_fdm_mat(f"{preset}_MidGray",    (138, 142, 146), rough=0.42, cf_speckle=False)
     p_white     = make_hyper_fdm_mat(f"{preset}_MatteWhite", (236, 234, 230), rough=0.36, cf_speckle=False)
-    p_orange    = make_hyper_fdm_mat(f"{preset}_SignalOrg",  (236, 86, 20),   rough=0.33, cf_speckle=False)
+    p_orange    = make_hyper_fdm_mat(f"{preset}_OrangePETG", (242, 86, 16),   rough=0.28, cf_speckle=False)
 
     if preset == "black_orange":
         return (p_black, p_black, p_orange, p_black, p_orange)
     elif preset == "twotone_dark_gray_orange":
-        # HERO WINNER: Darker Graphite Gray Body + Dark Dark Charcoal Front Fascia & Rear Gate + Signal Orange Seam & Tray!
+        # HERO WINNER (Local-Printable): Neutral Matte Gray ASA Body + 3.4 mm Signal-Orange PETG Filter-Guard Sandwich + Matte Black PETG-CF Bezel & Gate!
         return (p_darkgray, p_darkdark, p_orange, p_darkdark, p_orange)
     elif preset == "gray_orange":
         return (p_midgray, p_midgray, p_orange, p_midgray, p_orange)

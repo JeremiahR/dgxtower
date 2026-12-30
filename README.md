@@ -4,8 +4,8 @@
 
 Fit-verified (`0` colliding triangles) and 3D thermally simulated across all **9 published OEM partner SKUs** recorded in [`partner_models.json`](partner_models.json) (*NVIDIA DGX Spark FE, ASUS Ascent GX10, Dell Pro Max with GB10, HP ZGX Nano G1n bare & with feet, Lenovo ThinkStation PGX, Acer Veriton GN100, MSI EdgeXpert MS-C931, GIGABYTE AI TOP ATOM*).
 
-Two open-hardware architectures ship in this repository — **consolidated across the entire Desktop + 12U Tower ecosystem to just `2` fan SKUs (`Phanteks T30-120` + `ARCTIC P8`) and `27` zero-support STLs (`14` Desktop + `13` Tower)**:
-1. **[Stackable Desktop Series (`desktop_stack/`)](#1-stackable-desktop-series-desktop_stack)** — **4 interlocking architectural monoliths** (`Solo`, `Duo`, `Quad`, and `MS-A2 + Switch/NIC` Top Head-Unit) sharing one compact **`231.2 × 216.0 mm`** (`241.2 × 216.0 mm` w/ merged bezel) desk footprint, **`38°` Bauhaus diagonal top/bottom deck pinstripes**, continuous wrap-around `45°` horizontal V-grooves sweeping over a sculpted cubic-Bezier S-curve rear-left alcove, **single-piece merged `10 mm` `40 PPI` catenary-bellmouth bezels** (no separate Retainer!), **pure circular `Ø 4.4 mm` M4 bolt bores** (zero teardrops), **100% captive steel ISO 4032 M4 hex nuts**, **zero-flex rigid `45°` drop-in L-hook rear cable gates**, sleek **`6.2 × 6.4 mm`** PWM wire grooves, and a rigid vertical-slide `Noctua NA-FC1` clip.
+Two open-hardware architectures ship in this repository — **consolidated across the entire Desktop + 12U Tower ecosystem to just `2` fan SKUs (`Phanteks T30-120` + `ARCTIC P8`) and `31` zero-support STLs (`18` Desktop + `13` Tower)**:
+1. **[Stackable Desktop Series (`desktop_stack/`)](#1-stackable-desktop-series-desktop_stack)** — **4 interlocking architectural monoliths** (`Solo`, `Duo`, `Quad`, and `MS-A2 + Switch/NIC` Top Head-Unit) sharing one compact **`231.2 × 216.0 mm`** (`241.2 × 216.0 mm` w/ Bezel + Guard) desk footprint, **`38°` Bauhaus diagonal top/bottom deck pinstripes**, continuous wrap-around `45°` horizontal V-grooves sweeping over a sculpted cubic-Bezier S-curve rear-left alcove, **two-piece `6.6 mm` Black PETG-CF `cosh`-bellmouth Bezel + `3.4 mm` Sandwiched Signal-Orange PETG Anti-Suck Filter-Guard (`91.2%` open mesh, `0.0 mm` extra width, zero AMS filament swaps!)**, **pure circular `Ø 4.4 mm` M4 bolt bores** (zero teardrops), **100% captive steel ISO 4032 M4 hex nuts**, **zero-flex rigid `45°` drop-in L-hook rear cable gates**, sleek **`6.2 × 6.4 mm`** PWM wire grooves, and a rigid vertical-slide `Noctua NA-FC1` clip.
 2. **[12U 10-Inch Rack System (`tower/`)](#2-12u-10-inch-rack-system-tower)** — for a DeskPi RackMate T2 (`DP-0048`) housing `4× GB10 + 1× Minisforum MS-A2 (with low-profile PCIe x16 NIC) + 1× TP-Link TL-SG108 + 1× Noctua NA-FC1` (`750.1 W`), clean restrained industrial design with **100% M4 everywhere** (zero M3 screws, zero heat-set inserts, pure circular M4 bores, `M4 × 20 mm` LockBar bolts), revolved `cosh` catenary front bellmouths, mirrored floor + upward-coffered ceiling relief, shared `Z = 78.5 mm` 4-post rear rail brackets, and dual `40 PPI` filter options.
 
 > **Simulation Notice:** All thermal, airflow, and acoustic numbers below are **deterministic 3D finite-volume Conjugate Heat Transfer (CHT) and `RPM⁵` psychoacoustic simulations at `24°C` ambient** — they have not yet been physically thermocouple- or anechoic-chamber-validated. See [`METHODOLOGY.md`](METHODOLOGY.md) for solver equations, calibration anchors, and limitations (community measurements via Issues/PRs are welcome). Licensed under [`MIT`](LICENSE).
@@ -16,8 +16,8 @@ Two open-hardware architectures ship in this repository — **consolidated acros
 
 > **v2.3 Designer Notes:** v2.3 is inspired by Antoni Gaudí's Sagrada Família. We ran over **3.75 million evolutionary iterations**, merging as many internal shapes as possible into parameterized curves and replacing abrupt right angles and straight baffles—keeping only what improved airflow while remaining strictly printable without supports on commodity 3D printers. In the **Quad** design, we removed **22% of the ASA mass** (`429 g`, down from `1,944 g` to `1,516 g`), cut filtered peak temperature rise by **6.8%** (`−3.3°C`, to `68.8°C` at `560 W`), and lowered acoustic sound power by **38%** (`−2.1 dBA`, to `27.2 dBA` at `1.0 m`). *It turns out great architecture is also great thermal design.*
 
-- **Compact `216.0 mm` Option B Architecture + Single-Piece Merged Bezel (`-22%` to `-28.4%` Real ASA Mass):** Trimmed `20 mm` of dead front-to-rear depth (`236 → 216 mm`), carved a `48`-segment cubic-Bezier S-curve rear-left alcove (recessing the `NA-FC1` flush inside the footprint), and merged the Bezel + Retainer into a single `10 mm` zero-support STL with an `80%` open louver grille, revolved `16`-station `cosh` catenary bellmouth, and `+42%` expanded `40 PPI` filter face. **`Duo` (`860.2 g`, `-28.4%`) and `Head` (`902.2 g`, `-24.8%`) now each print on ONE single `1 kg` spool of ASA**, and **`Quad` drops `-428.5 g` (`1,515.6 g`)!**
-- **Consolidated 2-Fan Ecosystem (`Phanteks T30-120` + `ARCTIC P8`) & `27` Total STLs:**
+- **Compact `216.0 mm` Option B Architecture + `3.4 mm` Signal-Orange PETG Anti-Suck Filter-Guard Sandwich (`-21.1%` to `-27.6%` Real FDM Mass):** Trimmed `20 mm` of dead front-to-rear depth (`236 → 216 mm`), carved a `48`-segment cubic-Bezier S-curve rear-left alcove (recessing the `NA-FC1` flush inside the footprint), and replaced v2.2's bulky `16.8 mm` Bezel+Retainer with a `10.0 mm` zero-support assembly: **`6.6 mm` Black PETG-CF `cosh`-bellmouth Bezel + `3.4 mm` Signal-Orange PETG Filter-Guard Sandwich** (`91.2%` open anti-suck-in mesh preventing foam sag into fan blades, zero AMS swaps, exact same M4 bolts!). **`Duo` (`870.2 g`, `-27.6%`) and `Head` (`919.6 g`, `-23.4%`) each still print on ONE single `1 kg` spool**, and **`Quad` drops `-410 g` (`1,534.2 g`)!**
+- **Consolidated 2-Fan Ecosystem (`Phanteks T30-120` + `ARCTIC P8`) & `31` Total STLs (`18` Desktop + `13` Tower):**
   - **`Duo` unified to `1× Phanteks T30 120×30 mm` (`128.0 mm` tall — `-16 mm` slimmer than v2.2's `144 mm` 140mm Duo!):** Shares the exact same `T30` fan & `M4 × 45 mm` bolt kit as `Quad` and `Head`, yet runs **`-1.73°C` cooler** (`64.39°C` +40 PPI) and quieter (`24.24 dBA`) than v2.2's larger `140 mm` Duo!
   - **Compact `84 mm` `Solo` (`1× ARCTIC P8 80×25 mm`, same fan as 12U Tower) is now thermally rock-solid on its own** (`68.34°C` bare / `72.92°C` +40 PPI / `75.66°C` 50% dust at **`18.44 / 19.34 dBA`**) — retiring the oversized `96 mm` `solo_92mm` variant cleanly (`35 → 27` STLs!).
 - **Multi-Million-Solve GPU-Evolved 3D Interior (`3.75M+` CUDA Solves on `spark-1..3`):**
@@ -94,31 +94,31 @@ https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_st
   <img src="desktop_stack/media/figures/fig2_ortho_section_dimensions.png" alt="True Orthographic Cross-Sections Sliced from v2.3 Production STLs" width="100%">
 </p>
 
-### Live Rust `dgx-ci` 3D Voxelized CHT & Psychoacoustics Scorecard (`24°C` Ambient, SHA-256 `488636dbf5c3eb28`)
+### Live Rust `dgx-ci` 3D Voxelized CHT & Psychoacoustics Scorecard (`24°C` Ambient, SHA-256 `ae6e3f20f4a7d552`)
 
 Measured directly on the exported `v2.3` production STL meshes (`dx = 2.0 mm` 3D CHT + `RPM⁵` psychoacoustics; full evolutionary optimization artifacts in [`desktop_stack/docs/`](desktop_stack/docs/)):
 
-| Configuration | Load | Fan (`2-SKU Ecosystem`) | Bare CFM / Die | `+40 PPI` CFM / Die | `50%` Dust Die | Rust CI Noise (`1.0 m`) | Real ASA Mass |
+| Configuration | Load | Fan (`2-SKU Ecosystem`) | Bare CFM / Die | `+40 PPI` CFM / Die | `50%` Dust Die | Rust CI Noise (`1.0 m`) | Real FDM Mass |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | Bare `2×` stack (no fans) | `280 W` | None | `85.0°C` *(74.2%)* | — | Throttles | Passive | — |
 | Conventional side-pull duct | `280 W` | `120×25 mm` | `89.7°C` *(est)* | — | `47.7%` leak | `23.2 dBA` | — |
-| **Solo** (`solo/`, `84.0 mm` H) | `140 W` | `1× 80×25` ARCTIC P8 (`85%`) | `18.9` / **`68.34°C`** | `14.9` / **`72.92°C`** (`-4.85`) | **`75.66°C`** (`-6.14`) | **`18.44 dBA`** (`19.34` +F) | **`606.9 g`** (`1×` spool) |
-| **Duo** (`duo/`, `128.0 mm` H) | `280 W` | `1× 120×30` Phanteks T30 (`75%`) | `43.2` / **`62.35°C`** | `37.9` / **`64.39°C`** (`-1.73`) | **`65.73°C`** (`-1.96`) | **`23.49 dBA`** (`24.24` +F) | **`860.2 g`** (`1×` spool!) |
-| **Quad** (`quad/`, `246.6 mm` H) | `560 W` | `2× 120×30` Phanteks T30 (`75%`) | `84.5` / **`66.59°C`** | `74.4` / **`68.78°C`** (`-3.26`) | **`70.21°C`** (`-3.79`) | **`26.44 dBA`** (`27.16` +F) | **`1,515.6 g`** (`-429 g`!) |
-| **MS-A2 + Switch Head** (`144 mm` H) | `175 W` | `1× 120×30` Phanteks T30 (`75%`) | `64.2` / **`63.37°C`** | `50.9` / **`66.31°C`** (`-3.67`) | **`68.01°C`** (`-4.38`) | **`20.68 dBA`** (`21.60` +F) | **`902.2 g`** (`1×` spool!) |
+| **Solo** (`solo/`, `84.0 mm` H) | `140 W` | `1× 80×25` ARCTIC P8 (`85%`) | `18.9` / **`68.34°C`** | `14.9` / **`72.92°C`** (`-4.85`) | **`75.66°C`** (`-6.14`) | **`18.44 dBA`** (`19.34` +F) | **`614.9 g`** (`1×` spool) |
+| **Duo** (`duo/`, `128.0 mm` H) | `280 W` | `1× 120×30` Phanteks T30 (`75%`) | `43.2` / **`62.35°C`** | `37.9` / **`64.39°C`** (`-1.73`) | **`65.73°C`** (`-1.96`) | **`23.49 dBA`** (`24.24` +F) | **`870.2 g`** (`1×` spool!) |
+| **Quad** (`quad/`, `246.6 mm` H) | `560 W` | `2× 120×30` Phanteks T30 (`75%`) | `84.5` / **`66.59°C`** | `74.4` / **`68.78°C`** (`-3.26`) | **`70.21°C`** (`-3.79`) | **`26.44 dBA`** (`27.16` +F) | **`1,534.2 g`** (`-410 g`!) |
+| **MS-A2 + Switch Head** (`144 mm` H) | `175 W` | `1× 120×30` Phanteks T30 (`75%`) | `64.2` / **`63.37°C`** | `50.9` / **`66.31°C`** (`-3.67`) | **`68.01°C`** (`-4.38`) | **`20.68 dBA`** (`21.60` +F) | **`919.6 g`** (`1×` spool!) |
 
-### Zero-Support Printing (`14 / 14` Desktop STLs Pre-Oriented & Rust CI-Audited)
+### Zero-Support Printing (`18 / 18` Desktop STLs Pre-Oriented & Rust CI-Audited)
 
-Every STL in [`desktop_stack/stls/`](desktop_stack/stls/) is **pre-oriented flat on the build plate (`Z = 0`, `+Z` up)** — drag directly into Bambu Studio, OrcaSlicer, or PrusaSlicer and slice without rotating. All `14` files are watertight, fit straight on a `250 × 250 × 250 mm` bed (`max 249.8 mm`), and pass the Rust `dgx-ci` `0.20 mm` layer-by-layer gate with **`0` floating mid-air islands, `0` thin-air cantilevers, and `<= 0.10 cm²` surface area over `48°`** (`9/14` Desktop STLs literally `0.00 cm²`!).
+Every STL in [`desktop_stack/stls/`](desktop_stack/stls/) is **pre-oriented flat on the build plate (`Z = 0`, `+Z` up)** — drag directly into Bambu Studio, OrcaSlicer, or PrusaSlicer and slice without rotating. All `18` files are watertight, fit straight on a `250 × 250 × 250 mm` bed (`max 249.8 mm`), and pass the Rust `dgx-ci` `0.20 mm` layer-by-layer gate with **`0` floating mid-air islands, `0` thin-air cantilevers, and `<= 0.10 cm²` surface area over `48°`** (`13/18` Desktop STLs literally `0.00 cm²`!).
 
-**Slicer settings:** **ASA** (`Tg ≈ 100°C`, recommended) or **PETG-CF** (`Tg ≈ 80°C`), `0.20 mm` layers, `3` walls, `18%` gyroid infill, **supports OFF** (optional `5 mm` outer brim for ASA warp prevention on tall bodies). Do not use PLA.
+**Recommended local-printable colorway (zero mid-print filament swaps!):** **Matte Gray ASA** (`Tg ≈ 100°C`) Body + **Signal-Orange PETG** `3.4 mm` Filter-Guard Sandwich + **Matte Black PETG-CF** (`Tg ≈ 80°C`) Outer Bezel & Rear Gate. Slice at `0.20 mm` layers, `3` walls, `18%` gyroid infill, **supports OFF** (optional `5 mm` outer brim on tall ASA bodies). Do not use PLA.
 
 | Folder | Files | Included Parts (`Z = 0`, `+Z` Up, `0` Supports, `0` Bendable Clips, Pure Circular M4 Bores) |
 | :--- | :---: | :--- |
-| [`desktop_stack/stls/solo/`](desktop_stack/stls/solo/) | `3` | Compact `1×` GB10 Body (`84 mm` H, `80mm` P8, `6.2×6.4 mm` PWM notch), Single-Piece Merged `40 PPI` Bellmouth Bezel, Rigid Drop-In L-Hook 3-Lane Rear Gate (`606.9 g`) |
-| [`desktop_stack/stls/duo/`](desktop_stack/stls/duo/) | `3` | Compact `2×` GB10 Body (`128 mm` H, `1× 120mm` T30 — `-16 mm` slimmer!), Single-Piece Merged `40 PPI` Bellmouth Bezel, Rigid Drop-In L-Hook 3-Lane Rear Gate (`860.2 g` — **1 spool!**) |
-| [`desktop_stack/stls/quad/`](desktop_stack/stls/quad/) | `3` | `4×` GB10 Monolith Body (`246.6 mm` H, `2× 120mm` T30, 3D Scimitar Fins + Organic S-Lattice + Cove-Airfoils + `38°` Top Deck), Single-Piece Merged Bezel, Rigid Drop-In Rear Gate (`1,515.6 g`) |
-| [`desktop_stack/stls/msa2_switch_head/`](desktop_stack/stls/msa2_switch_head/) | `4` | Stackable `MS-A2 + Switch/NIC` Head (`144 mm` H, `1× 120mm` T30), Single-Piece Merged Bezel, Rigid Drop-In Open-Port Rear Gate, Ventilated Diamond Switch Tray (`902.2 g` — **1 spool!**) |
+| [`desktop_stack/stls/solo/`](desktop_stack/stls/solo/) | `4` | Compact `1×` GB10 Body (`84 mm` H, `80mm` P8, `6.2×6.4 mm` PWM notch), `6.6 mm` `40 PPI` Bellmouth Bezel, `3.4 mm` Orange Anti-Suck Filter-Guard (`91%` open), Rigid Drop-In L-Hook Rear Gate (`614.9 g`) |
+| [`desktop_stack/stls/duo/`](desktop_stack/stls/duo/) | `4` | Compact `2×` GB10 Body (`128 mm` H, `1× 120mm` T30 — `-16 mm` slimmer & cooler!), `6.6 mm` Bellmouth Bezel, `3.4 mm` Orange Anti-Suck Filter-Guard (`91%` open), Rigid Drop-In Rear Gate (`870.2 g` — **1 spool!**) |
+| [`desktop_stack/stls/quad/`](desktop_stack/stls/quad/) | `4` | `4×` GB10 Monolith Body (`246.6 mm` H, `2× 120mm` T30, 3D Scimitar Fins + Organic S-Lattice + Cove-Airfoils + `38°` Top Deck), `6.6 mm` Bellmouth Bezel, `3.4 mm` Orange Anti-Suck Filter-Guard, Rigid Drop-In Rear Gate (`1,534.2 g`) |
+| [`desktop_stack/stls/msa2_switch_head/`](desktop_stack/stls/msa2_switch_head/) | `5` | Stackable `MS-A2 + Switch/NIC` Head (`144 mm` H, `1× 120mm` T30), `6.6 mm` Bellmouth Bezel, `3.4 mm` Orange Anti-Suck Filter-Guard, Rigid Drop-In Open-Port Rear Gate, Ventilated Switch Tray (`919.6 g` — **1 spool!**) |
 | [`desktop_stack/stls/optional/`](desktop_stack/stls/optional/) | `1` | Optional Zero-Flex Vertical-Slide `Noctua NA-FC1` Rear Clip (`11.1 g`, slides down `45°` undercut keyway tucked flush inside the S-curve rear-left alcove with `0%` plenum leak) |
 
 <p align="center">
@@ -248,9 +248,9 @@ Every single deliverable in this repository — STLs, zero-support slicer audits
 ```mermaid
 flowchart LR
   spec["spec | hardware_spec.json (v2.3)"]
-  cad_desktop["cad:desktop | 14 STLs"]
+  cad_desktop["cad:desktop | 18 STLs"]
   cad_tower["cad:tower | 13 STLs"]
-  ci_geometry["ci:geometry | cluster_shard (27 STLs)"]
+  ci_geometry["ci:geometry | cluster_shard (31 STLs)"]
   ci_mechanics["ci:mechanics | 8 Assemblies · M4 · 0-Flex · Wires"]
   ci_thermals["ci:thermals | cluster_gpu (3D CHT)"]
   ci_acoustics["ci:acoustics | RPM^5 · 8-Band SPL"]
@@ -304,5 +304,5 @@ cargo run --release --locked -- dag build --repo . --target ci:partners --cluste
   - [`pipeline/slr/`](pipeline/slr/) — Blender Cycles OptiX studio pipelines (`render_interior_cad.py`, `render_quad_hasselblad_30.py`, `render_v22_vs_v23_comparison.py`, `cluster_render_stream.py`, `render_hyperreal_4k.py`, `render_tower_slr.py`, `render_fit_test_suite.py`, `hardware_ports_and_cables.py`, `cable_occlusion_validator.py`, [`SLR_STUDIO_GUIDE.md`](pipeline/slr/SLR_STUDIO_GUIDE.md))
   - [`pipeline/brochure/`](pipeline/brochure/) — 11-page Desktop monograph (with `v2.2 → v2.3` side-by-side evolution), 10-page 12U Tower monograph, and Instagram carousel generators
   - [`pipeline/video/`](pipeline/video/) — 1080p/4K technical flyaround & thermal showcase film pipeline
-- **Verified CI Report & Field Slices:** [`ci_report.json`](ci_report.json) (**`27/27` STLs PASS, `8/8` Mechanics/0-Flex/M4/Wires PASS, `6/6` Physics PASS, `6/6` Acoustics PASS, `36/36` OEM Partner Matrix PASS — SHA-256 `488636dbf5c3eb28`**) & [`ci_artifacts/fields/`](ci_artifacts/fields/)
+- **Verified CI Report & Field Slices:** [`ci_report.json`](ci_report.json) (**`31/31` STLs PASS, `8/8` Mechanics/0-Flex/M4/Wires PASS, `6/6` Physics PASS, `6/6` Acoustics PASS, `36/36` OEM Partner Matrix PASS — SHA-256 `ae6e3f20f4a7d552`**) & [`ci_artifacts/fields/`](ci_artifacts/fields/)
 - **Methodology & License:** [`METHODOLOGY.md`](METHODOLOGY.md) · [`LICENSE`](LICENSE) (MIT)

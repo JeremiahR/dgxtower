@@ -1462,8 +1462,13 @@ def build_single_piece_merged_bezel(
     # Measure exact open area & IEC 60529 Ø12.5 mm finger-probe safety on louver grille
     open_pct = 100.0 * (1.0 - (louvers_2d ^ ap_2d).area() / ap_2d.area())
 
-    # 2. Expanded-Area Top-Loading 40 PPI Filter Cassette Walls (X = -155.6 .. -150.0, 5.6 mm deep)
-    #    Expanded +10 mm wider foam slot (where bezel width allows) reduces 40 PPI filter face velocity & dP!
+    # 2. Expanded-Area Top-Loading 40 PPI Filter Cassette Walls (X = -155.6 .. -151.4, 4.2 mm deep in Outer Bezel)
+    #    Splits cleanly at X = -151.4 mm into:
+    #      - Outer Bezel (Matte Black PETG-CF, X = -158.0 .. -151.4, 6.6 mm): 80% louvers + cosh bellmouth + foam slot
+    #      - Sandwiched Signal-Orange PETG Filter-Guard Plate (X = -151.4 .. -148.0, 3.4 mm):
+    #          * X = -151.4 .. -150.0 (1.4 mm): 87%-open anti-suck-in guard mesh right behind the 40 PPI foam!
+    #          * X = -150.0 .. -148.0 (2.0 mm): Recessed square fan-registration seat + full 3.4 mm orange perimeter stripe!
+    #    Total width = EXACTLY 10.0 mm (0.0 mm wider, exact same M4x40/M4x45/M4x20 bolts, zero filament swaps!).
     foam_cy = centers[0][0]
     z_slot_bot = max(3.6, min(c_z - ro for _, c_z, ro in centers) - 2.0)
     max_w_left  = 2.0 * ((foam_cy - (Y_FRONT + 3.2)))
@@ -1487,42 +1492,49 @@ def build_single_piece_merged_bezel(
     for by, bz in rear_bolt_pts:
         rear_pillars_2d = rear_pillars_2d + m3d.CrossSection.circle(5.2, 24).translate([by, bz])
 
-    # Cassette section (X = -155.8 .. -150.0): fan_pillars + rear_pillars + outer walls around foam slot!
-    # Notice: fan_pillars STOP at X = -150.0 so the fan frame sits flush against them at X = -150.0!
+    x_split = X_OUT_L - 3.4  # -151.4 mm exact split plane between Outer Bezel & Orange Filter-Guard!
+
+    # Outer Bezel cassette walls (X = -155.8 .. -151.4): stops cleanly at x_split!
     cassette_2d = ((full_2d - foam_slot_2d - rear_pocket_2d) + ((fan_pillars_2d + rear_pillars_2d) ^ full_2d)) - ap_2d
-    cassette_walls = CAD.extrude_yz_to_x(cassette_2d, x_out + 2.2, 5.8)
+    cassette_walls = CAD.extrude_yz_to_x(cassette_2d, x_out + 2.2, x_split - (x_out + 2.2))
 
-    # Anti-suck perimeter retention ledges around foam slot bottom & sides (45° inward taper at X=-151.6..-150.0 -> 0 overhang!)
-    # Fan frame at X=-150.0 clamps foam against front louvers; perimeter ring around fan aperture supports foam edges!
-    anti_suck_2d = (fan_recess_2d - ap_2d) - foam_slot_2d
-    anti_suck_seat = CAD.extrude_yz_to_x(anti_suck_2d, x_out + 2.2, 5.8)
+    bezel = m3d.Manifold.batch_boolean([front_face, cassette_walls], m3d.OpType.Add)
 
-    # 3. Integrated 2.0 mm Fan-Registration Seat & Rear Cheek Flange (X = -150.2 .. -148.0):
-    #    Cavity EXPANDS cleanly to `fan_recess_2d` (fan_size_mm + 1.0 square) at X = -150.0 -> 0.00 cm² overhang!
-    #    Rear bolt pillars continue all the way to X = -148.0 to clamp firmly against the Body's rear cheek!
+    # 3. Sandwiched Signal-Orange PETG Filter-Guard Plate (X = -151.4 .. -148.0, 3.4 mm total, prints flat +X up -> 0.00 cm² overhang!):
+    #    - Guard mesh (X = -151.4 .. -150.0, 1.4 mm): slim 1.4 mm horizontal anti-suck-in ribs @ 18.5 mm pitch + 1.5 mm center spine (~87% open!)
+    guard_bars_2d = make_louvers(1.40, 18.5, extra_r=2.5)
+    guard_open_pct = 100.0 * (1.0 - (guard_bars_2d ^ ap_2d).area() / ap_2d.area())
+    guard_base_2d = ((full_2d - rear_pocket_2d) + ((fan_pillars_2d + rear_pillars_2d) ^ full_2d)) - ap_2d + guard_bars_2d
+    guard_base = CAD.extrude_yz_to_x(guard_base_2d, x_split, 1.45)
+
+    #    - Integrated 2.0 mm Fan-Registration Collar & Rear Cheek Flange (X = -150.0 .. -148.0):
+    #      Cavity EXPANDS cleanly to `fan_recess_2d` (fan_size_mm + 1.0 square) going up +X -> 0.00 cm² overhang!
     seat_2d = ((full_2d - fan_recess_2d - rear_pocket_2d) + (rear_pillars_2d ^ full_2d)) - ap_2d
-    # Keep top-loading foam slot open along the top edge (+Z) only where it lies outside fan_recess_2d!
-    seat_2d = seat_2d - (foam_slot_2d - fan_recess_2d)
-    seat_frame = CAD.extrude_yz_to_x(seat_2d, X_OUT_L - 2.2, 2.2)
+    seat_frame = CAD.extrude_yz_to_x(seat_2d, X_OUT_L - 2.05, 2.05)
 
-    bezel = m3d.Manifold.batch_boolean([front_face, cassette_walls, anti_suck_seat, seat_frame], m3d.OpType.Add)
+    guard = m3d.Manifold.batch_boolean([guard_base, seat_frame], m3d.OpType.Add)
 
-    # 4. Clean Ø 4.5 mm M4 clearance through-holes across all fan & rear-cheek bolts
+    # 4. Clean Ø 4.5 mm M4 clearance through-holes across BOTH Outer Bezel & Orange Filter-Guard
     holes = [
         m3d.Manifold.cylinder(14.0, 2.25, 2.25, 20).rotate([0, 90, 0]).translate([x_out - 1.0, by, bz])
         for by, bz in (boss_pts + rear_bolt_pts)
     ]
-    bezel = bezel - m3d.Manifold.batch_boolean(holes, m3d.OpType.Add)
+    holes_u = m3d.Manifold.batch_boolean(holes, m3d.OpType.Add)
+    bezel = bezel - holes_u
+    guard = guard - holes_u
 
     meta = {
         "y_bounds_mm": [Y_FRONT, y_bez_end],
         "length_mm": round(bez_len, 1),
         "x_bounds_mm": [x_out, X_OUT_L],
+        "bezel_x_bounds_mm": [x_out, x_split],
+        "guard_x_bounds_mm": [x_split, X_OUT_L],
         "louver_open_pct": round(open_pct, 1),
+        "guard_open_pct": round(guard_open_pct, 1),
         "foam_slot_w_mm": round(slot_w, 1),
         "foam_slot_area_cm2": round((slot_w * (z_top - z_slot_bot)) / 100.0, 1),
     }
-    return bezel, meta
+    return bezel, guard, meta
 
 
 def build_stack_module(n_sparks: int, solo_fan_mm: int = 80) -> dict:
@@ -1769,7 +1781,9 @@ def build_stack_module(n_sparks: int, solo_fan_mm: int = 80) -> dict:
     body = m3d.Manifold.batch_boolean([body] + adds, m3d.OpType.Add)
     body = body - m3d.Manifold.batch_boolean(hsubs, m3d.OpType.Add)
 
-    bezel, bezel_meta = build_single_piece_merged_bezel(z_top, y_bez_end, fan_win, centers, fan_size_mm, boss_pts, rear_bolt_pts)
+    bezel, guard, bezel_meta = build_single_piece_merged_bezel(z_top, y_bez_end, fan_win, centers, fan_size_mm, boss_pts, rear_bolt_pts)
+    assert float((bezel ^ guard).volume()) < 1e-3, f"{tag} Bezel vs Orange FilterGuard collision!"
+    assert float((body ^ guard).volume()) < 1e-3, f"{tag} Body vs Orange FilterGuard collision!"
     gate = build_zero_support_rear_gate(bays)
 
     # =========================================================================
@@ -1853,6 +1867,7 @@ def build_stack_module(n_sparks: int, solo_fan_mm: int = 80) -> dict:
         "hook_pullout_lock_mm3": round(pull_vol, 1),
         "body_stl":  save_fam_stl(body,  f"DGX_Stack_{tag}_Monolith_Body.stl",   (0, 1, 0),  "Front face flat on bed (+Y up)"),
         "bezel_stl": save_fam_stl(bezel, f"DGX_Stack_{tag}_Side40PPI_Bezel.stl", (1, 0, 0),  "Outer louver face flat on bed (+X up)"),
+        "guard_stl": save_fam_stl(guard, f"DGX_Stack_{tag}_Orange_FilterGuard.stl", (1, 0, 0), "Anti-suck guard mesh flat on bed (+X up)"),
         "gate_stl":  save_fam_stl(gate,  f"DGX_Stack_{tag}_Rear_Cable_Gate.stl", (0, -1, 0), "Rear face flat on bed (-Y up)"),
     }
 
@@ -2147,7 +2162,9 @@ def build_msa2_switch_head() -> dict:
     body = m3d.Manifold.batch_boolean([body] + adds, m3d.OpType.Add)
     body = body - m3d.Manifold.batch_boolean(hsubs, m3d.OpType.Add)
 
-    bezel, bezel_meta = build_single_piece_merged_bezel(z_top, y_bez_end, fan_win, centers, fan_size_mm, boss_pts, rear_bolt_pts)
+    bezel, guard, bezel_meta = build_single_piece_merged_bezel(z_top, y_bez_end, fan_win, centers, fan_size_mm, boss_pts, rear_bolt_pts)
+    assert float((bezel ^ guard).volume()) < 1e-3, "Head Bezel vs Orange FilterGuard collision!"
+    assert float((body ^ guard).volume()) < 1e-3, "Head Body vs Orange FilterGuard collision!"
     gate = build_msa2_switch_rear_gate(x_cav_l, x_cav_r, bays)
     tray = build_switch_tray_insert(x_cav_l, x_cav_r, y_dev_f, y_dev_r, bays[1][1])
 
@@ -2226,6 +2243,7 @@ def build_msa2_switch_head() -> dict:
         "hook_pullout_lock_mm3": round(head_pull, 1),
         "body_stl":  save_fam_stl(body,  "DGX_Stack_MSA2Switch_Monolith_Body.stl",   (0, 1, 0),  "Front face flat on bed (+Y up)"),
         "bezel_stl": save_fam_stl(bezel, "DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", (1, 0, 0),  "Outer louver face flat on bed (+X up)"),
+        "guard_stl": save_fam_stl(guard, "DGX_Stack_MSA2Switch_Orange_FilterGuard.stl", (1, 0, 0), "Anti-suck guard mesh flat on bed (+X up)"),
         "gate_stl":  save_fam_stl(gate,  "DGX_Stack_MSA2Switch_Rear_Gate.stl",       (0, -1, 0), "Rear face flat on bed (-Y up)"),
         "tray_stl":  save_fam_stl(tray,  "DGX_Stack_MSA2Switch_Tray_Insert.stl",     (0, 0, 1),  "Flat ventilated switch tray (+Z up)"),
     }
@@ -2317,7 +2335,7 @@ def main():
     for key, n, sfan in [("1x", 1, 80), ("2x", 2, 80), ("4x", 4, 80)]:
         mods[key] = build_stack_module(n, solo_fan_mm=sfan)
         tot_g = 0.0
-        for k in ("body_stl", "bezel_stl", "gate_stl"):
+        for k in ("body_stl", "bezel_stl", "guard_stl", "gate_stl"):
             s = mods[key][k]
             fa = s["fdm_zero_support_audit"]
             tot_g += s["est_asa_mass_g"]
@@ -2327,11 +2345,11 @@ def main():
         v22_g = V22_REAL_FDM_MASS_G[key]
         delta_pct = 100.0 * (tot_g - v22_g) / v22_g
         mass_summary[key] = {"v22_g": v22_g, "v23_g": round(tot_g, 1), "delta_g": round(tot_g - v22_g, 1), "delta_pct": round(delta_pct, 1)}
-        print(f"  >>> {key:8s} TOTAL REAL FDM (3w+18%): {v22_g:.1f}g -> {tot_g:.1f}g ({delta_pct:+.1f}%) | Bezel L={mods[key]['bezel_meta']['length_mm']}mm, Open={mods[key]['bezel_meta']['louver_open_pct']}%")
+        print(f"  >>> {key:8s} TOTAL REAL FDM (3w+18%): {v22_g:.1f}g -> {tot_g:.1f}g ({delta_pct:+.1f}%) | Bezel L={mods[key]['bezel_meta']['length_mm']}mm, Open={mods[key]['bezel_meta']['louver_open_pct']}%, Guard={mods[key]['bezel_meta']['guard_open_pct']}%")
 
     head = build_msa2_switch_head()
     tot_h = 0.0
-    for k in ("body_stl", "bezel_stl", "gate_stl", "tray_stl"):
+    for k in ("body_stl", "bezel_stl", "guard_stl", "gate_stl", "tray_stl"):
         s = head[k]
         fa = s["fdm_zero_support_audit"]
         tot_h += s["est_asa_mass_g"]
@@ -2373,12 +2391,12 @@ def main():
         stack_checks[f"{top_k}_on_{bot_k}"] = {"z_seam_mm": bot_m["z_top_mm"], "collision_mm3": col_v, "pass": bool(col_v == 0.0)}
         assert col_v == 0.0, f"Stacking collision {top_k} on {bot_k}: {col_v}"
 
-    print(f"[SYNCED] Exported all 14 v2.3 Option B ULTIMATE Desktop STLs directly into {REPO_STLS}/")
+    print(f"[SYNCED] Exported all 18 v2.3 Option B ULTIMATE Desktop STLs directly into {REPO_STLS}/")
     audit = {
         "version": "v2.3",
-        "variant": "Option B ULTIMATE — Consolidated 2-Fan Ecosystem (P8 + T30), Bauhaus 38° Decks, 3D Scimitar Fins, Crease-Free Cove-Airfoils & Organic S-Lattice + 2.67x Hydrofoil Petals",
+        "variant": "Option B ULTIMATE — Consolidated 2-Fan Ecosystem (P8 + T30), 3.4 mm Orange PETG Anti-Suck Filter-Guard Sandwich, Bauhaus 38° Decks, 3D Scimitar Fins, Crease-Free Cove-Airfoils & Organic S-Lattice",
         "runtime_s": round(time.time() - t0, 2),
-        "stl_count": 14,
+        "stl_count": 18,
         "all_true_zero_support": True,
         "footprint_mm": {"x_out_l": X_OUT_L, "x_out_r": X_OUT_R, "y_front": Y_FRONT, "y_rear": Y_REAR, "y_spk_f": Y_SPK_F, "y_spk_r": Y_SPK_R, "x_bezel_out": X_BEZEL_OUT},
         "stack_pins_xy": STACK_PINS_XY,

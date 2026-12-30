@@ -304,10 +304,10 @@ def ig_04_modular_family():
     dfg.line([(0, py + ph), (S, py + ph)], fill=INK_DARK, width=4)
 
     mods = [
-        ("SOLO",  "1× P8 · 84 mm",   "607 g ASA", "1 SPOOL"),
-        ("DUO",   "1× T30 · 128 mm", "860 g ASA", "1 SPOOL!"),
-        ("QUAD",  "2× T30 · 247 mm", "1.52 kg",   "560 W"),
-        ("HEAD",  "1× T30 · 144 mm", "902 g ASA", "1 SPOOL!"),
+        ("SOLO",  "1× P8 · 84 mm",   "615 g FDM", "1 SPOOL"),
+        ("DUO",   "1× T30 · 128 mm", "870 g FDM", "1 SPOOL!"),
+        ("QUAD",  "2× T30 · 247 mm", "1.53 kg",   "560 W"),
+        ("HEAD",  "1× T30 · 144 mm", "920 g FDM", "1 SPOOL!"),
     ]
     by0 = py + ph + 32
     cw = (S - 128 - 60) // 4
@@ -390,7 +390,7 @@ def ig_06_thermals():
         dfg.rectangle([bar_x0, ry + 8, bar_x0 + int(bar_w * frac), ry + 48], fill=col)
         dfg.text((bar_x0 + bar_w + 26, ry + 4), f"{temp:.1f}°C", font=mono(True, 36), fill=col)
         ry += 82
-    dfg.text((88, S - 88), "VS v2.2 (+40P): Quad -6.8% dT / -38% noise · Duo -28.4% ASA", font=mono(False, 22), fill=WHITE_SOFT)
+    dfg.text((88, S - 88), "VS v2.2 (+40P): Quad -6.8% dT / -38% noise · Duo -27.6% FDM", font=mono(False, 22), fill=WHITE_SOFT)
 
     save_ig(base, ov_sh, ov_fg, "IG_06_thermals.png")
 
@@ -421,7 +421,7 @@ def ig_07_airflow_inside():
     canvas.paste(im2, (0, by))
     dsh.text((66, S - 178), "GREAT ARCHITECTURE = THERMAL DESIGN", font=sans("Black", 52), fill=SHADOW)
     dfg.text((64, S - 180), "GREAT ARCHITECTURE = THERMAL DESIGN", font=sans("Black", 52), fill=WHITE)
-    dfg.text((64, S - 94), "Quad vs v2.2: -22% ASA (-429 g) · -6.8% dT · -38% noise pwr", font=mono(True, 24), fill=ORANGE)
+    dfg.text((64, S - 94), "Quad vs v2.2: -21% FDM (-410 g) · -6.8% dT · -38% noise pwr", font=mono(True, 24), fill=ORANGE)
 
     save_ig(canvas, ov_sh, ov_fg, "IG_07_airflow_inside.png")
 
@@ -436,11 +436,11 @@ def ig_08_filter_and_hardware():
     im1, cb1 = fit_crop(load_slr("26_filter_slide_out_cleaning_slr.png"), S, th, fx=0.47, fy=0.48)
     im1 = add_vignette(im1, top_h=230, bot_h=100, top_a=195, bot_a=130)
     canvas.paste(im1, (0, 0))
-    dfg.text((64, 48), "SINGLE-PIECE MERGED BEZEL · v2.3", font=mono(True, 24), fill=ORANGE)
+    dfg.text((64, 48), "PETG-CF BEZEL + 3.4 MM ORANGE GUARD · v2.3", font=mono(True, 24), fill=ORANGE)
     draw_slide_num(dfg, "08", "dark")
-    dsh.text((66, 90), "EXPANDED 40 PPI FILTER", font=sans("Black", 68), fill=SHADOW)
-    dfg.text((64, 88), "EXPANDED 40 PPI FILTER", font=sans("Black", 68), fill=WHITE)
-    dfg.text((64, 174), "cosh bellmouth · 80% louvers · zero tools", font=sans("SemiBold", 32), fill=WHITE_SOFT)
+    dsh.text((66, 90), "ANTI-SUCK 40 PPI FILTER", font=sans("Black", 66), fill=SHADOW)
+    dfg.text((64, 88), "ANTI-SUCK 40 PPI FILTER", font=sans("Black", 66), fill=WHITE)
+    dfg.text((64, 174), "91% open Orange PETG guard · zero AMS swaps · zero tools", font=sans("SemiBold", 30), fill=WHITE_SOFT)
     draw_big_arrow(dfg, dsh, 0, 0, S, th, cb1, 0.292, 0.545, 0.292, 0.390, "SLIDE UP")
 
     dfg.line([(0, th), (S, th)], fill=ORANGE, width=6)
@@ -496,7 +496,7 @@ def ig_10_zero_supports_cta():
     # Bottom 43%: Bold Warm Archival Paper Open-Source CTA Closer!
     y0 = th + 54
     dfg.text((64, y0), "ZERO SUPPORTS.", font=sans("Black", 122), fill=INK_DARK)
-    dfg.text((64, y0 + 148), "v2.3 · -22% to -28% ASA · -38% to -45% noise", font=sans("Bold", 38), fill=INK_MUTED)
+    dfg.text((64, y0 + 148), "v2.3 · -21% to -28% FDM · -38% to -45% noise", font=sans("Bold", 38), fill=INK_MUTED)
 
     geo = _CI.get("geometry", {})
     pmat = _CI.get("partner_matrix", {})

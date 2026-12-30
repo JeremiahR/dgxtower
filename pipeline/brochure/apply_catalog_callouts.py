@@ -415,13 +415,13 @@ def page_02_architecture():
 
     dfg.text((sx - 6, 110), "01", font=sans("Thin", 144), fill=INK_RULE)
     y = draw_wrapped(dfg, sx, 272, "BUILT FOR THE DESK, NOT THE RACK.", sans("Black", 56), INK_DARK, sw, line_gap=4)
-    y = draw_wrapped(dfg, sx, y + 22, "Six devices compressed into a compact 241.2 × 216.0 mm matte-graphite volume with a sculpted S-curve rear-left alcove — 3 parts per module, zero supports.", serif(True, 25), INK_MUTED, sw, line_gap=10)
+    y = draw_wrapped(dfg, sx, y + 22, "Six devices compressed into a compact 241.2 × 216.0 mm matte-gray ASA volume with a 3.4 mm Orange PETG anti-suck guard & PETG-CF bezel — zero supports.", serif(True, 25), INK_MUTED, sw, line_gap=10)
     dfg.line([(sx, y + 24), (W - 76, y + 24)], fill=INK_RULE, width=1)
     y += 50
 
     legend = [
         ("01", "MATCHED 120×30 MM T30 APERTURE", "One 3-pack of Phanteks T30-120 cools both Quad & Head-Unit."),
-        ("02", "SINGLE-PIECE MERGED BEZEL (10 MM)","10 mm single STL + cosh bellmouth · S-curve alcove trims −24% ASA."),
+        ("02", "PETG-CF BEZEL + ORANGE GUARD (10 MM)","6.6 mm Bezel + 3.4 mm Orange PETG anti-suck guard (91% open) · 0 AMS swaps."),
         ("03", "0.6 MM INTERLOCKING SEAM",       "45° pyramidal feet drop into matching top sockets · 0.0 mm play."),
         ("04", "80% LOUVER + EXPANDED 40 PPI",   "Finger-safe slats + tool-free top-loading expanded 40 PPI cassette."),
         ("05", "WRAP-AROUND 45° V-GROOVES",      "Continuous ribs wrap around the S-curve · prints on 250 mm beds."),
@@ -435,7 +435,7 @@ def page_02_architecture():
     by = H - 235
     dfg.rectangle([sx, by, W - 76, H - 64], fill=PAPER_CARD)
     dfg.line([(sx, by), (W - 76, by)], fill=INK_DARK, width=3)
-    specs = [("COMPACT BASE", "241.2 × 216.0 mm"), ("STACK HEIGHT", "390.6 mm (15.4 in)"), ("PARTS / MODULE", "3 STLs (Merged Bezel)"), ("v2.3 FASTENERS", "12× M4×45 · 5× M4×20")]
+    specs = [("COMPACT BASE", "241.2 × 216.0 mm"), ("STACK HEIGHT", "390.6 mm (15.4 in)"), ("PARTS / MODULE", "4 STLs (+Orange Guard)"), ("v2.3 FASTENERS", "12× M4×45 · 5× M4×20")]
     for idx, (k, v) in enumerate(specs):
         cx = sx + 24 + (idx % 2) * (sw // 2)
         cy = by + 22 + (idx // 2) * 74
@@ -491,7 +491,7 @@ def page_03_colorways():
         dfg.text((cx + 28, cy0 + 132), f"{num}  ·  {name}", font=sans("ExtraBold", 25), fill=tcol)
         draw_wrapped(dfg, cx + 28, cy0 + 172, desc, sans("Regular", 19), scol, cw - 56, line_gap=6)
         dfg.line([(cx + 28, cy1 - 54), (cx + cw - 28, cy1 - 54)], fill=DARK_RULE if is_hero else INK_RULE, width=1)
-        dfg.text((cx + 28, cy1 - 40), "QUAD 1.52 kg · DUO 860 g (1 SPOOL) · HEAD 902 g (1 SPOOL)", font=mono(False, 13), fill=ORANGE if is_hero else INK_MUTED)
+        dfg.text((cx + 28, cy1 - 40), "QUAD 1.53 kg · DUO 870 g (1 SPOOL) · HEAD 920 g (1 SPOOL)", font=mono(False, 13), fill=ORANGE if is_hero else INK_MUTED)
 
     save_plate(canvas, ov_sh, ov_fg, "CAT_03_colorways_swatch_spread.png")
 
@@ -526,10 +526,10 @@ def page_04_modular_family():
     t_q   = _ci_phys("4x_quad").get("thermal_test", {}).get("peak_die_c", 66.6)
     t_hd  = _ci_phys("msa2_switch_head").get("thermal_test", {}).get("peak_die_c", 63.4)
     cols = [
-        ("01", "SOLO v2.3",     "1× DGX Spark GB10 · 84 mm",   "607 g  (-25.3% ASA)", "72.9°C +40P (-9.0% dT)", "19.3 dBA (-45% pwr / -2.6)"),
-        ("02", "DUO v2.3",      "2× GB10 · 128 mm (-11.1% H)", "860 g  (-28.4% · 1 sp)", "64.4°C +40P (-4.1% dT)", "24.2 dBA (-0.5% pwr · T30)"),
-        ("03", "QUAD v2.3",     "4× DGX Spark · 246.6 mm",     "1,516 g (-22.0% ASA)", "68.8°C +40P (-6.8% dT)", "27.2 dBA (-38% pwr / -2.1)"),
-        ("04", "HEAD-UNIT v2.3","MS-A2 + Switch · 144 mm",     "902 g  (-24.8% · 1 sp)", "66.3°C +40P (-8.0% dT)", "21.6 dBA (-43% pwr / -2.4)"),
+        ("01", "SOLO v2.3",     "1× DGX Spark GB10 · 84 mm",     "615 g  (-24.3% FDM)", "72.9°C +40P (-9.0% dT)", "19.3 dBA (-45% pwr / -2.6)"),
+        ("02", "DUO v2.3",      "Smaller 120mm fan · 128 mm H",  "870 g  (-27.6% · 1 sp)", "64.4°C +40P (-4.1% dT)", "24.2 dBA (cooler + quieter!)"),
+        ("03", "QUAD v2.3",     "4× DGX Spark · 246.6 mm",       "1,534 g (-21.1% FDM)", "68.8°C +40P (-6.8% dT)", "27.2 dBA (-38% pwr / -2.1)"),
+        ("04", "HEAD-UNIT v2.3","MS-A2 + Switch · 144 mm",       "920 g  (-23.4% · 1 sp)", "66.3°C +40P (-8.0% dT)", "21.6 dBA (-43% pwr / -2.4)"),
     ]
     cy0, cy1, gap = py0 + ph + 26, H - 48, 24
     cw = (pw - 3 * gap) // 4
@@ -542,7 +542,7 @@ def page_04_modular_family():
         dfg.text((cx + 76, cy0 + 18), title, font=sans("Black", 28), fill=INK_DARK)
         dfg.text((cx + 76, cy0 + 56), dev, font=serif(True, 19), fill=INK_MUTED)
         ry = cy0 + 114
-        fan_str = "1× 80×25 ARCTIC P8" if i == 0 else ("2× 120×30 T30" if i == 2 else "1× 120×30 T30")
+        fan_str = "1× 80×25 ARCTIC P8" if i == 0 else ("140->120 mm T30 (smaller!)" if i == 1 else ("2× 120×30 T30" if i == 2 else "1× 120×30 T30"))
         for rk, rv in [("BLOWER", fan_str), ("ASA VS v2.2", asa_v), ("TEMP VS v2.2", temp_v), ("NOISE VS v2.2", noise_v)]:
             dfg.line([(cx + 22, ry), (cx + cw - 22, ry)], fill=INK_RULE, width=1)
             dfg.text((cx + 22, ry + 14), rk, font=mono(True, 14), fill=ORANGE)
@@ -704,7 +704,7 @@ def page_06_airflow_and_thermals():
         ("Quad 4× GB10 (+40 PPI Foam)", tq_f, AMBER,   f"560 W · -6.8% dT · -38% noise vs v2.2"),
         ("Quad 4× GB10 (v2.3 Bare)",    tq_b, ORANGE,  f"560 W · {p_q.get('airflow_test',{}).get('intake_cfm',84.5):.1f} CFM · -22.0% ASA"),
         ("MS-A2 + Switch Head (v2.3)",  th_b, TEAL,    f"175 W · -8.0% dT · -43% noise · -24.8% ASA"),
-        ("Duo 128 mm T30 (v2.3 Bare)",  td_b, CYAN,    f"280 W · -4.1% dT · -28.4% ASA (860 g!)"),
+        ("Duo 128 mm T30 (v2.3 Bare)",  td_b, CYAN,    f"280 W · -4.1% dT · -27.6% FDM (870 g!)"),
     ]
     by, bmw = cy + 72, sw - 52
     for lbl, temp, col, sub in chart:
@@ -794,7 +794,7 @@ def page_07_airflow_deep_dive_bento():
     dfg.text((rx + w2 - 337, top_y + 32), "SECTION A–A // v2.3 COMPACT", font=mono(True, 15), fill=CYAN)
     dfg.text((rx + w2 - 337, top_y + 58), "7× 3D SCIMITAR FINS & ALCOVE", font=mono(False, 13), fill=WHITE_SOFT)
     draw_callouts(dfg, dsh, rx, top_y, w2, th, [
-        (0.365, 0.665, 0.275, 0.495, "right", "24°C T30 INTAKE",    "Merged Bezel + cosh"),
+        (0.365, 0.665, 0.275, 0.495, "right", "24°C T30 INTAKE",    "Bezel + Orange Guard"),
         (0.355, 0.465, 0.295, 0.240, "right", "S-CURVE ALCOVE WALL","0.0% rear plenum leak"),
         (0.620, 0.545, 0.675, 0.665, "left",  "7× SCIMITAR FINS",   "1M-solve 3D crescent"),
         (0.495, 0.255, 0.655, 0.260, "left",  "55°C REAR EXIT",     "Hooked 3-lane gate"),
@@ -809,13 +809,13 @@ def page_07_airflow_deep_dive_bento():
     canvas.paste(im3, (mx, by))
     dfg.rectangle([mx, by, mx + bw1, by + bh], outline=DARK_RULE, width=1)
     draw_callouts(dfg, dsh, mx, by, bw1, bh, [
-        (0.365, 0.285, 0.220, 0.245, "right", "10 MM MERGED BEZEL",  "80% louvers + cosh"),
+        (0.365, 0.285, 0.220, 0.245, "right", "10 MM BEZEL + GUARD",  "PETG-CF + Orange PETG"),
         (0.432, 0.385, 0.220, 0.505, "right", "EXPANDED 40 PPI",     "+10 mm slot · 4.2 Pa"),
         (0.410, 0.245, 0.640, 0.230, "left",  "2 MM FAN SEAT",       "Integrated in Bezel"),
         (0.525, 0.365, 0.680, 0.445, "left",  "PHANTEKS T30-120",    f"{qq_b:.1f} CFM bare"),
         (0.565, 0.655, 0.680, 0.695, "left",  "AERODYNAMIC M4 PODS", "Circular Ø4.4 bores"),
     ], crop_box=cb3, scale=0.76, pill_bg=True)
-    draw_panel_badge(dfg, mx, by + bh - 44, bw1, 44, "C", "OPEN FAN-CHAMBER & SINGLE-PIECE BEZEL STACK-UP", "Merged Bezel · Expanded 40 PPI Foam · 3× T30 · Aerodynamic M4 Pods")
+    draw_panel_badge(dfg, mx, by + bh - 44, bw1, 44, "C", "OPEN FAN-CHAMBER & BEZEL + ORANGE GUARD STACK-UP", "6.6 mm PETG-CF Bezel · 40 PPI Foam · 3.4 mm Orange Guard · 3× T30")
 
     bx2 = mx + bw1 + gap
     bw2 = W - mx - bx2
@@ -823,11 +823,11 @@ def page_07_airflow_deep_dive_bento():
     dfg.line([(bx2, by), (bx2 + bw2, by)], fill=ORANGE, width=4)
     dfg.text((bx2 + 34, by + 24), "3×120", font=sans("Black", 98), fill=WHITE)
     dfg.text((bx2 + 390, by + 38), "ONE T30 3-PACK COOLS ALL 6 DEVICES", font=mono(True, 16), fill=ORANGE)
-    draw_wrapped(dfg, bx2 + 390, by + 70, "Matched 120×30 mm apertures & 176 mm single-piece merged bezels across Quad & Head-Unit eliminate mixed SKUs.", serif(True, 22), WHITE_SOFT, bw2 - 424, line_gap=6)
+    draw_wrapped(dfg, bx2 + 390, by + 70, "Matched 120×30 mm apertures, 6.6 mm PETG-CF bezels & 3.4 mm Orange PETG anti-suck guards across Quad & Head-Unit.", serif(True, 22), WHITE_SOFT, bw2 - 424, line_gap=6)
 
     ry = by + 218
     for k, v in [
-        ("MERGED BEZEL",      "10.0 mm Single STL (80% Louvers + cosh Bellmouth)"),
+        ("BEZEL + GUARD",     "6.6 mm PETG-CF Bezel + 3.4 mm Orange PETG Guard (91% Open)"),
         ("QUAD AIRFLOW",      f"{qq_b:.1f} CFM Bare  ·  {qq_f:.1f} CFM +40 PPI Foam"),
         ("HEAD-UNIT AIRFLOW", f"{qh_b:.1f} CFM Bare  ·  {qh_f:.1f} CFM +40 PPI Foam"),
         ("EXPANDED 40 PPI",   "4.2 Pa Clean (Duo) · +4.6 to +5.6 CFM vs v2.2"),
@@ -862,7 +862,7 @@ def page_08_maintenance_fastening_teardown():
     draw_arrows(dfg, dsh, mx, top_y, hw, th, [(0.292, 0.520, 0.292, 0.355, "SLIDE UP"), (0.578, 0.215, 0.578, 0.095, "SLIDE UP")], crop_box=cb1)
     draw_callouts(dfg, dsh, mx, top_y, hw, th, [
         (0.292, 0.565, 0.235, 0.285, "right", "1. SLIDE UP (0 TOOLS)",   "Expanded 5.6 mm Bezel slot"),
-        (0.578, 0.425, 0.720, 0.380, "left",  "MERGED BEZEL SEAT",       "Integrated 2 mm anti-suck ribs"),
+        (0.578, 0.425, 0.720, 0.380, "left",  "ORANGE FILTER GUARD",     "3.4 mm PETG · 91% open mesh"),
         (0.468, 0.852, 0.295, 0.840, "right", "2. RINSE & REINSERT",     "Reusable 40 PPI PU foam"),
     ], crop_box=cb1, scale=0.76, pill_bg=True)
     draw_panel_badge(dfg, mx, top_y + th - 44, hw, 44, "A", "TOOL-FREE EXPANDED 40 PPI FILTER CLEANING", "Solo 90×78 · Duo 120×126 · Head 120×130 · Quad 120×240 mm")
@@ -873,7 +873,7 @@ def page_08_maintenance_fastening_teardown():
     dfg.rectangle([rx, top_y, rx + hw, top_y + th], outline=INK_DARK, width=2)
     draw_callouts(dfg, dsh, rx, top_y, hw, th, [
         (0.215, 0.350, 0.085, 0.140, "left", "01 · M4×45 SHCS",    "44.0 mm steel clamp (+1 mm)"),
-        (0.300, 0.310, 0.285, 0.140, "left", "02 · MERGED BEZEL",  "10 mm · cosh bellmouth"),
+        (0.300, 0.310, 0.285, 0.140, "left", "02 · BEZEL + GUARD",  "6.6 + 3.4 mm · 0 swaps"),
         (0.385, 0.340, 0.460, 0.205, "left", "03 · EXPANDED 40 PPI","94.5% dust · 4.2 Pa"),
         (0.515, 0.345, 0.655, 0.140, "left", "04 · DUAL T30-120",  "84.5 CFM bare (CI)"),
         (0.602, 0.505, 0.665, 0.785, "left", "05 · CAPTIVE NUTS",  "+Y slide-in M4 pods"),
@@ -889,14 +889,14 @@ def page_08_maintenance_fastening_teardown():
     dfg.rectangle([mx, by, mx + bw1, by + bh], outline=INK_DARK, width=2)
     draw_callouts(dfg, dsh, mx, by, bw1, bh, [
         (0.395, 0.380, 0.445, 0.195, "left",  "QUAD BODY (249.8 MM)", "216 mm D · fits 250 bed"),
-        (0.605, 0.465, 0.640, 0.255, "left",  "HEAD-UNIT BODY",       "902 g · 1 spool ASA"),
+        (0.605, 0.465, 0.640, 0.255, "left",  "HEAD-UNIT BODY",       "920 g · 1 spool ASA"),
         (0.752, 0.485, 0.735, 0.365, "left",  "REAR LOCK FRAME",      "188 mm open bay"),
         (0.410, 0.705, 0.310, 0.805, "right", "NA-FC1 + M4 NUTS",     "Steel ISO 4032"),
         (0.540, 0.680, 0.495, 0.805, "right", "ORANGE SWITCH TRAY",   "2.2 mm diamond grid"),
         (0.672, 0.685, 0.615, 0.815, "left",  "TL-SG108 SWITCH",      "8-port desktop"),
         (0.795, 0.635, 0.755, 0.725, "left",  "MINISFORUM MS-A2",     "w/ PCIe x16 NIC"),
     ], crop_box=cb3, scale=0.72, pill_bg=True)
-    draw_panel_badge(dfg, mx, by + bh - 44, bw1, 44, "C", "COMPLETE ZERO-SUPPORT TABLETOP TEARDOWN (3 PARTS/MODULE)", "Merged Bezel eliminates separate Retainer · 14 Desktop STLs total")
+    draw_panel_badge(dfg, mx, by + bh - 44, bw1, 44, "C", "COMPLETE ZERO-SUPPORT TABLETOP TEARDOWN (4 PARTS/MODULE)", "Gray ASA + 3.4 mm Orange PETG Anti-Suck Guard + Black PETG-CF Bezel · 18 STLs")
 
     # Bottom-Right Warm Paper Clamp Stack-Up & Bolt Schedule Card
     bx2 = mx + bw1 + gap
@@ -906,7 +906,7 @@ def page_08_maintenance_fastening_teardown():
 
     dfg.text((bx2 + 32, by + 28), "44.0 MM", font=sans("Black", 72), fill=INK_DARK)
     dfg.text((bx2 + 395, by + 34), "v2.3 FULL-STEEL CLAMP STACK-UP", font=mono(True, 16), fill=ORANGE)
-    draw_wrapped(dfg, bx2 + 395, by + 64, "Single-piece merged Bezel drops every fan & rear bolt one ISO length — every bolt engages an ISO 4032 steel M4 hex nut.", serif(True, 22), INK_MUTED, bw2 - 427, line_gap=6)
+    draw_wrapped(dfg, bx2 + 395, by + 64, "Slim 10.0 mm stack (6.6 mm PETG-CF Bezel + 3.4 mm Orange PETG Guard) keeps exact M4×40 / M4×45 / M4×20 bolts — every bolt engages steel M4 hex nuts.", serif(True, 22), INK_MUTED, bw2 - 427, line_gap=6)
 
     # Proportional Clamp Bar (8.0 Bezel pillar + 30.0 T30 + 2.6 Wall/clr + 3.4 Nut = 44.0 mm -> M4x45!)
     bar_y, bar_h, bar_w = by + 188, 78, bw2 - 64
@@ -1048,7 +1048,7 @@ def page_10_craft_and_colophon():
     canvas.paste(im, (0, 0))
 
     draw_callouts(dfg, dsh, 0, 0, split_x, H, [
-        (0.596, 0.220, 0.305, 0.145, "left", "MERGED BEZEL (+X FLAT LAYERS)", "0.20 mm strata · 10 mm single STL"),
+        (0.596, 0.220, 0.305, 0.145, "left", "BEZEL + ORANGE GUARD (+X FLAT)", "6.6 mm PETG-CF + 3.4 mm Orange PETG"),
         (0.625, 0.320, 0.670, 0.145, "left", "HORIZONTAL 45° V-GROOVES",       "7.2 mm pitch · 0.00 cm² overhang"),
         (0.735, 0.485, 0.665, 0.375, "left", "45° PYRAMIDAL FOOT TERRACES",    "Self-supporting stepped contours"),
         (0.745, 0.745, 0.665, 0.775, "left", "BODY (+Y UPRIGHT LAYERS)",       "Vertical grain crosses 7.2 mm ribs"),
@@ -1101,7 +1101,7 @@ def page_10_craft_and_colophon():
     dfg.line([(sx, ry), (W - 80, ry)], fill=INK_DARK, width=3)
     ry += 26
     for k, v in [
-        ("PRINT BED FIT",    "Max 249.8 mm · Duo (860 g) & Head (902 g) = 1 Spool!"),
+        ("PRINT BED FIT",    "Max 249.8 mm · Duo (870 g) & Head (920 g) = 1 Spool!"),
         ("2-FAN ECOSYSTEM",  "Phanteks T30 (Duo/Quad/Head) · ARCTIC P8 (Solo/Tower)"),
         ("FILTER MEDIA",     "Expanded 40 PPI Washable PU Foam · Tool-Free Top Load"),
         ("OPEN HARDWARE",    f"github.com/JeremiahR/dgxtower · CI {sha_short}"),
@@ -1132,19 +1132,19 @@ def page_11_v22_vs_v23_evolution():
     card_h = 688
     builds = [
         ("CMP_01_solo_before_after.jpg", "SOLO", "84 mm · 1× P8 · 140 W",
-         "-25.3%", "813 -> 607 g ASA",
+         "-24.3%", "813 -> 615 g FDM",
          "-9.0% dT", "77.8 -> 72.9°C (+40P)",
          "-45% PWR", "21.9 -> 19.3 dBA (-2.6)"),
-        ("CMP_02_duo_before_after.jpg", "DUO (128 MM T30)", "144->128 mm (-11% H) · 280 W",
-         "-28.4%", "1,202 -> 860 g (1 Spool!)",
+        ("CMP_02_duo_before_after.jpg", "DUO (128 MM T30)", "Smaller 140->120mm fan · STILL cooler!",
+         "-27.6%", "1,202 -> 870 g (1 Spool!)",
          "-4.1% dT", "66.1 -> 64.4°C (+40P)",
-         "-0.5% PWR", "A14 -> T30 · 24.2 dBA"),
+         "-0.5% PWR", "140->120mm · 24.2 dBA"),
         ("CMP_03_quad_before_after.jpg", "QUAD (4× GB10)", "246.6 mm · 2× T30 · 560 W",
-         "-22.0%", "1,944 -> 1,516 g (-429 g)",
+         "-21.1%", "1,944 -> 1,534 g (-410 g)",
          "-6.8% dT", "72.0 -> 68.8°C (+40P)",
          "-38% PWR", "29.3 -> 27.2 dBA (-2.1)"),
         ("CMP_04_head_before_after.jpg", "HEAD-UNIT", "144 mm · 1× T30 · 175 W",
-         "-24.8%", "1,200 -> 902 g (1 Spool!)",
+         "-23.4%", "1,200 -> 920 g (1 Spool!)",
          "-8.0% dT", "70.0 -> 66.3°C (+40P)",
          "-43% PWR", "24.0 -> 21.6 dBA (-2.4)"),
     ]
@@ -1157,9 +1157,9 @@ def page_11_v22_vs_v23_evolution():
         dfg.rectangle([cx, top_y, cx + cw, top_y + card_h], outline=DARK_RULE, width=1)
         dfg.line([(cx, top_y), (cx + cw, top_y)], fill=ORANGE, width=4)
 
-        # Crisp BEFORE v2.2 (left) / AFTER v2.3 (right) badges on top of photo
-        dfg.rectangle([cx + 14, top_y + 16, cx + 168, top_y + 44], fill=(24, 28, 36, 220))
-        dfg.text((cx + 24, top_y + 21), "BEFORE · v2.2", font=mono(True, 14), fill=WHITE_SOFT)
+        # Crisp BEFORE v2.2 (left, steel-blue) / AFTER v2.3 (right, orange) badges on top of photo
+        dfg.rectangle([cx + 14, top_y + 16, cx + 168, top_y + 44], fill=(32, 68, 108, 235))
+        dfg.text((cx + 24, top_y + 21), "BEFORE · v2.2", font=mono(True, 14), fill=WHITE)
         dfg.rectangle([cx + cw - 166, top_y + 16, cx + cw - 14, top_y + 44], fill=ORANGE)
         dfg.text((cx + cw - 154, top_y + 21), "AFTER · v2.3", font=mono(True, 14), fill=WHITE)
 
@@ -1193,8 +1193,8 @@ def page_11_v22_vs_v23_evolution():
     dfg.rectangle([mx, by + photo_h + 4, mx + bw, by + bh], fill=DARK_CARD)
     dfg.rectangle([mx, by, mx + bw, by + bh], outline=DARK_RULE, width=1)
     dfg.line([(mx, by), (mx + bw, by)], fill=CYAN, width=4)
-    dfg.rectangle([mx + 18, by + 18, mx + 295, by + 48], fill=(24, 28, 36, 225))
-    dfg.text((mx + 28, by + 23), "v2.2 STRAIGHT VANES & STOPS", font=mono(True, 14), fill=WHITE_SOFT)
+    dfg.rectangle([mx + 18, by + 18, mx + 295, by + 48], fill=(32, 68, 108, 235))
+    dfg.text((mx + 28, by + 23), "v2.2 STRAIGHT VANES & STOPS", font=mono(True, 14), fill=WHITE)
     dfg.rectangle([mx + bw - 355, by + 18, mx + bw - 18, by + 48], fill=ORANGE)
     dfg.text((mx + bw - 343, by + 23), "v2.3 3D SCIMITAR FINS + COVES", font=mono(True, 14), fill=WHITE)
 
@@ -1215,8 +1215,8 @@ def page_11_v22_vs_v23_evolution():
     dfg.rectangle([rx, by + photo_h + 4, rx + bw, by + bh], fill=DARK_CARD)
     dfg.rectangle([rx, by, rx + bw, by + bh], outline=DARK_RULE, width=1)
     dfg.line([(rx, by), (rx + bw, by)], fill=ORANGE, width=4)
-    dfg.rectangle([rx + 18, by + 18, rx + 345, by + 48], fill=(24, 28, 36, 225))
-    dfg.text((rx + 28, by + 23), "v2.2 BOXY 236 MM + RETAINER SLAB", font=mono(True, 14), fill=WHITE_SOFT)
+    dfg.rectangle([rx + 18, by + 18, rx + 345, by + 48], fill=(32, 68, 108, 235))
+    dfg.text((rx + 28, by + 23), "v2.2 BOXY 236 MM + RETAINER SLAB", font=mono(True, 14), fill=WHITE)
     dfg.rectangle([rx + bw - 375, by + 18, rx + bw - 18, by + 48], fill=ORANGE)
     dfg.text((rx + bw - 363, by + 23), "v2.3 216 MM S-CURVE + 38° DECK", font=mono(True, 14), fill=WHITE)
 
@@ -1224,8 +1224,8 @@ def page_11_v22_vs_v23_evolution():
     dfg.text((rx + 24, iy2), "EXTERNAL BEZIER REDUCTIONS & WHAT WE TRIMMED  (−22% TO −28.4% ASA)", font=mono(True, 16), fill=ORANGE)
     for k, txt in enumerate([
         "• Trimmed −20.0 mm dead depth (236 -> 216 mm) + carved 48-seg cubic-Bezier S-curve rear-left alcove (recesses NA-FC1)",
-        "• Deleted all separate Retainer STLs (merged into single-piece 10 mm cosh-bellmouth Bezel -> 3 parts/module, 35 -> 27 STLs)",
-        "• Shrunk Duo −16.0 mm (144 -> 128 mm) onto unified Phanteks T30 (2-fan ecosystem) & retired oversized Solo 92mm chassis",
+        "• Slim 10 mm two-piece Bezel (6.6 mm PETG-CF) + 3.4 mm Signal-Orange PETG Anti-Suck Filter-Guard (91% open, 0 AMS swaps!)",
+        "• Downsized Duo fan (140 -> 120 mm T30, −16 mm H) yet STILL improved cooling (−1.7°C) & noise; retired Solo 92mm",
         "• Bauhaus exterior finish: 38° minimal diagonal top/bottom pinstripes + continuous wrapped 45° S-curve horizontal grooves",
     ]):
         dfg.text((rx + 24, iy2 + 30 + k * 34), txt, font=sans("Regular", 18), fill=WHITE_SOFT)

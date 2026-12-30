@@ -1,19 +1,19 @@
 {
   "engine_version": "1.0.0",
-  "report_sha256": "488636dbf5c3eb289ecf788379c772020c1a13297a4c89cb804c3932c78433ef",
+  "report_sha256": "ae6e3f20f4a7d552da4b0530dd799c535a2e6b0ba00c0c9e0c5d1961dd290fcc",
   "all_pass": true,
   "geometry": {
     "engine_version": "1.0.0",
     "layer_height_mm": 0.2,
     "xy_res_mm": 0.25,
-    "total_stls": 27,
-    "passed_stls": 27,
+    "total_stls": 31,
+    "passed_stls": 31,
     "failed_stls": 0,
-    "desktop_stack_passed": 14,
-    "desktop_stack_total": 14,
+    "desktop_stack_passed": 18,
+    "desktop_stack_total": 18,
     "tower_passed": 13,
     "tower_total": 13,
-    "elapsed_s": 0.29,
+    "elapsed_s": 0.22,
     "all_pass": true,
     "stls": [
       {
@@ -74,6 +74,77 @@
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 1.23,
             "total_area_cm2": 4701.45
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/duo/DGX_Stack_Duo_Orange_FilterGuard.stl",
+        "group": "desktop_stack",
+        "sha256": "e0545e8cf5cde33f4c96fe7166483b8b662ac7bb76a258d47150d494304e7507",
+        "manifold": {
+          "triangles": 1336,
+          "unique_vertices": 624,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -63.4,
+            -88.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            63.4,
+            88.0,
+            3.4
+          ],
+          "extents_mm": [
+            126.8,
+            176.0,
+            3.4
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 20.54,
+          "surface_area_cm2": 246.49,
+          "est_asa_solid_mass_g": 22.0,
+          "est_asa_fdm_mass_g": 9.2,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 17,
+          "height_mm": 3.4,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 90.71,
+            "deg_0_30_cm2": 155.77,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "micro_bore_bridge_cm2": 0.0,
+            "total_area_cm2": 246.49
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -161,10 +232,10 @@
       {
         "file": "desktop_stack/stls/duo/DGX_Stack_Duo_Side40PPI_Bezel.stl",
         "group": "desktop_stack",
-        "sha256": "4084ae3efa4362b4031ebc265f533393b53571cc95459257701524cbd38ae794",
+        "sha256": "8ac10aa623509903a083e578bc4538d7057e84123bf18c940eb0e300971f44f8",
         "manifold": {
-          "triangles": 5800,
-          "unique_vertices": 2826,
+          "triangles": 5482,
+          "unique_vertices": 2667,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -178,19 +249,19 @@
           "bbox_max_mm": [
             63.4,
             88.0,
-            10.0
+            6.6
           ],
           "extents_mm": [
             126.8,
             176.0,
-            10.0
+            6.6
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 58.09,
-          "surface_area_cm2": 487.97,
-          "est_asa_solid_mass_g": 62.2,
-          "est_asa_fdm_mass_g": 26.1,
+          "volume_cm3": 46.88,
+          "surface_area_cm2": 445.65,
+          "est_asa_solid_mass_g": 50.2,
+          "est_asa_fdm_mass_g": 21.1,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -202,12 +273,12 @@
         "slicer": {
           "layer_height_mm": 0.2,
           "xy_res_mm": 0.25,
-          "layers_checked": 50,
-          "height_mm": 10.0,
+          "layers_checked": 33,
+          "height_mm": 6.6,
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 110.48,
-            "deg_0_30_cm2": 353.3,
+            "deg_0_30_cm2": 310.98,
             "deg_30_45_cm2": 24.19,
             "deg_45_48_cm2": 0.0,
             "deg_48_60_cm2": 0.0,
@@ -215,7 +286,7 @@
             "overhang_gt48_cm2": 0.0,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 0.0,
-            "total_area_cm2": 487.97
+            "total_area_cm2": 445.65
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -287,6 +358,77 @@
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 1.26,
             "total_area_cm2": 4725.75
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl",
+        "group": "desktop_stack",
+        "sha256": "9b0d1f2129556e2b4c3097ebf8c15c42ef576616b69b22e97f8b5eb04ff2d823",
+        "manifold": {
+          "triangles": 1336,
+          "unique_vertices": 624,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -71.4,
+            -88.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            71.4,
+            88.0,
+            3.4
+          ],
+          "extents_mm": [
+            142.8,
+            176.0,
+            3.4
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 28.35,
+          "surface_area_cm2": 294.61,
+          "est_asa_solid_mass_g": 30.3,
+          "est_asa_fdm_mass_g": 12.7,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 17,
+          "height_mm": 3.4,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 113.69,
+            "deg_0_30_cm2": 180.92,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "micro_bore_bridge_cm2": 0.0,
+            "total_area_cm2": 294.61
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -374,10 +516,10 @@
       {
         "file": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl",
         "group": "desktop_stack",
-        "sha256": "764760d426028b7a5309335141c2ad6694cca40bff1ab465ebbb4df308672271",
+        "sha256": "2288d5566d0cbe7f8f51c4c0899c9daf537aca4ae88911dae027bc9788747334",
         "manifold": {
-          "triangles": 5860,
-          "unique_vertices": 2856,
+          "triangles": 5544,
+          "unique_vertices": 2698,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -391,19 +533,19 @@
           "bbox_max_mm": [
             71.4,
             88.0,
-            10.0
+            6.6
           ],
           "extents_mm": [
             142.8,
             176.0,
-            10.0
+            6.6
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 74.26,
-          "surface_area_cm2": 554.83,
-          "est_asa_solid_mass_g": 79.5,
-          "est_asa_fdm_mass_g": 33.4,
+          "volume_cm3": 58.61,
+          "surface_area_cm2": 509.8,
+          "est_asa_solid_mass_g": 62.7,
+          "est_asa_fdm_mass_g": 26.3,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -415,12 +557,12 @@
         "slicer": {
           "layer_height_mm": 0.2,
           "xy_res_mm": 0.25,
-          "layers_checked": 50,
-          "height_mm": 10.0,
+          "layers_checked": 33,
+          "height_mm": 6.6,
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 130.18,
-            "deg_0_30_cm2": 391.2,
+            "deg_0_30_cm2": 346.17,
             "deg_30_45_cm2": 33.46,
             "deg_45_48_cm2": 0.0,
             "deg_48_60_cm2": 0.0,
@@ -428,7 +570,7 @@
             "overhang_gt48_cm2": 0.0,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 0.0,
-            "total_area_cm2": 554.83
+            "total_area_cm2": 509.8
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -656,6 +798,77 @@
         "failure_reasons": []
       },
       {
+        "file": "desktop_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl",
+        "group": "desktop_stack",
+        "sha256": "cad4c2e8ca4574dc26d9342a95a81449cc8d332397255f8c7255fbf97bf38bc0",
+        "manifold": {
+          "triangles": 2286,
+          "unique_vertices": 1057,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -122.7,
+            -88.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            122.7,
+            88.0,
+            3.4
+          ],
+          "extents_mm": [
+            245.4,
+            176.0,
+            3.4
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 36.51,
+          "surface_area_cm2": 445.12,
+          "est_asa_solid_mass_g": 39.1,
+          "est_asa_fdm_mass_g": 16.4,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 17,
+          "height_mm": 3.4,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 167.3,
+            "deg_0_30_cm2": 277.82,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "micro_bore_bridge_cm2": 0.0,
+            "total_area_cm2": 445.12
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
         "file": "desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
         "group": "desktop_stack",
         "sha256": "dbd76ba39d5c40859ed71a4502e922e4057aef81ef3653eefd328bbd3e646aa4",
@@ -729,10 +942,10 @@
       {
         "file": "desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
         "group": "desktop_stack",
-        "sha256": "acb4a313fd90f8af61760c79da1838fc5fe74aa43f675dc5c6b10ad5bd85510f",
+        "sha256": "9cc11cb47c3e117a5893f73238dceca3ba0fc45a8fd6ed7154210c500cf98ff9",
         "manifold": {
-          "triangles": 11156,
-          "unique_vertices": 5430,
+          "triangles": 10522,
+          "unique_vertices": 5113,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -746,19 +959,19 @@
           "bbox_max_mm": [
             122.7,
             88.0,
-            10.0
+            6.6
           ],
           "extents_mm": [
             245.4,
             176.0,
-            10.0
+            6.6
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 104.76,
-          "surface_area_cm2": 906.93,
-          "est_asa_solid_mass_g": 112.1,
-          "est_asa_fdm_mass_g": 47.1,
+          "volume_cm3": 85.62,
+          "surface_area_cm2": 837.33,
+          "est_asa_solid_mass_g": 91.6,
+          "est_asa_fdm_mass_g": 38.5,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -770,12 +983,12 @@
         "slicer": {
           "layer_height_mm": 0.2,
           "xy_res_mm": 0.25,
-          "layers_checked": 50,
-          "height_mm": 10.0,
+          "layers_checked": 33,
+          "height_mm": 6.6,
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 202.53,
-            "deg_0_30_cm2": 652.44,
+            "deg_0_30_cm2": 582.84,
             "deg_30_45_cm2": 51.96,
             "deg_45_48_cm2": 0.0,
             "deg_48_60_cm2": 0.0,
@@ -783,7 +996,7 @@
             "overhang_gt48_cm2": 0.0,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 0.0,
-            "total_area_cm2": 906.93
+            "total_area_cm2": 837.33
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -855,6 +1068,77 @@
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 1.23,
             "total_area_cm2": 3242.68
+          },
+          "floating_island_count": 0,
+          "floating_islands": [],
+          "cantilever_layer_count": 0,
+          "max_cantilever_area_mm2": 0.0,
+          "max_cantilever_reach_mm": 0.0,
+          "cantilever_findings": [],
+          "zero_support_pass": true,
+          "failure_reasons": []
+        },
+        "pass": true,
+        "failure_reasons": []
+      },
+      {
+        "file": "desktop_stack/stls/solo/DGX_Stack_Solo_Orange_FilterGuard.stl",
+        "group": "desktop_stack",
+        "sha256": "d9486e0a52627f1baeb93213b35b26191e7eb5d6925ca4ede897c7cc7b537649",
+        "manifold": {
+          "triangles": 1192,
+          "unique_vertices": 568,
+          "watertight": true,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "mismatched_winding_edges": 0,
+          "connected_shells": 1,
+          "bbox_min_mm": [
+            -41.4,
+            -78.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            41.4,
+            78.0,
+            3.4
+          ],
+          "extents_mm": [
+            82.8,
+            156.0,
+            3.4
+          ],
+          "z_min_mm": 0.0,
+          "pre_oriented_z0": true,
+          "volume_cm3": 15.36,
+          "surface_area_cm2": 161.58,
+          "est_asa_solid_mass_g": 16.4,
+          "est_asa_fdm_mass_g": 6.9,
+          "bed_fit": {
+            "fits_250mm_straight": true,
+            "fits_250mm_diag": true,
+            "fits_256mm_straight": true,
+            "bed_fit_ok": true,
+            "note": "straight fit <= 250 mm bed"
+          }
+        },
+        "slicer": {
+          "layer_height_mm": 0.2,
+          "xy_res_mm": 0.25,
+          "layers_checked": 17,
+          "height_mm": 3.4,
+          "cantilever_dilation_mm": 0.372,
+          "face_histogram": {
+            "bed_contact_cm2": 59.44,
+            "deg_0_30_cm2": 102.14,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.0,
+            "deg_48_60_cm2": 0.0,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
+            "micro_bore_bridge_cm2": 0.0,
+            "total_area_cm2": 161.58
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -942,10 +1226,10 @@
       {
         "file": "desktop_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Bezel.stl",
         "group": "desktop_stack",
-        "sha256": "8b2f0cf162218dec38cdc28972995038446312144d7e6400aba813fb1ba60f00",
+        "sha256": "8ecc732fda836510c330795f7114cd19d8d2502b997f70f4098a137916606358",
         "manifold": {
-          "triangles": 4936,
-          "unique_vertices": 2410,
+          "triangles": 4676,
+          "unique_vertices": 2280,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -959,19 +1243,19 @@
           "bbox_max_mm": [
             41.4,
             78.0,
-            10.0
+            6.6
           ],
           "extents_mm": [
             82.8,
             156.0,
-            10.0
+            6.6
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 41.16,
-          "surface_area_cm2": 320.06,
-          "est_asa_solid_mass_g": 44.0,
-          "est_asa_fdm_mass_g": 18.5,
+          "volume_cm3": 32.63,
+          "surface_area_cm2": 288.08,
+          "est_asa_solid_mass_g": 34.9,
+          "est_asa_fdm_mass_g": 14.7,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -983,12 +1267,12 @@
         "slicer": {
           "layer_height_mm": 0.2,
           "xy_res_mm": 0.25,
-          "layers_checked": 50,
-          "height_mm": 10.0,
+          "layers_checked": 33,
+          "height_mm": 6.6,
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 72.28,
-            "deg_0_30_cm2": 229.16,
+            "deg_0_30_cm2": 197.18,
             "deg_30_45_cm2": 18.62,
             "deg_45_48_cm2": 0.0,
             "deg_48_60_cm2": 0.0,
@@ -996,7 +1280,7 @@
             "overhang_gt48_cm2": 0.0,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 0.0,
-            "total_area_cm2": 320.06
+            "total_area_cm2": 288.08
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -1948,7 +2232,7 @@
     "total_m4_nuts_anti_rotation_occluded": 57,
     "total_m4_bolts_verified": 69,
     "total_routed_cables_verified": 39,
-    "elapsed_s": 1.49,
+    "elapsed_s": 1.48,
     "all_pass": true,
     "modules": [
       {
@@ -1992,8 +2276,14 @@
             "pass": true
           },
           {
-            "name": "Body vs Single-Piece Side 40PPI Bezel",
-            "direction": "X=-148.0 mm merged bezel seam",
+            "name": "Body vs 3.4 mm Orange PETG Filter-Guard Sandwich",
+            "direction": "X=-148.0 mm body-to-guard seam",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Orange Filter-Guard vs Outer 40PPI Bezel",
+            "direction": "X=-151.4 mm guard-to-bezel seam",
             "colliding_triangles": 0,
             "pass": true
           },
@@ -2155,8 +2445,14 @@
             "pass": true
           },
           {
-            "name": "Body vs Single-Piece Side 40PPI Bezel",
-            "direction": "X=-148.0 mm merged bezel seam",
+            "name": "Body vs 3.4 mm Orange PETG Filter-Guard Sandwich",
+            "direction": "X=-148.0 mm body-to-guard seam",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Orange Filter-Guard vs Outer 40PPI Bezel",
+            "direction": "X=-151.4 mm guard-to-bezel seam",
             "colliding_triangles": 0,
             "pass": true
           },
@@ -2348,8 +2644,14 @@
             "pass": true
           },
           {
-            "name": "Body vs Single-Piece Side 40PPI Bezel",
-            "direction": "X=-148.0 mm merged bezel seam",
+            "name": "Body vs 3.4 mm Orange PETG Filter-Guard Sandwich",
+            "direction": "X=-148.0 mm body-to-guard seam",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Orange Filter-Guard vs Outer 40PPI Bezel",
+            "direction": "X=-151.4 mm guard-to-bezel seam",
             "colliding_triangles": 0,
             "pass": true
           },
@@ -2631,8 +2933,14 @@
             "pass": true
           },
           {
-            "name": "Body vs Single-Piece Side 40PPI Bezel",
-            "direction": "X=-148.0 mm merged bezel seam",
+            "name": "Body vs 3.4 mm Orange PETG Filter-Guard Sandwich",
+            "direction": "X=-148.0 mm body-to-guard seam",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Orange Filter-Guard vs Outer 40PPI Bezel",
+            "direction": "X=-151.4 mm guard-to-bezel seam",
             "colliding_triangles": 0,
             "pass": true
           },
@@ -3159,7 +3467,7 @@
     "grid_dx_mm": 2.0,
     "total_enclosures": 6,
     "passed_enclosures": 6,
-    "elapsed_s": 5.51,
+    "elapsed_s": 4.91,
     "all_pass": true,
     "enclosures": [
       {
@@ -4615,7 +4923,7 @@
     "passed_combinations": 36,
     "failed_combinations": 0,
     "unique_physics_solves": 20,
-    "elapsed_s": 16.22,
+    "elapsed_s": 16.05,
     "all_pass": true,
     "entries": [
       {
