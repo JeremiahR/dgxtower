@@ -1,0 +1,78 @@
+{
+  "module": "quad",
+  "generations": 1000,
+  "population": 64,
+  "total_solves": 64000,
+  "elapsed_s": 0.86,
+  "device": "cuda",
+  "baseline_genome": {
+    "riser_length_mm": 16.5,
+    "riser_fanout_mm": 4.0,
+    "riser_camber": 0.0,
+    "riser_z_taper": 0.85,
+    "riser_height_mm": 12.0,
+    "rail_lead_mm": 10.5,
+    "rail_fanout_mm": 0.0,
+    "pillar_v_blend_r": 0.0,
+    "right_funnel_len_mm": 7.5,
+    "right_funnel_camber": 0.05,
+    "shaper_fairing_len_mm": 9.0,
+    "shaper_airfoil_camber": 0.05
+  },
+  "winner_genome": {
+    "riser_length_mm": 28.336,
+    "riser_fanout_mm": 10.146,
+    "riser_camber": 0.299,
+    "riser_z_taper": 0.22,
+    "riser_height_mm": 6.5,
+    "rail_lead_mm": 34.0,
+    "rail_fanout_mm": 4.208,
+    "pillar_v_blend_r": 20.0,
+    "right_funnel_len_mm": 32.0,
+    "right_funnel_camber": 0.34,
+    "shaper_fairing_len_mm": 34.0,
+    "shaper_airfoil_camber": 0.32
+  },
+  "winner_metrics": {
+    "d_t_bare_c": -3.131,
+    "d_t_40p_c": -2.942,
+    "d_dba": -1.118,
+    "d_mass_g": 14.01,
+    "t_bare_c": 65.26,
+    "t_40p_c": 67.69,
+    "dba_40p": 26.69,
+    "k_entry_base": 0.5336,
+    "k_entry_win": 0.1221,
+    "overhang_pen": 0.0
+  },
+  "ablations": [
+    {
+      "feature": "Swept Curved Left Riser Airfoil",
+      "d_bare_c": -1.305,
+      "d_40p_c": -1.218,
+      "d_dba": -0.487,
+      "d_mass_g": -1.89
+    },
+    {
+      "feature": "Streamlined Pillar + V-Merge Fillet",
+      "d_bare_c": -0.902,
+      "d_40p_c": -0.92,
+      "d_dba": -0.413,
+      "d_mass_g": 9.31
+    },
+    {
+      "feature": "Curved Right-Wall Entrance Funnel",
+      "d_bare_c": -0.261,
+      "d_40p_c": -0.2,
+      "d_dba": -0.098,
+      "d_mass_g": 6.59
+    },
+    {
+      "feature": "Cambered Throat Airfoil Shaper",
+      "d_bare_c": -0.664,
+      "d_40p_c": -0.605,
+      "d_dba": -0.121,
+      "d_mass_g": 0.0
+    }
+  ]
+}

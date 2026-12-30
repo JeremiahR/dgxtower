@@ -3,21 +3,22 @@ flowchart LR
   classDef dirty fill:#4a2b11,stroke:#d29922,color:#e6edf3;
   classDef cluster fill:#162d4c,stroke:#58a6ff,color:#e6edf3;
 
-  spec["spec | local | DIRTY (88b09da1)"]
-  cad_desktop["cad:desktop | local | DIRTY (de52e315)"]
-  cad_tower["cad:tower | local | DIRTY (05cf7874)"]
-  ci_geometry["ci:geometry | cluster_shard | DIRTY (c9d7756e)"]
-  ci_mechanics["ci:mechanics | local | DIRTY (a84fa46b)"]
-  ci_thermals["ci:thermals | cluster_gpu | DIRTY (0c139f33)"]
-  ci_acoustics["ci:acoustics | local | DIRTY (c4660a5f)"]
-  ci_partners["ci:partners | cluster_shard | DIRTY (81e24b59)"]
-  sci_figures["sci:figures | local | DIRTY (a93b43c7)"]
-  slr_fit_tests["slr:fit_tests | cluster_shard | DIRTY (62a0c477)"]
-  slr_desktop["slr:desktop | cluster_shard | DIRTY (dfce8a6c)"]
-  slr_tower["slr:tower | cluster_shard | DIRTY (03af565a)"]
-  magazine_desktop["magazine:desktop | local | DIRTY (202eaaed)"]
-  magazine_tower["magazine:tower | local | DIRTY (d0a9cb47)"]
-  video_launch["video:launch | cluster_gpu | DIRTY (ba9f3959)"]
+  spec["spec | local | DIRTY (5a9e91c9)"]
+  cad_desktop["cad:desktop | local | DIRTY (5aff93f3)"]
+  cad_tower["cad:tower | local | DIRTY (02de2dc8)"]
+  ci_geometry["ci:geometry | cluster_shard | DIRTY (d5ef23bf)"]
+  ci_mechanics["ci:mechanics | local | DIRTY (e4d9d564)"]
+  ci_thermals["ci:thermals | cluster_gpu | DIRTY (c8e486b7)"]
+  ci_acoustics["ci:acoustics | local | DIRTY (102b953f)"]
+  ci_partners["ci:partners | cluster_shard | DIRTY (41b707a0)"]
+  sci_figures["sci:figures | local | DIRTY (c8e31f23)"]
+  slr_interior["slr:interior | cluster_shard | DIRTY (cfb6657e)"]
+  slr_fit_tests["slr:fit_tests | cluster_shard | DIRTY (e81a312d)"]
+  slr_desktop["slr:desktop | cluster_shard | DIRTY (ba58a55e)"]
+  slr_tower["slr:tower | cluster_shard | DIRTY (f2a50af0)"]
+  magazine_desktop["magazine:desktop | local | DIRTY (44d8594b)"]
+  magazine_tower["magazine:tower | local | DIRTY (17958829)"]
+  video_launch["video:launch | cluster_gpu | DIRTY (343119d1)"]
 
   spec --> cad_desktop
   spec --> cad_tower
@@ -28,6 +29,7 @@ flowchart LR
   ci_thermals --> ci_acoustics
   ci_acoustics --> ci_partners
   ci_partners --> sci_figures
+  ci_partners --> slr_interior
   ci_partners --> slr_fit_tests
   sci_figures --> slr_desktop
   sci_figures --> slr_tower
@@ -45,6 +47,7 @@ flowchart LR
   class ci_acoustics dirty;
   class ci_partners cluster;
   class sci_figures dirty;
+  class slr_interior cluster;
   class slr_fit_tests cluster;
   class slr_desktop cluster;
   class slr_tower cluster;

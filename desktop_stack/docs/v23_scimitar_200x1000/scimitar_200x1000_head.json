@@ -1,0 +1,493 @@
+{
+  "module": "head",
+  "generations": 200,
+  "population": 1024,
+  "survivors_per_gen": 100,
+  "total_solves": 204800,
+  "elapsed_s": 0.31,
+  "winner_metrics": {
+    "d_t_bare_c": -0.905,
+    "d_t_40p_c": -0.967,
+    "d_dba": -1.14,
+    "d_mass_g": -10.18,
+    "k_base": 0.1882,
+    "k_win": 0.1426,
+    "k_drop_pct": 24.2,
+    "print_pen": 0.0,
+    "basin_jumps": 19
+  },
+  "bays": [
+    {
+      "inlet_deg_L_to_R": [
+        40.0,
+        20.14
+      ],
+      "exit_steer_L_to_R": [
+        1.8,
+        -3.65
+      ],
+      "z_lean_mm": 8.53,
+      "z_bow_mm": 3.65,
+      "z_scurve_mm": -1.8,
+      "te_crescent_mm": 4.97,
+      "te_skew_mm": -0.95,
+      "te_wave_mm": 2.1,
+      "te_phase_LR": 0.058,
+      "le_stagger_mm": 4.94,
+      "chevron_angle_deg": 32.8,
+      "monolithic_wing": {
+        "chord_mm": 26.48,
+        "flare_mm": 9.12,
+        "z_lean_mm": 2.65
+      },
+      "vanes": [
+        {
+          "vane_idx": 0,
+          "u": 0.0,
+          "inlet_deg": 38.6,
+          "exit_deg": 1.36,
+          "camber": 0.483,
+          "p0": [
+            -65.88,
+            -167.39
+          ],
+          "p1": [
+            -59.83,
+            -159.81
+          ],
+          "p2": [
+            -58.02,
+            -155.08
+          ],
+          "p3": [
+            -57.9,
+            -150.0
+          ],
+          "z_lean_mm": 8.41,
+          "z_bow_mm": 3.6,
+          "z_scurve_mm": -1.77,
+          "te_crescent_mm": 4.97,
+          "te_skew_mm": -0.95,
+          "te_wave_mm": 2.1,
+          "te_phase_rad": 0.0
+        },
+        {
+          "vane_idx": 1,
+          "u": 0.167,
+          "inlet_deg": 35.76,
+          "exit_deg": 0.55,
+          "camber": 0.474,
+          "p0": [
+            -43.37,
+            -164.0
+          ],
+          "p1": [
+            -38.99,
+            -157.93
+          ],
+          "p2": [
+            -37.68,
+            -154.11
+          ],
+          "p3": [
+            -37.64,
+            -150.0
+          ],
+          "z_lean_mm": 8.19,
+          "z_bow_mm": 3.51,
+          "z_scurve_mm": -1.73,
+          "te_crescent_mm": 4.97,
+          "te_skew_mm": -0.95,
+          "te_wave_mm": 2.1,
+          "te_phase_rad": 0.01
+        },
+        {
+          "vane_idx": 2,
+          "u": 0.333,
+          "inlet_deg": 32.97,
+          "exit_deg": -0.23,
+          "camber": 0.465,
+          "p0": [
+            -24.78,
+            -167.54
+          ],
+          "p1": [
+            -19.87,
+            -159.97
+          ],
+          "p2": [
+            -18.39,
+            -155.17
+          ],
+          "p3": [
+            -18.42,
+            -150.0
+          ],
+          "z_lean_mm": 7.99,
+          "z_bow_mm": 3.42,
+          "z_scurve_mm": -1.68,
+          "te_crescent_mm": 4.97,
+          "te_skew_mm": -0.95,
+          "te_wave_mm": 2.1,
+          "te_phase_rad": 0.019
+        },
+        {
+          "vane_idx": 3,
+          "u": 0.5,
+          "inlet_deg": 30.19,
+          "exit_deg": -0.98,
+          "camber": 0.457,
+          "p0": [
+            -4.03,
+            -164.0
+          ],
+          "p1": [
+            -0.53,
+            -157.98
+          ],
+          "p2": [
+            0.52,
+            -154.14
+          ],
+          "p3": [
+            0.44,
+            -150.0
+          ],
+          "z_lean_mm": 7.78,
+          "z_bow_mm": 3.33,
+          "z_scurve_mm": -1.64,
+          "te_crescent_mm": 4.97,
+          "te_skew_mm": -0.95,
+          "te_wave_mm": 2.1,
+          "te_phase_rad": 0.029
+        },
+        {
+          "vane_idx": 4,
+          "u": 0.667,
+          "inlet_deg": 27.39,
+          "exit_deg": -1.73,
+          "camber": 0.449,
+          "p0": [
+            14.1,
+            -167.68
+          ],
+          "p1": [
+            18.02,
+            -160.12
+          ],
+          "p2": [
+            19.19,
+            -155.26
+          ],
+          "p3": [
+            19.03,
+            -150.0
+          ],
+          "z_lean_mm": 7.58,
+          "z_bow_mm": 3.24,
+          "z_scurve_mm": -1.6,
+          "te_crescent_mm": 4.97,
+          "te_skew_mm": -0.95,
+          "te_wave_mm": 2.1,
+          "te_phase_rad": 0.039
+        },
+        {
+          "vane_idx": 5,
+          "u": 0.833,
+          "inlet_deg": 24.6,
+          "exit_deg": -2.47,
+          "camber": 0.441,
+          "p0": [
+            34.13,
+            -164.0
+          ],
+          "p1": [
+            36.86,
+            -158.04
+          ],
+          "p2": [
+            37.68,
+            -154.18
+          ],
+          "p3": [
+            37.5,
+            -150.0
+          ],
+          "z_lean_mm": 7.38,
+          "z_bow_mm": 3.16,
+          "z_scurve_mm": -1.56,
+          "te_crescent_mm": 4.97,
+          "te_skew_mm": -0.95,
+          "te_wave_mm": 2.1,
+          "te_phase_rad": 0.049
+        },
+        {
+          "vane_idx": 6,
+          "u": 1.0,
+          "inlet_deg": 21.8,
+          "exit_deg": -3.21,
+          "camber": 0.433,
+          "p0": [
+            52.12,
+            -167.83
+          ],
+          "p1": [
+            55.14,
+            -160.27
+          ],
+          "p2": [
+            56.05,
+            -155.34
+          ],
+          "p3": [
+            55.75,
+            -150.0
+          ],
+          "z_lean_mm": 7.18,
+          "z_bow_mm": 3.07,
+          "z_scurve_mm": -1.51,
+          "te_crescent_mm": 4.97,
+          "te_skew_mm": -0.95,
+          "te_wave_mm": 2.1,
+          "te_phase_rad": 0.058
+        }
+      ]
+    },
+    {
+      "inlet_deg_L_to_R": [
+        41.39,
+        23.08
+      ],
+      "exit_steer_L_to_R": [
+        2.52,
+        -3.88
+      ],
+      "z_lean_mm": 9.08,
+      "z_bow_mm": 2.51,
+      "z_scurve_mm": 0.9,
+      "te_crescent_mm": 5.05,
+      "te_skew_mm": 1.02,
+      "te_wave_mm": -2.22,
+      "te_phase_LR": 0.19,
+      "le_stagger_mm": 5.1,
+      "chevron_angle_deg": 32.1,
+      "monolithic_wing": {
+        "chord_mm": 27.81,
+        "flare_mm": 9.07,
+        "z_lean_mm": 2.13
+      },
+      "vanes": [
+        {
+          "vane_idx": 0,
+          "u": 0.0,
+          "inlet_deg": 40.1,
+          "exit_deg": 2.01,
+          "camber": 0.541,
+          "p0": [
+            -67.43,
+            -169.11
+          ],
+          "p1": [
+            -60.19,
+            -160.51
+          ],
+          "p2": [
+            -58.02,
+            -155.43
+          ],
+          "p3": [
+            -57.83,
+            -150.0
+          ],
+          "z_lean_mm": 8.84,
+          "z_bow_mm": 2.45,
+          "z_scurve_mm": 0.87,
+          "te_crescent_mm": 5.05,
+          "te_skew_mm": 1.02,
+          "te_wave_mm": -2.22,
+          "te_phase_rad": 0.0
+        },
+        {
+          "vane_idx": 1,
+          "u": 0.167,
+          "inlet_deg": 37.66,
+          "exit_deg": 1.12,
+          "camber": 0.527,
+          "p0": [
+            -45.32,
+            -164.06
+          ],
+          "p1": [
+            -40.47,
+            -157.78
+          ],
+          "p2": [
+            -39.02,
+            -154.02
+          ],
+          "p3": [
+            -38.94,
+            -150.0
+          ],
+          "z_lean_mm": 8.43,
+          "z_bow_mm": 2.33,
+          "z_scurve_mm": 0.83,
+          "te_crescent_mm": 5.05,
+          "te_skew_mm": 1.02,
+          "te_wave_mm": -2.22,
+          "te_phase_rad": 0.032
+        },
+        {
+          "vane_idx": 2,
+          "u": 0.333,
+          "inlet_deg": 35.13,
+          "exit_deg": 0.22,
+          "camber": 0.513,
+          "p0": [
+            -27.8,
+            -169.21
+          ],
+          "p1": [
+            -21.81,
+            -160.7
+          ],
+          "p2": [
+            -20.02,
+            -155.53
+          ],
+          "p3": [
+            -20.0,
+            -150.0
+          ],
+          "z_lean_mm": 8.01,
+          "z_bow_mm": 2.22,
+          "z_scurve_mm": 0.79,
+          "te_crescent_mm": 5.05,
+          "te_skew_mm": 1.02,
+          "te_wave_mm": -2.22,
+          "te_phase_rad": 0.063
+        },
+        {
+          "vane_idx": 3,
+          "u": 0.5,
+          "inlet_deg": 32.55,
+          "exit_deg": -0.68,
+          "camber": 0.499,
+          "p0": [
+            -6.17,
+            -164.16
+          ],
+          "p1": [
+            -2.2,
+            -157.93
+          ],
+          "p2": [
+            -1.01,
+            -154.11
+          ],
+          "p3": [
+            -1.05,
+            -150.0
+          ],
+          "z_lean_mm": 7.6,
+          "z_bow_mm": 2.1,
+          "z_scurve_mm": 0.75,
+          "te_crescent_mm": 5.05,
+          "te_skew_mm": 1.02,
+          "te_wave_mm": -2.22,
+          "te_phase_rad": 0.095
+        },
+        {
+          "vane_idx": 4,
+          "u": 0.667,
+          "inlet_deg": 29.93,
+          "exit_deg": -1.57,
+          "camber": 0.485,
+          "p0": [
+            11.71,
+            -169.3
+          ],
+          "p1": [
+            16.56,
+            -160.88
+          ],
+          "p2": [
+            18.01,
+            -155.64
+          ],
+          "p3": [
+            17.86,
+            -150.0
+          ],
+          "z_lean_mm": 7.18,
+          "z_bow_mm": 1.99,
+          "z_scurve_mm": 0.71,
+          "te_crescent_mm": 5.05,
+          "te_skew_mm": 1.02,
+          "te_wave_mm": -2.22,
+          "te_phase_rad": 0.127
+        },
+        {
+          "vane_idx": 5,
+          "u": 0.833,
+          "inlet_deg": 27.29,
+          "exit_deg": -2.47,
+          "camber": 0.471,
+          "p0": [
+            32.88,
+            -164.25
+          ],
+          "p1": [
+            36.07,
+            -158.08
+          ],
+          "p2": [
+            37.02,
+            -154.19
+          ],
+          "p3": [
+            36.84,
+            -150.0
+          ],
+          "z_lean_mm": 6.77,
+          "z_bow_mm": 1.87,
+          "z_scurve_mm": 0.67,
+          "te_crescent_mm": 5.05,
+          "te_skew_mm": 1.02,
+          "te_wave_mm": -2.22,
+          "te_phase_rad": 0.158
+        },
+        {
+          "vane_idx": 6,
+          "u": 1.0,
+          "inlet_deg": 24.61,
+          "exit_deg": -3.37,
+          "camber": 0.457,
+          "p0": [
+            51.09,
+            -169.4
+          ],
+          "p1": [
+            54.91,
+            -161.06
+          ],
+          "p2": [
+            56.05,
+            -155.74
+          ],
+          "p3": [
+            55.71,
+            -150.0
+          ],
+          "z_lean_mm": 6.35,
+          "z_bow_mm": 1.76,
+          "z_scurve_mm": 0.63,
+          "te_crescent_mm": 5.05,
+          "te_skew_mm": 1.02,
+          "te_wave_mm": -2.22,
+          "te_phase_rad": 0.19
+        }
+      ]
+    }
+  ]
+}

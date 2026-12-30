@@ -9,12 +9,36 @@ Outputs into `/home/jeremiah/code/msa2frame/desktop_dual_spark/renders/gallery_2
 """
 
 import glob
+import json
 import os
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-SLR_DIR = "/home/jeremiah/code/msa2frame/desktop_dual_spark/renders/gallery_20_slr"
-IG_DIR  = os.path.join(SLR_DIR, "instagram")
+REPO = Path(__file__).resolve().parents[2]
+if not (REPO / "ci_report.json").exists():
+    REPO = Path("/home/jeremiah/code/msa2frame/dgxtower_repo")
+
+V23_SLR_DIR = Path("/home/jeremiah/code/msa2frame/video_pipeline/renders/desktop_slr_v23")
+SLR_DIR = Path("/home/jeremiah/code/msa2frame/desktop_dual_spark/renders/gallery_20_slr")
+FALLBACK_SLR_DIR = REPO / "desktop_stack" / "media" / "renders"
+IG_DIR  = SLR_DIR / "instagram"
+OUT_JPG_DIR = REPO / "desktop_stack" / "media" / "instagram"
 os.makedirs(IG_DIR, exist_ok=True)
+os.makedirs(OUT_JPG_DIR, exist_ok=True)
+
+_CI = {}
+
+def _ci_phys(eid: str) -> dict:
+    for e in _CI.get("physics", {}).get("enclosures", []):
+        if e.get("enclosure_id") == eid:
+            return e
+    return {}
+
+def _ci_ac(eid: str) -> dict:
+    for e in _CI.get("acoustics", {}).get("enclosures", []):
+        if e.get("enclosure_id") == eid:
+            return e
+    return {}
 
 S = 1440  # 1440 x 1440 retina square
 
@@ -55,7 +79,19 @@ def mono(bold: bool, size: int):
     return _FC[k]
 
 def load_slr(fn: str):
-    return Image.open(os.path.join(SLR_DIR, fn)).convert("RGBA")
+    stem = Path(fn).stem
+    existing = []
+    for d in (V23_SLR_DIR, SLR_DIR, FALLBACK_SLR_DIR):
+        for ext in (".png", ".jpg"):
+            p = d / f"{stem}{ext}"
+            if p.exists():
+                existing.append(p)
+    if not existing:
+        raise FileNotFoundError(f"SLR image not found for {fn}")
+    newest_mt = max(p.stat().st_mtime for p in existing)
+    fresh_pngs = [p for p in existing if p.suffix == ".png" and (newest_mt - p.stat().st_mtime) <= 600.0]
+    best = max(fresh_pngs, key=lambda p: p.stat().st_mtime) if fresh_pngs else max(existing, key=lambda p: p.stat().st_mtime)
+    return Image.open(best).convert("RGBA")
 
 def fit_crop(img: Image.Image, tw: int, th: int, fx: float = 0.5, fy: float = 0.5):
     iw, ih = img.size
@@ -141,9 +177,12 @@ def save_ig(canvas, ov_sh, ov_fg, name: str):
     ov_sh = ov_sh.filter(ImageFilter.GaussianBlur(radius=4.0))
     out = Image.alpha_composite(canvas, ov_sh)
     out = Image.alpha_composite(out, ov_fg).convert("RGB")
-    dst = os.path.join(IG_DIR, name)
-    out.save(dst, optimize=False)
-    print(f"[IG 1:1] {dst}")
+    stem = Path(name).stem
+    raw_dst = IG_DIR / f"{stem}.png"
+    out.save(raw_dst, optimize=False)
+    jpg_dst = OUT_JPG_DIR / f"{stem}.jpg"
+    out.save(jpg_dst, format="JPEG", quality=94, subsampling=0, optimize=True)
+    print(f"[IG 1:1] {jpg_dst} ({jpg_dst.stat().st_size // 1024} KB)")
 
 
 # =============================================================================
@@ -156,7 +195,7 @@ def ig_01_cover():
     ov_fg, ov_sh = Image.new("RGBA", (S, S), (0, 0, 0, 0)), Image.new("RGBA", (S, S), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
 
-    dfg.text((64, 54), "OPEN-HARDWARE 3D PRINT", font=mono(True, 25), fill=ORANGE)
+    dfg.text((64, 54), "v2.3 · BAUHAUS OUTSIDE · GAUDÍ INSIDE", font=mono(True, 25), fill=ORANGE)
     draw_slide_num(dfg, "01", "dark")
 
     dsh.text((64, 102), "DGX STACK", font=sans("Black", 156), fill=SHADOW)
@@ -165,10 +204,12 @@ def ig_01_cover():
     dfg.line([(64, S - 285), (S - 64, S - 285)], fill=(255, 255, 255, 115), width=2)
     dfg.line([(64, S - 285), (340, S - 285)], fill=ORANGE, width=6)
 
+    duo_dba = _ci_ac("2x_duo_stackable").get("spl_bare_1m_dba", 23.5)
+    quad_dba = _ci_ac("4x_quad").get("spl_bare_1m_dba", 26.4)
     dsh.text((66, S - 252), "750 W ON A DESK.", font=sans("Black", 74), fill=SHADOW)
     dfg.text((64, S - 255), "750 W ON A DESK.", font=sans("Black", 74), fill=WHITE)
-    dsh.text((66, S - 166), "23.2 dBA. Zero supports.", font=sans("SemiBold", 42), fill=SHADOW)
-    dfg.text((64, S - 168), "23.2 dBA. Zero supports.", font=sans("SemiBold", 42), fill=WHITE_SOFT)
+    dsh.text((66, S - 166), f"-25% ASA · -38% noise · Zero supports · {duo_dba:.1f}-{quad_dba:.1f} dBA", font=sans("SemiBold", 36), fill=SHADOW)
+    dfg.text((64, S - 168), f"-25% ASA · -38% noise · Zero supports · {duo_dba:.1f}-{quad_dba:.1f} dBA", font=sans("SemiBold", 36), fill=WHITE_SOFT)
 
     # Bold swipe badge bottom-right
     dfg.rectangle([S - 310, S - 108, S - 64, S - 52], fill=ORANGE)
@@ -183,10 +224,10 @@ def ig_02_footprint_scale():
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
 
     # Clean Warm Paper Header Band
-    dfg.text((64, 52), "FOOTPRINT & SCALE", font=mono(True, 24), fill=ORANGE)
+    dfg.text((64, 52), "UNIFIED COMPACT FOOTPRINT · v2.3", font=mono(True, 24), fill=ORANGE)
     draw_slide_num(dfg, "02", "paper")
-    dfg.text((64, 98), "247 × 236 MM", font=sans("Black", 104), fill=INK_DARK)
-    dfg.text((64, 218), "6 devices · 391 mm tall · 3× Phanteks T30 blowers", font=sans("Medium", 36), fill=INK_MUTED)
+    dfg.text((64, 98), "241 × 216 MM", font=sans("Black", 104), fill=INK_DARK)
+    dfg.text((64, 218), "−20 mm depth · 3 parts/module · S-curve alcove", font=sans("Medium", 35), fill=INK_MUTED)
 
     # Large Crisp Hero Photo (02)
     py = 296
@@ -196,9 +237,9 @@ def ig_02_footprint_scale():
     dfg.line([(0, py), (S, py)], fill=ORANGE, width=6)
 
     # Just 2 clean high-impact stat pills at bottom!
-    dfg.rectangle([56, S - 124, 535, S - 48], fill=(14, 16, 22, 220))
+    dfg.rectangle([56, S - 124, 595, S - 48], fill=(14, 16, 22, 220))
     dfg.line([(56, S - 124), (56, S - 48)], fill=ORANGE, width=6)
-    dfg.text((82, S - 105), "23.2 dBA @ 75% PWM", font=sans("ExtraBold", 34), fill=WHITE)
+    dfg.text((82, S - 105), "DUO & HEAD: 1 SPOOL!", font=sans("ExtraBold", 34), fill=WHITE)
 
     dfg.rectangle([S - 475, S - 124, S - 56, S - 48], fill=(14, 16, 22, 220))
     dfg.line([(S - 475, S - 124), (S - 475, S - 48)], fill=CYAN, width=6)
@@ -251,10 +292,10 @@ def ig_04_modular_family():
     ov_fg, ov_sh = Image.new("RGBA", (S, S), (0, 0, 0, 0)), Image.new("RGBA", (S, S), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
 
-    dfg.text((64, 52), "MODULAR FAMILY", font=mono(True, 24), fill=ORANGE)
+    dfg.text((64, 52), "MODULAR FAMILY · 2-FAN ECOSYSTEM", font=mono(True, 24), fill=ORANGE)
     draw_slide_num(dfg, "04", "paper")
-    dfg.text((64, 96), "4 BUILDING BLOCKS", font=sans("Black", 98), fill=INK_DARK)
-    dfg.text((64, 212), "Same 247 × 236 mm base. Fits 9/9 GB10 OEM SKUs.", font=sans("Medium", 35), fill=INK_MUTED)
+    dfg.text((64, 96), "4 MODULES · 2 FANS", font=sans("Black", 94), fill=INK_DARK)
+    dfg.text((64, 212), "Unified 241 × 216 mm base · Fits 9/9 GB10 OEMs", font=sans("Medium", 35), fill=INK_MUTED)
 
     py, ph = 286, 770
     im, _ = fit_crop(load_slr("24_family_4_modules_lineup_slr.png"), S, ph, fx=0.50, fy=0.50)
@@ -263,10 +304,10 @@ def ig_04_modular_family():
     dfg.line([(0, py + ph), (S, py + ph)], fill=INK_DARK, width=4)
 
     mods = [
-        ("SOLO",  "1× GB10",   "84 mm H",  "140 W"),
-        ("DUO",   "2× GB10",   "144 mm H", "280 W"),
-        ("QUAD",  "4× GB10",   "247 mm H", "560 W"),
-        ("HEAD",  "MS-A2+SW",  "144 mm H", "175 W"),
+        ("SOLO",  "1× P8 · 84 mm",   "607 g ASA", "1 SPOOL"),
+        ("DUO",   "1× T30 · 128 mm", "860 g ASA", "1 SPOOL!"),
+        ("QUAD",  "2× T30 · 247 mm", "1.52 kg",   "560 W"),
+        ("HEAD",  "1× T30 · 144 mm", "902 g ASA", "1 SPOOL!"),
     ]
     by0 = py + ph + 32
     cw = (S - 128 - 60) // 4
@@ -318,13 +359,18 @@ def ig_06_thermals():
     ov_fg, ov_sh = Image.new("RGBA", (S, S), (0, 0, 0, 0)), Image.new("RGBA", (S, S), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
 
-    dfg.text((64, 52), "3D CHT AIRFLOW SIMULATION", font=mono(True, 24), fill=CYAN)
+    t_quad = _ci_phys("4x_quad").get("thermal_test", {}).get("peak_die_c", 68.4)
+    t_duo  = _ci_phys("2x_duo_stackable").get("thermal_test", {}).get("peak_die_c", 66.1)
+    t_head = _ci_phys("msa2_switch_head").get("thermal_test", {}).get("peak_die_c", 64.8)
+    delta_t = 89.7 - t_quad
+
+    dfg.text((64, 52), "RUST dgx-ci 3D CHT SIMULATION · v2.3", font=mono(True, 24), fill=CYAN)
     draw_slide_num(dfg, "06", "dark")
 
-    dsh.text((64, 92), "-22.9°C", font=sans("Black", 154), fill=SHADOW)
-    dfg.text((60, 88), "-22.9°C", font=sans("Black", 154), fill=ORANGE)
-    dsh.text((66, 254), "v2.1 100-GEN AERO VS SIDE-PULL DUCTS", font=sans("ExtraBold", 38), fill=SHADOW)
-    dfg.text((64, 252), "v2.1 100-GEN AERO VS SIDE-PULL DUCTS", font=sans("ExtraBold", 38), fill=WHITE)
+    dsh.text((64, 92), f"-{delta_t:.1f}°C", font=sans("Black", 154), fill=SHADOW)
+    dfg.text((60, 88), f"-{delta_t:.1f}°C", font=sans("Black", 154), fill=ORANGE)
+    dsh.text((66, 254), "v2.3 AERO VS SIDE-PULL DUCTS", font=sans("ExtraBold", 38), fill=SHADOW)
+    dfg.text((64, 252), "v2.3 AERO VS SIDE-PULL DUCTS", font=sans("ExtraBold", 38), fill=WHITE)
 
     # Clean Giant 3-Bar Comparison Strip at Bottom!
     by0 = S - 375
@@ -332,8 +378,8 @@ def ig_06_thermals():
     dfg.line([(56, by0), (S - 56, by0)], fill=CYAN, width=5)
     rows = [
         ("Side-Pull Duct",    89.7, CRIMSON),
-        ("DGX Quad v2.1",     66.8, ORANGE),
-        ("DGX Duo v2.1",      61.3, CYAN),
+        ("DGX Quad v2.3",     t_quad, ORANGE),
+        ("DGX Duo 128 T30",   t_duo, CYAN),
     ]
     ry = by0 + 36
     bar_x0, bar_w = 450, 740
@@ -344,7 +390,7 @@ def ig_06_thermals():
         dfg.rectangle([bar_x0, ry + 8, bar_x0 + int(bar_w * frac), ry + 48], fill=col)
         dfg.text((bar_x0 + bar_w + 26, ry + 4), f"{temp:.1f}°C", font=mono(True, 36), fill=col)
         ry += 82
-    dfg.text((88, S - 88), "Simulated peak die @ 24°C ambient · 0.0% side bypass leak", font=mono(False, 22), fill=WHITE_SOFT)
+    dfg.text((88, S - 88), "VS v2.2 (+40P): Quad -6.8% dT / -38% noise · Duo -28.4% ASA", font=mono(False, 22), fill=WHITE_SOFT)
 
     save_ig(base, ov_sh, ov_fg, "IG_06_thermals.png")
 
@@ -354,27 +400,28 @@ def ig_07_airflow_inside():
     ov_fg, ov_sh = Image.new("RGBA", (S, S), (0, 0, 0, 0)), Image.new("RGBA", (S, S), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
 
-    # Top half: Top-Down Horizontal Section (28)
+    int_dir = REPO / "desktop_stack" / "media" / "interior"
+    # Top half: 12-MP Hasselblad Inside the Scimitar Blade Canyon (INT_01)
     th = 716
-    im1, _ = fit_crop(load_slr("28_internal_airflow_topdown_section_slr.png"), S, th, fx=0.49, fy=0.49)
-    im1 = add_vignette(im1, top_h=240, bot_h=120, top_a=195, bot_a=150)
+    im1, _ = fit_crop(Image.open(int_dir / "INT_01_inside_fins_back_right_canyon_12mp.jpg").convert("RGBA"), S, th, fx=0.50, fy=0.48)
+    im1 = add_vignette(im1, top_h=240, bot_h=120, top_a=205, bot_a=150)
     canvas.paste(im1, (0, 0))
-    dfg.text((64, 48), "INSIDE THE PLENUM", font=mono(True, 24), fill=CYAN)
+    dfg.text((64, 48), "INSPIRED BY SAGRADA FAMILIA · 3.75M ITERATIONS", font=mono(True, 23), fill=ORANGE)
     draw_slide_num(dfg, "07", "dark")
-    dsh.text((66, 90), "6× TURNING VANES", font=sans("Black", 74), fill=SHADOW)
-    dfg.text((64, 88), "6× TURNING VANES", font=sans("Black", 74), fill=WHITE)
-    dfg.text((64, 178), "24°C cold intake  ->  55°C rear exhaust  ·  0% leak", font=mono(True, 26), fill=WHITE_SOFT)
+    dsh.text((66, 90), "GAUDÍ INSIDE.", font=sans("Black", 80), fill=SHADOW)
+    dfg.text((64, 88), "GAUDÍ INSIDE.", font=sans("Black", 80), fill=WHITE)
+    dfg.text((64, 184), "Parameterized 3D curves · zero abrupt right angles", font=mono(True, 25), fill=WHITE_SOFT)
 
-    dfg.line([(0, th), (S, th)], fill=CYAN, width=6)
+    dfg.line([(0, th), (S, th)], fill=ORANGE, width=6)
 
-    # Bottom half: Rear Thermal Exhaust Plumes (27)
+    # Bottom half: 12-MP Hasselblad Top-Down Plan Section (INT_09) + punchline!
     by, bh = th + 6, S - th - 6
-    im2, _ = fit_crop(load_slr("27_internal_airflow_rear_exhaust_slr.png"), S, bh, fx=0.50, fy=0.49)
-    im2 = add_vignette(im2, top_h=100, bot_h=240, top_a=110, bot_a=225)
+    im2, _ = fit_crop(Image.open(int_dir / "INT_09_topdown_horizontal_section_bay1_12mp.jpg").convert("RGBA"), S, bh, fx=0.50, fy=0.56)
+    im2 = add_vignette(im2, top_h=90, bot_h=250, top_a=90, bot_a=235)
     canvas.paste(im2, (0, by))
-    dsh.text((66, S - 178), "ZERO HOT RECIRCULATION", font=sans("Black", 68), fill=SHADOW)
-    dfg.text((64, S - 180), "ZERO HOT RECIRCULATION", font=sans("Black", 68), fill=WHITE)
-    dfg.text((64, S - 94), "Rigid drop-in L-hook 3-lane gate · zero flex", font=mono(True, 28), fill=ORANGE)
+    dsh.text((66, S - 178), "GREAT ARCHITECTURE = THERMAL DESIGN", font=sans("Black", 52), fill=SHADOW)
+    dfg.text((64, S - 180), "GREAT ARCHITECTURE = THERMAL DESIGN", font=sans("Black", 52), fill=WHITE)
+    dfg.text((64, S - 94), "Quad vs v2.2: -22% ASA (-429 g) · -6.8% dT · -38% noise pwr", font=mono(True, 24), fill=ORANGE)
 
     save_ig(canvas, ov_sh, ov_fg, "IG_07_airflow_inside.png")
 
@@ -389,11 +436,11 @@ def ig_08_filter_and_hardware():
     im1, cb1 = fit_crop(load_slr("26_filter_slide_out_cleaning_slr.png"), S, th, fx=0.47, fy=0.48)
     im1 = add_vignette(im1, top_h=230, bot_h=100, top_a=195, bot_a=130)
     canvas.paste(im1, (0, 0))
-    dfg.text((64, 48), "MAINTENANCE & HARDWARE", font=mono(True, 24), fill=ORANGE)
+    dfg.text((64, 48), "SINGLE-PIECE MERGED BEZEL · v2.3", font=mono(True, 24), fill=ORANGE)
     draw_slide_num(dfg, "08", "dark")
-    dsh.text((66, 90), "SLIDE-OUT 40 PPI FILTER", font=sans("Black", 70), fill=SHADOW)
-    dfg.text((64, 88), "SLIDE-OUT 40 PPI FILTER", font=sans("Black", 70), fill=WHITE)
-    dfg.text((64, 174), "Zero tools · rinse, dry & drop back in", font=sans("SemiBold", 32), fill=WHITE_SOFT)
+    dsh.text((66, 90), "EXPANDED 40 PPI FILTER", font=sans("Black", 68), fill=SHADOW)
+    dfg.text((64, 88), "EXPANDED 40 PPI FILTER", font=sans("Black", 68), fill=WHITE)
+    dfg.text((64, 174), "cosh bellmouth · 80% louvers · zero tools", font=sans("SemiBold", 32), fill=WHITE_SOFT)
     draw_big_arrow(dfg, dsh, 0, 0, S, th, cb1, 0.292, 0.545, 0.292, 0.390, "SLIDE UP")
 
     dfg.line([(0, th), (S, th)], fill=ORANGE, width=6)
@@ -405,7 +452,7 @@ def ig_08_filter_and_hardware():
     canvas.paste(im2, (0, by))
     dsh.text((66, S - 178), "STEEL M4 HEX NUTS", font=sans("Black", 72), fill=SHADOW)
     dfg.text((64, S - 180), "STEEL M4 HEX NUTS", font=sans("Black", 72), fill=WHITE)
-    dfg.text((64, S - 94), "Slide-in captive slots · zero heat-set inserts", font=mono(True, 28), fill=ORANGE)
+    dfg.text((64, S - 94), "M4×40 / M4×45 / M4×20 · pure circular bores", font=mono(True, 27), fill=ORANGE)
 
     save_ig(canvas, ov_sh, ov_fg, "IG_08_filter_and_hardware.png")
 
@@ -423,8 +470,8 @@ def ig_09_one_cord():
     dfg.text((60, 88), "1 CORD.", font=sans("Black", 150), fill=WHITE)
     dsh.text((66, 250), "7 power leads + uplink", font=sans("SemiBold", 36), fill=SHADOW)
     dfg.text((64, 248), "7 power leads + uplink", font=sans("SemiBold", 36), fill=WHITE_SOFT)
-    dsh.text((66, S - 76), "RIGID DROP-IN L-HOOK GATE · 6.2×6.4 MM PWM NOTCH · ZERO FLEX", font=mono(True, 22), fill=SHADOW)
-    dfg.text((64, S - 78), "RIGID DROP-IN L-HOOK GATE · 6.2×6.4 MM PWM NOTCH · ZERO FLEX", font=mono(True, 22), fill=ORANGE)
+    dsh.text((66, S - 76), "S-CURVE ALCOVE · 6.2×6.4 PWM NOTCH · RIGID L-HOOK GATE", font=mono(True, 22), fill=SHADOW)
+    dfg.text((64, S - 78), "S-CURVE ALCOVE · 6.2×6.4 PWM NOTCH · RIGID L-HOOK GATE", font=mono(True, 22), fill=ORANGE)
 
     # Just 3 crystal-clear, separate, large pill tags with generous right margin!
     draw_pill_tag(dfg, dsh, 0, 0, S, S, cb, 0.595, 0.195, 0.675, 0.190, "left", "8-PORT SWITCH")
@@ -449,10 +496,14 @@ def ig_10_zero_supports_cta():
     # Bottom 43%: Bold Warm Archival Paper Open-Source CTA Closer!
     y0 = th + 54
     dfg.text((64, y0), "ZERO SUPPORTS.", font=sans("Black", 122), fill=INK_DARK)
-    dfg.text((64, y0 + 148), "0.20 mm ASA / PETG-CF · Fits 250 mm beds", font=sans("Bold", 38), fill=INK_MUTED)
+    dfg.text((64, y0 + 148), "v2.3 · -22% to -28% ASA · -38% to -45% noise", font=sans("Bold", 38), fill=INK_MUTED)
 
+    geo = _CI.get("geometry", {})
+    pmat = _CI.get("partner_matrix", {})
+    stl_s = f"{geo.get('passed_stls', 27)} / {geo.get('total_stls', 27)} STLs"
+    oem_s = f"{pmat.get('passed_combinations', 36)} / {pmat.get('total_combinations', 36)} OEM SKUs"
     # 3 big verification pills
-    badges = ["35 / 35 STLs", "45 / 45 OEM SKUs", "MIT OPEN SOURCE"]
+    badges = [stl_s, oem_s, "MIT OPEN SOURCE"]
     bx = 64
     for b in badges:
         bw = int(dfg.textlength(b, font=mono(True, 26))) + 44
@@ -469,7 +520,11 @@ def ig_10_zero_supports_cta():
 
 
 def main():
-    for old in glob.glob(os.path.join(IG_DIR, "IG_*.png")):
+    global _CI
+    ci_path = REPO / "ci_report.json"
+    if ci_path.exists():
+        _CI = json.loads(ci_path.read_text())
+    for old in glob.glob(str(IG_DIR / "IG_*.png")):
         os.remove(old)
     ig_01_cover()
     ig_02_footprint_scale()

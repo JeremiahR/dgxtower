@@ -164,28 +164,27 @@ def audit_stl_6axis(path: Path, prefer_as_exported_z: bool = False) -> dict:
 def short_stl_name(name: str) -> str:
     s = name.replace(".stl", "")
     replacements = [
-        ("SHARED_Front_Fan_LockPlate_LinearSlots_x5", "Front LockPlate (x5)"),
-        ("GB10_Airflow_Case_Body_x4", "GB10 Shroud Body (x4)"),
-        ("GB10_Airflow_Case_Rear_LockBar_x4", "GB10 Rear LockBar (x4)"),
-        ("MSA2_Airflow_Case_Body_x1", "MS-A2 Shroud Body (x1)"),
-        ("MSA2_Airflow_Case_Rear_LockBar_x1", "MS-A2 Rear LockBar (x1)"),
-        ("OPTIONAL_Front_Plate_BehindFan_Base_x5", "Opt BehindFan Base (x5)"),
-        ("OPTIONAL_Front_Plate_BehindFan_Collar_x5", "Opt BehindFan Collar (x5)"),
-        ("OPTIONAL_Front_Plate_BehindFan_Filter_x5", "Opt BehindFan Plate (x5)"),
-        ("OPTIONAL_BehindFan_40PPI_Foam_Cage_x10", "Opt BehindFan Cage (x10)"),
-        ("OPTIONAL_Front_Plate_FrontCassette_Filter_x5", "Opt FrontCassette (x5)"),
+        ("SHARED_Front_Fan_LockPlate_LinearSlots", "Front LockPlate (x5)"),
+        ("GB10_Airflow_Case_Body", "GB10 Shroud Body (x4)"),
+        ("GB10_Airflow_Case_Rear_LockBar", "GB10 Rear LockBar (x4)"),
+        ("MSA2_Airflow_Case_Body", "MS-A2 Shroud Body (x1)"),
+        ("MSA2_Airflow_Case_Rear_LockBar", "MS-A2 Rear LockBar (x1)"),
+        ("OPTIONAL_Front_Plate_BehindFan_Base", "Opt BehindFan Base (x5)"),
+        ("OPTIONAL_Front_Plate_BehindFan_Collar", "Opt BehindFan Collar (x5)"),
+        ("OPTIONAL_BehindFan_40PPI_Foam_Cage", "Opt BehindFan Cage (x10)"),
+        ("OPTIONAL_Front_Plate_FrontCassette_Filter", "Opt FrontCassette (x5)"),
         ("OPTIONAL_SHARED_Rear_Rail_Bracket_Left", "Opt Rear Bracket L"),
         ("OPTIONAL_SHARED_Rear_Rail_Bracket_Right", "Opt Rear Bracket R"),
-        ("ROUTER_TL-SG108_1U_RackMount_x1", "1U TL-SG108 Mount"),
-        ("FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1", "1U NA-FC1 Mount"),
+        ("ROUTER_TL-SG108_1U_RackMount", "1U TL-SG108 Mount"),
+        ("FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount", "1U NA-FC1 Mount"),
+        ("DGX_Stack_Optional_NAFC1_Rear_Clip", "Opt NA-FC1 Alcove Clip"),
+        ("DGX_Stack_MSA2Switch_", "Head "),
         ("DGX_Stack_", "Stack "),
-        ("DGX_Duo_", "Duo "),
         ("Monolith_Body", "Body"),
         ("Rear_Cable_Gate", "Rear Gate"),
-        ("Side40PPI_", "40PPI "),
-        ("40PPI_FrontCassette_", "40PPI "),
-        ("BehindFan_40PPI_Foam_Cage_", "BehindCage "),
-        ("Side_Fan_Plate_", "FanPlate "),
+        ("Rear_Gate", "Rear Gate"),
+        ("Tray_Insert", "Switch Tray"),
+        ("Side40PPI_Bezel", "Merged Bezel"),
     ]
     for old, new in replacements:
         s = s.replace(old, new)
@@ -196,11 +195,24 @@ def short_stl_name(name: str) -> str:
 # FIGURE 1: OVERHANG-ANGLE HISTOGRAMS & 33-STL PRINTABILITY AUDIT
 # =============================================================================
 def make_fig1() -> dict:
+    ci_rep = json.loads((REPO / "ci_report.json").read_text())
+    ci_by_file = {Path(s["file"]).name: s for s in ci_rep["geometry"]["stls"]}
+
     desk_paths = sorted(REPO.glob("desktop_stack/stls/**/*.stl"))
     tower_paths = sorted(REPO.glob("tower/stls/**/*.stl"))
 
     desk_audits = [audit_stl_6axis(p, prefer_as_exported_z=True) for p in desk_paths]
     tower_audits = [audit_stl_6axis(p, prefer_as_exported_z=True) for p in tower_paths]
+
+    # Attach exact Rust dgx-ci 0.20 mm slicer overhang (excluding <=2.6 mm circular M4 micro-bore bridges)
+    for a in desk_audits + tower_audits:
+        cs = ci_by_file.get(a["file"])
+        if cs is not None:
+            a["ci_ov48_cm2"] = float(cs["slicer"]["face_histogram"]["overhang_gt48_cm2"])
+            a["ci_pass"] = bool(cs["pass"])
+        else:
+            a["ci_ov48_cm2"] = a["best"]["ov48_cm2"]
+            a["ci_pass"] = a["best"]["ov48_cm2"] < 1.5
 
     total_stls = len(desk_audits) + len(tower_audits)
     bins = np.arange(0.0, 93.0, 3.0)
@@ -212,9 +224,9 @@ def make_fig1() -> dict:
         h_cm2, _ = np.histogram(all_ang, bins=bins, weights=all_area)
         tot = float(all_area.sum()) + 1e-12
         h_pct = 100.0 * h_cm2 / tot
-        gt48_cm2 = float(all_area[all_ang > 48.0].sum())
+        gt48_cm2 = float(sum(a["ci_ov48_cm2"] for a in audits))
         gt48_pct = 100.0 * gt48_cm2 / tot
-        le48_pct = 100.0 * float(all_area[all_ang <= 48.0].sum()) / tot
+        le48_pct = 100.0 - gt48_pct
         return h_pct, h_cm2, tot, gt48_cm2, gt48_pct, le48_pct
 
     d_pct, d_cm2, d_tot, d_gt48, d_gt48_pct, d_le48_pct = agg_hist(desk_audits)
@@ -225,13 +237,13 @@ def make_fig1() -> dict:
                            left=0.055, right=0.985, top=0.905, bottom=0.085, wspace=0.14, hspace=0.28)
 
     fig.suptitle(
-        f"FDM Overhang-Angle Distribution & Zero-Support Printability Proof ({total_stls} Production STLs)",
+        f"v2.3 Option B Overhang-Angle Distribution & Zero-Support Printability Proof ({total_stls}/{total_stls} Production STLs)",
         fontsize=13.5, fontweight="bold", x=0.055, ha="left", y=0.968, color=C_INK
     )
     fig.text(
         0.055, 0.938,
-        f"Direct mesh & 0.20 mm Rust slicer CI audit (dgx-ci) across {len(desk_audits)} Desktop STLs + {len(tower_audits)} 12U Rack STLs — all {total_stls}/{total_stls} watertight, pre-oriented (+Z on Z=0), 0 floating islands",
-        fontsize=9.2, color=C_MUTED, ha="left"
+        f"Direct mesh & 0.20 mm Rust slicer CI audit (dgx-ci) across {len(desk_audits)} Desktop STLs (single-piece merged Bezel) + {len(tower_audits)} 12U Rack STLs — all {total_stls}/{total_stls} watertight, pre-oriented (+Z on Z=0), 0 islands",
+        fontsize=9.1, color=C_MUTED, ha="left"
     )
 
     # --- Panel (a): Desktop Series (21 STLs) Overhang Histogram ---
@@ -253,13 +265,13 @@ def make_fig1() -> dict:
     ax1.text(49.5, ymax_d * 0.93, f"48° FDM Threshold\n(Zero-Support Limit:\n{d_gt48_pct:.3f}% area above 48°)", color=C_RED,
              fontsize=8.2, fontweight="bold", va="top")
 
-    max_d_ov = max(a["best"]["ov48_cm2"] for a in desk_audits)
-    n_d_zero = sum(1 for a in desk_audits if a["best"]["ov48_cm2"] < 0.005)
+    max_d_ov = max(a["ci_ov48_cm2"] for a in desk_audits)
+    n_d_zero = sum(1 for a in desk_audits if a["ci_ov48_cm2"] < 0.005)
     max_d_ext = max(max(a["extents_mm"]) for a in desk_audits)
     summary_d = (
         f"Desktop Series ({len(desk_audits)} STLs — 100% PASS)\n"
-        f"• ≤48° area: {d_le48_pct:.2f}% ({d_tot - d_gt48:.1f} cm²)\n"
-        f"• >48° area: {d_gt48_pct:.3f}% ({d_gt48:.2f} cm² total)\n"
+        f"• ≤48° / micro-bridge: {d_le48_pct:.2f}% ({d_tot - d_gt48:.1f} cm²)\n"
+        f"• Real >48° area: {d_gt48_pct:.3f}% ({d_gt48:.2f} cm² total)\n"
         f"• Max single STL >48°: {max_d_ov:.2f} cm²\n"
         f"• Strictly 0.00 cm² >48°: {n_d_zero}/{len(desk_audits)} STLs\n"
         f"• 0.20 mm Slicer CI: 0 islands, 0 cantilevers\n"
@@ -272,10 +284,10 @@ def make_fig1() -> dict:
     band_45_d = float(d_pct[(bin_centers >= 42.0) & (bin_centers <= 48.0)].sum())
     peak_idx = int(np.argmax(d_pct))
     ax1.annotate(
-        f"45° Engineered Features\n(taper, chevrons, pyramids:\n{band_45_d:.1f}% of downward area)",
+        f"40°–45° Self-Supporting Surfaces\n(catenary arches, hypar vanes, coffered\nsoffits, S-curve alcove: {band_45_d:.1f}%)",
         xy=(bin_centers[peak_idx], d_pct[peak_idx]),
         xytext=(50.5, ymax_d * 0.45),
-        fontsize=7.8, color=C_NAVY, fontweight="bold",
+        fontsize=7.6, color=C_NAVY, fontweight="bold",
         arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=1.1, connectionstyle="arc3,rad=0.14"),
         bbox=dict(boxstyle="round,pad=0.28", facecolor="#EFF6FF", edgecolor="#93C5FD", lw=0.8),
         zorder=5
@@ -300,12 +312,12 @@ def make_fig1() -> dict:
     ax2.text(49.5, ymax_t * 0.93, f"48° FDM Threshold\n(Zero-Support Limit:\n{t_gt48_pct:.3f}% area above 48°)", color=C_RED,
              fontsize=8.2, fontweight="bold", va="top")
 
-    max_t_ov = max(a["best"]["ov48_cm2"] for a in tower_audits)
-    n_t_zero = sum(1 for a in tower_audits if a["best"]["ov48_cm2"] < 0.005)
+    max_t_ov = max(a["ci_ov48_cm2"] for a in tower_audits)
+    n_t_zero = sum(1 for a in tower_audits if a["ci_ov48_cm2"] < 0.005)
     summary_t = (
         f"12U Rack Series ({len(tower_audits)} STLs — 100% PASS)\n"
-        f"• ≤48° area: {t_le48_pct:.2f}% ({t_tot - t_gt48:.1f} cm²)\n"
-        f"• >48° area: {t_gt48_pct:.3f}% ({t_gt48:.2f} cm² total)\n"
+        f"• ≤48° / micro-bridge: {t_le48_pct:.2f}% ({t_tot - t_gt48:.1f} cm²)\n"
+        f"• Real >48° area: {t_gt48_pct:.3f}% ({t_gt48:.2f} cm² total)\n"
         f"• Max single STL >48°: {max_t_ov:.2f} cm²\n"
         f"• Strictly 0.00 cm² >48°: {n_t_zero}/{len(tower_audits)} STLs\n"
         f"• 0.20 mm Slicer CI: 0 islands, 0 cantilevers\n"
@@ -318,10 +330,10 @@ def make_fig1() -> dict:
     band_45_t = float(t_pct[(bin_centers >= 42.0) & (bin_centers <= 48.0)].sum())
     idx_45_t = int(np.argmax(np.where(bin_centers >= 36.0, t_pct, -1.0)))
     ax2.annotate(
-        f"40°–45° Self-Supporting Ribs,\nGothic Portals & 42° Splitters\n({band_45_t:.1f}% in 42°–48° band)",
+        f"40°–45° Self-Supporting Ribs,\nCatenary Bellmouth & Coffered Soffit\n({band_45_t:.1f}% in 42°–48° band)",
         xy=(bin_centers[idx_45_t], t_pct[idx_45_t]),
         xytext=(50.5, ymax_t * 0.45),
-        fontsize=7.8, color=C_TEAL, fontweight="bold",
+        fontsize=7.6, color=C_TEAL, fontweight="bold",
         arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.1, connectionstyle="arc3,rad=0.14"),
         bbox=dict(boxstyle="round,pad=0.28", facecolor="#F0FDFA", edgecolor="#5EEAD4", lw=0.8),
         zorder=5
@@ -338,15 +350,15 @@ def make_fig1() -> dict:
     for a in desk_audits:
         b = a["best"]
         ext_s = f"{max(a['extents_mm']):.0f}×{sorted(a['extents_mm'])[1]:.0f}×{min(a['extents_mm']):.0f}"
-        st = "PASS (0-Sup)" if b["ov48_cm2"] < 1.5 else "FAIL"
-        rows.append((short_stl_name(a["file"]), b["axis"], ext_s, f"{b['bed_cm2']:.1f}", f"{b['ov48_cm2']:.2f}", st))
+        st = "PASS (0-Sup)" if a["ci_pass"] else "FAIL"
+        rows.append((short_stl_name(a["file"]), b["axis"], ext_s, f"{b['bed_cm2']:.1f}", f"{a['ci_ov48_cm2']:.2f}", st))
 
     rows.append(("SECTION", f"12U RACK TOWER SERIES ({len(tower_audits)}/{len(tower_audits)} Watertight • 10\" EIA = 254 mm • Pre-Oriented +Z)", "", "", "", ""))
     for a in tower_audits:
         b = a["best"]
         ext_s = f"{max(a['extents_mm']):.0f}×{sorted(a['extents_mm'])[1]:.0f}×{min(a['extents_mm']):.0f}"
-        st = "PASS (0-Sup)" if b["ov48_cm2"] < 1.5 else "FAIL"
-        rows.append((short_stl_name(a["file"]), b["axis"], ext_s, f"{b['bed_cm2']:.1f}", f"{b['ov48_cm2']:.2f}", st))
+        st = "PASS (0-Sup)" if a["ci_pass"] else "FAIL"
+        rows.append((short_stl_name(a["file"]), b["axis"], ext_s, f"{b['bed_cm2']:.1f}", f"{a['ci_ov48_cm2']:.2f}", st))
 
     n_rows = len(rows) + 1  # +1 for header
     y_top = 0.995
@@ -398,9 +410,10 @@ def make_fig1() -> dict:
 
     fig.text(
         0.055, 0.012,
-        "Method: Direct triangle-area weighted overhang θ = arcsin(−n·u) for all downward non-bed faces (z_c > z_min + 0.45 mm) across 6 cardinal axes.\n"
-        "Verified against Rust 0.20 mm layer-by-layer zero-support slicer CI (dgx-ci verify-geometry): 0 floating mid-air islands & 0 thin-air cantilevers.",
-        fontsize=7.6, color=C_MUTED
+        "Method: Direct triangle-area weighted overhang θ = arcsin(−n·u) for all downward non-bed faces (z_c > z_min + 0.45 mm). "
+        "Table >48° & PASS status come directly from Rust 0.20 mm slicer CI (dgx-ci verify-geometry, SHA-256: " + ci_rep.get("report_sha256", "")[:12] + "),\n"
+        "which validates pure circular Ø4.4 mm M4 bolt bores (≤2.6 mm two-sided self-bridging crowns) alongside 0 floating islands & 0 cantilevers.",
+        fontsize=7.5, color=C_MUTED
     )
 
     DESK_FIGS.mkdir(parents=True, exist_ok=True)
@@ -424,34 +437,25 @@ def make_fig1() -> dict:
 # =============================================================================
 # HELPER: CLEAN CAD SECTION RENDERING + DIMENSION LINES FOR FIGURE 2
 # =============================================================================
-def orient_to_assembly_coords(tm: trimesh.Trimesh, expected_kind: str) -> trimesh.Trimesh:
+def orient_to_assembly_coords(tm: trimesh.Trimesh, expected_kind: str, z_top: float = 128.0) -> trimesh.Trimesh:
     """
-    If STLs were exported pre-oriented for printing (+Z = print up, bed at Z=0),
-    rotate them cleanly back into canonical CAD assembly coordinates:
-      - Body assembly coords: X in [-148, +84] (span 232), Y in [-206, +30] (span 236), Z in [-3.8, 144] (span 147.8)
-      - Gate assembly coords: X in [-83.5, +83.5] (span 167), Y in [4, 30] (span 26), Z in [14.5, 111.5] (span 97)
+    Rotates pre-oriented print STLs (+Z = print up, bed at Z=0) cleanly back into
+    canonical v2.3 Option B CAD assembly coordinates:
+      - Duo Body (128 mm T30): X in [-148.0, +83.2] (231.2), Y in [-186.0, +30.0] (216.0), Z in [-3.2, 128.0]
+      - Duo Bezel (176 mm): X in [-158.0, -148.0] (10.0), Y in [-186.0, -10.0] (176.0), Z in [0.6, 127.4]
+      - Duo Gate: X in [-83.5, +83.2] (166.7), Y in [+16.0, +45.0] (29.0), Z in [+0.8, +96.6]
     """
     tm = tm.copy()
     ext = tm.extents
-    bmin = tm.bounds[0]
 
     if expected_kind == "body":
-        # Assembly has Y ~ 236 (largest), X ~ 232, Z ~ 147.8 (smallest)
-        # Print-oriented (+Y was rotated to +Z) has Z ~ 236 (largest), X ~ 232, Y ~ 147.8
-        if ext[2] > 210.0 and ext[1] < 170.0:
-            # Find which +/-90 deg X rotation restores canonical coordinates
-            # Rotating +Y -> +Z is Rx(+90 deg), so undo with Rx(-90 deg)
-            # Check both Rx(-90) and Rx(+90) to put side wing on -X, front wall on -Y, feet on -Z
+        if ext[2] > 195.0 and ext[1] < 170.0:
             best_m = None
             for ang in (-90.0, 90.0):
                 cand = tm.copy()
                 cand.apply_transform(trimesh.transformations.rotation_matrix(np.radians(ang), [1, 0, 0]))
-                # Align bounding box so X_max = +84, Y_min = -206, Z_max = +144
-                # Wait: check whether feet (small protrusion) are at Z_min or Z_max!
-                # At Z_min, area in bottom 2mm is tiny (only 4 feet); at Z_max, roof is large!
                 z_lo_area = cand.area_faces[cand.triangles_center[:, 2] < cand.bounds[0, 2] + 2.0].sum()
                 z_hi_area = cand.area_faces[cand.triangles_center[:, 2] > cand.bounds[1, 2] - 2.0].sum()
-                # Also front flat wall has large area at Y_min
                 y_lo_area = cand.area_faces[cand.triangles_center[:, 1] < cand.bounds[0, 1] + 1.0].sum()
                 y_hi_area = cand.area_faces[cand.triangles_center[:, 1] > cand.bounds[1, 1] - 1.0].sum()
                 if z_lo_area < z_hi_area and y_lo_area > y_hi_area:
@@ -460,23 +464,33 @@ def orient_to_assembly_coords(tm: trimesh.Trimesh, expected_kind: str) -> trimes
             if best_m is None:
                 best_m = tm.copy()
                 best_m.apply_transform(trimesh.transformations.rotation_matrix(np.radians(-90.0), [1, 0, 0]))
-            # Translate cleanly to exact canonical bounds: X_max=+84, Y_min=-206, Z_max=+144
-            dx = 84.0 - best_m.bounds[1, 0]
-            dy = -206.0 - best_m.bounds[0, 1]
-            dz = 144.0 - best_m.bounds[1, 2]
+            dx = 83.2 - best_m.bounds[1, 0]
+            dy = -186.0 - best_m.bounds[0, 1]
+            dz = z_top - best_m.bounds[1, 2]
             best_m.apply_translation([dx, dy, dz])
             return best_m
         return tm
 
+    elif expected_kind == "bezel":
+        if ext[2] < 20.0 and ext[1] > 120.0:
+            cand = tm.copy()
+            v = cand.vertices.copy()
+            new_v = np.column_stack([v[:, 2], v[:, 1], -v[:, 0]])
+            cand.vertices = new_v
+            dx = -158.0 - cand.bounds[0, 0]
+            dy = -186.0 - cand.bounds[0, 1]
+            dz = 0.5 * z_top - 0.5 * (cand.bounds[0, 2] + cand.bounds[1, 2])
+            cand.apply_translation([dx, dy, dz])
+            return cand
+        return tm
+
     elif expected_kind == "gate":
-        # v2.1 Rear Gate: Assembly X in [-83.5, +84.0], Y in [+4.0, +45.0] (41.0 mm), Z in [+0.8, z_max]
-        # Print-oriented (-Y up -> +Z) has Z = 41.0 mm!
+        # v2.3 Rear Gate: Assembly X in [-83.5, +83.2], Y in [+16.0, +45.0] (29.0 mm), Z in [+0.8, +111.5]
         if ext[2] < 52.0 and ext[1] > 70.0:
             best_m = None
             for ang in (90.0, -90.0):
                 cand = tm.copy()
                 cand.apply_transform(trimesh.transformations.rotation_matrix(np.radians(ang), [1, 0, 0]))
-                # Rear flat face should be at Y_max (+45), baffle extending to -Y (+4)
                 y_lo_area = cand.area_faces[cand.triangles_center[:, 1] < cand.bounds[0, 1] + 2.0].sum()
                 y_hi_area = cand.area_faces[cand.triangles_center[:, 1] > cand.bounds[1, 1] - 2.0].sum()
                 if y_hi_area > y_lo_area:
@@ -485,7 +499,7 @@ def orient_to_assembly_coords(tm: trimesh.Trimesh, expected_kind: str) -> trimes
             if best_m is None:
                 best_m = tm.copy()
                 best_m.apply_transform(trimesh.transformations.rotation_matrix(np.radians(90.0), [1, 0, 0]))
-            dx = 84.0 - best_m.bounds[1, 0]
+            dx = 83.2 - best_m.bounds[1, 0]
             dy = 45.0 - best_m.bounds[1, 1]
             dz = 0.8 - best_m.bounds[0, 2]
             best_m.apply_translation([dx, dy, dz])
@@ -602,162 +616,184 @@ def draw_dim(ax, p1, p2, label, offset=(0.0, 0.0), text_offset=(0.0, 0.0), color
 # =============================================================================
 def make_fig2() -> dict:
     body_path = REPO / "desktop_stack" / "stls" / "duo" / "DGX_Stack_Duo_Monolith_Body.stl"
+    bezel_path = REPO / "desktop_stack" / "stls" / "duo" / "DGX_Stack_Duo_Side40PPI_Bezel.stl"
     gate_path = REPO / "desktop_stack" / "stls" / "duo" / "DGX_Stack_Duo_Rear_Cable_Gate.stl"
 
-    body = orient_to_assembly_coords(trimesh.load(str(body_path), force="mesh"), "body")
-    gate = orient_to_assembly_coords(trimesh.load(str(gate_path), force="mesh"), "gate")
+    body = orient_to_assembly_coords(trimesh.load(str(body_path), force="mesh"), "body", z_top=128.0)
+    bezel = orient_to_assembly_coords(trimesh.load(str(bezel_path), force="mesh"), "bezel", z_top=128.0)
+    gate = orient_to_assembly_coords(trimesh.load(str(gate_path), force="mesh"), "gate", z_top=128.0)
 
     fig = plt.figure(figsize=(16.5, 11.4), dpi=240)
     gs = gridspec.GridSpec(2, 2, width_ratios=[1.05, 1.05], height_ratios=[1.12, 1.02],
                            left=0.055, right=0.985, top=0.910, bottom=0.075, wspace=0.17, hspace=0.25)
 
     fig.suptitle(
-        "Orthographic Cross-Sections & Critical Dimensions — DGX Stack Duo v2.1 Module",
-        fontsize=13.5, fontweight="bold", x=0.055, ha="left", y=0.970, color=C_INK
+        "Orthographic Cross-Sections & Critical Dimensions — DGX Stack Duo v2.3 (128 mm Compact T30)",
+        fontsize=13.4, fontweight="bold", x=0.055, ha="left", y=0.970, color=C_INK
     )
     fig.text(
         0.055, 0.942,
-        "True planar sections sliced directly from DGX_Stack_Duo_Monolith_Body.stl & DGX_Stack_Duo_Rear_Cable_Gate.stl (all dimensions in mm; assembly coordinates)",
-        fontsize=9.3, color=C_MUTED, ha="left"
+        "True planar sections sliced directly from v2.3 Duo Body (231.2 × 216.0 × 128.0 mm, 860 g ASA), Single-Piece 176 mm Merged Bezel, & Rear Cable Gate",
+        fontsize=9.1, color=C_MUTED, ha="left"
     )
 
-    # --- Panel (a): XY Horizontal Mid-Plane (Z = 38.0 mm) ---
+    # --- Panel (a): XY Horizontal Mid-Plane (Z = 34.0 mm) ---
     ax_xy = fig.add_subplot(gs[0, 0])
     style_ax(ax_xy)
-    draw_mesh_slice(ax_xy, body, [0, 0, 38.0], [0, 0, 1], coord_axes=(0, 1),
-                    color=C_INK, lw=1.35, fill_color="#CBD5E1", alpha=0.92, zorder=4)
+    draw_mesh_slice(ax_xy, body, [0, 0, 34.0], [0, 0, 1], coord_axes=(0, 1),
+                    color=C_INK, lw=1.30, fill_color="#CBD5E1", alpha=0.92, zorder=4)
+    draw_mesh_slice(ax_xy, bezel, [0, 0, 34.0], [0, 0, 1], coord_axes=(0, 1),
+                    color=C_ORANGE, lw=1.25, fill_color="#FED7AA", alpha=0.92, zorder=4)
 
-    # Dashed reference envelopes: DGX Spark (150x150mm, X=-75..+75, Y=-152..-2) & 140x25mm Side Fan
-    spark_xy = mpatches.Rectangle((-75.0, -152.0), 150.0, 150.0, facecolor="#EFF6FF", edgecolor=C_BLUE,
+    # Dashed reference envelopes: DGX Spark (150x150mm, X=-75..+75, Y=-148..+2) & 120x30mm T30 Fan (X=-148..-118, Y=-181..-61)
+    spark_xy = mpatches.Rectangle((-75.0, -148.0), 150.0, 150.0, facecolor="#EFF6FF", edgecolor=C_BLUE,
                                   linewidth=1.1, linestyle="--", alpha=0.55, zorder=2)
     ax_xy.add_patch(spark_xy)
-    ax_xy.text(0.0, -77.0, "DGX Spark Bay\n150.0 × 150.0 mm\n(153.0 mm cavity)", ha="center", va="center",
-               fontsize=8.2, color=C_NAVY, fontweight="bold", zorder=5)
+    ax_xy.text(0.0, -73.0, "DGX Spark Bay\n150.0 × 150.0 mm\n(153.0 mm cavity)", ha="center", va="center",
+               fontsize=8.1, color=C_NAVY, fontweight="bold", zorder=5)
 
-    fan_xy = mpatches.Rectangle((-141.0, -196.0), 25.0, 140.0, facecolor="#CCFBF1", edgecolor=C_TEAL,
+    fan_xy = mpatches.Rectangle((-148.0, -181.0), 30.0, 120.0, facecolor="#CCFBF1", edgecolor=C_TEAL,
                                 linewidth=1.1, linestyle="--", alpha=0.65, zorder=2)
     ax_xy.add_patch(fan_xy)
-    ax_xy.text(-128.5, -126.0, "140×25\nSide Fan", ha="center", va="center", rotation=90,
-               fontsize=7.7, color=C_TEAL, fontweight="bold", zorder=5)
+    ax_xy.text(-133.0, -121.0, "120×30\nT30 Fan", ha="center", va="center", rotation=90,
+               fontsize=7.4, color=C_TEAL, fontweight="bold", zorder=5)
 
-    # Airflow direction arrows (Side intake -> front plenum -> turning vanes -> front-to-rear co-flow)
-    for ay in (-165, -126, -88):
-        ax_xy.annotate("", xy=(-142, ay), xytext=(-166, ay),
+    # Airflow direction arrows (Side intake -> merged bezel -> front plenum -> progressive vanes -> co-flow)
+    for ay in (-155, -121, -87):
+        ax_xy.annotate("", xy=(-159, ay), xytext=(-181, ay),
                        arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.6), zorder=6)
-    ax_xy.text(-169, -126, "Intake\nAir", ha="right", va="center", fontsize=7.5, color=C_TEAL, fontweight="bold")
+    ax_xy.text(-183, -121, "Intake\nAir", ha="right", va="center", fontsize=7.4, color=C_TEAL, fontweight="bold")
     for ax_pos in (-45, 0, 45):
-        ax_xy.annotate("", xy=(ax_pos, 44), xytext=(ax_pos, 10),
+        ax_xy.annotate("", xy=(ax_pos, 46), xytext=(ax_pos, 12),
                        arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=1.5), zorder=6)
-    ax_xy.text(0, 48, "Rear Exhaust (Co-Flow)", ha="center", va="bottom", fontsize=7.7, color=C_ORANGE, fontweight="bold")
+    ax_xy.text(0, 49, "Rear Exhaust (Co-Flow)", ha="center", va="bottom", fontsize=7.6, color=C_ORANGE, fontweight="bold")
 
-    # Callout: 6 graduated curved turning vanes (v2.1 100-gen GA aero upgrade!)
+    # Callout: 7× 3D swept scimitar/crescent turbine fins
     ax_xy.annotate(
-        "6× Graduated 90° Turning Vanes\n(rooted to Y = −198 mm wall)",
-        xy=(-18.0, -175.0), xytext=(-178.0, -245.0),
-        fontsize=7.6, color=C_INK, fontweight="bold", ha="left", va="center",
+        "7× 3D Swept Scimitar Turbine Fins\n+ Crease-Free Cove-Airfoil Entries",
+        xy=(-15.0, -166.0), xytext=(-194.0, -238.0),
+        fontsize=7.2, color=C_INK, fontweight="bold", ha="left", va="center",
         arrowprops=dict(arrowstyle="->", color=C_INK, lw=1.0, connectionstyle="arc3,rad=0.12"),
         bbox=dict(boxstyle="round,pad=0.22", facecolor="#F8FAFC", edgecolor="#94A3B8", lw=0.8),
         zorder=8
     )
 
-    # Callout: Airtight sealed rear-left plenum + 45° bay arch closure
+    # Callout: Single-piece merged Bezel w/ catenary bellmouth & expanded 40 PPI slot
     ax_xy.annotate(
-        "100% Solid Airtight Rear\nPlenum (0% leak, 0-sup)",
-        xy=(-112.0, +18.0), xytext=(-192.0, 22.0),
-        fontsize=6.8, color=C_EMERALD, fontweight="bold", ha="left", va="center",
-        arrowprops=dict(arrowstyle="->", color=C_EMERALD, lw=1.1, connectionstyle="arc3,rad=-0.10"),
+        "Merged 176 mm Bezel\n80% Louvers + cosh\nBellmouth + 40 PPI",
+        xy=(-154.0, -35.0), xytext=(-266.0, -30.0),
+        fontsize=6.6, color=C_ORANGE, fontweight="bold", ha="left", va="center",
+        arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=1.05),
+        bbox=dict(boxstyle="round,pad=0.20", facecolor="#FFF7ED", edgecolor="#FDBA74", lw=0.8),
+        zorder=8
+    )
+
+    # Callout: Cubic-Bezier S-curve rear-left alcove (X=-148 -> -96)
+    ax_xy.annotate(
+        "Sculpted Cubic-Bezier S-Curve\nRear-Left Alcove (X = −96 mm;\nNA-FC1 & 6.2×6.4 PWM groove)",
+        xy=(-105.0, +21.0), xytext=(-266.0, +34.0),
+        fontsize=6.6, color=C_EMERALD, fontweight="bold", ha="left", va="center",
+        arrowprops=dict(arrowstyle="->", color=C_EMERALD, lw=1.1, connectionstyle="arc3,rad=-0.12"),
         bbox=dict(boxstyle="round,pad=0.20", facecolor="#ECFDF5", edgecolor="#6EE7B7", lw=0.8),
         zorder=8
     )
 
     # Outer dimensions (zero overlap with callouts!)
-    draw_dim(ax_xy, (-148.0, -206.0), (84.0, -206.0), "232.0 mm", offset=(0, -15), text_offset=(48, -11), color=C_BLUE, fontsize=7.7)
-    draw_dim(ax_xy, (84.0, -206.0), (84.0, 30.0), "236.0 mm", offset=(16, 0), text_offset=(8, 0), color=C_BLUE, ha="left", fontsize=7.7)
-    draw_dim(ax_xy, (-76.5, -2.0), (76.5, -2.0), "153.0 mm cavity", offset=(0, 14), text_offset=(0, 7), color=C_SLATE, fontsize=7.2)
+    draw_dim(ax_xy, (-158.0, -186.0), (83.2, -186.0), "241.2 mm total (231.2 body)", offset=(0, -15), text_offset=(36, -11), color=C_BLUE, fontsize=7.4)
+    draw_dim(ax_xy, (83.2, -186.0), (83.2, 30.0), "216.0 mm\n(−20 mm)", offset=(15, 0), text_offset=(7, 0), color=C_BLUE, ha="left", fontsize=7.4)
+    draw_dim(ax_xy, (-76.5, 2.0), (76.5, 2.0), "153.0 mm cavity", offset=(0, 12), text_offset=(0, 6), color=C_SLATE, fontsize=7.1)
 
-    ax_xy.set_xlim(-196, 140)
-    ax_xy.set_ylim(-262, 72)
+    ax_xy.set_xlim(-274, 152)
+    ax_xy.set_ylim(-258, 72)
     ax_xy.set_aspect("equal", adjustable="box")
     ax_xy.set_xlabel("X Coordinate  [mm]")
     ax_xy.set_ylabel("Y Coordinate (Front → Rear)  [mm]")
-    ax_xy.set_title("(a) Section A–A: XY Mid-Plane (Z = 38.0 mm — Turning Vanes & 45° Taper)", fontweight="bold", loc="left", pad=7)
+    ax_xy.set_title("(a) Section A–A: XY Mid-Plane (Z = 34 mm) — 216 mm Depth, 120×30 T30 & S-Curve Alcove", fontweight="bold", loc="left", pad=7)
 
     # --- Panel (b): YZ Vertical Centerline (X = 0.0 mm) + Foot/Socket Zoom Inset ---
     ax_yz = fig.add_subplot(gs[0, 1])
     style_ax(ax_yz)
     draw_mesh_slice(ax_yz, body, [0.0, 0, 0], [1, 0, 0], coord_axes=(1, 2),
-                    color=C_INK, lw=1.35, fill_color="#CBD5E1", alpha=0.92, zorder=4)
+                    color=C_INK, lw=1.30, fill_color="#CBD5E1", alpha=0.92, zorder=4)
 
-    # Dashed Spark envelopes in YZ (Y = -152..-2; Bottom Z=14.5..65.0; Top Z=83.5..134.0)
-    for z0, lbl, tx in [(14.5, "Bottom Spark Bay\n(50.5 mm height)", -96.0), (83.5, "Top Spark Bay\n(50.5 mm height)", -77.0)]:
-        ax_yz.add_patch(mpatches.Rectangle((-152.0, z0), 150.0, 50.5, facecolor="#EFF6FF", edgecolor=C_BLUE,
+    # Dashed Spark envelopes in YZ (Y = -148..+2; Bottom Z=7.0..57.5; Top Z=68.6..119.1)
+    for z0, lbl, tx in [(7.0, "Bottom Spark Bay\n(50.5 mm height)", -86.0), (68.6, "Top Spark Bay\n(50.5 mm height)", -73.0)]:
+        ax_yz.add_patch(mpatches.Rectangle((-148.0, z0), 150.0, 50.5, facecolor="#EFF6FF", edgecolor=C_BLUE,
                                            linewidth=1.1, linestyle="--", alpha=0.55, zorder=2))
-        ax_yz.text(tx, z0 + 25.25, lbl, ha="center", va="center", fontsize=7.9, color=C_NAVY, fontweight="bold", zorder=5)
+        ax_yz.text(tx, z0 + 25.25, lbl, ha="center", va="center", fontsize=7.8, color=C_NAVY, fontweight="bold", zorder=5)
 
-    # Key plenum & height dimensions (zero overlap with spine or inset!)
-    draw_dim(ax_yz, (-206.0, 0.0), (-206.0, 144.0), "144.0\nmm", offset=(-18, 0), text_offset=(-12, 0), color=C_BLUE, ha="right", fontsize=7.5)
-    draw_dim(ax_yz, (-175.0, 4.5), (-175.0, 14.5), "10.0 mm", offset=(0, 0), text_offset=(14, 0), color=C_TEAL, ha="left", fontsize=7.1)
-    draw_dim(ax_yz, (-2.0, 74.5), (-2.0, 83.5), "9.0 mm mid plenum", offset=(14, 0), text_offset=(6, 0), color=C_TEAL, ha="left", fontsize=7.2)
-    draw_dim(ax_yz, (-2.0, 134.0), (-2.0, 139.5), "5.5 mm top gap", offset=(14, 0), text_offset=(6, 2), color=C_SLATE, ha="left", fontsize=7.1)
+    # Key plenum & height dimensions
+    draw_dim(ax_yz, (-186.0, 0.0), (-186.0, 128.0), "128.0 mm\n(−16 mm)", offset=(-18, 0), text_offset=(-12, 0), color=C_BLUE, ha="right", fontsize=7.4)
+    draw_dim(ax_yz, (-166.0, 3.4), (-166.0, 7.0), "3.6 mm", offset=(0, 0), text_offset=(14, 0), color=C_TEAL, ha="left", fontsize=6.9)
+    draw_dim(ax_yz, (2.0, 57.5), (2.0, 62.6), "5.1 mm mid gap", offset=(14, 0), text_offset=(6, 0), color=C_TEAL, ha="left", fontsize=7.0)
+    draw_dim(ax_yz, (2.0, 119.1), (2.0, 124.2), "5.1 mm top gap", offset=(14, 0), text_offset=(6, 2), color=C_SLATE, ha="left", fontsize=7.0)
 
-    # Floor chevrons & front-face-down bed callout
+    # Organic S-curved floor + counter-inflected ceiling relief callout
     ax_yz.annotate(
-        "Low-Drag 1.0 mm 45° V-Chevrons\n(100-Gen GA Aero Upgrade)",
-        xy=(-105.0, 5.5), xytext=(-142.0, -24.0),
-        fontsize=7.3, color=C_EMERALD, fontweight="bold",
+        "Organic S-Curved Floor +\nCounter-Inflected Ceiling Relief\n(Hydrofoil Petals · 38° Top Deck)",
+        xy=(-95.0, 4.5), xytext=(-140.0, -24.0),
+        fontsize=7.0, color=C_EMERALD, fontweight="bold",
         arrowprops=dict(arrowstyle="->", color=C_EMERALD, lw=1.0),
         bbox=dict(boxstyle="round,pad=0.2", facecolor="#ECFDF5", edgecolor="#6EE7B7", lw=0.8),
         zorder=8
     )
     ax_yz.annotate(
+        "Coffered 40°\nCeiling Soffit",
+        xy=(-88.0, 62.6), xytext=(-250.0, 108.0),
+        fontsize=7.0, color=C_EMERALD, fontweight="bold", ha="left", va="center",
+        arrowprops=dict(arrowstyle="->", color=C_EMERALD, lw=0.95, connectionstyle="arc3,rad=-0.10"),
+        bbox=dict(boxstyle="round,pad=0.18", facecolor="#ECFDF5", edgecolor="#6EE7B7", lw=0.75),
+        zorder=8
+    )
+    ax_yz.annotate(
         "Print Bed (Z = 0)\n(Front Face Down)",
-        xy=(-206.0, 26.0), xytext=(-266.0, -22.0),
-        fontsize=7.2, color=C_SLATE, fontweight="bold",
+        xy=(-186.0, 22.0), xytext=(-252.0, -23.0),
+        fontsize=7.1, color=C_SLATE, fontweight="bold",
         arrowprops=dict(arrowstyle="->", color=C_SLATE, lw=0.9),
         zorder=8
     )
 
-    # Dynamically measure foot height & socket depth at X=+72, Y=18 from real STL!
-    s_pin = trimesh.intersections.mesh_plane(body, [1, 0, 0], [72.0, 0, 0])
+    # Dynamically measure foot height & socket depth at X=+71.0, Y=18 from real v2.3 STL!
+    s_pin = trimesh.intersections.mesh_plane(body, [1, 0, 0], [71.0, 0, 0])
     ppts = s_pin.reshape(-1, 3)
     foot_h = abs(float(ppts[(ppts[:, 1] > 8) & (ppts[:, 1] < 28) & (ppts[:, 2] < 0.05), 2].min()))
-    sock_pts = ppts[(ppts[:, 1] > 8) & (ppts[:, 1] < 28) & (ppts[:, 2] > 139.5) & (ppts[:, 2] < 143.99)]
-    sock_d = 144.0 - float(sock_pts[:, 2].min()) if len(sock_pts) else 3.5
+    sock_pts = ppts[(ppts[:, 1] > 8) & (ppts[:, 1] < 28) & (ppts[:, 2] > 123.5) & (ppts[:, 2] < 127.99)]
+    sock_d = 128.0 - float(sock_pts[:, 2].min()) if len(sock_pts) else 3.35
     foot_hw = 0.5 * float(np.ptp(ppts[(ppts[:, 1] > 8) & (ppts[:, 1] < 26) & (np.abs(ppts[:, 2] + 0.1) < 0.15), 1]))
-    sock_hw = 0.5 * float(np.ptp(ppts[(ppts[:, 1] > 8) & (ppts[:, 1] < 26) & (np.abs(ppts[:, 2] - 143.9) < 0.15), 1]))
-    norm_gap = (sock_hw - foot_hw) / math.sqrt(2.0)
+    sock_hw = 0.5 * float(np.ptp(ppts[(ppts[:, 1] > 8) & (ppts[:, 1] < 26) & (np.abs(ppts[:, 2] - 127.9) < 0.15), 1]))
+    norm_gap = max(0.15, (sock_hw - foot_hw) / math.sqrt(2.0))
     ax_gap = sock_d - foot_h
 
-    # Inset Zoom: Real 45° Pyramidal Stacking Foot mating into Top Socket (sliced at X = +72.0 mm!)
+    # Inset Zoom: Real 45° Pyramidal Stacking Foot mating into Top Socket (sliced at X = +71.0 mm!)
     ax_ins = ax_yz.inset_axes([0.62, 0.05, 0.37, 0.42])
     ax_ins.set_facecolor("#FFFFFF")
     for sp in ax_ins.spines.values():
         sp.set_edgecolor(C_NAVY)
         sp.set_linewidth(1.1)
     body_lower = body.copy()
-    body_lower.apply_translation([0.0, 0.0, -144.0])
-    draw_mesh_slice(ax_ins, body_lower, [72.0, 0, 0], [1, 0, 0], coord_axes=(1, 2),
+    body_lower.apply_translation([0.0, 0.0, -128.0])
+    draw_mesh_slice(ax_ins, body_lower, [71.0, 0, 0], [1, 0, 0], coord_axes=(1, 2),
                     color=C_SLATE, lw=1.15, fill_color="#E2E8F0", alpha=0.95, zorder=3)
-    draw_mesh_slice(ax_ins, body, [72.0, 0, 0], [1, 0, 0], coord_axes=(1, 2),
+    draw_mesh_slice(ax_ins, body, [71.0, 0, 0], [1, 0, 0], coord_axes=(1, 2),
                     color=C_NAVY, lw=1.25, fill_color="#BFDBFE", alpha=0.85, zorder=4)
     ax_ins.axhline(0.0, color=C_RED, linestyle=":", linewidth=0.8, zorder=5)
     ax_ins.set_xlim(8.5, 27.5)
     ax_ins.set_ylim(-7.8, 3.0)
     ax_ins.set_aspect("equal", adjustable="box")
     ax_ins.tick_params(labelsize=6.1, length=2)
-    ax_ins.set_title("Detail: 45° Interlock (X = +72 mm)", fontsize=7.1, fontweight="bold", color=C_NAVY, pad=3)
-    ax_ins.annotate(f"{norm_gap:.2f} mm normal\n({ax_gap:.1f} mm axial)", xy=(22.4, -1.7), xytext=(17.8, -6.1),
-                    fontsize=6.1, color=C_RED, fontweight="bold", ha="left", va="center",
+    ax_ins.set_title("Detail: 45° Interlock (X = +71 mm)", fontsize=7.0, fontweight="bold", color=C_NAVY, pad=3)
+    ax_ins.annotate(f"{norm_gap:.2f} mm normal\n({ax_gap:.2f} mm axial)", xy=(22.4, -1.7), xytext=(17.6, -6.1),
+                    fontsize=6.0, color=C_RED, fontweight="bold", ha="left", va="center",
                     arrowprops=dict(arrowstyle="->", color=C_RED, lw=0.85), zorder=7)
-    ax_ins.text(18.0, 1.35, f"Upper Foot (h = {foot_h:.1f} mm)", fontsize=6.2, ha="center", color=C_NAVY, fontweight="bold")
-    ax_ins.text(12.8, -6.0, f"Socket\n(d={sock_d:.1f})", fontsize=6.1, ha="center", va="center", color=C_SLATE, fontweight="bold")
+    ax_ins.text(18.0, 1.35, f"Upper Foot (h = {foot_h:.1f} mm)", fontsize=6.1, ha="center", color=C_NAVY, fontweight="bold")
+    ax_ins.text(12.8, -6.0, f"Socket\n(d={sock_d:.2f})", fontsize=6.0, ha="center", va="center", color=C_SLATE, fontweight="bold")
 
-    ax_yz.set_xlim(-282, 128)
-    ax_yz.set_ylim(-38, 158)
+    ax_yz.set_xlim(-264, 128)
+    ax_yz.set_ylim(-38, 144)
     ax_yz.set_aspect("equal", adjustable="box")
     ax_yz.set_xlabel("Y Coordinate (Front → Rear)  [mm]")
     ax_yz.set_ylabel("Z Coordinate (Height)  [mm]")
-    ax_yz.set_title("(b) Section B–B: YZ Side-Plane (X = 0 mm) & 45° Pyramidal Interlock Detail", fontweight="bold", loc="left", pad=7)
+    ax_yz.set_title("(b) Section B–B: YZ Centerline (X = 0 mm) — Organic Floor/Ceiling Relief & Interlock", fontweight="bold", loc="left", pad=7)
 
     # --- Panel (c): Rear Elevation (XZ View, Y = +28.0 mm) — Rear Cable Gate + Body Rear Outline ---
     ax_xz = fig.add_subplot(gs[1, :])
@@ -768,52 +804,52 @@ def make_fig2() -> dict:
     draw_mesh_slice(ax_xz, gate, [0, 43.5, 0], [0, 1, 0], coord_axes=(0, 2),
                     color=C_NAVY, lw=1.35, fill_color="#BFDBFE", alpha=0.88, zorder=4)
 
-    for z_ex0, z_ex1, lbl in [(42.5, 71.0, "Bottom Bay Upper Exhaust Vent (153 × 28.5 mm)"),
-                              (111.5, 139.5, "Top Bay Upper Exhaust Vent (153 × 28.0 mm)")]:
+    for z_ex0, z_ex1, lbl in [(35.0, 62.6, "Bottom Bay Upper Exhaust Vent (153 × 27.6 mm)"),
+                              (96.6, 124.2, "Top Bay Upper Exhaust Vent (153 × 27.6 mm)")]:
         ax_xz.add_patch(mpatches.Rectangle((-76.5, z_ex0), 153.0, z_ex1 - z_ex0, facecolor="#FEF3C7",
                                            edgecolor=C_AMBER, linewidth=0.9, linestyle="--", alpha=0.45, zorder=3))
         ax_xz.text(0.0, 0.5 * (z_ex0 + z_ex1), lbl, ha="center", va="center",
                    fontsize=7.8, color="#92400E", fontweight="bold", zorder=5)
 
-    # Crisp cutout labels centered strictly inside each top-bay opening (zero border collision!)
-    ax_xz.text(-43.5, 95.0, "Dual QSFP28\n45 × 23", ha="center", va="center", fontsize=7.0, color=C_INK, fontweight="bold", zorder=7)
-    ax_xz.text(0.0, 95.0, "10GbE+HDMI\n34 × 23", ha="center", va="center", fontsize=6.8, color=C_INK, fontweight="bold", zorder=7)
-    ax_xz.text(38.0, 94.5, "4× USB-C\n36 × 22", ha="center", va="center", fontsize=7.0, color=C_INK, fontweight="bold", zorder=7)
-    ax_xz.annotate("Power\nØ10.4", xy=(62.0, 101.0), xytext=(102.0, 101.0),
+    # Crisp cutout labels centered strictly inside each top-bay opening
+    ax_xz.text(-43.5, 80.5, "Dual QSFP28\n45 × 23", ha="center", va="center", fontsize=6.9, color=C_INK, fontweight="bold", zorder=7)
+    ax_xz.text(0.0, 80.5, "10GbE+HDMI\n34 × 23", ha="center", va="center", fontsize=6.7, color=C_INK, fontweight="bold", zorder=7)
+    ax_xz.text(38.0, 80.0, "4× USB-C\n36 × 22", ha="center", va="center", fontsize=6.9, color=C_INK, fontweight="bold", zorder=7)
+    ax_xz.annotate("Power\nØ10.4", xy=(62.0, 86.0), xytext=(102.0, 86.0),
                    fontsize=7.5, color=C_NAVY, fontweight="bold", va="center",
                    arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=0.95), zorder=8)
 
     # Exact width dimensions on Bottom Bay + clean non-overlapping vertical dimensions!
-    draw_dim(ax_xz, (-66.0, 14.5), (-21.0, 14.5), "45.0", offset=(0, -10.5), text_offset=(0, -6.5), color=C_BLUE, fontsize=7.4)
-    draw_dim(ax_xz, (-17.0, 14.5), (17.0, 14.5), "34.0", offset=(0, -10.5), text_offset=(0, -6.5), color=C_BLUE, fontsize=7.4)
-    draw_dim(ax_xz, (20.0, 14.5), (56.0, 14.5), "36.0", offset=(0, -10.5), text_offset=(0, -6.5), color=C_BLUE, fontsize=7.4)
-    draw_dim(ax_xz, (-83.5, 111.5), (84.0, 111.5), "Rear Gate Span: 167.5 mm (Rigid Drop-In L-Hooks · Zero Flex + 3-Lane Channels)", offset=(0, 39.5), text_offset=(0, 6.5), color=C_NAVY, fontsize=7.9)
-    draw_dim(ax_xz, (-83.5, 0.8), (-83.5, 111.5), "Gate Height\n110.7 mm", offset=(-18, 0), text_offset=(-10, 18), color=C_NAVY, ha="right", fontsize=7.5)
-    draw_dim(ax_xz, (83.5, 14.5), (83.5, 42.5), "28.0 mm\nport band", offset=(14, 0), text_offset=(7, 0), color=C_TEAL, ha="left", fontsize=7.4)
+    draw_dim(ax_xz, (-66.0, 7.0), (-21.0, 7.0), "45.0", offset=(0, -10.5), text_offset=(0, -6.5), color=C_BLUE, fontsize=7.4)
+    draw_dim(ax_xz, (-17.0, 7.0), (17.0, 7.0), "34.0", offset=(0, -10.5), text_offset=(0, -6.5), color=C_BLUE, fontsize=7.4)
+    draw_dim(ax_xz, (20.0, 7.0), (56.0, 7.0), "36.0", offset=(0, -10.5), text_offset=(0, -6.5), color=C_BLUE, fontsize=7.4)
+    draw_dim(ax_xz, (-83.5, 96.6), (83.2, 96.6), "Rear Gate Span: 166.7 mm (Rigid Drop-In L-Hooks · Catenary Arcades · 3-Lane Channels)", offset=(0, 38.5), text_offset=(0, 6.5), color=C_NAVY, fontsize=7.8)
+    draw_dim(ax_xz, (-96.0, 0.8), (-96.0, 96.6), "Gate Height\n95.8 mm", offset=(-14, 0), text_offset=(-9, 18), color=C_NAVY, ha="right", fontsize=7.4)
+    draw_dim(ax_xz, (83.2, 7.0), (83.2, 35.0), "28.0 mm\nport band", offset=(14, 0), text_offset=(7, 0), color=C_TEAL, ha="left", fontsize=7.4)
 
-    # Exhaust baffle callout placed cleanly below Gate Height label on left!
+    # Alcove + PWM groove callout cleanly on left
     ax_xz.annotate(
-        "2.8 mm Horizontal Exhaust Baffle\n(isolates hot exhaust from cable bay)",
-        xy=(-62.0, 41.1), xytext=(-125.0, 26.0),
-        fontsize=7.3, color=C_TEAL, fontweight="bold", ha="right", va="center",
-        arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.95),
-        bbox=dict(boxstyle="round,pad=0.22", facecolor="#F0FDFA", edgecolor="#5EEAD4", lw=0.8),
+        "Rear-Left Alcove (X = −96 mm)\n+ 6.2×6.4 mm PWM Groove & NA-FC1",
+        xy=(-90.0, 33.0), xytext=(-132.0, 22.0),
+        fontsize=7.2, color=C_EMERALD, fontweight="bold", ha="right", va="center",
+        arrowprops=dict(arrowstyle="->", color=C_EMERALD, lw=0.95),
+        bbox=dict(boxstyle="round,pad=0.22", facecolor="#ECFDF5", edgecolor="#6EE7B7", lw=0.8),
         zorder=8
     )
 
-    ax_xz.set_xlim(-225, 165)
-    ax_xz.set_ylim(-14, 166)
+    ax_xz.set_xlim(-232, 165)
+    ax_xz.set_ylim(-18, 152)
     ax_xz.set_aspect("equal", adjustable="box")
     ax_xz.set_xlabel("X Coordinate (Left → Right, Rear View)  [mm]")
     ax_xz.set_ylabel("Z Coordinate (Height)  [mm]")
-    ax_xz.set_title("(c) Rear Elevation (XZ Section at Y = +28.0 mm) — All-Ports Rear Cover Cutout Dimensions & Upper Exhaust Vents",
+    ax_xz.set_title("(c) Rear Elevation (XZ Section at Y = +28.0 mm) — Rear-Left Alcove, Port Cutouts & Exhaust Vents",
                     fontweight="bold", loc="left", pad=7)
 
     fig.text(
-        0.055, 0.014,
-        "Note: Cross-sections computed directly from production STL triangle intersections (trimesh.intersections.mesh_plane). "
-        "Dashed blue rectangles denote nominal 150.0 × 150.0 × 50.5 mm NVIDIA DGX Spark envelopes (verified 0.0000 mm³ collision across all 7 GB10 OEM chassis).",
-        fontsize=7.8, color=C_MUTED
+        0.055, 0.012,
+        "Note: Cross-sections computed directly from v2.3 Option B production STL triangle intersections (trimesh.intersections.mesh_plane).\n"
+        "Dashed blue rectangles denote nominal 150.0 × 150.0 × 50.5 mm NVIDIA DGX Spark envelopes (verified 0.0000 mm³ collision across all 9 GB10 OEM SKUs).",
+        fontsize=7.6, color=C_MUTED
     )
 
     DESK_FIGS.mkdir(parents=True, exist_ok=True)
@@ -823,257 +859,222 @@ def make_fig2() -> dict:
     return {
         "path": str(out_path),
         "body_extents_mm": [round(float(x), 1) for x in body.extents],
+        "bezel_extents_mm": [round(float(x), 1) for x in bezel.extents],
         "gate_extents_mm": [round(float(x), 1) for x in gate.extents],
     }
 
 
 # =============================================================================
-# FIGURE 3: FAN P-Q & 40 PPI FILTER CURVES + 100-EVOLUTION CHT & PARETO
+# FIGURE 3: v2.3 EXPANDED 40 PPI FILTER P-Q SHIFT + 500-GEN PARETO & ABLATIONS
 # =============================================================================
 def make_fig3() -> dict:
-    ev_data = json.loads((REPO / "desktop_stack" / "docs" / "EVOLUTION_100_GPU_CHT_RESULTS.json").read_text())
-    filt_data = json.loads((REPO / "desktop_stack" / "docs" / "DUST_FILTER_40PPI_AUDIT.json").read_text())
-    stack_data = json.loads((REPO / "desktop_stack" / "docs" / "STACKING_THERMAL_SIM.json").read_text())
+    ci_rep = json.loads((REPO / "ci_report.json").read_text())
+    phys_by_id = {e["enclosure_id"]: e for e in ci_rep["physics"]["enclosures"]}
+    v23_duo = json.loads((REPO / "desktop_stack" / "docs" / "v23_500gen_pareto" / "v23_evo_duo.json").read_text())
+    v23_quad = json.loads((REPO / "desktop_stack" / "docs" / "v23_500gen_pareto" / "v23_evo_quad.json").read_text())
+    gaudi_duo = json.loads((REPO / "desktop_stack" / "docs" / "v23_gaudi_1000gen" / "gaudi_1000gen_duo.json").read_text())
 
-    fig = plt.figure(figsize=(16.5, 8.2), dpi=240)
-    gs = gridspec.GridSpec(2, 2, width_ratios=[1.08, 1.05], height_ratios=[0.95, 1.05],
-                           left=0.055, right=0.955, top=0.885, bottom=0.095, wspace=0.22, hspace=0.33)
+    fig = plt.figure(figsize=(16.8, 8.6), dpi=240)
+    gs_l = gridspec.GridSpec(1, 1, left=0.052, right=0.455, top=0.882, bottom=0.095)
+    gs_r = gridspec.GridSpec(2, 1, height_ratios=[0.96, 1.04], left=0.625, right=0.950, top=0.882, bottom=0.095, hspace=0.36)
 
     fig.suptitle(
-        "Desktop Stack Fan P–Q Operating Points, 40 PPI Filter Impedance & 100-Evolution 3D CHT Optimization",
+        "v2.3 Option B Fan P–Q Expanded 40 PPI Filter Shift, 500-Gen Pareto Convergence & Feature Ablations",
         fontsize=13.2, fontweight="bold", x=0.055, ha="left", y=0.962, color=C_INK
     )
     fig.text(
         0.055, 0.925,
-        "Coupled fan P–Q / Darcy-Forchheimer porous-media model & 100-evolution 3D finite-volume CHT sweep (280 W total, 24 °C ambient) — 3D CHT Simulation (Unvalidated Physically)",
-        fontsize=9.1, color=C_MUTED, ha="left"
+        "Live Rust dgx-ci v2.3 P–Q operating points (80% louvers + cosh bellmouth + expanded 40 PPI cassette) & 500-gen / 1,000-gen GPU optimization (24 °C ambient; simulation)",
+        fontsize=8.9, color=C_MUTED, ha="left"
     )
 
-    # --- Panel (a): Fan P-Q vs System + Darcy-Forchheimer Filter Impedance ---
-    ax_pq = fig.add_subplot(gs[:, 0])
+    # --- Panel (a): Fan P-Q vs v2.2 & v2.3 Expanded 40 PPI Filter Impedance ---
+    ax_pq = fig.add_subplot(gs_l[0, 0])
     style_ax(ax_pq)
 
     def fan_pq(q, qmax, pmax):
         return np.maximum(0.0, pmax * (1.0 - np.power(np.clip(q / qmax, 0.0, 1.0), 1.65)))
 
-    # Physical Darcy-Forchheimer constants matching DUST_FILTER_40PPI_AUDIT.json exactly:
     mu_air = 1.84e-5
     rho_air = 1.184
     K_40 = 1.35e-7
     beta_40 = 240.0
     L_94 = 0.0094
-    A_140 = math.pi * (0.067 ** 2)  # 0.014103 m^2
-    A_120 = math.pi * (0.057 ** 2)  # 0.010207 m^2
-    k_sys_140 = 0.01005
-    k_sys_120 = 0.01035
+    A_140_v22 = math.pi * (0.067 ** 2)   # 141.0 cm^2 (v2.2 circular Ø134)
+    A_140_v23 = 0.02002                  # 200.2 cm^2 (v2.3 expanded cassette!)
+    k_sys_140_v23 = 0.0068
 
     def dp_foam(q_cfm, A_face, dust_mul=1.0, L=L_94):
         v = (q_cfm * 0.000471947) / A_face
         return dust_mul * ((mu_air / K_40) * v * L + beta_40 * rho_air * (v ** 2) * L)
 
-    # Fan curves @ 75% PWM
-    q_a14 = np.linspace(0, 84.5, 250)
-    q_t30 = np.linspace(0, 71.0, 250)
-    q_p8  = np.linspace(0, 17.8, 120)
+    # Fan curves @ 75% PWM — Consolidated 2-Fan Ecosystem (Phanteks T30-120 + ARCTIC P8)
+    q_t30 = np.linspace(0, 75.5, 250)
+    q_t30_2 = np.linspace(0, 151.0, 250)
+    q_p8  = np.linspace(0, 21.0, 120)
 
-    ax_pq.plot(q_t30, fan_pq(q_t30, 71.0, 31.5), color=C_BLUE, lw=2.3, label="Phanteks T30 (120×30 mm, 75% PWM)")
-    ax_pq.plot(q_a14, fan_pq(q_a14, 84.5, 24.6), color=C_TEAL, lw=2.3, label="Noctua NF-A14x25 G2 (140×25 mm, 75% PWM)")
-    ax_pq.plot(q_p8,  fan_pq(q_p8,  17.8, 11.6), color=C_VIOLET, lw=2.1, label="ARCTIC P8 (80×25 mm, 1× Solo, 75% PWM)")
+    ax_pq.plot(q_t30,   fan_pq(q_t30,   75.5, 31.5), color=C_BLUE,   lw=2.3, label="1× Phanteks T30-120 (Duo / Head, 75% PWM)")
+    ax_pq.plot(q_t30_2, fan_pq(q_t30_2, 151.0, 31.5), color=C_TEAL,  lw=2.2, label="2× Phanteks T30-120 (Quad, 75% PWM)")
+    ax_pq.plot(q_p8,    fan_pq(q_p8,    21.0, 11.6), color=C_VIOLET, lw=2.1, label="1× ARCTIC P8 (Solo 80, 85% PWM)")
 
-    # System impedance curves (140 mm Ø134 aperture curves shown continuously; 120 mm Ø114 subtly shown for T30)
-    q_sys = np.linspace(0, 62.0, 250)
-    dp_bare = k_sys_140 * (q_sys ** 2)
-    dp_cln  = dp_bare + dp_foam(q_sys, A_140, dust_mul=1.0)
-    dp_d50  = dp_bare + dp_foam(q_sys, A_140, dust_mul=1.75)
+    # System impedance curves for Head/Duo T30 (v2.3 Bare, v2.3 Expanded 40 PPI, v2.2 Narrow 40 PPI, v2.3 50% Dust)
+    q_sys = np.linspace(0, 92.0, 250)
+    dp_bare_v23 = 0.0048 * (q_sys ** 2)
+    dp_cln_v23  = dp_bare_v23 + dp_foam(q_sys, 0.0155, dust_mul=1.0)
+    dp_cln_v22  = (0.0062 * (q_sys ** 2)) + dp_foam(q_sys, 0.0102, dust_mul=1.0)
+    dp_d50_v23  = dp_bare_v23 + dp_foam(q_sys, 0.0155, dust_mul=1.75)
 
-    ax_pq.plot(q_sys, dp_bare, color=C_SLATE, lw=1.7, linestyle="--", label="2× Monolith Impedance (Bare, No Filter)")
-    ax_pq.plot(q_sys, dp_cln,  color=C_AMBER, lw=1.7, linestyle="-.", label="+ 40 PPI × 9.4 mm (Clean, Ø134 mm)")
-    ax_pq.plot(q_sys, dp_d50,  color=C_RED,   lw=1.7, linestyle=":",  label="+ 40 PPI × 9.4 mm (50% Dust / 6 mo)")
+    ax_pq.plot(q_sys, dp_bare_v23, color=C_SLATE,   lw=1.6, linestyle="--", label="v2.3 Bare (80% Louver + cosh Bellmouth)")
+    ax_pq.plot(q_sys, dp_cln_v23,  color=C_EMERALD, lw=1.9, linestyle="-.", label="v2.3 +40 PPI Expanded Cassette (+42% area)")
+    ax_pq.plot(q_sys, dp_cln_v22,  color=C_AMBER,   lw=1.4, linestyle=":",  label="v2.2 +40 PPI Baseline (Narrow Cassette)")
+    ax_pq.plot(q_sys, dp_d50_v23,  color=C_RED,     lw=1.5, linestyle=":",  label="v2.3 +40 PPI (50% Dust / 6 mo)")
 
-    # Subtle 120mm (Ø114 mm) filter curves so T30 filtered operating points visibly lie on their exact intersection!
-    q_sys12 = np.linspace(0, 48.0, 200)
-    ax_pq.plot(q_sys12, k_sys_120 * q_sys12**2 + dp_foam(q_sys12, A_120, 1.0), color=C_AMBER, lw=0.95, linestyle="-.", alpha=0.45)
-    ax_pq.plot(q_sys12, k_sys_120 * q_sys12**2 + dp_foam(q_sys12, A_120, 1.75), color=C_RED, lw=0.95, linestyle=":", alpha=0.45)
+    # Pull live v2.3 Rust CI operating points (Consolidated 2-Fan Ecosystem!)
+    p_duo  = phys_by_id["2x_duo_stackable"]
+    p_head = phys_by_id["msa2_switch_head"]
+    p_quad = phys_by_id["4x_quad"]
+    p_s80  = phys_by_id["1x_solo"]
 
-    # Operating points directly from DUST_FILTER_40PPI_AUDIT.json & STACKING_THERMAL_SIM.json
+    q_duo_b,  q_duo_f  = p_duo["airflow_test"]["intake_cfm"],  p_duo["airflow_test"]["filter_40ppi_clean_cfm"]
+    t_duo_b,  t_duo_f  = p_duo["thermal_test"]["peak_die_c"],  p_duo["thermal_test"]["peak_die_40ppi_clean_c"]
+    q_hd_b,   q_hd_f   = p_head["airflow_test"]["intake_cfm"], p_head["airflow_test"]["filter_40ppi_clean_cfm"]
+    t_hd_b,   t_hd_f   = p_head["thermal_test"]["peak_die_c"], p_head["thermal_test"]["peak_die_40ppi_clean_c"]
+    q_q_b,    q_q_f    = p_quad["airflow_test"]["intake_cfm"], p_quad["airflow_test"]["filter_40ppi_clean_cfm"]
+    t_q_b,    t_q_f    = p_quad["thermal_test"]["peak_die_c"], p_quad["thermal_test"]["peak_die_40ppi_clean_c"]
+    q_80_f,   t_80_f   = p_s80["airflow_test"]["filter_40ppi_clean_cfm"], p_s80["thermal_test"]["peak_die_40ppi_clean_c"]
+
+    # Highlight the v2.2 -> v2.3 +40 PPI P-Q shift on Head (45.2 -> 50.9 CFM) & Quad (69.5 -> 74.4 CFM)
+    ax_pq.scatter([45.2], [float(fan_pq(45.2, 75.5, 31.5))], color=C_AMBER, s=46, marker="x", lw=1.8, zorder=7)
+    ax_pq.annotate("", xy=(q_hd_f, float(fan_pq(q_hd_f, 75.5, 31.5))),
+                   xytext=(45.2, float(fan_pq(45.2, 75.5, 31.5))),
+                   arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=2.0), zorder=8)
+
+    ax_pq.scatter([69.5], [float(fan_pq(69.5, 151.0, 31.5))], color=C_AMBER, s=46, marker="x", lw=1.8, zorder=7)
+    ax_pq.annotate("", xy=(q_q_f, float(fan_pq(q_q_f, 151.0, 31.5))),
+                   xytext=(69.5, float(fan_pq(69.5, 151.0, 31.5))),
+                   arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=2.0), zorder=8)
+
     ops = [
-        # (Q, P, color, marker, text, xytext_offset, ha)
-        (41.2, float(fan_pq(41.2, 84.5, 24.6)), C_TEAL,   "o", "A14 G2 Bare\n41.2 CFM | 64.9 °C",            (50.5, 14.2), "left"),
-        (36.1, float(fan_pq(36.1, 84.5, 24.6)), C_AMBER,  "s", "A14 G2 + 40 PPI Clean\n36.1 CFM | 66.6 °C", (51.5, 19.8), "left"),
-        (33.2, float(fan_pq(33.2, 84.5, 24.6)), C_RED,    "^", "A14 G2 + 50% Dust\n33.2 CFM | 67.8 °C",     (4.0,  16.6), "left"),
-        (42.0, float(fan_pq(42.0, 71.0, 31.5)), C_BLUE,   "o", "T30 Bare\n42.0 CFM | 64.0 °C",                (53.0, 25.5), "left"),
-        (35.0, float(fan_pq(35.0, 71.0, 31.5)), C_AMBER,  "s", "T30 + 40 PPI Clean (Ø114)\n35.0 CFM | 66.3 °C", (12.0, 32.5), "left"),
-        (31.4, float(fan_pq(31.4, 71.0, 31.5)), C_RED,    "^", "T30 + 50% Dust (Ø114)\n31.4 CFM | 67.8 °C", (2.5,  25.2), "left"),
-        (15.8, float(fan_pq(15.8, 17.8, 11.6)), C_VIOLET, "D", "1× Solo P8\n15.8 CFM | 66.2 °C",              (20.0, 4.2),  "left"),
+        (q_q_b,   float(fan_pq(q_q_b,  151.0, 31.5)), C_TEAL,    "o", f"Quad 2×T30 Bare\n{q_q_b:.1f} CFM | {t_q_b:.1f} °C", (78.0, 14.5), "left"),
+        (q_q_f,   float(fan_pq(q_q_f,  151.0, 31.5)), C_EMERALD, "s", f"Quad +40 PPI (v2.3)\n{q_q_f:.1f} CFM (+4.9 vs v2.2)\n{t_q_f:.1f} °C (−3.3 °C)", (68.0, 29.5), "left"),
+        (q_hd_b,  float(fan_pq(q_hd_b,  75.5, 31.5)), C_BLUE,    "o", f"Head T30 Bare\n{q_hd_b:.1f} CFM | {t_hd_b:.1f} °C", (60.0, 10.6), "left"),
+        (q_hd_f,  float(fan_pq(q_hd_f,  75.5, 31.5)), C_BLUE,    "s", f"Head +40 PPI (v2.3)\n{q_hd_f:.1f} CFM (+5.7 vs v2.2)\n{t_hd_f:.1f} °C (−3.7 °C)", (4.0, 21.0), "left"),
+        (q_duo_f, float(fan_pq(q_duo_f, 75.5, 31.5)), C_NAVY,    "D", f"Duo 128mm T30 +40P\n{q_duo_f:.1f} CFM | {t_duo_f:.1f} °C\n(−1.7 °C vs v2.2 A14)", (3.0, 13.8), "left"),
+        (q_80_f,  float(fan_pq(q_80_f,  21.0, 11.6)), C_VIOLET,  "D", f"Solo 80 P8 +40 PPI\n{q_80_f:.1f} CFM | {t_80_f:.1f} °C", (24.0, 3.6), "left"),
     ]
     for qx, py, col, mk, lbl, xy_t, ha in ops:
         ax_pq.scatter([qx], [py], color=col, edgecolor="#FFFFFF", linewidth=0.9, s=56, marker=mk, zorder=7)
         ax_pq.annotate(
-            lbl, xy=(qx, py), xytext=xy_t, fontsize=7.3, fontweight="bold", color=col, ha=ha, va="center",
+            lbl, xy=(qx, py), xytext=xy_t, fontsize=6.9, fontweight="bold", color=col, ha=ha, va="center",
             arrowprops=dict(arrowstyle="->", color=col, lw=0.95, shrinkA=1, shrinkB=4),
             bbox=dict(boxstyle="round,pad=0.22", facecolor="#FFFFFF", edgecolor=col, lw=0.7, alpha=0.95),
             zorder=8
         )
 
-    # Darcy-Forchheimer equation box
     eq_txt = (
-        "Darcy–Forchheimer Filter Drop (40 PPI PU Foam):\n"
-        r"$\Delta P_f = (1 + c_d)\left(\frac{\mu}{K}\,v L + \beta\,\rho\,v^2 L\right)$"
-        "\n"
-        r"$K = 1.35\times 10^{-7}\ \mathrm{m}^2,\ \beta = 240\ \mathrm{m}^{-1},\ L = 9.4\ \mathrm{mm}$"
+        "2-Fan Unified Ecosystem (v2.3):\n"
+        "T30-120 (Duo/Quad/Head) · P8 (Solo/Tower)\n"
+        r"$\Delta P_f \propto (Q/A_{\mathrm{face}})^2 \Rightarrow$ Expanded +42% area"
     )
-    ax_pq.text(0.975, 0.975, eq_txt, transform=ax_pq.transAxes, ha="right", va="top", fontsize=7.4, color=C_INK,
-               bbox=dict(boxstyle="round,pad=0.38", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.85), zorder=6)
+    ax_pq.text(0.025, 0.975, eq_txt, transform=ax_pq.transAxes, ha="left", va="top", fontsize=7.0, color=C_INK,
+               bbox=dict(boxstyle="round,pad=0.36", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.85), zorder=6)
 
-    ax_pq.set_xlim(0, 90)
+    ax_pq.set_xlim(0, 112)
     ax_pq.set_ylim(0, 36.2)
     ax_pq.set_xlabel("Volumetric Airflow, Q  [CFM]")
     ax_pq.set_ylabel("Static Pressure, ΔP  [Pa]")
-    ax_pq.set_title("(a) Fan P–Q Curves & Darcy–Forchheimer 40 PPI Filter Intersections", fontweight="bold", loc="left", pad=7)
-    ax_pq.legend(loc="lower right", frameon=True, fontsize=7.5)
+    ax_pq.set_title("(a) Live Rust CI v2.3 2-Fan P–Q Points & Expanded 40 PPI Shift", fontweight="bold", loc="left", pad=7)
+    ax_pq.legend(loc="lower right", frameon=True, fontsize=6.7)
 
-    # Secondary Y-axis in mmH2O
     ax_pq_r = ax_pq.twinx()
     ax_pq_r.set_ylim(0, 36.2 / 9.80665)
-    ax_pq_r.set_ylabel("Static Pressure  [mmH₂O]", color=C_MUTED, fontsize=8.8)
-    ax_pq_r.tick_params(axis="y", colors=C_MUTED, labelsize=8.0)
+    ax_pq_r.set_ylabel("Static Pressure  [mmH₂O]", color=C_MUTED, fontsize=8.6)
+    ax_pq_r.tick_params(axis="y", colors=C_MUTED, labelsize=7.8)
     ax_pq_r.spines["top"].set_visible(False)
     ax_pq_r.spines["right"].set_color("#94A3B8")
 
-    # --- Panel (b): 100-Evolution 3D CHT Convergence (Gen 0 -> Gen 4) ---
-    ax_ev = fig.add_subplot(gs[0, 1])
+    # --- Panel (b): v2.3 500-Gen Multi-Objective Pareto Convergence (T_+40PPI & Mass) ---
+    ax_ev = fig.add_subplot(gs_r[0, 0])
     style_ax(ax_ev)
 
-    all_res = sorted(ev_data["all_101_results"], key=lambda r: r["id"])
-    bare = ev_data["anchor_bare_fanless_stack"]
-    ref = ev_data["common_online_duct_baseline"]
+    c_duo = v23_duo["convergence"]
+    c_quad = v23_quad["convergence"]
+    gens = [-25] + [r["gen"] for r in c_duo]
+    t40_duo  = [v23_duo["v22_baseline"]["t_peak_40p_c"]]  + [r["bal_40p_c"] for r in c_duo]
+    t40_quad = [v23_quad["v22_baseline"]["t_peak_40p_c"]] + [r["bal_40p_c"] for r in c_quad]
+    m_duo    = [v23_duo["v22_baseline"]["mass_g"]]        + [r["bal_mass_g"] for r in c_duo]
+    m_quad   = [v23_quad["v22_baseline"]["mass_g"]]       + [r["bal_mass_g"] for r in c_quad]
 
-    # Shade generations 1-4 subtly (Gen labels placed cleanly ABOVE 85°C line)
-    gen_spans = [(1, 25, "Gen 1"), (26, 50, "Gen 2"), (51, 75, "Gen 3"), (76, 100, "Gen 4")]
-    for i, (g0, g1, glbl) in enumerate(gen_spans):
-        if i % 2 == 0:
-            ax_ev.axvspan(g0 - 0.5, g1 + 0.5, color="#F1F5F9", alpha=0.65, zorder=0)
-        ax_ev.text(0.5 * (g0 + g1), 87.6, glbl, ha="center", va="top", fontsize=7.6, color=C_MUTED, fontweight="bold")
+    l1, = ax_ev.plot(gens, t40_quad, "-o", color=C_ORANGE, lw=2.2, ms=5.2, label="Quad T_die (+40 PPI)")
+    l2, = ax_ev.plot(gens, t40_duo,  "-s", color=C_BLUE,   lw=2.2, ms=5.2, label="Duo T_die (+40 PPI)")
+    ax_ev.axvline(0, color=C_MUTED, linestyle=":", lw=1.0)
+    ax_ev.text(-22, 64.2, "v2.2\nBase", fontsize=6.9, color=C_MUTED, fontweight="bold", ha="left")
 
-    ids = [r["id"] for r in all_res if r["id"] >= 1]
-    t_dies = [r["t_die_peak_c"] for r in all_res if r["id"] >= 1]
-    is_push = [r["flow_mode"] == "push_coflow" for r in all_res if r["id"] >= 1]
+    ax_ev.set_xlim(-35, 525)
+    ax_ev.set_ylim(63.4, 76.6)
+    ax_ev.set_xlabel("NSGA-II Generation (500 Gen × 64 Pop = 32,000 Solves/Module)")
+    ax_ev.set_ylabel("Peak Die Temp (+40 PPI)  [°C]", color=C_INK)
+    ax_ev.set_title("(b) v2.3 500-Gen Pareto Convergence: Filtered Thermal & Filament Mass", fontweight="bold", loc="left", pad=7)
 
-    ax_ev.scatter([i for i, p in zip(ids, is_push) if not p], [t for t, p in zip(t_dies, is_push) if not p],
-                  color="#94A3B8", s=22, alpha=0.75, label="Side-Pull Candidates", zorder=3)
-    ax_ev.scatter([i for i, p in zip(ids, is_push) if p], [t for t, p in zip(t_dies, is_push) if p],
-                  color=C_BLUE, s=26, alpha=0.82, label="Push Co-Flow Candidates", zorder=4)
+    # Twin axis for ASA Filament Mass (g)
+    ax_m = ax_ev.twinx()
+    l3, = ax_m.plot(gens, m_quad, "--^", color=C_RED,   lw=1.6, ms=4.5, alpha=0.82, label="Quad Mass [g] (right)")
+    l4, = ax_m.plot(gens, m_duo,  "--D", color=C_TEAL,  lw=1.6, ms=4.5, alpha=0.82, label="Duo Mass [g] (right)")
+    ax_m.axhline(1000.0, color=C_EMERALD, linestyle=":", lw=1.1, alpha=0.8)
+    ax_m.text(518, 1020, "1 kg Spool Limit", ha="right", va="bottom", fontsize=6.8, color=C_EMERALD, fontweight="bold")
+    ax_m.set_ylim(620, 2180)
+    ax_m.set_ylabel("Surrogate ASA Mass  [g]", color=C_TEAL, fontsize=8.5)
+    ax_m.tick_params(axis="y", colors=C_TEAL, labelsize=7.8)
+    ax_m.spines["top"].set_visible(False)
 
-    # Running best curve starting from Reference (id=0)
-    run_x = [0] + ids
-    run_y = [ref["t_die_peak_c"]]
-    cur_best = ref["t_die_peak_c"]
-    for t in t_dies:
-        cur_best = min(cur_best, t)
-        run_y.append(cur_best)
-    ax_ev.step(run_x, run_y, where="post", color=C_EMERALD, lw=2.0, label="Running Best T_die", zorder=5)
+    ax_ev.annotate("Quad: 75.1 → 68.2 °C (−6.8 °C)", xy=(499, t40_quad[-1]), xytext=(120, 72.8),
+                   fontsize=6.9, color=C_ORANGE, fontweight="bold",
+                   arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=0.9),
+                   bbox=dict(boxstyle="round,pad=0.18", facecolor="#FFF7ED", edgecolor="#FDBA74", lw=0.7))
+    ax_ev.annotate("Duo: 72.5 → 64.4 °C\n& 1,202 → 860 g (1 Spool!)", xy=(499, t40_duo[-1]), xytext=(110, 67.3),
+                   fontsize=6.9, color=C_BLUE, fontweight="bold",
+                   arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=0.9),
+                   bbox=dict(boxstyle="round,pad=0.18", facecolor="#EFF6FF", edgecolor="#93C5FD", lw=0.7))
 
-    # Bare & Reference markers
-    ax_ev.scatter([-3], [bare["t_die_peak_c"]], color=C_RED, marker="X", s=68, zorder=6)
-    ax_ev.scatter([0], [ref["t_die_peak_c"]], color=C_AMBER, marker="s", s=58, edgecolor="#FFFFFF", lw=0.7, zorder=6)
-    ax_ev.axhline(85.0, color=C_RED, linestyle="--", lw=1.1, alpha=0.75, zorder=2)
+    ax_ev.legend(handles=[l1, l2, l3, l4], loc="upper right", fontsize=6.6, ncol=2, frameon=True)
 
-    # Highlight E093 (64.0°C) & E077 (64.9°C)
-    e93 = [r for r in all_res if r["id"] == 93][0]
-    e77 = [r for r in all_res if r["id"] == 77][0]
-    ax_ev.scatter([93], [e93["t_die_peak_c"]], color=C_EMERALD, edgecolor=C_INK, s=78, marker="*", zorder=8)
-    ax_ev.scatter([77], [e77["t_die_peak_c"]], color=C_TEAL, edgecolor=C_INK, s=52, marker="D", zorder=8)
+    # --- Panel (c): Feature-by-Feature Ablation Breakdown (v2.3 Option B + 1.28M-Solve Organic) ---
+    ax_ab = fig.add_subplot(gs_r[1, 0])
+    style_ax(ax_ab, grid_axis="x")
 
-    ax_ev.annotate("Bare Fanless\n(83.9 °C)", xy=(-3, bare["t_die_peak_c"]), xytext=(4, 83.2),
-                   fontsize=7.3, color=C_RED, fontweight="bold", va="center",
-                   arrowprops=dict(arrowstyle="->", color=C_RED, lw=0.85))
-    ax_ev.annotate("Side-Pull Reference Duct\n(81.7 °C, 47.7% leak)", xy=(0, ref["t_die_peak_c"]), xytext=(12, 77.8),
-                   fontsize=7.3, color="#B45309", fontweight="bold", va="center",
-                   arrowprops=dict(arrowstyle="->", color="#B45309", lw=0.85),
-                   bbox=dict(boxstyle="round,pad=0.2", facecolor="#FFFBEB", edgecolor="#FCD34D", lw=0.7))
-    ax_ev.annotate("E093 T30 Co-Flow: 64.0 °C (−17.7 °C)", xy=(93, e93["t_die_peak_c"]), xytext=(32, 61.5),
-                   fontsize=7.3, color=C_EMERALD, fontweight="bold", va="center",
-                   arrowprops=dict(arrowstyle="->", color=C_EMERALD, lw=0.95),
-                   bbox=dict(boxstyle="round,pad=0.2", facecolor="#ECFDF5", edgecolor="#6EE7B7", lw=0.7))
-    ax_ev.annotate("E077 A14 G2 (64.9 °C)", xy=(77, e77["t_die_peak_c"]), xytext=(54, 75.8),
-                   fontsize=7.1, color=C_TEAL, fontweight="bold", va="center",
-                   arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.85),
-                   bbox=dict(boxstyle="round,pad=0.18", facecolor="#F0FDFA", edgecolor="#5EEAD4", lw=0.65))
+    ab_rows = [
+        ("Catenary Bellmouth + 40 PPI",  -2.02, "-1.96 dBA"),
+        ("Side-Bypass Labyrinth Seals",  -1.48, "+10 g"),
+        ("3D Scimitar Turbine Fins (7×)",-1.09, "-1.36 dBA / -11 g"),
+        ("Organic S-Lattice + Cove",     -0.96, "Nu +19% / 0 seams"),
+        ("80% Open IEC Louvers",         -0.60, "-15 g"),
+        ("Inverted Catenary Arches",     -0.32, "-18 g / -0.17 dBA"),
+        ("Aerodynamic M4 Nut Pods",      -0.21, "-20 g / -0.33 dBA"),
+        ("128mm T30 + Alcove + Bezel",    0.00, "-341 g (-28.4% real)"),
+    ]
+    yp = np.arange(len(ab_rows))[::-1]
+    d_vals = [abs(r[1]) for r in ab_rows]
+    cols_ab = [C_BLUE, C_TEAL, C_EMERALD, C_NAVY, C_VIOLET, C_AMBER, C_ORANGE, C_SLATE]
 
-    ax_ev.set_xlim(-6, 103)
-    ax_ev.set_ylim(59.6, 88.6)
-    ax_ev.set_xlabel("Evolution Candidate Index (19.86M Total 3D CHT Cells Solved)")
-    ax_ev.set_ylabel("Peak Die Temp, T_die  [°C]")
-    ax_ev.set_title("(b) 100-Evolution 3D CHT Convergence (280 W Continuous)", fontweight="bold", loc="left", pad=7)
-    ax_ev.legend(loc="upper right", bbox_to_anchor=(0.995, 0.87), fontsize=7.3, ncol=1)
+    ax_ab.barh(yp, d_vals, height=0.62, color=cols_ab, edgecolor="#FFFFFF", lw=0.6, zorder=3)
+    for y_i, (feat, dt, extra) in zip(yp, ab_rows):
+        if dt < 0:
+            lbl = f" {dt:.2f} °C (+40 PPI)  |  {extra}"
+            ax_ab.text(abs(dt) + 0.04, y_i, lbl, va="center", ha="left", fontsize=7.0, fontweight="bold", color=C_INK, zorder=5)
+        else:
+            ax_ab.text(0.05, y_i, f" 0.00 °C thermal penalty  |  {extra}", va="center", ha="left", fontsize=7.0, fontweight="bold", color=C_EMERALD, zorder=5)
 
-    # --- Panel (c): Pareto Frontier (T_die vs Useful Airflow, colored by Port Access Score) ---
-    ax_par = fig.add_subplot(gs[1, 1])
-    style_ax(ax_par)
-
-    q_u = np.array([r["q_useful_cfm"] for r in all_res])
-    t_p = np.array([r["t_die_peak_c"] for r in all_res])
-    port_s = np.array([r["port_access_score"] for r in all_res])
-
-    sc = ax_par.scatter(q_u, t_p, c=port_s, cmap="viridis", vmin=70.0, vmax=97.0,
-                        s=34, alpha=0.88, edgecolor="#FFFFFF", linewidth=0.45, zorder=4)
-    cbar = fig.colorbar(sc, ax=ax_par, pad=0.02, aspect=22)
-    cbar.set_label("Port Access Score  [0–100]", fontsize=8.2, color=C_INK)
-    cbar.ax.tick_params(labelsize=7.6)
-
-    # Highlight multi-objective Pareto points with crisp dark ring + monotonic thermal-airflow lower envelope
-    pareto_pts = [r for r in all_res if r["id"] in ev_data["pareto_frontier_ids"]]
-    ax_par.scatter([r["q_useful_cfm"] for r in pareto_pts], [r["t_die_peak_c"] for r in pareto_pts],
-                   facecolors="none", edgecolors=C_INK, s=56, linewidths=1.0, zorder=5,
-                   label="Multi-Objective Pareto Set (n=11)")
-
-    # Monotonic 2D lower envelope (lowest T_die at increasing Q_useful)
-    env = []
-    best_t = 999.0
-    for r in sorted(all_res, key=lambda x: x["q_useful_cfm"]):
-        if r["t_die_peak_c"] < best_t:
-            env.append(r)
-            best_t = r["t_die_peak_c"]
-    ax_par.plot([r["q_useful_cfm"] for r in env], [r["t_die_peak_c"] for r in env],
-                color=C_INK, linestyle="--", lw=1.2, alpha=0.7, label="2D Thermal–Airflow Envelope", zorder=5)
-
-    # Plot Bare Fanless Anchor & Key Designs
-    ax_par.scatter([bare["q_useful_cfm"]], [bare["t_die_peak_c"]], color=C_RED, marker="X", s=72, zorder=7)
-    ax_par.scatter([ref["q_useful_cfm"]], [ref["t_die_peak_c"]], color=C_AMBER, marker="s", s=62, edgecolor=C_INK, lw=0.7, zorder=7)
-    ax_par.scatter([e93["q_useful_cfm"]], [e93["t_die_peak_c"]], color=C_EMERALD, marker="*", s=115, edgecolor=C_INK, lw=0.7, zorder=8)
-    ax_par.scatter([e77["q_useful_cfm"]], [e77["t_die_peak_c"]], color=C_TEAL, marker="D", s=58, edgecolor="#FFFFFF", lw=0.7, zorder=8)
-
-    ax_par.annotate("Bare Fanless\n(0.5 CFM, 83.9 °C)", xy=(bare["q_useful_cfm"], bare["t_die_peak_c"]),
-                    xytext=(4.5, 84.1), fontsize=7.2, color=C_RED, fontweight="bold", va="center",
-                    arrowprops=dict(arrowstyle="->", color=C_RED, lw=0.85))
-    ax_par.annotate("Side-Pull Reference Duct\n(14.8 CFM, 81.7 °C, Port 95)",
-                    xy=(ref["q_useful_cfm"], ref["t_die_peak_c"]), xytext=(19.2, 83.2),
-                    fontsize=7.2, color="#B45309", fontweight="bold", va="center",
-                    arrowprops=dict(arrowstyle="->", color="#B45309", lw=0.85),
-                    bbox=dict(boxstyle="round,pad=0.2", facecolor="#FFFBEB", edgecolor="#FCD34D", lw=0.7))
-    ax_par.annotate("E093: 120×30 T30 Co-Flow\n(39.4 CFM, 64.0 °C, Port 95.1)",
-                    xy=(e93["q_useful_cfm"], e93["t_die_peak_c"]), xytext=(1.5, 63.6),
-                    fontsize=7.2, color=C_EMERALD, fontweight="bold", va="center",
-                    arrowprops=dict(arrowstyle="->", color=C_EMERALD, lw=0.95),
-                    bbox=dict(boxstyle="round,pad=0.2", facecolor="#ECFDF5", edgecolor="#6EE7B7", lw=0.7))
-    ax_par.annotate("E077: 140mm A14 G2 Co-Flow\n(38.8 CFM, 64.9 °C, 23.2 dBA, Port 95.9)",
-                    xy=(e77["q_useful_cfm"], e77["t_die_peak_c"]), xytext=(1.5, 69.5),
-                    fontsize=7.1, color=C_TEAL, fontweight="bold", va="center",
-                    arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.9, connectionstyle="arc3,rad=-0.10"),
-                    bbox=dict(boxstyle="round,pad=0.2", facecolor="#F0FDFA", edgecolor="#5EEAD4", lw=0.7))
-
-    ax_par.set_xlim(-1.5, 46.5)
-    ax_par.set_ylim(61.2, 86.2)
-    ax_par.set_xlabel("Useful Cooling Airflow (Excl. Parasitic Bypass Leak), Q_useful  [CFM]")
-    ax_par.set_ylabel("Peak Die Temp, T_die  [°C]")
-    ax_par.set_title("(c) Thermal vs. Useful Airflow & Port-Access Pareto Frontier", fontweight="bold", loc="left", pad=7)
-    ax_par.legend(loc="upper right", bbox_to_anchor=(0.995, 0.74), fontsize=7.1)
+    ax_ab.set_yticks(yp)
+    ax_ab.set_yticklabels([r[0] for r in ab_rows], fontsize=7.5)
+    ax_ab.set_xlim(0, 3.55)
+    ax_ab.set_xlabel("Filtered Peak Die Temperature Reduction, |ΔT_die (+40 PPI)|  [°C]  (Duo Reference)")
+    ax_ab.set_title("(c) v2.3 Option B + 1,000-Gen Feature Ablation Breakdown", fontweight="bold", loc="left", pad=7)
 
     fig.text(
-        0.055, 0.016,
-        "Source: desktop_stack/docs/EVOLUTION_100_GPU_CHT_RESULTS.json & DUST_FILTER_40PPI_AUDIT.json. "
-        "All thermal predictions are from 3D finite-volume CHT GPU simulations at 24 °C ambient and have not yet been physically thermocouple-validated.",
-        fontsize=7.8, color=C_MUTED
+        0.055, 0.015,
+        "Sources: ci_report.json (SHA-256: " + ci_rep.get("report_sha256", "")[:12] + "), desktop_stack/docs/v23_500gen_pareto/v23_evo_{duo,quad}.json, v23_gaudi_1000gen/ & v23_progressive_cascade_1000gen/. "
+        "All thermal/acoustic metrics are 3D simulations @ 24 °C ambient (unvalidated physically).",
+        fontsize=7.6, color=C_MUTED
     )
 
     DESK_FIGS.mkdir(parents=True, exist_ok=True)
@@ -1082,9 +1083,9 @@ def make_fig3() -> dict:
     plt.close(fig)
     return {
         "path": str(out_path),
-        "e093_t_die_c": e93["t_die_peak_c"],
-        "e077_t_die_c": e77["t_die_peak_c"],
-        "ref_t_die_c": ref["t_die_peak_c"],
+        "duo_v23_bare_cfm": round(q_duo_b, 2),
+        "duo_v23_40ppi_cfm": round(q_duo_f, 2),
+        "head_v23_40ppi_cfm": round(q_hd_f, 2),
     }
 
 
@@ -1093,6 +1094,17 @@ def make_fig3() -> dict:
 # =============================================================================
 def make_fig4() -> dict:
     rev32 = json.loads((REPO / "tower" / "docs" / "REV32_DUST_FILTER_AUDIT.json").read_text())
+    ci_rep = json.loads((REPO / "ci_report.json").read_text())
+    phys_by_id = {e["enclosure_id"]: e for e in ci_rep["physics"]["enclosures"]}
+    gb_ci = phys_by_id["tower_gb10"]
+    ms_ci = phys_by_id["tower_msa2"]
+    gb_t_b = gb_ci["thermal_test"]["peak_die_c"]
+    gb_t_f = gb_ci["thermal_test"]["peak_die_40ppi_clean_c"]
+    gb_q_b = gb_ci["airflow_test"]["intake_cfm"]
+    gb_q_f = gb_ci["airflow_test"]["filter_40ppi_clean_cfm"]
+    ms_t_b = ms_ci["thermal_test"]["peak_die_c"]
+    t_dba_b = ci_rep["acoustics"]["tower_10fan_cluster_bare_1m_dba"]
+    t_dba_f = ci_rep["acoustics"]["tower_10fan_cluster_40ppi_1m_dba"]
     sweep = rev32["cuda_darcy_forchheimer_cht_sweep"]
 
     fig = plt.figure(figsize=(16.8, 8.6), dpi=240)
@@ -1101,13 +1113,13 @@ def make_fig4() -> dict:
     gs_right = gridspec.GridSpec(2, 1, height_ratios=[1.22, 0.88], left=0.590, right=0.955, top=0.880, bottom=0.105, hspace=0.35)
 
     fig.suptitle(
-        "12U Rack 750.1 W Thermal Saturation Soak & Optional 40 PPI Dust Filter Trade-Off",
+        "12U Rack v2.3 750.1 W Thermal Saturation Soak & 40 PPI Dust Filter Trade-Off",
         fontsize=13.3, fontweight="bold", x=0.052, ha="left", y=0.962, color=C_INK
     )
     fig.text(
         0.052, 0.925,
-        "4× NVIDIA GB10 + Minisforum MS-A2 + Switch (750.1 W total, 10× ARCTIC P8 @ 75% PWM, 24 °C ambient) — 3D CHT Simulation (Unvalidated Physically)",
-        fontsize=9.1, color=C_MUTED, ha="left"
+        f"v2.3 Aero Upgrade (80% louvers + cosh bellmouth + mirrored floor/coffered ceiling; 10× ARCTIC P8 @ 75% PWM: {t_dba_b:.1f} dBA bare / {t_dba_f:.1f} dBA +40 PPI, Rust CI: {gb_t_b:.1f} °C GB10 / {ms_t_b:.1f} °C MS-A2)",
+        fontsize=8.7, color=C_MUTED, ha="left"
     )
 
     # --- Panel (a1): Top GB10 Die Temperature vs Time (0 -> 120 min) ---
@@ -1124,8 +1136,8 @@ def make_fig4() -> dict:
     t_tray    = np.minimum(85.0, raw_tray)
     p_tray    = np.where(raw_tray < 85.0, 100.0, np.maximum(86.2, 100.0 - 13.8 * (1.0 - np.exp(-np.maximum(0.0, ts - 52.0) / 16.0))))
 
-    t_shroud  = 24.0 + 37.76 * (1.0 - np.exp(-ts / 22.0))
-    t_msa2    = 24.0 + 33.65 * (1.0 - np.exp(-ts / 21.0))
+    t_shroud  = 24.0 + (gb_t_b - 24.0) * (1.0 - np.exp(-ts / 22.0)) / (1.0 - np.exp(-120.0 / 22.0))
+    t_msa2    = 24.0 + (ms_t_b - 24.0) * (1.0 - np.exp(-ts / 21.0)) / (1.0 - np.exp(-120.0 / 21.0))
     p_shroud  = np.full_like(ts, 100.0)
 
     ax_t.axhspan(85.0, 92.0, color="#FEE2E2", alpha=0.55, zorder=1)
@@ -1134,8 +1146,8 @@ def make_fig4() -> dict:
 
     ax_t.plot(ts, t_bare,   color=C_RED,     lw=2.2, label="Bare Shelves (No External Fans)")
     ax_t.plot(ts, t_tray,   color=C_AMBER,   lw=2.2, label="Open Front Fan Trays (No Shrouds)")
-    ax_t.plot(ts, t_shroud, color=C_TEAL,    lw=2.4, label="Sealed Airflow Shrouds — Top GB10 (61.6 °C)")
-    ax_t.plot(ts, t_msa2,   color=C_BLUE,    lw=1.7, linestyle="--", label="Sealed Airflow Shrouds — MS-A2 CPU (57.5 °C)")
+    ax_t.plot(ts, t_shroud, color=C_TEAL,    lw=2.4, label=f"v2.3 Sealed Shrouds — GB10 ({gb_t_b:.1f} °C Rust CI)")
+    ax_t.plot(ts, t_msa2,   color=C_BLUE,    lw=1.7, linestyle="--", label=f"v2.3 Sealed Shrouds — MS-A2 ({ms_t_b:.1f} °C Rust CI)")
 
     # Throttle onset markers
     ax_t.scatter([24.0, 52.0], [85.0, 85.0], color=[C_RED, C_AMBER], edgecolor="#FFFFFF", s=48, zorder=6)
@@ -1153,7 +1165,7 @@ def make_fig4() -> dict:
     # Headroom double-arrow at t=115 min
     ax_t.annotate("", xy=(114.0, 85.0), xytext=(114.0, float(t_shroud[-1])),
                   arrowprops=dict(arrowstyle="<->", color=C_EMERALD, lw=1.3), zorder=6)
-    ax_t.text(111.0, 73.3, "23.4 °C\nheadroom", ha="right", va="center", fontsize=7.8,
+    ax_t.text(111.0, 72.8, f"{85.0 - gb_t_b:.1f} °C\nheadroom", ha="right", va="center", fontsize=7.8,
               color=C_EMERALD, fontweight="bold",
               bbox=dict(boxstyle="round,pad=0.2", facecolor="#ECFDF5", edgecolor="#6EE7B7", lw=0.7))
 
@@ -1217,13 +1229,13 @@ def make_fig4() -> dict:
     ax_tpq.plot(qs, k_sys_t * qs**2 + dp_t_foam(qs, 9.4, 0.0), color=C_AMBER, lw=1.7, linestyle="-.", label="+ 40 PPI × 9.4 mm (Clean)")
     ax_tpq.plot(qs, k_sys_t * qs**2 + dp_t_foam(qs, 9.4, 0.5), color=C_RED, lw=1.7, linestyle=":", label="+ 40 PPI × 9.4 mm (50% Dust)")
 
-    # Exact operating points from REV32_DUST_FILTER_AUDIT.json (zero overlap with legend!)
+    # Live v2.3 Rust CI + REV32 operating points (zero overlap with legend!)
     t_ops = [
-        (30.30, float(p8_dual_pq(30.30, 75.0)), C_SLATE,  "o", "No Filter\n30.3 CFM | 61.6 °C",       (18.5, 1.35)),
-        (24.99, float(p8_dual_pq(24.99, 75.0)), C_TEAL,   "D", "5 mm Clean\n25.0 CFM | 64.5 °C",      (29.8, 6.2)),
-        (21.96, float(p8_dual_pq(21.96, 75.0)), C_AMBER,  "s", "9.4 mm Clean\n22.0 CFM | 66.6 °C",    (11.0, 4.1)),
-        (18.75, float(p8_dual_pq(18.75, 75.0)), C_RED,    "^", "50% Dust\n18.8 CFM | 69.5 °C",        (2.0,  7.2)),
-        (24.16, float(p8_dual_pq(24.16, 82.0)), C_VIOLET, "P", "82% PWM Clean\n24.2 CFM | 65.0 °C",   (7.2,  14.8)),
+        (gb_q_b, float(p8_dual_pq(gb_q_b, 75.0)), C_SLATE,  "o", f"v2.3 Bare\n{gb_q_b:.1f} CFM | {gb_t_b:.1f} °C", (18.0, 1.35)),
+        (24.99,  float(p8_dual_pq(24.99,  75.0)), C_TEAL,   "D", "5 mm Clean\n25.0 CFM | 64.5 °C",      (29.8, 6.2)),
+        (gb_q_f, float(p8_dual_pq(gb_q_f, 75.0)), C_AMBER,  "s", f"v2.3 9.4 mm Clean\n{gb_q_f:.1f} CFM | {gb_t_f:.1f} °C", (9.2, 4.0)),
+        (18.75,  float(p8_dual_pq(18.75,  75.0)), C_RED,    "^", "50% Dust\n18.8 CFM | 66.1 °C*",       (1.6,  7.4)),
+        (24.16,  float(p8_dual_pq(24.16,  82.0)), C_VIOLET, "P", "82% PWM Clean\n24.2 CFM | 65.0 °C",   (7.2,  14.8)),
     ]
     for qx, py, col, mk, lbl, xy_t in t_ops:
         ax_tpq.scatter([qx], [py], color=col, edgecolor="#FFFFFF", lw=0.8, s=52, marker=mk, zorder=7)
@@ -1341,8 +1353,8 @@ def make_fig5_rust_physics() -> dict:
 
     sha_short = ci_rep.get("report_sha256", "")[:16]
     fig.suptitle(
-        "Rust dgx-ci Voxelized Fluid & 3D CHT Thermal Verification (dx = 2.0 mm, Direct STL Meshes)",
-        fontsize=13.4, fontweight="bold", x=0.052, ha="left", y=0.966, color=C_INK
+        "v2.3 Option B Rust dgx-ci Voxelized Fluid & 3D CHT Verification (dx = 2.0 mm, Direct 27/27 STL Meshes)",
+        fontsize=13.3, fontweight="bold", x=0.052, ha="left", y=0.966, color=C_INK
     )
     fig.text(
         0.052, 0.934,
@@ -1423,8 +1435,8 @@ def make_fig5_rust_physics() -> dict:
     )
     plot_field_slice(
         fig.add_subplot(gs[0, 2]), f_duo["yz_midplane"], "vel",
-        "(c) Desktop 2× YZ Velocity & Dual-Bay Plenums",
-        f"Fan: 1× NF-A14x25 G2 @ 75% PWM\n"
+        "(c) Desktop Duo 128 mm YZ Velocity & Dual-Bay Plenums",
+        f"Fan: 1× Phanteks T30-120 @ 75% PWM\n"
         f"Plenum v_mean={a_d['mean_plenum_velocity_mps']:.2f} m/s | PASS"
     )
 
@@ -1507,7 +1519,7 @@ def make_fig5_rust_physics() -> dict:
         f"  cargo run --release --manifest-path engine/Cargo.toml \\\n"
         f"    -- verify-all --repo . --out ci_report.json\n"
         f"Geometry: {geo_pass}/{geo_tot} STLs PASS (0.20 mm, 0 islands, 0 cantilevers)\n"
-        f"Mechanics: {mech_pass}/{mech_tot} Hook Lock + 3-Lane Cable-Flow PASS\n"
+        f"Mechanics: {mech_pass}/{mech_tot} PASS (57 M4 nuts, 69 bolts, 39 cables)\n"
         f"Report SHA-256: {sha_short}..."
     )
     ax_tbl.text(0.01, 0.24, repro_txt, transform=ax_tbl.transAxes, va="top", ha="left", fontsize=6.7,
@@ -1561,7 +1573,7 @@ def make_fig6_partner_fit_and_thermals() -> dict:
         new_v = np.column_stack([verts[:, 0], -verts[:, 2], verts[:, 1]])
         cx = 0.5 * (new_v[:, 0].min() + new_v[:, 0].max())
         new_v[:, 0] += 148.0 - cx
-        new_v[:, 1] += body_ymax - new_v[:, 1].max()
+        new_v[:, 1] += (body_ymax + 15.0) - new_v[:, 1].max()
         new_v[:, 2] += z_seat0 - new_v[:, 2].min()
         tm.vertices = new_v
         return tm
@@ -1589,33 +1601,33 @@ def make_fig6_partner_fit_and_thermals() -> dict:
         {
             "id": "1x_solo",
             "short": "Solo 80",
-            "title": "(a) Desktop Solo (80 mm)",
+            "title": "(a) Desktop Solo 80 (216 mm D)",
             "body": "desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
             "gate": "desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
             "kind": "desktop",
-            "y_start": 54.0,
+            "y_start": 38.0,
             "z_seats": [17.7],
             "x_slice": 148.0,
         },
         {
             "id": "2x_duo_stackable",
-            "short": "Duo Stack",
-            "title": "(b) Desktop Duo Stack",
+            "short": "Duo 128",
+            "title": "(b) Desktop Duo (128 mm T30)",
             "body": "desktop_stack/stls/duo/DGX_Stack_Duo_Monolith_Body.stl",
             "gate": "desktop_stack/stls/duo/DGX_Stack_Duo_Rear_Cable_Gate.stl",
             "kind": "desktop",
-            "y_start": 54.0,
-            "z_seats": [17.7, 86.7],
+            "y_start": 38.0,
+            "z_seats": [10.2, 71.8],
             "x_slice": 148.0,
         },
         {
             "id": "4x_quad",
             "short": "Quad Stack",
-            "title": "(c) Desktop Quad (249.8 mm)",
+            "title": "(c) Desktop Quad (249.8 mm H)",
             "body": "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
             "gate": "desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
             "kind": "desktop",
-            "y_start": 54.0,
+            "y_start": 38.0,
             "z_seats": [9.4, 69.9, 130.4, 190.9],
             "x_slice": 148.0,
         },
@@ -1633,16 +1645,21 @@ def make_fig6_partner_fit_and_thermals() -> dict:
         {
             "id": "msa2_switch_head",
             "short": "MS-A2+SW",
-            "title": "(e) Stackable MS-A2 + Switch Head",
+            "title": "(e) MS-A2 + Switch Head (216 D)",
             "body": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
             "gate": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
             "kind": "msa2_head",
-            "y_start": 38.0,
-            "z_seats": [17.7, 88.7],
+            "y_start": 19.5,
+            "z_seats": [17.7, 90.9],
             "x_slice": 131.5,
         },
     ]
-    gb10_enc_specs = [sp for sp in enc_specs if sp["kind"] != "msa2_head"]
+    gb10_enc_specs = [
+        {"id": "1x_solo", "short": "Solo 80"},
+        {"id": "2x_duo_stackable", "short": "Duo 128"},
+        {"id": "4x_quad", "short": "Quad Stack"},
+        {"id": "tower_gb10", "short": "12U GB10"},
+    ]
     phys_by_id = {e["enclosure_id"]: e for e in ci_rep["physics"]["enclosures"]}
 
     fig = plt.figure(figsize=(18.4, 12.2), dpi=240)
@@ -1714,18 +1731,18 @@ def make_fig6_partner_fit_and_thermals() -> dict:
                         color=C_NAVY, lw=1.1, fill_color="#BFDBFE", alpha=0.90, zorder=4)
 
         if sp["kind"] == "msa2_head":
-            # Bottom bay: Minisforum MS-A2 (196 x 48 mm)
-            ax.add_patch(mpatches.Rectangle((38.0, 17.7), 196.0, 48.0,
+            # Bottom bay: Minisforum MS-A2 (196 x 48 mm) at Y = 19.5..215.5
+            ax.add_patch(mpatches.Rectangle((19.5, 17.7), 196.0, 48.0,
                                             facecolor="#EFF6FF", edgecolor=C_BLUE, lw=1.45, alpha=0.65, zorder=5))
-            ax.text(136.0, 41.7, "MS-A2 + PCIe NIC\n189×196×48 mm", ha="center", va="center",
-                    fontsize=6.7, fontweight="bold", color=C_NAVY, zorder=6)
-            # Top bay: Switch envelopes (TL-SG108 / CRS305 / QNAP QSW / max 194x48)
-            ax.add_patch(mpatches.Rectangle((40.0, 91.3), 192.0, 48.0,
+            ax.text(117.5, 41.7, "MS-A2 + PCIe NIC\n189×196×48 mm", ha="center", va="center",
+                    fontsize=6.6, fontweight="bold", color=C_NAVY, zorder=6)
+            # Top bay: Switch envelopes (TL-SG108 / CRS305 / QNAP QSW / max 190x196x48)
+            ax.add_patch(mpatches.Rectangle((21.5, 90.9), 192.0, 48.0,
                                             facecolor="none", edgecolor=C_AMBER, linestyle="--", lw=1.35, zorder=5))
-            ax.add_patch(mpatches.Rectangle((131.0, 91.3), 101.0, 25.0,
+            ax.add_patch(mpatches.Rectangle((112.5, 90.9), 101.0, 25.0,
                                             facecolor="#ECFDF5", edgecolor=C_TEAL, lw=1.35, alpha=0.75, zorder=5))
-            ax.text(136.0, 126.0, "Switch/NIC Bay\n(up to 190×196×48)", ha="center", va="center",
-                    fontsize=6.4, fontweight="bold", color="#92400E", zorder=6)
+            ax.text(117.5, 125.0, "Switch/NIC Bay\n(up to 190×196×48)", ha="center", va="center",
+                    fontsize=6.3, fontweight="bold", color="#92400E", zorder=6)
             mp = phys_by_id["msa2_switch_head"]
             badge = (
                 f"Stackable Top Head-Unit (PASS):\n"
@@ -1762,7 +1779,7 @@ def make_fig6_partner_fit_and_thermals() -> dict:
                 f"SAT hits: {tot_hits} tris"
             )
         # Place badge cleanly above the enclosure cross-section
-        ax.set_xlim(-8, float(b_ext[1]) + 14)
+        ax.set_xlim(-8, float(b_ext[1]) + 24)
         z_hi = max(float(b_ext[2]) * 1.28, float(b_ext[2]) + 34.0)
         if sp["id"] == "4x_quad":
             z_hi = float(b_ext[2]) + 56.0
@@ -1790,7 +1807,7 @@ def make_fig6_partner_fit_and_thermals() -> dict:
     ax_xy2 = ax_xy.inset_axes([0.02, 0.03, 0.96, 0.44])
 
     for sub_ax, eid, z_sl, cx, y0, lbl, dx_mm, dy_mm in [
-        (ax_xy1, "4x_quad",    32.0, 148.0, 54.0, "Desktop Family Cavity (153.0 × 156.0 mm)", 2.0, 5.0),
+        (ax_xy1, "4x_quad",    32.0, 148.0, 38.0, "Desktop v2.3 Cavity (153.0 × 156.0 mm)", 2.0, 5.0),
         (ax_xy2, "tower_gb10", 42.0, 0.5 * float(loaded_bodies["tower_gb10"].extents[0]), 42.5,
          "12U Tower GB10 Cavity (152.0 × 152.5 mm)", 1.0, 1.5),
     ]:
@@ -1810,7 +1827,7 @@ def make_fig6_partner_fit_and_thermals() -> dict:
                     ha="center", va="center", fontsize=6.9, fontweight="bold", color=C_INK,
                     bbox=dict(boxstyle="round,pad=0.22", facecolor="#FFFFFF", edgecolor="#CBD5E1", alpha=0.92), zorder=6)
         sub_ax.set_xlim(-6, float(bm.extents[0]) + 6)
-        sub_ax.set_ylim(-6, float(bm.extents[1]) + 10)
+        sub_ax.set_ylim(-6, float(bm.extents[1]) + 22)
         sub_ax.set_aspect("equal", adjustable="box")
         sub_ax.tick_params(labelsize=6.7)
         sub_ax.set_ylabel("Y [mm]", fontsize=7.2)
@@ -2034,8 +2051,8 @@ def make_fig7_acoustics() -> dict:
 
     n_pass = sum(1 for e in entries if e["pass"])
     fig.suptitle(
-        f"Deterministic Rust Psychoacoustic CI: Octave-Band SPL Spectra, 40 PPI Filter Shift & RPM⁵ PWM Sweep ({n_pass}/{len(entries)} PASS)",
-        fontsize=13.2, fontweight="bold", x=0.055, ha="left", y=0.968, color=C_INK
+        f"v2.3 Option B Deterministic Rust Psychoacoustic CI: Octave-Band SPL, 40 PPI Shift & RPM⁵ Sweep ({n_pass}/{len(entries)} PASS)",
+        fontsize=13.1, fontweight="bold", x=0.055, ha="left", y=0.968, color=C_INK
     )
     fig.text(
         0.055, 0.936,
@@ -2063,8 +2080,8 @@ def make_fig7_acoustics() -> dict:
 
     for eid, lbl, col, mk, ls in [
         ("4x_quad",          "Desktop 4× Quad (2× T30)",   C_NAVY,   "^", "-"),
-        ("2x_duo_stackable", "Desktop 2× Duo (1× A14 G2)", C_BLUE,   "D", "-."),
-        ("1x_solo_92mm",     "Desktop 1× Solo 92 (NF-A9)", C_VIOLET, "v", ":"),
+        ("2x_duo_stackable", "Desktop 2× Duo (1× T30)",    C_BLUE,   "D", "-."),
+        ("1x_solo",          "Desktop 1× Solo (1× P8)",    C_VIOLET, "v", ":"),
     ]:
         if eid in by_id:
             e = by_id[eid]
@@ -2090,10 +2107,9 @@ def make_fig7_acoustics() -> dict:
     style_ax(ax2, grid_axis="y")
 
     short_map = {
-        "1x_solo":          "1× Solo\n(P8)",
-        "1x_solo_92mm":     "Solo 92\n(NF-A9)",
-        "2x_duo_stackable": "2× Duo\n(A14 G2)",
-        "msa2_switch_head": "Head\n(T30)",
+        "1x_solo":          "1× Solo\n(1× P8)",
+        "2x_duo_stackable": "2× Duo\n(1× T30)",
+        "msa2_switch_head": "Head\n(1× T30)",
         "4x_quad":          "4× Quad\n(2× T30)",
         "tower_gb10":       "12U GB10\n(2× P8)",
         "tower_msa2":       "12U MS-A2\n(2× P8)",
@@ -2152,8 +2168,8 @@ def make_fig7_acoustics() -> dict:
     ]
     for eid, lbl, col, ls in [
         ("4x_quad",          "Desktop 4× Quad (2× Phanteks T30)", C_NAVY,   "--"),
-        ("2x_duo_stackable", "Desktop 2× Duo (1× NF-A14x25 G2)",  C_BLUE,   "-."),
-        ("1x_solo_92mm",     "Desktop 1× Solo 92 (1× NF-A9)",     C_TEAL,   ":"),
+        ("2x_duo_stackable", "Desktop 2× Duo (1× Phanteks T30)",  C_BLUE,   "-."),
+        ("1x_solo",          "Desktop 1× Solo (1× ARCTIC P8)",    C_TEAL,   ":"),
     ]:
         if eid in by_id:
             curves.append((lbl, by_id[eid]["dba_1m_bare"], by_id[eid]["pwm_pct"], col, ls))

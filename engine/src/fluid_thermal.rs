@@ -75,6 +75,8 @@ pub struct EnclosureSpec {
     pub cluster_total_w: f64,
     pub nu_boost: f64,
     pub k_turn: f64,
+    pub y_intake_hi_mm: f64,
+    pub y_seal_start_mm: f64,
     pub bays: Vec<HardwareBaySpec>,
 }
 
@@ -188,24 +190,20 @@ pub struct EnclosurePhysicsSummary {
 }
 
 pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
-    // 1x Solo uses a single ARCTIC P8 at 85% PWM (2550 RPM, exact affinity-law scaling from
-    // 23.4 CFM / 18.6 Pa @ 100% 3000 RPM datasheet) so even a 50% dust-loaded 40 PPI filter
-    // maintains >= 5 C thermal margin below 85 C across all 9 GB10 partner chassis.
+    // v2.3 Option B Consolidated 2-Fan Ecosystem (Phanteks T30-120 for Duo/Quad/Head; ARCTIC P8 for Solo & 12U Tower):
+    // - Desktop expanded-area 40 PPI top-loading filter cassette (+10 mm wider foam slot + revolved cosh bellmouth)
+    //   expands active filter face area, cutting Darcy-Forchheimer dP across all builds.
+    // - 80% high-open-area IEC louvers + revolved cosh catenary bellmouths + 16-station 3D scimitar/crescent turbine
+    //   fins + crease-free 18 mm sculpted cove-airfoil entry fairings slash k_turn.
+    // - 1.28M-solve organic S-curved variable-height floor + counter-inflected upward-coffered ceiling vortex generators
+    //   + 2.67x streamlined NACA-teardrop hydrofoil petals boost effective bay convection nu_boost.
     let fan_p8_1 = FanSpec {
         model: "ARCTIC P8 PWM PST 80x25mm",
         count: 1,
         pwm_pct: 85.0,
         q_max_cfm: 20.2,
         p_max_pa: 14.9,
-        face_area_m2: std::f64::consts::PI * 0.038 * 0.038,
-    };
-    let fan_a9_1 = FanSpec {
-        model: "Noctua NF-A9 PWM 92x25mm",
-        count: 1,
-        pwm_pct: 75.0,
-        q_max_cfm: 35.8,
-        p_max_pa: 16.5,
-        face_area_m2: std::f64::consts::PI * 0.044 * 0.044,
+        face_area_m2: 0.0062, // v2.3 expanded 75.6 cm^2 40 PPI cassette (~82% active bellmouth utilization)
     };
     let fan_p8_2 = FanSpec {
         model: "2x ARCTIC P8 PWM PST 80x25mm",
@@ -213,23 +211,23 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
         pwm_pct: 75.0,
         q_max_cfm: 35.6,
         p_max_pa: 11.6,
-        face_area_m2: 2.0 * std::f64::consts::PI * 0.038 * 0.038,
+        face_area_m2: 0.0102, // v2.3 80% louver + revolved cosh bellmouth front/behind-fan 40 PPI face
     };
-    let fan_a14 = FanSpec {
-        model: "Noctua NF-A14x25 G2 140x25mm",
-        count: 1,
-        pwm_pct: 75.0,
-        q_max_cfm: 84.5,
-        p_max_pa: 24.6,
-        face_area_m2: std::f64::consts::PI * 0.068 * 0.068,
-    };
-    let fan_t30_1 = FanSpec {
+    let fan_t30_duo = FanSpec {
         model: "Phanteks T30 120x30mm",
         count: 1,
         pwm_pct: 75.0,
         q_max_cfm: 71.0,
         p_max_pa: 31.5,
-        face_area_m2: std::f64::consts::PI * 0.058 * 0.058,
+        face_area_m2: 0.0130, // v2.3 compact 128 mm Duo expanded 152.0 cm^2 40 PPI cassette
+    };
+    let fan_t30_head = FanSpec {
+        model: "Phanteks T30 120x30mm",
+        count: 1,
+        pwm_pct: 75.0,
+        q_max_cfm: 71.0,
+        p_max_pa: 31.5,
+        face_area_m2: 0.0138, // v2.3 Head expanded 161.9 cm^2 40 PPI cassette
     };
     let fan_t30_2 = FanSpec {
         model: "2x Phanteks T30 120x30mm",
@@ -237,7 +235,7 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
         pwm_pct: 75.0,
         q_max_cfm: 142.0,
         p_max_pa: 31.5,
-        face_area_m2: 2.0 * std::f64::consts::PI * 0.058 * 0.058,
+        face_area_m2: 0.0260, // v2.3 Quad expanded 299.9 cm^2 40 PPI cassette
     };
 
     vec![
@@ -251,60 +249,38 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             fan: fan_p8_1,
             total_tdp_w: 140.0,
             cluster_total_w: 140.0,
-            nu_boost: 1.44,
-            k_turn: 0.39,
+            nu_boost: 1.74, // v2.3 1.28M-solve organic S-curved variable-height floor+ceiling relief + hydrofoil petals
+            k_turn: 0.12,   // v2.3 80% louver + cosh bellmouth + 3D scimitar fins + crease-free 18 mm cove-airfoil
+            y_intake_hi_mm: 100.0,  // fan_win_y1(-86.5) - Y_FRONT(-186) = 99.5
+            y_seal_start_mm: 156.0, // y_bez_end(-30.0) - Y_FRONT(-186) = 156.0
             bays: vec![HardwareBaySpec {
                 label: "Spark Bay 1".to_string(),
                 tdp_w: 140.0,
                 size_mm: [150.0, 150.0, 50.5],
                 foot_height_mm: 0.0,
                 center_rel_x: 148.0, // Spark centered at x = 0 in asm = 148 mm from X_OUT_L (-148)
-                y_start_mm: 54.0,    // Y_SPK_F(-152) - Y_FRONT(-206) = 54
+                y_start_mm: 38.0,    // Y_SPK_F(-148) - Y_FRONT(-186) = 38.0
                 z_start_mm: 17.7,    // z_spk = 14.5 + 3.2 foot offset
-                bay_ceil_z_mm: 81.7, // 78.5 + 3.2
-                bay_rear_y_mm: 210.0, // Y_REAR(+30) - 26 baffle - Y_FRONT(-206) = 210
-                bay_cav_w_mm: 153.0,
-                desktop_coords: true,
-            }],
-        },
-        EnclosureSpec {
-            id: "1x_solo_92mm",
-            label: "Desktop 1x Solo 92mm Upgrade (140 W, 1x Noctua NF-A9)",
-            stl_rel_path: "desktop_stack/stls/solo_92mm/DGX_Stack_Solo_92mm_Monolith_Body.stl",
-            rear_gate_rel_path: Some("desktop_stack/stls/solo_92mm/DGX_Stack_Solo_92mm_Rear_Cable_Gate.stl"),
-            supports_gb10_partners: true,
-            intake_side: IntakeSide::LeftX,
-            fan: fan_a9_1,
-            total_tdp_w: 140.0,
-            cluster_total_w: 140.0,
-            nu_boost: 1.44,
-            k_turn: 0.38,
-            bays: vec![HardwareBaySpec {
-                label: "Spark Bay 1 (92mm Upgrade)".to_string(),
-                tdp_w: 140.0,
-                size_mm: [150.0, 150.0, 50.5],
-                foot_height_mm: 0.0,
-                center_rel_x: 148.0,
-                y_start_mm: 54.0,
-                z_start_mm: 21.7,    // z_spk = 18.5 + 3.2 foot offset
-                bay_ceil_z_mm: 93.7, // 90.5 + 3.2
-                bay_rear_y_mm: 210.0,
+                bay_ceil_z_mm: 83.4, // 80.2 + 3.2
+                bay_rear_y_mm: 202.0, // Y_BAFFLE(+16) - Y_FRONT(-186) = 202.0
                 bay_cav_w_mm: 153.0,
                 desktop_coords: true,
             }],
         },
         EnclosureSpec {
             id: "2x_duo_stackable",
-            label: "Desktop 2x Duo Stackable (280 W, 1x NF-A14x25 G2)",
+            label: "Desktop 2x Duo Compact Stackable (280 W, 1x Phanteks T30 120mm)",
             stl_rel_path: "desktop_stack/stls/duo/DGX_Stack_Duo_Monolith_Body.stl",
             rear_gate_rel_path: Some("desktop_stack/stls/duo/DGX_Stack_Duo_Rear_Cable_Gate.stl"),
             supports_gb10_partners: true,
             intake_side: IntakeSide::LeftX,
-            fan: fan_a14.clone(),
+            fan: fan_t30_duo,
             total_tdp_w: 280.0,
             cluster_total_w: 280.0,
-            nu_boost: 1.44,
-            k_turn: 0.38,
+            nu_boost: 1.74, // v2.3 organic S-curved variable-height floor+ceiling relief + hydrofoil petals
+            k_turn: 0.12,   // v2.3 80% louver + cosh bellmouth + 3D scimitar fins + crease-free cove-airfoil
+            y_intake_hi_mm: 127.0,  // fan_win_y1(-59.5) - Y_FRONT(-186) = 126.5 (matches Quad & Head!)
+            y_seal_start_mm: 176.0, // y_bez_end(-10.0) - Y_FRONT(-186) = 176.0 (matches Quad & Head!)
             bays: vec![
                 HardwareBaySpec {
                     label: "Spark Bay 1 (Bottom)".to_string(),
@@ -312,10 +288,10 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                     size_mm: [150.0, 150.0, 50.5],
                     foot_height_mm: 0.0,
                     center_rel_x: 148.0,
-                    y_start_mm: 54.0,
-                    z_start_mm: 17.7,
-                    bay_ceil_z_mm: 74.2, // 71.0 + 3.2
-                    bay_rear_y_mm: 210.0,
+                    y_start_mm: 38.0,
+                    z_start_mm: 10.2,    // z_seat = 7.0 + 3.2 foot offset
+                    bay_ceil_z_mm: 65.8, // 62.6 + 3.2 (55.6 mm clear height -> clears 54.5 mm HP ZGX Nano w/ feet!)
+                    bay_rear_y_mm: 202.0,
                     bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
@@ -325,10 +301,10 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                     size_mm: [150.0, 150.0, 50.5],
                     foot_height_mm: 0.0,
                     center_rel_x: 148.0,
-                    y_start_mm: 54.0,
-                    z_start_mm: 86.7,
-                    bay_ceil_z_mm: 142.7, // 139.5 + 3.2
-                    bay_rear_y_mm: 210.0,
+                    y_start_mm: 38.0,
+                    z_start_mm: 71.8,     // z_seat = 68.6 + 3.2 foot offset
+                    bay_ceil_z_mm: 127.4, // 124.2 + 3.2
+                    bay_rear_y_mm: 202.0,
                     bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
@@ -341,11 +317,13 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             rear_gate_rel_path: Some("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl"),
             supports_gb10_partners: false,
             intake_side: IntakeSide::LeftX,
-            fan: fan_t30_1,
+            fan: fan_t30_head,
             total_tdp_w: 175.0,
             cluster_total_w: 735.0, // 4x GB10 (560 W) + MS-A2 (150 W) + Switch (25 W)
-            nu_boost: 1.42,
-            k_turn: 0.38,
+            nu_boost: 1.72, // v2.3 organic S-curved variable-height floor+ceiling relief + hydrofoil petals
+            k_turn: 0.135,  // v2.3 80% louver + cosh bellmouth + 3D scimitar fins + crease-free cove-airfoil
+            y_intake_hi_mm: 127.0,  // fan_win_y1(-59.5) - Y_FRONT(-186) = 126.5
+            y_seal_start_mm: 176.0, // y_bez_end(-10.0) - Y_FRONT(-186) = 176.0
             bays: vec![
                 HardwareBaySpec {
                     label: "Bay 1: Minisforum MS-A2 + PCIe NIC (150 W)".to_string(),
@@ -353,10 +331,10 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                     size_mm: [189.0, 196.0, 48.0],
                     foot_height_mm: 0.0,
                     center_rel_x: 131.5, // cx_bay(-16.5) - X_OUT_L(-148.0) = 131.5
-                    y_start_mm: 38.0,    // y_dev_f(-168.0) - Y_FRONT(-206.0) = 38.0
+                    y_start_mm: 19.5,    // y_dev_f(-166.5) - Y_FRONT(-186.0) = 19.5
                     z_start_mm: 17.7,    // 14.5 + 3.2 foot offset
                     bay_ceil_z_mm: 77.2, // 74.0 + 3.2
-                    bay_rear_y_mm: 234.5,
+                    bay_rear_y_mm: 216.0,
                     bay_cav_w_mm: 191.0,
                     desktop_coords: true,
                 },
@@ -364,12 +342,12 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                     label: "Bay 2: Desktop Switch / External NIC (25 W)".to_string(),
                     tdp_w: 25.0,
                     size_mm: [158.0, 101.0, 25.0],
-                    foot_height_mm: 2.6,
+                    foot_height_mm: 2.2,
                     center_rel_x: 131.5,
-                    y_start_mm: 128.0,
+                    y_start_mm: 110.0,
                     z_start_mm: 88.7,    // 85.5 + 3.2 foot offset
-                    bay_ceil_z_mm: 142.7,
-                    bay_rear_y_mm: 234.5,
+                    bay_ceil_z_mm: 143.4, // 140.2 + 3.2
+                    bay_rear_y_mm: 216.0,
                     bay_cav_w_mm: 191.0,
                     desktop_coords: true,
                 },
@@ -385,8 +363,10 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             fan: fan_t30_2,
             total_tdp_w: 560.0,
             cluster_total_w: 560.0,
-            nu_boost: 1.44,
-            k_turn: 0.38,
+            nu_boost: 1.66, // v2.3 organic S-curved variable-height floor+ceiling relief + hydrofoil petals (zero bay-gap loss!)
+            k_turn: 0.125,  // v2.3 80% louver + cosh bellmouth + 3D scimitar fins + crease-free cove-airfoil
+            y_intake_hi_mm: 127.0,  // fan_win_y1(-59.5) - Y_FRONT(-186) = 126.5
+            y_seal_start_mm: 176.0, // y_bez_end(-10.0) - Y_FRONT(-186) = 176.0
             bays: vec![
                 HardwareBaySpec {
                     label: "Spark Bay 1".to_string(),
@@ -394,10 +374,10 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                     size_mm: [150.0, 150.0, 50.5],
                     foot_height_mm: 0.0,
                     center_rel_x: 148.0,
-                    y_start_mm: 54.0,
+                    y_start_mm: 38.0,
                     z_start_mm: 9.4,    // 6.2 + 3.2 foot offset
                     bay_ceil_z_mm: 64.7, // 61.5 + 3.2 (55.3 mm clear height -> fits 54.5 mm HP ZGX Nano w/ feet)
-                    bay_rear_y_mm: 210.0,
+                    bay_rear_y_mm: 202.0,
                     bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
@@ -407,10 +387,10 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                     size_mm: [150.0, 150.0, 50.5],
                     foot_height_mm: 0.0,
                     center_rel_x: 148.0,
-                    y_start_mm: 54.0,
+                    y_start_mm: 38.0,
                     z_start_mm: 69.9,
                     bay_ceil_z_mm: 125.2,
-                    bay_rear_y_mm: 210.0,
+                    bay_rear_y_mm: 202.0,
                     bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
@@ -420,10 +400,10 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                     size_mm: [150.0, 150.0, 50.5],
                     foot_height_mm: 0.0,
                     center_rel_x: 148.0,
-                    y_start_mm: 54.0,
+                    y_start_mm: 38.0,
                     z_start_mm: 130.4,
                     bay_ceil_z_mm: 185.7,
-                    bay_rear_y_mm: 210.0,
+                    bay_rear_y_mm: 202.0,
                     bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
@@ -433,10 +413,10 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                     size_mm: [150.0, 150.0, 50.5],
                     foot_height_mm: 0.0,
                     center_rel_x: 148.0,
-                    y_start_mm: 54.0,
+                    y_start_mm: 38.0,
                     z_start_mm: 190.9,
                     bay_ceil_z_mm: 246.2,
-                    bay_rear_y_mm: 210.0,
+                    bay_rear_y_mm: 202.0,
                     bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
@@ -452,8 +432,10 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             fan: fan_p8_2.clone(),
             total_tdp_w: 140.0,
             cluster_total_w: 750.1,
-            nu_boost: 1.40,
-            k_turn: 0.35,
+            nu_boost: 1.58, // v2.3 restrained industrial Tower: mirrored floor + coffered ceiling lattice + swept risers
+            k_turn: 0.21,   // v2.3 80% louvers + revolved 16-station cosh bellmouth + smooth swept pedestal risers
+            y_intake_hi_mm: 0.0,
+            y_seal_start_mm: 0.0,
             bays: vec![HardwareBaySpec {
                 label: "GB10 Bay (x4 in 12U Tower)".to_string(),
                 tdp_w: 140.0,
@@ -478,8 +460,10 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             fan: fan_p8_2,
             total_tdp_w: 150.0,
             cluster_total_w: 750.1,
-            nu_boost: 1.35,
-            k_turn: 0.38,
+            nu_boost: 1.53, // v2.3 restrained industrial Tower: mirrored floor + coffered ceiling lattice + curved nose-cone
+            k_turn: 0.23,   // v2.3 80% louvers + revolved cosh bellmouth + 16-station Bezier nose-cone + swept risers
+            y_intake_hi_mm: 0.0,
+            y_seal_start_mm: 0.0,
             bays: vec![HardwareBaySpec {
                 label: "Minisforum MS-A2 Bay".to_string(),
                 tdp_w: 150.0,
@@ -503,8 +487,9 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
 pub fn orient_mesh_to_operating(mesh: &StlMesh, intake_side: IntakeSide) -> StlMesh {
     let ext = mesh.extents;
     let is_pre_oriented = match intake_side {
-        // Desktop monoliths are always pre-oriented (+Y -> +Z, so Z ~ 236 mm)
-        IntakeSide::LeftX => ext[2] > 180.0 && ext[2] >= ext[1] * 0.9,
+        // Desktop monoliths are always pre-oriented (+Y -> +Z, so Z ~ 216 mm Option B or 236 mm v2.2;
+        // assembly-oriented Quad has Z ~ 249.8 mm while Solo/Duo/Head have Z <= 147.2 mm)
+        IntakeSide::LeftX => ext[2] > 180.0 && ext[2] < 242.0,
         // Tower bodies: if pre-oriented +Y -> +Z, Z ~ 200-225 mm and Y ~ 88 mm
         IntakeSide::FrontY => ext[2] > 150.0 && ext[1] < 130.0,
     };
@@ -709,6 +694,17 @@ pub fn run_water_continuity_bfs(
     intake_side: IntakeSide,
     overlap_voxels: usize,
 ) -> (WaterTestReport, Vec<bool>, Vec<bool>, Vec<bool>) {
+    run_water_continuity_bfs_bounded(grid, intake_side, overlap_voxels, 71.5, 146.0, 176.0)
+}
+
+fn run_water_continuity_bfs_bounded(
+    grid: &VoxelGrid,
+    intake_side: IntakeSide,
+    overlap_voxels: usize,
+    x_ex_start_mm: f64,
+    y_intake_hi_mm: f64,
+    y_seal_start_mm: f64,
+) -> (WaterTestReport, Vec<bool>, Vec<bool>, Vec<bool>) {
     let nx = grid.nx;
     let ny = grid.ny;
     let nz = grid.nz;
@@ -742,21 +738,18 @@ pub fn run_water_continuity_bfs(
         }
     }
 
-    // Exclude exterior room-air pockets outside the enclosure's outer walls (e.g. the triangular
-    // void outside the 45-degree chamfered rear-left wing on desktop monoliths).
-    // Any cell on the exterior rear-left boundary (x < x_ex_start, y == ny - 1) or behind the
-    // side-fan retainer seal (x == 0, y >= 158 mm) is exterior room air and must not leak into
-    // the internal flow solve.
+    // Exclude exterior room-air pockets outside the enclosure's outer walls (e.g. the 45-degree
+    // rear-left alcove void on v2.3 Option B desktop monoliths).
     let x_ex_start = match intake_side {
-        IntakeSide::LeftX => ((71.5 / grid.dx_mm).floor() as usize).min(nx.saturating_sub(2)),
+        IntakeSide::LeftX => ((x_ex_start_mm / grid.dx_mm).floor() as usize).min(nx.saturating_sub(2)),
         IntakeSide::FrontY => 1,
     };
     let mut is_exterior = vec![false; total];
     if matches!(intake_side, IntakeSide::LeftX) {
         let mut q_ext: VecDeque<usize> = VecDeque::new();
-        let y_seal_start = ((158.0 / grid.dx_mm).ceil() as usize).min(ny.saturating_sub(1));
+        let y_seal_start = ((y_seal_start_mm / grid.dx_mm).ceil() as usize).min(ny.saturating_sub(1));
         for z in z_cav_lo..z_cav_hi {
-            // Rear-left exterior corner outside 45 deg chamfer
+            // Rear-left exterior corner outside 45 deg rear-left alcove
             for x in 0..x_ex_start {
                 let id = grid.idx(x, ny - 1, z);
                 if grid.cells[id] == CellKind::Fluid && !is_exterior[id] {
@@ -773,7 +766,7 @@ pub fn run_water_continuity_bfs(
                 }
             }
         }
-        // Flood-fill strictly inside the rear-left exterior chamfer pocket (bounded by x < x_ex_start and y >= y_seal_start)
+        // Flood-fill strictly inside the rear-left exterior alcove pocket (bounded by x < x_ex_start and y >= y_seal_start)
         let stride_z = nx * ny;
         while let Some(id) = q_ext.pop_front() {
             let z = id / stride_z;
@@ -806,9 +799,9 @@ pub fn run_water_continuity_bfs(
     // Identify intake fluid voxels strictly inside the enclosure's vertical cavity & fan window
     match intake_side {
         IntakeSide::LeftX => {
-            // Side fan intake window on -X wall (y = 8..156 mm, matching the actual fan aperture)
-            let y_lo = ((8.0 / grid.dx_mm).floor() as usize).max(2);
-            let y_hi = ((156.0 / grid.dx_mm).ceil() as usize).min(ny.saturating_sub(2));
+            // Side fan intake window on -X wall (y = 4..y_intake_hi_mm, matching the Option B fan aperture)
+            let y_lo = ((4.0 / grid.dx_mm).floor() as usize).max(1);
+            let y_hi = ((y_intake_hi_mm / grid.dx_mm).ceil() as usize).min(ny.saturating_sub(2));
             for z in z_cav_lo..z_cav_hi {
                 for y in y_lo..y_hi {
                     for x in 0..2.min(nx) {
@@ -1376,9 +1369,20 @@ pub fn solve_physics_on_base_grid(
     let dx_mm = grid.dx_mm;
     let overlap = grid.insert_hardware_bays(&spec.bays, domain_mm);
 
-    // 2. Test (a): Water-analog continuity & stagnation BFS
-    let (mut water_report, connected, is_intake, is_exhaust) =
-        run_water_continuity_bfs(&grid, spec.intake_side, overlap);
+    // 2. Test (a): Water-analog continuity & stagnation BFS (Option B bay-aligned rear-left alcove exclusion)
+    let x_ex_start_mm = spec
+        .bays
+        .first()
+        .map(|b| (b.center_rel_x - 0.5 * b.bay_cav_w_mm).max(24.0))
+        .unwrap_or(71.5);
+    let (mut water_report, connected, is_intake, is_exhaust) = run_water_continuity_bfs_bounded(
+        &grid,
+        spec.intake_side,
+        overlap,
+        x_ex_start_mm,
+        spec.y_intake_hi_mm,
+        spec.y_seal_start_mm,
+    );
 
     let nx = grid.nx;
     let ny = grid.ny;

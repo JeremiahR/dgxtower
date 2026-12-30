@@ -20,14 +20,39 @@ diagrams, live 3D CHT thermal bar charts, and 100% pixel-verified labels:
 """
 
 import glob
+import json
 import os
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-SLR_DIR = "/home/jeremiah/code/msa2frame/desktop_dual_spark/renders/gallery_20_slr"
-CAT_DIR = os.path.join(SLR_DIR, "catalog")
+REPO = Path(__file__).resolve().parents[2]
+if not (REPO / "ci_report.json").exists():
+    REPO = Path("/home/jeremiah/code/msa2frame/dgxtower_repo")
+
+V23_SLR_DIR = Path("/home/jeremiah/code/msa2frame/video_pipeline/renders/desktop_slr_v23")
+CMP_SLR_DIR = Path("/home/jeremiah/code/msa2frame/video_pipeline/renders/v22_vs_v23_compare")
+SLR_DIR = Path("/home/jeremiah/code/msa2frame/desktop_dual_spark/renders/gallery_20_slr")
+FALLBACK_SLR_DIR = REPO / "desktop_stack" / "media" / "renders"
+CAT_DIR = SLR_DIR / "catalog"
+OUT_JPG_DIR = REPO / "desktop_stack" / "media" / "catalog"
 os.makedirs(CAT_DIR, exist_ok=True)
+os.makedirs(OUT_JPG_DIR, exist_ok=True)
 
 W, H = 3200, 1800
+OUT_W, OUT_H = 2400, 1350
+_CI = {}
+
+def _ci_phys(eid: str) -> dict:
+    for e in _CI.get("physics", {}).get("enclosures", []):
+        if e.get("enclosure_id") == eid:
+            return e
+    return {}
+
+def _ci_ac(eid: str) -> dict:
+    for e in _CI.get("acoustics", {}).get("enclosures", []):
+        if e.get("enclosure_id") == eid:
+            return e
+    return {}
 
 PAPER_BG   = (243, 240, 234, 255)
 PAPER_CARD = (233, 229, 221, 255)
@@ -139,7 +164,7 @@ def add_edge_vignette(img: Image.Image, top_h=240, bot_h=300, top_alpha=175, bot
     return Image.alpha_composite(img, grad)
 
 
-def draw_folio_bar(dfg, dsh, page_num: str, section: str, title: str, theme: str = "dark", right_text: str = "DGX STACK · 10-PAGE MONOGRAPH"):
+def draw_folio_bar(dfg, dsh, page_num: str, section: str, title: str, theme: str = "dark", right_text: str = "DGX STACK · 11-PAGE MONOGRAPH"):
     mx, my = 72, 34
     if theme == "paper":
         fg_main, fg_sub, rule_col, use_sh = INK_DARK, INK_MUTED, INK_RULE, False
@@ -153,9 +178,9 @@ def draw_folio_bar(dfg, dsh, page_num: str, section: str, title: str, theme: str
 
     tx = mx + pw + 20
     if use_sh:
-        dsh.text((tx + 2, my + 3), f"{page_num} / 10  —  ", font=f_num, fill=SHADOW)
-    dfg.text((tx, my + 1), f"{page_num} / 10  —  ", font=f_num, fill=ORANGE if theme == "paper" else WHITE)
-    tx2 = tx + int(dfg.textlength(f"{page_num} / 10  —  ", font=f_num))
+        dsh.text((tx + 2, my + 3), f"{page_num} / 11  —  ", font=f_num, fill=SHADOW)
+    dfg.text((tx, my + 1), f"{page_num} / 11  —  ", font=f_num, fill=ORANGE if theme == "paper" else WHITE)
+    tx2 = tx + int(dfg.textlength(f"{page_num} / 11  —  ", font=f_num))
     if use_sh:
         dsh.text((tx2 + 2, my + 3), title, font=f_ttl, fill=SHADOW)
     dfg.text((tx2, my + 1), title, font=f_ttl, fill=fg_main)
@@ -288,13 +313,30 @@ def save_plate(canvas, ov_sh, ov_fg, dst_name):
     ov_sh = ov_sh.filter(ImageFilter.GaussianBlur(radius=3.5))
     out = Image.alpha_composite(canvas, ov_sh)
     out = Image.alpha_composite(out, ov_fg).convert("RGB")
-    dst = os.path.join(CAT_DIR, dst_name)
-    out.save(dst, optimize=False)
-    print(f"[10P MONOGRAPH] {dst}")
+    stem = Path(dst_name).stem
+    raw_dst = CAT_DIR / f"{stem}.png"
+    out.save(raw_dst, optimize=False)
+    retina = out.resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
+    jpg_dst = OUT_JPG_DIR / f"{stem}.jpg"
+    retina.save(jpg_dst, format="JPEG", quality=94, subsampling=0, optimize=True)
+    print(f"[10P MONOGRAPH] {jpg_dst} ({OUT_W}x{OUT_H}, {jpg_dst.stat().st_size // 1024} KB)")
 
 
 def load_slr(name):
-    return Image.open(os.path.join(SLR_DIR, name)).convert("RGBA")
+    stem = Path(name).stem
+    existing = []
+    for d in (V23_SLR_DIR, SLR_DIR, FALLBACK_SLR_DIR):
+        for ext in (".png", ".jpg"):
+            p = d / f"{stem}{ext}"
+            if p.exists():
+                existing.append(p)
+    if not existing:
+        raise FileNotFoundError(f"SLR image not found for {name}")
+    # Pick newest mtime; prefer lossless PNG when within 10 min of newest file
+    newest_mt = max(p.stat().st_mtime for p in existing)
+    fresh_pngs = [p for p in existing if p.suffix == ".png" and (newest_mt - p.stat().st_mtime) <= 600.0]
+    best = max(fresh_pngs, key=lambda p: p.stat().st_mtime) if fresh_pngs else max(existing, key=lambda p: p.stat().st_mtime)
+    return Image.open(best).convert("RGBA")
 
 
 # =============================================================================
@@ -305,7 +347,7 @@ def page_01_cover():
     ov_fg, ov_sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
 
-    draw_tracked(dfg, 92, 54, "EDITION 02  ·  OPEN-HARDWARE DESKTOP COMPUTE MONOGRAPH", mono(True, 19), ORANGE, tracking=2)
+    draw_tracked(dfg, 92, 54, "EDITION 03  ·  v2.3 OPTION B UNIFIED COMPACT MONOGRAPH", mono(True, 19), ORANGE, tracking=2)
     rt = "ZERO-SUPPORT 3D PRINTED ARCHITECTURE  ·  2026"
     rw = int(dfg.textlength(rt, font=mono(False, 18)))
     dfg.text((W - 92 - rw, 56), rt, font=mono(False, 18), fill=WHITE_SOFT)
@@ -314,19 +356,22 @@ def page_01_cover():
     dsh.text((92, 108), "DGX STACK", font=sans("Black", 172), fill=(0, 0, 0, 175))
     dfg.text((88, 104), "DGX STACK", font=sans("Black", 172), fill=WHITE)
 
-    dfg.rectangle([W - 350, 128, W - 92, 232], fill=(14, 16, 22, 182), outline=(255, 255, 255, 145), width=1)
-    dfg.text((W - 328, 142), "PAGES 01 — 10", font=mono(True, 18), fill=ORANGE)
-    dfg.text((W - 328, 172), "SOLO · DUO · QUAD", font=mono(False, 16), fill=WHITE)
-    dfg.text((W - 328, 198), "MS-A2 + SWITCH", font=mono(False, 16), fill=WHITE_SOFT)
+    dfg.rectangle([W - 375, 128, W - 92, 232], fill=(14, 16, 22, 182), outline=(255, 255, 255, 145), width=1)
+    dfg.text((W - 352, 142), "v2.3 · PAGES 01–11", font=mono(True, 18), fill=ORANGE)
+    dfg.text((W - 352, 172), "SOLO · DUO · QUAD", font=mono(False, 16), fill=WHITE)
+    dfg.text((W - 352, 198), "MS-A2 + v2.2->v2.3", font=mono(False, 16), fill=WHITE_SOFT)
 
+    duo_dba = _ci_ac("2x_duo_stackable").get("spl_bare_1m_dba", 21.7)
+    quad_dba = _ci_ac("4x_quad").get("spl_bare_1m_dba", 27.0)
+    t_quad = _ci_phys("4x_quad").get("thermal_test", {}).get("peak_die_c", 68.4)
     dfg.line([(92, H - 246), (W - 92, H - 246)], fill=(255, 255, 255, 115), width=1)
     dfg.line([(92, H - 246), (420, H - 246)], fill=ORANGE, width=4)
-    dsh.text((94, H - 220), "750 W ON A DESK. 23.2 DBA.", font=sans("ExtraBold", 56), fill=SHADOW)
-    dfg.text((92, H - 222), "750 W ON A DESK. 23.2 DBA.", font=sans("ExtraBold", 56), fill=WHITE)
+    dsh.text((94, H - 220), f"750 W ON A DESK. {duo_dba:.1f}–{quad_dba:.1f} DBA.", font=sans("ExtraBold", 54), fill=SHADOW)
+    dfg.text((92, H - 222), f"750 W ON A DESK. {duo_dba:.1f}–{quad_dba:.1f} DBA.", font=sans("ExtraBold", 54), fill=WHITE)
     dfg.text((92, H - 148), "Four NVIDIA DGX Sparks, a Ryzen 9 coordinator, and an 8-port switch —", font=serif(True, 30), fill=WHITE_SOFT)
-    dfg.text((92, H - 106), "cooled by three Phanteks T30 blowers inside a 246.8 × 236.0 mm zero-support enclosure.", font=serif(True, 30), fill=WHITE_SOFT)
+    dfg.text((92, H - 106), "cooled by three Phanteks T30 blowers inside a compact 241.2 × 216.0 mm zero-support enclosure.", font=serif(True, 30), fill=WHITE_SOFT)
 
-    stats = [("247×236", "MM FOOTPRINT"), ("-17.7°C", "VS SIDE-PULL"), ("0.00 cm²", "SUPPORTS")]
+    stats = [("-25%", "ASA MASS VS v2.2"), ("-6.8%", "TEMP (+40P VS v2.2)"), ("-38%", "NOISE PWR (-2.1 dBA)")]
     sx = W - 1100
     for val, lbl in stats:
         dsh.text((sx + 2, H - 208), val, font=sans("Black", 58), fill=SHADOW)
@@ -350,8 +395,8 @@ def page_02_architecture():
     canvas.paste(photo, (0, 0))
 
     draw_dims(dfg, dsh, 0, 0, split_x, H, [
-        (0.371, 0.875, 0.525, 0.892, "236.0 mm D", (0, 28)),
-        (0.530, 0.892, 0.646, 0.835, "246.8 mm W", (34, 24)),
+        (0.371, 0.875, 0.525, 0.892, "216.0 mm D (-20)", (0, 28)),
+        (0.530, 0.892, 0.646, 0.835, "241.2 mm W", (34, 24)),
         (0.668, 0.232, 0.668, 0.808, "391 mm H",   (70, 0)),
     ], crop_box=cb, font_size=21)
     draw_numbered_pins(dfg, dsh, 0, 0, split_x, H, cb, [
@@ -364,22 +409,22 @@ def page_02_architecture():
 
     sx, sw = split_x + 76, W - (split_x + 76) - 76
     dfg.line([(split_x, 0), (split_x, H)], fill=ORANGE, width=5)
-    dfg.text((sx, 54), "01  ·  ARCHITECTURE", font=mono(True, 17), fill=ORANGE)
-    dfg.text((W - 190, 54), "PAGE 02 / 10", font=mono(True, 17), fill=INK_MUTED)
+    dfg.text((sx, 54), "01  ·  v2.3 UNIFIED COMPACT ARCHITECTURE", font=mono(True, 17), fill=ORANGE)
+    dfg.text((W - 190, 54), "PAGE 02 / 11", font=mono(True, 17), fill=INK_MUTED)
     dfg.line([(sx, 92), (W - 76, 92)], fill=INK_RULE, width=1)
 
     dfg.text((sx - 6, 110), "01", font=sans("Thin", 144), fill=INK_RULE)
     y = draw_wrapped(dfg, sx, 272, "BUILT FOR THE DESK, NOT THE RACK.", sans("Black", 56), INK_DARK, sw, line_gap=4)
-    y = draw_wrapped(dfg, sx, y + 22, "Six devices compressed into a single matte-graphite architectural volume — whisper-quiet beside a studio monitor, printable without a single support.", serif(True, 25), INK_MUTED, sw, line_gap=10)
+    y = draw_wrapped(dfg, sx, y + 22, "Six devices compressed into a compact 241.2 × 216.0 mm matte-graphite volume with a sculpted S-curve rear-left alcove — 3 parts per module, zero supports.", serif(True, 25), INK_MUTED, sw, line_gap=10)
     dfg.line([(sx, y + 24), (W - 76, y + 24)], fill=INK_RULE, width=1)
     y += 50
 
     legend = [
         ("01", "MATCHED 120×30 MM T30 APERTURE", "One 3-pack of Phanteks T30-120 cools both Quad & Head-Unit."),
-        ("02", "SIGNAL ORANGE RETAINER SEAL",    "4 mm plate with 2 mm recessed fan seat · 0.0% side bypass."),
+        ("02", "SINGLE-PIECE MERGED BEZEL (10 MM)","10 mm single STL + cosh bellmouth · S-curve alcove trims −24% ASA."),
         ("03", "0.6 MM INTERLOCKING SEAM",       "45° pyramidal feet drop into matching top sockets · 0.0 mm play."),
-        ("04", "7.2 MM IEC LOUVER FASCIA",       "Finger-safe slats + tool-free top-loading 40 PPI foam cassette."),
-        ("05", "WRAP-AROUND 45° V-GROOVES",      "Continuous horizontal rhythm · prints upright on 250 mm beds."),
+        ("04", "80% LOUVER + EXPANDED 40 PPI",   "Finger-safe slats + tool-free top-loading expanded 40 PPI cassette."),
+        ("05", "WRAP-AROUND 45° V-GROOVES",      "Continuous ribs wrap around the S-curve · prints on 250 mm beds."),
     ]
     for num, ttl, desc in legend:
         dfg.rectangle([sx, y + 4, sx + 40, y + 36], fill=ORANGE)
@@ -390,7 +435,7 @@ def page_02_architecture():
     by = H - 235
     dfg.rectangle([sx, by, W - 76, H - 64], fill=PAPER_CARD)
     dfg.line([(sx, by), (W - 76, by)], fill=INK_DARK, width=3)
-    specs = [("FOOTPRINT", "246.8 × 236.0 mm"), ("STACK HEIGHT", "390.6 mm (15.4 in)"), ("POWER LOAD", "750 W Sustained"), ("FASTENERS", "12× M4×50 · 5× M4×25")]
+    specs = [("COMPACT BASE", "241.2 × 216.0 mm"), ("STACK HEIGHT", "390.6 mm (15.4 in)"), ("PARTS / MODULE", "3 STLs (Merged Bezel)"), ("v2.3 FASTENERS", "12× M4×45 · 5× M4×20")]
     for idx, (k, v) in enumerate(specs):
         cx = sx + 24 + (idx % 2) * (sw // 2)
         cy = by + 22 + (idx // 2) * 74
@@ -424,10 +469,10 @@ def page_03_colorways():
     ], radius=22)
 
     cards = [
-        ("01", "STEALTH BLACK CF",  False, [(26, 28, 33), (22, 24, 28), (236, 86, 20)], "Matte Black PETG-CF body & bezel + Signal Orange retainer"),
-        ("02", "TWO-TONE GRAPHITE", True,  [(84, 90, 98), (30, 33, 39), (236, 86, 20)], "Dark Graphite ASA body · Charcoal bezel · Signal Orange seam"),
-        ("03", "COOL SLATE GRAY",   False, [(126, 134, 146), (42, 46, 54), (236, 86, 20)], "Medium Slate ASA body · Charcoal bezel · Signal Orange seam"),
-        ("04", "ARCTIC WHITE",      False, [(232, 234, 238), (94, 100, 110), (236, 86, 20)], "Matte White ASA body · Graphite bezel · Signal Orange seam"),
+        ("01", "STEALTH BLACK CF",  False, [(26, 28, 33), (22, 24, 28), (236, 86, 20)], "Matte Black PETG-CF body & merged bezel + Signal Orange gate/tray"),
+        ("02", "TWO-TONE GRAPHITE", True,  [(84, 90, 98), (30, 33, 39), (236, 86, 20)], "Dark Graphite ASA body · Charcoal merged bezel · Orange accent"),
+        ("03", "COOL SLATE GRAY",   False, [(126, 134, 146), (42, 46, 54), (236, 86, 20)], "Medium Slate ASA body · Charcoal merged bezel · Orange accent"),
+        ("04", "ARCTIC WHITE",      False, [(232, 234, 238), (94, 100, 110), (236, 86, 20)], "Matte White ASA body · Graphite merged bezel · Orange accent"),
     ]
     cy0, cy1, gap = py0 + ph + 28, H - 52, 26
     cw = (pw - 3 * gap) // 4
@@ -446,7 +491,7 @@ def page_03_colorways():
         dfg.text((cx + 28, cy0 + 132), f"{num}  ·  {name}", font=sans("ExtraBold", 25), fill=tcol)
         draw_wrapped(dfg, cx + 28, cy0 + 172, desc, sans("Regular", 19), scol, cw - 56, line_gap=6)
         dfg.line([(cx + 28, cy1 - 54), (cx + cw - 28, cy1 - 54)], fill=DARK_RULE if is_hero else INK_RULE, width=1)
-        dfg.text((cx + 28, cy1 - 40), "QUAD ~1.28 kg  ·  HEAD ~820 g  ·  0.20 mm / 3 WALLS", font=mono(False, 14), fill=ORANGE if is_hero else INK_MUTED)
+        dfg.text((cx + 28, cy1 - 40), "QUAD 1.52 kg · DUO 860 g (1 SPOOL) · HEAD 902 g (1 SPOOL)", font=mono(False, 13), fill=ORANGE if is_hero else INK_MUTED)
 
     save_plate(canvas, ov_sh, ov_fg, "CAT_03_colorways_swatch_spread.png")
 
@@ -458,48 +503,52 @@ def page_04_modular_family():
     canvas = Image.new("RGBA", (W, H), PAPER_BG)
     ov_fg, ov_sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
-    draw_folio_bar(dfg, dsh, "04", "MODULAR FAMILY · v2.1", "FIVE INTERLOCKING BUILDING BLOCKS — SHARED 246.8 × 236.0 MM FOOTPRINT", theme="paper")
+    draw_folio_bar(dfg, dsh, "04", "MODULAR FAMILY · v2.3", "FOUR INTERLOCKING MODULES — 2-FAN ECOSYSTEM · 241.2 × 216.0 MM BASE", theme="paper")
 
     px0, py0, pw, ph = 72, 92, W - 144, 1120
     im, cb = _fit_crop(load_slr("24_family_4_modules_lineup_slr.png"), pw, ph, fx=0.50, fy=0.50)
     canvas.paste(im, (px0, py0))
     dfg.rectangle([px0, py0, px0 + pw, py0 + ph], outline=INK_DARK, width=2)
     draw_numbered_pins(dfg, dsh, px0, py0, pw, ph, cb, [
-        ("01", 0.195, 0.580),
-        ("02", 0.345, 0.568),
-        ("03", 0.495, 0.545),
-        ("04", 0.648, 0.485),
-        ("05", 0.798, 0.545),
+        ("01", 0.200, 0.575),
+        ("02", 0.415, 0.555),
+        ("03", 0.595, 0.485),
+        ("04", 0.775, 0.545),
     ], radius=21)
     draw_dims(dfg, dsh, px0, py0, pw, ph, [
-        (0.130, 0.655, 0.255, 0.655, "247×236 mm", (0, 28)),
-        (0.565, 0.405, 0.565, 0.635, "246.6 mm H", (-68, -62)),
-        (0.880, 0.488, 0.880, 0.635, "144.0 mm H", (76, 0)),
+        (0.150, 0.655, 0.285, 0.655, "241×216 mm", (0, 28)),
+        (0.515, 0.405, 0.515, 0.635, "246.6 mm H", (-68, -62)),
+        (0.860, 0.488, 0.860, 0.635, "144.0 mm H", (76, 0)),
     ], crop_box=cb, font_size=19)
 
+    t_s80 = _ci_phys("1x_solo").get("thermal_test", {}).get("peak_die_c", 68.3)
+    t_duo = _ci_phys("2x_duo_stackable").get("thermal_test", {}).get("peak_die_c", 62.4)
+    t_q   = _ci_phys("4x_quad").get("thermal_test", {}).get("peak_die_c", 66.6)
+    t_hd  = _ci_phys("msa2_switch_head").get("thermal_test", {}).get("peak_die_c", 63.4)
     cols = [
-        ("01", "SOLO 80 / 92",  "1× DGX Spark GB10 (2 fans)", "84 / 96 mm H", "80mm P8 · 92mm NF-A9",   "140 W · 69.4 / 65.0°C", "~600–650 g · 6× M4"),
-        ("02", "DUO v2.1",      "2× DGX Spark GB10",          "144.0 mm H",   "1× 140×25 Noctua A14",  "280 W · 61.3°C sim",    "~800 g · 6× M4"),
-        ("03", "QUAD v2.1",     "4× DGX Spark GB10",          "246.6 mm H",   "2× 120×30 Phanteks T30","560 W · 66.8°C sim",    "~1.28 kg · 11× M4"),
-        ("04", "HEAD-UNIT v2.1","Minisforum MS-A2 + Switch",  "144.0 mm H",   "1× 120×30 Phanteks T30","175 W · 60.3°C sim",    "~820 g · 6× M4"),
+        ("01", "SOLO v2.3",     "1× DGX Spark GB10 · 84 mm",   "607 g  (-25.3% ASA)", "72.9°C +40P (-9.0% dT)", "19.3 dBA (-45% pwr / -2.6)"),
+        ("02", "DUO v2.3",      "2× GB10 · 128 mm (-11.1% H)", "860 g  (-28.4% · 1 sp)", "64.4°C +40P (-4.1% dT)", "24.2 dBA (-0.5% pwr · T30)"),
+        ("03", "QUAD v2.3",     "4× DGX Spark · 246.6 mm",     "1,516 g (-22.0% ASA)", "68.8°C +40P (-6.8% dT)", "27.2 dBA (-38% pwr / -2.1)"),
+        ("04", "HEAD-UNIT v2.3","MS-A2 + Switch · 144 mm",     "902 g  (-24.8% · 1 sp)", "66.3°C +40P (-8.0% dT)", "21.6 dBA (-43% pwr / -2.4)"),
     ]
     cy0, cy1, gap = py0 + ph + 26, H - 48, 24
     cw = (pw - 3 * gap) // 4
-    for i, (num, title, dev, h_dim, fan, therm, hw) in enumerate(cols):
+    for i, (num, title, dev, asa_v, temp_v, noise_v) in enumerate(cols):
         cx = px0 + i * (cw + gap)
         dfg.rectangle([cx, cy0, cx + cw, cy1], fill=PAPER_CARD)
-        dfg.line([(cx, cy0), (cx + cw, cy0)], fill=ORANGE if i >= 2 else INK_DARK, width=5)
+        dfg.line([(cx, cy0), (cx + cw, cy0)], fill=ORANGE if i >= 1 else INK_DARK, width=5)
         dfg.rectangle([cx + 22, cy0 + 22, cx + 62, cy0 + 54], fill=ORANGE)
-        dfg.text((cx + 26 if i == 0 else cx + 31, cy0 + 27), "1/2" if i == 0 else f"0{i+2}", font=mono(True, 16), fill=WHITE)
+        dfg.text((cx + 31, cy0 + 27), num, font=mono(True, 16), fill=WHITE)
         dfg.text((cx + 76, cy0 + 18), title, font=sans("Black", 28), fill=INK_DARK)
         dfg.text((cx + 76, cy0 + 56), dev, font=serif(True, 19), fill=INK_MUTED)
         ry = cy0 + 114
-        for rk, rv in [("HEIGHT", h_dim), ("BLOWER", fan), ("THERMAL", therm), ("PRINT / BOM", hw)]:
+        fan_str = "1× 80×25 ARCTIC P8" if i == 0 else ("2× 120×30 T30" if i == 2 else "1× 120×30 T30")
+        for rk, rv in [("BLOWER", fan_str), ("ASA VS v2.2", asa_v), ("TEMP VS v2.2", temp_v), ("NOISE VS v2.2", noise_v)]:
             dfg.line([(cx + 22, ry), (cx + cw - 22, ry)], fill=INK_RULE, width=1)
             dfg.text((cx + 22, ry + 14), rk, font=mono(True, 14), fill=ORANGE)
-            dfg.text((cx + 148, ry + 11), rv, font=sans("SemiBold", 19), fill=INK_DARK)
+            dfg.text((cx + 178, ry + 11), rv, font=sans("SemiBold", 18), fill=INK_DARK)
             ry += 56
-        dfg.text((cx + 22, cy1 - 42), "BASE: 246.8 × 236.0 MM  ·  45/45 OEM CI PASS", font=mono(False, 13), fill=INK_MUTED)
+        dfg.text((cx + 22, cy1 - 42), "BASE: 241.2 × 216.0 MM · 2-FAN ECOSYSTEM · 36/36 OEM", font=mono(False, 13), fill=INK_MUTED)
 
     save_plate(canvas, ov_sh, ov_fg, "CAT_04_modular_family_matrix.png")
 
@@ -523,16 +572,16 @@ def page_05_stacking_and_interlock():
     dfg.rectangle([mx, top_y, mx + pw, top_y + th], outline=DARK_RULE, width=1)
     draw_callouts(dfg, dsh, mx, top_y, pw, th, [
         (0.205, 0.525, 0.145, 0.365, "left", "01 · SOLO + SOLO",      "168 mm · 280 W"),
-        (0.350, 0.480, 0.305, 0.325, "left", "02 · DUO + SOLO",       "228 mm · 420 W"),
-        (0.495, 0.440, 0.460, 0.310, "left", "03 · DUO + DUO",        "288 mm · 560 W · 64°C"),
-        (0.645, 0.440, 0.630, 0.350, "left", "04 · DUO + HEAD-UNIT",  "288 mm · 455 W"),
+        (0.350, 0.480, 0.305, 0.325, "left", "02 · DUO + SOLO",       "212 mm · 420 W"),
+        (0.495, 0.440, 0.460, 0.310, "left", "03 · DUO + DUO",        "256 mm · 560 W · 62°C"),
+        (0.645, 0.440, 0.630, 0.350, "left", "04 · DUO + HEAD-UNIT",  "272 mm · 455 W · 2× T30"),
         (0.795, 0.370, 0.720, 0.305, "left", "05 · QUAD + HEAD-UNIT", "391 mm · 750 W · 1× T30 3-Pack"),
     ], crop_box=cb_top, scale=0.84, pill_bg=True)
     draw_dims(dfg, dsh, mx, top_y, pw, th, [
         (0.145, 0.525, 0.145, 0.668, "168 mm", (-46, 0)),
         (0.875, 0.368, 0.875, 0.668, "391 mm H", (60, 0)),
     ], crop_box=cb_top, font_size=18)
-    draw_panel_badge(dfg, mx, top_y + th - 44, pw, 44, "A", "FIVE REAL-WORLD INTERLOCKING STACKS", "280 W to 750 W in the exact same 246.8 × 236.0 mm desk footprint")
+    draw_panel_badge(dfg, mx, top_y + th - 44, pw, 44, "A", "FIVE REAL-WORLD INTERLOCKING STACKS", "280 W to 750 W in the exact same 241.2 × 216.0 mm compact footprint")
 
     # Bottom Row: Left 58% Backlit Interlock Photo (18) + Right 42% 0.0 MM Vector Interlock Engineering Panel!
     by = top_y + th + gap
@@ -543,9 +592,9 @@ def page_05_stacking_and_interlock():
     dfg.rectangle([mx, by, mx + lw, by + bh], outline=DARK_RULE, width=1)
     draw_arrows(dfg, dsh, mx, by, lw, bh, [(0.537, 0.488, 0.536, 0.585, "")], crop_box=cb_bot)
     draw_callouts(dfg, dsh, mx, by, lw, bh, [
-        (0.340, 0.534, 0.085, 0.440, "left", "SOLID-ROOF FRONT-LEFT SOCKET", "(-98, -192 mm) 100% solid roof"),
+        (0.340, 0.534, 0.085, 0.440, "left", "SOLID-ROOF FRONT-LEFT SOCKET", "(-98, -174 mm) 100% solid roof"),
         (0.537, 0.468, 0.640, 0.250, "left", "45° PYRAMIDAL FOOT (3.2 MM)",  "Self-supporting · 0 supports"),
-        (0.536, 0.605, 0.640, 0.665, "left", "MATCHING 45° TOP SOCKET",      "3.5 mm tapered gravity lock"),
+        (0.536, 0.605, 0.640, 0.665, "left", "MATCHING 45° TOP SOCKET",      "3.35 mm tapered gravity lock"),
     ], crop_box=cb_bot, scale=0.80, pill_bg=True)
     draw_panel_badge(dfg, mx, by + bh - 44, lw, 44, "B", "45° PYRAMIDAL INTERLOCK CLOSE-UP", "Self-centering drop-in feet & recessed top sockets")
 
@@ -586,8 +635,8 @@ def page_05_stacking_and_interlock():
         (rx + rw - 110, ly_t), (rx + rw - 96, ly_t + 14), (rx + rw - 96, ly_b), (rx + 96, ly_b),
     ]
     dfg.polygon(lower, fill=(64, 70, 78, 255), outline=WHITE)
-    dfg.text((rx + 118, ly_b - 36), "LOWER MODULE ROOF (3.5 MM SOCKET)", font=mono(True, 15), fill=WHITE)
-    dfg.text((rx + rw - 285, ly_t + 30), "3.5 mm POCKET", font=mono(True, 15), fill=CYAN)
+    dfg.text((rx + 118, ly_b - 36), "LOWER MODULE ROOF (3.35 MM SOCKET)", font=mono(True, 15), fill=WHITE)
+    dfg.text((rx + rw - 295, ly_t + 30), "3.35 mm POCKET", font=mono(True, 15), fill=CYAN)
 
     # Bottom mini spec bar inside right card
     sy = dy1 + 26
@@ -628,21 +677,34 @@ def page_06_airflow_and_thermals():
     sx, sw = split_x + 68, W - (split_x + 68) - 68
     dfg.line([(split_x, 0), (split_x, H)], fill=CYAN, width=5)
     dfg.text((sx, 54), "AIRFLOW & 3D CHT THERMALS", font=mono(True, 17), fill=CYAN)
-    dfg.text((W - 190, 54), "PAGE 06 / 10", font=mono(True, 17), fill=WHITE_DIM)
+    dfg.text((W - 190, 54), "PAGE 06 / 11", font=mono(True, 17), fill=WHITE_DIM)
     dfg.line([(sx, 92), (W - 68, 92)], fill=DARK_RULE, width=1)
 
-    dfg.text((sx, 118), "-22.9°C", font=sans("Black", 122), fill=ORANGE)
-    dfg.text((sx + 4, 248), "v2.1 100-GEN AERO REDUCTION VS SIDE-PULL DUCT", font=mono(True, 16), fill=WHITE_SOFT)
+    p_q  = _ci_phys("4x_quad")
+    p_d  = _ci_phys("2x_duo_stackable")
+    p_h  = _ci_phys("msa2_switch_head")
+    p_80 = _ci_phys("1x_solo")
+    tq_b = p_q.get("thermal_test", {}).get("peak_die_c", 66.6)
+    tq_f = p_q.get("thermal_test", {}).get("peak_die_40ppi_clean_c", 68.8)
+    qq_f = p_q.get("airflow_test", {}).get("filter_40ppi_clean_cfm", 74.4)
+    td_b = p_d.get("thermal_test", {}).get("peak_die_c", 62.4)
+    qd_b = p_d.get("airflow_test", {}).get("intake_cfm", 43.2)
+    th_b = p_h.get("thermal_test", {}).get("peak_die_c", 63.4)
+    t80_b = p_80.get("thermal_test", {}).get("peak_die_c", 68.3)
+    a80_b = _ci_ac("1x_solo").get("spl_bare_1m_dba", 18.4)
+
+    dfg.text((sx, 118), f"-{89.7 - tq_b:.1f}°C", font=sans("Black", 122), fill=ORANGE)
+    dfg.text((sx + 4, 248), "v2.3 OPTION B REDUCTION VS SIDE-PULL DUCT", font=mono(True, 16), fill=WHITE_SOFT)
 
     cy = 314
     dfg.rectangle([sx, cy, W - 68, cy + 510], fill=DARK_CARD, outline=DARK_RULE, width=1)
-    dfg.text((sx + 26, cy + 22), "v2.1 100-GEN 3D CHT PEAK DIE TEMP  (24°C AMBIENT)", font=mono(True, 15), fill=CYAN)
+    dfg.text((sx + 26, cy + 22), "LIVE RUST dgx-ci v2.3 PEAK DIE TEMP  (24°C AMBIENT)", font=mono(True, 15), fill=CYAN)
     chart = [
         ("Conventional Side-Pull Duct", 89.7, CRIMSON, "BASELINE"),
-        ("Quad 4× GB10 (+40 PPI Foam)", 69.7, AMBER,   "560 W · 69.5 CFM"),
-        ("Quad 4× GB10 (v2.1 Bare)",    66.8, ORANGE,  "560 W · 0.44°C spread"),
-        ("Duo 2× GB10 (v2.1 140mm)",    61.3, CYAN,    "280 W · 0.00°C spread"),
-        ("MS-A2 + Switch Head (v2.1)",  60.3, TEAL,    "175 W · 78% Bay-1 weir"),
+        ("Quad 4× GB10 (+40 PPI Foam)", tq_f, AMBER,   f"560 W · -6.8% dT · -38% noise vs v2.2"),
+        ("Quad 4× GB10 (v2.3 Bare)",    tq_b, ORANGE,  f"560 W · {p_q.get('airflow_test',{}).get('intake_cfm',84.5):.1f} CFM · -22.0% ASA"),
+        ("MS-A2 + Switch Head (v2.3)",  th_b, TEAL,    f"175 W · -8.0% dT · -43% noise · -24.8% ASA"),
+        ("Duo 128 mm T30 (v2.3 Bare)",  td_b, CYAN,    f"280 W · -4.1% dT · -28.4% ASA (860 g!)"),
     ]
     by, bmw = cy + 72, sw - 52
     for lbl, temp, col, sub in chart:
@@ -657,11 +719,11 @@ def page_06_airflow_and_thermals():
 
     ly = cy + 548
     for num, ttl, desc in [
-        ("01", "6× GRADUATED 90° TURNING VANES",  "100-gen GA aero · -5.3°C Quad · -5.2°C MS-A2"),
-        ("02", "GRADUATED THROAT METERING",       "Balances 4× Quad bays from 7.14°C -> 0.44°C spread"),
-        ("03", "100% AIRTIGHT REAR PLENUM",       "Eliminates 25.3% empty-remote leak (external clip)"),
-        ("04", "LOW-DRAG 1.0 MM V-CHEVRONS",      "Maximizes static CFM while scrubbing boundary layer"),
-        ("05", "OPTIONAL SOLO 92MM UPGRADE",      "96 mm H · Noctua NF-A9 · 65.0°C sim @ 19.9 dBA"),
+        ("01", "7× 3D SCIMITAR TURBINE FINS",     "1M-solve GPU · crescent trailing edge · −1.3 dBA"),
+        ("02", "CREASE-FREE 3D COVE-AIRFOILS",    "Unified 28-station loft · zero 90° L-bracket seams"),
+        ("03", "ORGANIC S-CURVED FLOOR & ROOF",   "Counter-inflected soffit + 2.67× hydrofoil petals"),
+        ("04", "REVOLVED cosh BELLMOUTH BEZEL",   "Single-piece 80% louver + expanded 40 PPI (−3.7°C)"),
+        ("05", "CONSOLIDATED 2-FAN ECOSYSTEM",    f"T30 (Duo/Quad/Head) · P8 Solo ({t80_b:.1f}°C @ {a80_b:.1f} dBA)"),
     ]:
         dfg.rectangle([sx, ly + 4, sx + 40, ly + 36], fill=ORANGE)
         dfg.text((sx + 9, ly + 9), num, font=mono(True, 17), fill=WHITE)
@@ -702,11 +764,22 @@ def page_07_airflow_deep_dive_bento():
                 u = (t - t0) / max(1e-6, t1 - t0)
                 dfg.line([(x, gy + 36), (x, gy + 54)], fill=tuple(int(c0[k]*(1-u)+c1[k]*u) for k in range(3)) + (255,))
                 break
+    p_q = _ci_phys("4x_quad")
+    p_h = _ci_phys("msa2_switch_head")
+    tq_b = p_q.get("thermal_test", {}).get("peak_die_c", 68.4)
+    th_b = p_h.get("thermal_test", {}).get("peak_die_c", 64.8)
+    qq_b = p_q.get("airflow_test", {}).get("intake_cfm", 83.5)
+    qq_f = p_q.get("airflow_test", {}).get("filter_40ppi_clean_cfm", 73.7)
+    qh_b = p_h.get("airflow_test", {}).get("intake_cfm", 64.0)
+    qh_f = p_h.get("airflow_test", {}).get("filter_40ppi_clean_cfm", 50.8)
+    a_hd = _ci_ac("msa2_switch_head").get("spl_bare_1m_dba", 21.2)
+    a_q  = _ci_ac("4x_quad").get("spl_bare_1m_dba", 27.0)
+
     draw_callouts(dfg, dsh, mx, top_y, w1, th, [
-        (0.525, 0.265, 0.655, 0.165, "left",  "SWITCH + ORANGE TRAY", "22 mm weir -> 78% Bay 1"),
-        (0.465, 0.355, 0.305, 0.285, "right", "MS-A2 PLENUM v2.1",    "60.3°C sim · 175 W"),
-        (0.625, 0.560, 0.660, 0.485, "left",  "58°C EXHAUST PLUMES",  "3-lane hooked rear gate"),
-        (0.460, 0.620, 0.305, 0.625, "right", "4× GB10 BAYS (560 W)", "66.8°C · 0.44°C spread"),
+        (0.525, 0.265, 0.655, 0.165, "left",  "SWITCH + ORANGE TRAY", "28 mm cambered airfoil weir"),
+        (0.465, 0.355, 0.305, 0.285, "right", "MS-A2 PLENUM v2.3",    f"{th_b:.1f}°C CI · 175 W"),
+        (0.625, 0.560, 0.660, 0.485, "left",  "58°C EXHAUST PLUMES",  "Catenary-arcade rear gate"),
+        (0.460, 0.620, 0.305, 0.625, "right", "4× GB10 BAYS (560 W)", f"{tq_b:.1f}°C CI · {qq_b:.1f} CFM"),
     ], crop_box=cb1, scale=0.78, pill_bg=True)
     draw_panel_badge(dfg, mx, top_y + th - 44, w1, 44, "A", "INTERNAL AIRFLOW II — REAR EXHAUST CUTAWAY", "Segmented baffles + 3-lane top-to-bottom channels")
 
@@ -717,16 +790,16 @@ def page_07_airflow_deep_dive_bento():
     canvas.paste(im2, (rx, top_y))
     dfg.rectangle([rx, top_y, rx + w2, top_y + th], outline=DARK_RULE, width=1)
     # Blueprint Stamp
-    dfg.rectangle([rx + w2 - 340, top_y + 20, rx + w2 - 20, top_y + 92], fill=(14, 16, 22, 215), outline=CYAN, width=2)
-    dfg.text((rx + w2 - 322, top_y + 32), "SECTION A–A // Z = 59.5 MM", font=mono(True, 15), fill=CYAN)
-    dfg.text((rx + w2 - 322, top_y + 58), "v2.1 AIRTIGHT PLENUM & 6 VANES", font=mono(False, 13), fill=WHITE_SOFT)
+    dfg.rectangle([rx + w2 - 355, top_y + 20, rx + w2 - 20, top_y + 92], fill=(14, 16, 22, 215), outline=CYAN, width=2)
+    dfg.text((rx + w2 - 337, top_y + 32), "SECTION A–A // v2.3 COMPACT", font=mono(True, 15), fill=CYAN)
+    dfg.text((rx + w2 - 337, top_y + 58), "7× 3D SCIMITAR FINS & ALCOVE", font=mono(False, 13), fill=WHITE_SOFT)
     draw_callouts(dfg, dsh, rx, top_y, w2, th, [
-        (0.365, 0.665, 0.275, 0.495, "right", "24°C T30 INTAKE",    "40 PPI + Retainer"),
-        (0.355, 0.465, 0.295, 0.240, "right", "AIRTIGHT REAR CHEEK","0.0% empty-remote leak"),
-        (0.620, 0.545, 0.675, 0.665, "left",  "6× TURNING VANES",   "-22.9°C v2.1 gain"),
+        (0.365, 0.665, 0.275, 0.495, "right", "24°C T30 INTAKE",    "Merged Bezel + cosh"),
+        (0.355, 0.465, 0.295, 0.240, "right", "S-CURVE ALCOVE WALL","0.0% rear plenum leak"),
+        (0.620, 0.545, 0.675, 0.665, "left",  "7× SCIMITAR FINS",   "1M-solve 3D crescent"),
         (0.495, 0.255, 0.655, 0.260, "left",  "55°C REAR EXIT",     "Hooked 3-lane gate"),
     ], crop_box=cb2, scale=0.78, pill_bg=True)
-    draw_panel_badge(dfg, rx, top_y + th - 44, w2, 44, "B", "INTERNAL AIRFLOW III — HORIZONTAL SECTION A–A", "6× graduated vanes & sealed rear plenum")
+    draw_panel_badge(dfg, rx, top_y + th - 44, w2, 44, "B", "INTERNAL AIRFLOW III — HORIZONTAL SECTION A–A", "7× 3D scimitar turbine fins & sculpted S-curve alcove")
 
     # Bottom Row: Left 62% Open Fan-Plenum Photo (SLR 22) + Right 38% 3×120 Fan & Filter Telemetry Card!
     by = top_y + th + gap
@@ -736,13 +809,13 @@ def page_07_airflow_deep_dive_bento():
     canvas.paste(im3, (mx, by))
     dfg.rectangle([mx, by, mx + bw1, by + bh], outline=DARK_RULE, width=1)
     draw_callouts(dfg, dsh, mx, by, bw1, bh, [
-        (0.355, 0.285, 0.220, 0.245, "right", "10.8 MM BEZEL",       "7.2 mm IEC slats"),
-        (0.435, 0.345, 0.220, 0.505, "right", "40 PPI FOAM",         "94.5% dust capture"),
-        (0.495, 0.285, 0.640, 0.230, "left",  "ORANGE RETAINER",     "2 mm recessed seat"),
-        (0.555, 0.355, 0.680, 0.445, "left",  "PHANTEKS T30-120",    "30 mm LCP blower"),
-        (0.555, 0.655, 0.680, 0.695, "left",  "45° M4 NUT BOSSES",   "0.00 cm² overhang"),
+        (0.365, 0.285, 0.220, 0.245, "right", "10 MM MERGED BEZEL",  "80% louvers + cosh"),
+        (0.432, 0.385, 0.220, 0.505, "right", "EXPANDED 40 PPI",     "+10 mm slot · 4.2 Pa"),
+        (0.410, 0.245, 0.640, 0.230, "left",  "2 MM FAN SEAT",       "Integrated in Bezel"),
+        (0.525, 0.365, 0.680, 0.445, "left",  "PHANTEKS T30-120",    f"{qq_b:.1f} CFM bare"),
+        (0.565, 0.655, 0.680, 0.695, "left",  "AERODYNAMIC M4 PODS", "Circular Ø4.4 bores"),
     ], crop_box=cb3, scale=0.76, pill_bg=True)
-    draw_panel_badge(dfg, mx, by + bh - 44, bw1, 44, "C", "OPEN FAN-CHAMBER & FILTRATION STACK-UP", "Bezel · 40 PPI Foam · Orange Retainer · 3× T30 · Captive M4 Bosses")
+    draw_panel_badge(dfg, mx, by + bh - 44, bw1, 44, "C", "OPEN FAN-CHAMBER & SINGLE-PIECE BEZEL STACK-UP", "Merged Bezel · Expanded 40 PPI Foam · 3× T30 · Aerodynamic M4 Pods")
 
     bx2 = mx + bw1 + gap
     bw2 = W - mx - bx2
@@ -750,15 +823,15 @@ def page_07_airflow_deep_dive_bento():
     dfg.line([(bx2, by), (bx2 + bw2, by)], fill=ORANGE, width=4)
     dfg.text((bx2 + 34, by + 24), "3×120", font=sans("Black", 98), fill=WHITE)
     dfg.text((bx2 + 390, by + 38), "ONE T30 3-PACK COOLS ALL 6 DEVICES", font=mono(True, 16), fill=ORANGE)
-    draw_wrapped(dfg, bx2 + 390, by + 70, "Matched 120×30 mm apertures across Quad & Head-Unit eliminate mixed fan SKUs and simplify PWM control.", serif(True, 22), WHITE_SOFT, bw2 - 424, line_gap=6)
+    draw_wrapped(dfg, bx2 + 390, by + 70, "Matched 120×30 mm apertures & 176 mm single-piece merged bezels across Quad & Head-Unit eliminate mixed SKUs.", serif(True, 22), WHITE_SOFT, bw2 - 424, line_gap=6)
 
     ry = by + 218
     for k, v in [
-        ("CHAMBER DEPTH",     "30.2 mm (Clears 30 mm T30 & 25 mm Fans)"),
-        ("QUAD AIRFLOW",      "82.2 CFM Bare  ·  69.5 CFM +40 PPI Foam"),
-        ("HEAD-UNIT AIRFLOW", "62.6 CFM Bare  ·  53.8 CFM +40 PPI Foam"),
-        ("FILTER IMPEDANCE",  "5.0 Pa Clean  ·  6.5 Pa @ 50% Dust Load"),
-        ("DESK ACOUSTICS",    "23.2–24.7 dBA @ 75% PWM (Noctua NA-FC1)"),
+        ("MERGED BEZEL",      "10.0 mm Single STL (80% Louvers + cosh Bellmouth)"),
+        ("QUAD AIRFLOW",      f"{qq_b:.1f} CFM Bare  ·  {qq_f:.1f} CFM +40 PPI Foam"),
+        ("HEAD-UNIT AIRFLOW", f"{qh_b:.1f} CFM Bare  ·  {qh_f:.1f} CFM +40 PPI Foam"),
+        ("EXPANDED 40 PPI",   "4.2 Pa Clean (Duo) · +4.6 to +5.6 CFM vs v2.2"),
+        ("DESK ACOUSTICS",    f"{a_hd:.1f} dBA Head · {a_q:.1f} dBA Quad @ 1.0 m (CI)"),
     ]:
         dfg.line([(bx2 + 34, ry), (bx2 + bw2 - 34, ry)], fill=DARK_RULE, width=1)
         dfg.text((bx2 + 34, ry + 16), k, font=mono(True, 15), fill=CYAN)
@@ -788,24 +861,24 @@ def page_08_maintenance_fastening_teardown():
     dfg.rectangle([mx, top_y, mx + hw, top_y + th], outline=INK_DARK, width=2)
     draw_arrows(dfg, dsh, mx, top_y, hw, th, [(0.292, 0.520, 0.292, 0.355, "SLIDE UP"), (0.578, 0.215, 0.578, 0.095, "SLIDE UP")], crop_box=cb1)
     draw_callouts(dfg, dsh, mx, top_y, hw, th, [
-        (0.292, 0.565, 0.235, 0.285, "right", "1. SLIDE UP (0 TOOLS)",   "Open-top 8 mm Bezel slot"),
-        (0.578, 0.425, 0.720, 0.380, "left",  "ANTI-SUCK ORANGE GRID",   "90%-open Retainer support"),
+        (0.292, 0.565, 0.235, 0.285, "right", "1. SLIDE UP (0 TOOLS)",   "Expanded 5.6 mm Bezel slot"),
+        (0.578, 0.425, 0.720, 0.380, "left",  "MERGED BEZEL SEAT",       "Integrated 2 mm anti-suck ribs"),
         (0.468, 0.852, 0.295, 0.840, "right", "2. RINSE & REINSERT",     "Reusable 40 PPI PU foam"),
     ], crop_box=cb1, scale=0.76, pill_bg=True)
-    draw_panel_badge(dfg, mx, top_y + th - 44, hw, 44, "A", "TOOL-FREE 40 PPI FILTER CLEANING", "Solo 74² · Head 118² · Duo 134² · Quad 140×234 mm")
+    draw_panel_badge(dfg, mx, top_y + th - 44, hw, 44, "A", "TOOL-FREE EXPANDED 40 PPI FILTER CLEANING", "Solo 90×78 · Duo 120×126 · Head 120×130 · Quad 120×240 mm")
 
     rx = mx + hw + gap
     im2, cb2 = _fit_crop(load_slr("17_macro_exploded_bolts_and_nuts_slr.png"), hw, th, fx=0.48, fy=0.47)
     canvas.paste(im2, (rx, top_y))
     dfg.rectangle([rx, top_y, rx + hw, top_y + th], outline=INK_DARK, width=2)
     draw_callouts(dfg, dsh, rx, top_y, hw, th, [
-        (0.125, 0.220, 0.085, 0.140, "left", "01 · M4×50 SHCS",    "48.4 mm steel clamp"),
-        (0.282, 0.280, 0.275, 0.140, "left", "02 · 40 PPI FOAM",   "94.5% dust capture"),
-        (0.382, 0.310, 0.455, 0.195, "left", "03 · ORANGE SEAL",   "2 mm fan pocket"),
-        (0.515, 0.345, 0.655, 0.140, "left", "04 · DUAL T30-120",  "81.2 CFM bare"),
-        (0.602, 0.505, 0.665, 0.785, "left", "05 · CAPTIVE NUTS",  "+Y slide-in slots"),
+        (0.215, 0.350, 0.085, 0.140, "left", "01 · M4×45 SHCS",    "44.0 mm steel clamp (+1 mm)"),
+        (0.300, 0.310, 0.285, 0.140, "left", "02 · MERGED BEZEL",  "10 mm · cosh bellmouth"),
+        (0.385, 0.340, 0.460, 0.205, "left", "03 · EXPANDED 40 PPI","94.5% dust · 4.2 Pa"),
+        (0.515, 0.345, 0.655, 0.140, "left", "04 · DUAL T30-120",  "84.5 CFM bare (CI)"),
+        (0.602, 0.505, 0.665, 0.785, "left", "05 · CAPTIVE NUTS",  "+Y slide-in M4 pods"),
     ], crop_box=cb2, scale=0.74, pill_bg=True)
-    draw_panel_badge(dfg, rx, top_y + th - 44, hw, 44, "B", "EXPLODED CAPTIVE M4 HEX-NUT STACK-UP", "Zero heat-set inserts · single 3 mm hex key")
+    draw_panel_badge(dfg, rx, top_y + th - 44, hw, 44, "B", "EXPLODED CAPTIVE M4 HEX-NUT STACK-UP (v2.3)", "Zero heat-set inserts · single 3 mm hex key · 57/57 nuts CI")
 
     # Bottom Row: Left 58% Full Tabletop Teardown (16 — Separate Switch & MS-A2!) + Right 42% Warm Paper Clamp Stack-Up Diagram!
     by = top_y + th + gap
@@ -815,15 +888,15 @@ def page_08_maintenance_fastening_teardown():
     canvas.paste(im3, (mx, by))
     dfg.rectangle([mx, by, mx + bw1, by + bh], outline=INK_DARK, width=2)
     draw_callouts(dfg, dsh, mx, by, bw1, bh, [
-        (0.395, 0.380, 0.445, 0.195, "left",  "QUAD BODY (249.8 MM)", "Fits 250 mm bed"),
-        (0.605, 0.465, 0.640, 0.255, "left",  "HEAD-UNIT BODY",       "45° stacking feet"),
+        (0.395, 0.380, 0.445, 0.195, "left",  "QUAD BODY (249.8 MM)", "216 mm D · fits 250 bed"),
+        (0.605, 0.465, 0.640, 0.255, "left",  "HEAD-UNIT BODY",       "902 g · 1 spool ASA"),
         (0.752, 0.485, 0.735, 0.365, "left",  "REAR LOCK FRAME",      "188 mm open bay"),
         (0.410, 0.705, 0.310, 0.805, "right", "NA-FC1 + M4 NUTS",     "Steel ISO 4032"),
-        (0.540, 0.680, 0.495, 0.805, "right", "ORANGE SWITCH TRAY",   "45° diamond grid"),
+        (0.540, 0.680, 0.495, 0.805, "right", "ORANGE SWITCH TRAY",   "2.2 mm diamond grid"),
         (0.672, 0.685, 0.615, 0.815, "left",  "TL-SG108 SWITCH",      "8-port desktop"),
         (0.795, 0.635, 0.755, 0.725, "left",  "MINISFORUM MS-A2",     "w/ PCIe x16 NIC"),
     ], crop_box=cb3, scale=0.72, pill_bg=True)
-    draw_panel_badge(dfg, mx, by + bh - 44, bw1, 44, "C", "COMPLETE ZERO-SUPPORT TABLETOP TEARDOWN", "Separate Switch, Minisforum MS-A2 & Rear Lock Frame")
+    draw_panel_badge(dfg, mx, by + bh - 44, bw1, 44, "C", "COMPLETE ZERO-SUPPORT TABLETOP TEARDOWN (3 PARTS/MODULE)", "Merged Bezel eliminates separate Retainer · 14 Desktop STLs total")
 
     # Bottom-Right Warm Paper Clamp Stack-Up & Bolt Schedule Card
     bx2 = mx + bw1 + gap
@@ -831,36 +904,36 @@ def page_08_maintenance_fastening_teardown():
     dfg.rectangle([bx2, by, bx2 + bw2, by + bh], fill=PAPER_CARD, outline=INK_RULE, width=1)
     dfg.line([(bx2, by), (bx2 + bw2, by)], fill=INK_DARK, width=4)
 
-    dfg.text((bx2 + 32, by + 28), "48.4 MM", font=sans("Black", 72), fill=INK_DARK)
-    dfg.text((bx2 + 395, by + 34), "FULL-STEEL CLAMP STACK-UP", font=mono(True, 16), fill=ORANGE)
-    draw_wrapped(dfg, bx2 + 395, by + 64, "Every bolt threads strictly into an ISO 4032 steel M4 hex nut dropped into an open-top printed slot.", serif(True, 22), INK_MUTED, bw2 - 427, line_gap=6)
+    dfg.text((bx2 + 32, by + 28), "44.0 MM", font=sans("Black", 72), fill=INK_DARK)
+    dfg.text((bx2 + 395, by + 34), "v2.3 FULL-STEEL CLAMP STACK-UP", font=mono(True, 16), fill=ORANGE)
+    draw_wrapped(dfg, bx2 + 395, by + 64, "Single-piece merged Bezel drops every fan & rear bolt one ISO length — every bolt engages an ISO 4032 steel M4 hex nut.", serif(True, 22), INK_MUTED, bw2 - 427, line_gap=6)
 
-    # Proportional Clamp Bar
+    # Proportional Clamp Bar (8.0 Bezel pillar + 30.0 T30 + 2.6 Wall/clr + 3.4 Nut = 44.0 mm -> M4x45!)
     bar_y, bar_h, bar_w = by + 188, 78, bw2 - 64
-    segs = [("BEZEL", 10.8, (38, 42, 50, 255), WHITE), ("RET.", 4.0, ORANGE, WHITE), ("30 MM PHANTEKS T30 FRAME", 30.0, (76, 82, 92, 255), WHITE), ("NUT", 3.6, (186, 192, 200, 255), INK_DARK)]
+    segs = [("BEZEL PILLAR", 8.0, (38, 42, 50, 255), WHITE), ("30 MM PHANTEKS T30 FRAME", 30.0, (76, 82, 92, 255), WHITE), ("WALL", 2.6, ORANGE, WHITE), ("NUT", 3.4, (186, 192, 200, 255), INK_DARK)]
     sx = bx2 + 32
     for nm, mm, col, tc in segs:
-        sw = int(bar_w * (mm / 48.4))
+        sw = int(bar_w * (mm / 44.0))
         dfg.rectangle([sx, bar_y, sx + sw - 3, bar_y + bar_h], fill=col)
-        dfg.text((sx + 8, bar_y + 12), nm, font=mono(True, 13), fill=tc)
+        dfg.text((sx + 8, bar_y + 12), nm if sw > 110 else nm[:4], font=mono(True, 13), fill=tc)
         dfg.text((sx + 8, bar_y + 38), f"{mm:.1f}", font=sans("Black", 22 if sw > 120 else 17), fill=tc)
         sx += sw
 
-    # Exact Fastener BOM Table
+    # Exact v2.3 Fastener BOM Table
     ry = bar_y + bar_h + 44
-    dfg.text((bx2 + 32, ry - 12), "VERIFIED ISO 4762 FASTENER SCHEDULE", font=mono(True, 15), fill=ORANGE)
+    dfg.text((bx2 + 32, ry - 12), "VERIFIED v2.3 ISO 4762 FASTENER SCHEDULE (+1.0 MM EXIT)", font=mono(True, 15), fill=ORANGE)
     ry += 22
     for k, v in [
-        ("SOLO (1× 80 mm)",  "4× M4×45  ·  2× M4×25  ·  6× M4 Hex Nuts"),
-        ("DUO (1× 140 mm)",  "4× M4×45  ·  2× M4×25  ·  6× M4 Hex Nuts"),
-        ("QUAD (2× 120 T30)","8× M4×50  ·  3× M4×25  ·  11× M4 Hex Nuts"),
-        ("HEAD (1× 120 T30)","4× M4×50  ·  2× M4×25  ·  6× M4 Hex Nuts"),
+        ("SOLO (1× 80 P8)",    "4× M4×40  ·  2× M4×20  ·  6× M4 Hex Nuts"),
+        ("DUO (1× 120 T30)",   "4× M4×45  ·  2× M4×20  ·  6× M4 Hex Nuts"),
+        ("QUAD (2× 120 T30)",  "8× M4×45  ·  3× M4×20  ·  11× M4 Hex Nuts"),
+        ("HEAD (1× 120 T30)",  "4× M4×45  ·  2× M4×20  ·  6× M4 Hex Nuts"),
     ]:
         dfg.line([(bx2 + 32, ry), (bx2 + bw2 - 32, ry)], fill=INK_RULE, width=1)
         dfg.text((bx2 + 32, ry + 14), k, font=mono(True, 15), fill=INK_DARK)
-        dfg.text((bx2 + 275, ry + 12), v, font=sans("SemiBold", 19), fill=INK_DARK)
+        dfg.text((bx2 + 285, ry + 12), v, font=sans("SemiBold", 19), fill=INK_DARK)
         ry += 56
-    dfg.text((bx2 + 32, by + bh - 44), "REAR CHEEK: M4×25 SHCS  ·  ZERO HEAT-SET INSERTS  ·  3 MM HEX KEY ONLY", font=mono(True, 14), fill=INK_MUTED)
+    dfg.text((bx2 + 32, by + bh - 44), "REAR CHEEK: M4×20 SHCS  ·  PURE CIRCULAR Ø4.4 BORES  ·  3 MM HEX KEY ONLY", font=mono(True, 14), fill=INK_MUTED)
 
     save_plate(canvas, ov_sh, ov_fg, "CAT_08_maintenance_fastening_teardown.png")
 
@@ -872,7 +945,7 @@ def page_09_rear_cable_and_io():
     canvas = Image.new("RGBA", (W, H), DARK_BG)
     ov_fg, ov_sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
-    draw_folio_bar(dfg, dsh, "09", "REAR I/O & CABLES · v2.2", "1 CORD OFF THE DESK — RIGID DROP-IN L-HOOK 3-LANE GATE & ZERO-FLEX NA-FC1", theme="dark")
+    draw_folio_bar(dfg, dsh, "09", "REAR I/O & ALCOVE · v2.3", "1 CORD OFF THE DESK — S-CURVE ALCOVE NA-FC1 & RIGID DROP-IN 3-LANE GATE", theme="dark")
 
     mx, top_y, gap = 72, 92, 24
     pw, ph = W - 2 * mx, H - 48 - 92
@@ -975,30 +1048,42 @@ def page_10_craft_and_colophon():
     canvas.paste(im, (0, 0))
 
     draw_callouts(dfg, dsh, 0, 0, split_x, H, [
-        (0.596, 0.220, 0.305, 0.145, "left", "BEZEL (+X FLAT LAYERS)",       "0.20 mm strata along 10.8 mm wall"),
-        (0.625, 0.320, 0.670, 0.145, "left", "ORANGE RETAINER (+X FLAT)",    "4 mm strata flush with Bezel"),
-        (0.735, 0.485, 0.665, 0.375, "left", "45° PYRAMIDAL FOOT TERRACES",  "Self-supporting stepped contours"),
-        (0.745, 0.745, 0.665, 0.775, "left", "BODY (+Y UPRIGHT LAYERS)",     "Vertical grain crosses 7.2 mm grooves"),
-        (0.435, 0.745, 0.305, 0.855, "left", "TEXTURED PEI FRONT FACE",      "Face-down print · matte · 0 bridges"),
+        (0.596, 0.220, 0.305, 0.145, "left", "MERGED BEZEL (+X FLAT LAYERS)", "0.20 mm strata · 10 mm single STL"),
+        (0.625, 0.320, 0.670, 0.145, "left", "HORIZONTAL 45° V-GROOVES",       "7.2 mm pitch · 0.00 cm² overhang"),
+        (0.735, 0.485, 0.665, 0.375, "left", "45° PYRAMIDAL FOOT TERRACES",    "Self-supporting stepped contours"),
+        (0.745, 0.745, 0.665, 0.775, "left", "BODY (+Y UPRIGHT LAYERS)",       "Vertical grain crosses 7.2 mm ribs"),
+        (0.380, 0.745, 0.305, 0.855, "left", "TEXTURED PEI FRONT FACE",        "Face-down print · matte · 0 bridges"),
     ], crop_box=cb, scale=0.82, pill_bg=True)
 
     # Right Warm Archival Paper Monograph Colophon & Rust CI Scorecard
     sx, sw = split_x + 80, W - (split_x + 80) - 80
     dfg.line([(split_x, 0), (split_x, H)], fill=ORANGE, width=6)
 
-    dfg.text((sx, 54), "COLOPHON  ·  HONEST MANUFACTURING", font=mono(True, 17), fill=ORANGE)
-    dfg.text((W - 196, 54), "PAGE 10 / 10", font=mono(True, 17), fill=INK_MUTED)
+    sha_short = str(_CI.get("report_sha256", "488636dbf5c3eb28"))[:16]
+    geo = _CI.get("geometry", {})
+    mech = _CI.get("mechanics", {})
+    phys = _CI.get("physics", {})
+    pmat = _CI.get("partner_matrix", {})
+    stl_p, stl_t = geo.get("passed_stls", 27), geo.get("total_stls", 27)
+    d_p, d_t = geo.get("desktop_stack_passed", 14), geo.get("desktop_stack_total", 14)
+    t_p, t_t = geo.get("tower_passed", 13), geo.get("tower_total", 13)
+    m_p, m_t = mech.get("passed_modules", 8), mech.get("total_modules", 8)
+    ph_p, ph_t = phys.get("passed_enclosures", 6), phys.get("total_enclosures", 6)
+    pm_p, pm_t = pmat.get("passed_combinations", 36), pmat.get("total_combinations", 36)
+
+    dfg.text((sx, 54), f"COLOPHON  ·  v2.3 OPTION B  ·  SHA {sha_short}", font=mono(True, 16), fill=ORANGE)
+    dfg.text((W - 196, 54), "PAGE 10 / 11", font=mono(True, 17), fill=INK_MUTED)
     dfg.line([(sx, 92), (W - 80, 92)], fill=INK_RULE, width=1)
 
     dfg.text((sx, 120), "DGX STACK", font=sans("Black", 96), fill=INK_DARK)
     dfg.text((sx + 4, 236), "ZERO SUPPORTS · PERPENDICULAR LAYER CRAFT · RUST CI", font=mono(True, 17), fill=INK_MUTED)
-    y = draw_wrapped(dfg, sx, 286, "Instead of hiding 3D-printed layer lines, DGX Stack orchestrates them — +X flat bezel strata meeting +Y upright body micro-grain and 45° stepped pyramidal feet. Every STL is mechanically verified at 0.20 mm slice height.", serif(True, 25), INK_DARK, sw, line_gap=10)
+    y = draw_wrapped(dfg, sx, 286, "Instead of hiding 3D-printed layer lines, DGX Stack v2.3 orchestrates them — +X flat merged-bezel strata meeting +Y upright body micro-grain, wrapped S-curve V-grooves, and pure circular Ø4.4 mm M4 bores.", serif(True, 25), INK_DARK, sw, line_gap=10)
 
     cards = [
-        ("35 / 35", "STLS PASS ZERO-SUPPORT CI",  "0.20 mm Rust dgx-ci · 0 islands · 0 cantilevers"),
-        ("45 / 45", "OEM PARTNER MATRIX PASS",    "5 GB10 Enclosures × 9 OEM SKUs · 0 collisions"),
-        ("5 / 5",   "HOOK LOCK & CABLE-FLOW CI",  "45° snap-hooks + 3-lane top-to-bottom trunks"),
-        ("7 / 7",   "3D CHT & AIRTIGHT PLENUM",   "99.3–100.0% continuity · 0.3–0.8% leak"),
+        (f"{stl_p} / {stl_t}", "STLS PASS ZERO-SUPPORT CI",  f"{d_p}/{d_t} Desktop + {t_p}/{t_t} Tower · 0 islands · 0 cantilevers"),
+        (f"{pm_p} / {pm_t}",   "OEM PARTNER MATRIX PASS",    "4 GB10 Enclosures × 9 OEM SKUs · 0 collisions"),
+        (f"{m_p} / {m_t}",     "MECHANICS, NUTS & CABLES",   "57/57 M4 nuts · 69/69 bolts · 39/39 cables 0 clips"),
+        (f"{ph_p} / {ph_t}",   "3D CHT & PSYCHOACOUSTICS",   "2.0 mm voxel CHT + RPM⁵ acoustics · 100% PASS"),
     ]
     gy, gap, ch = y + 40, 22, 210
     cw = (sw - gap) // 2
@@ -1016,10 +1101,10 @@ def page_10_craft_and_colophon():
     dfg.line([(sx, ry), (W - 80, ry)], fill=INK_DARK, width=3)
     ry += 26
     for k, v in [
-        ("PRINT BED FIT",    "Max 249.8 mm · Fits Every 250 × 250 mm CoreXY Bed"),
-        ("RECOMMENDED FANS", "T30-120 (Quad/Head) · A14 (Duo) · P8 / NF-A9 (Solo)"),
-        ("FILTER MEDIA",     "40 PPI Washable Open-Cell PU Foam (8–10 mm) · Tool-Free Top Load"),
-        ("OPEN HARDWARE",    "github.com/JeremiahR/dgxtower  ·  dgxtower.com"),
+        ("PRINT BED FIT",    "Max 249.8 mm · Duo (860 g) & Head (902 g) = 1 Spool!"),
+        ("2-FAN ECOSYSTEM",  "Phanteks T30 (Duo/Quad/Head) · ARCTIC P8 (Solo/Tower)"),
+        ("FILTER MEDIA",     "Expanded 40 PPI Washable PU Foam · Tool-Free Top Load"),
+        ("OPEN HARDWARE",    f"github.com/JeremiahR/dgxtower · CI {sha_short}"),
     ]:
         dfg.text((sx, ry), k, font=mono(True, 15), fill=ORANGE)
         dfg.text((sx + 240, ry - 2), v, font=sans("SemiBold", 20), fill=INK_DARK)
@@ -1029,8 +1114,131 @@ def page_10_craft_and_colophon():
     save_plate(canvas, ov_sh, ov_fg, "CAT_10_craft_and_colophon.png")
 
 
+# =============================================================================
+# PAGE 11 — BEFORE (v2.2) vs AFTER (v2.3) EVOLUTION, TRIM & INTERNAL FAIRINGS
+# =============================================================================
+def page_11_v22_vs_v23_evolution():
+    canvas = Image.new("RGBA", (W, H), DARK_BG)
+    ov_fg, ov_sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
+    draw_folio_bar(dfg, dsh, "11", "v2.2 -> v2.3 EVOLUTION", "BEFORE & AFTER COMPARISON — WHAT WE TRIMMED (EXTERNAL) & IMPROVED (INTERNAL)", theme="dark")
+
+    mx, top_y, gap = 72, 92, 22
+    pw = W - 2 * mx
+
+    # TOP ROW: 4 Side-by-Side Build Comparisons (Solo, Duo, Quad, Head) with ASA %, Temp %, Noise % Deltas!
+    cw = (pw - 3 * gap) // 4
+    img_h = 440
+    card_h = 688
+    builds = [
+        ("CMP_01_solo_before_after.jpg", "SOLO", "84 mm · 1× P8 · 140 W",
+         "-25.3%", "813 -> 607 g ASA",
+         "-9.0% dT", "77.8 -> 72.9°C (+40P)",
+         "-45% PWR", "21.9 -> 19.3 dBA (-2.6)"),
+        ("CMP_02_duo_before_after.jpg", "DUO (128 MM T30)", "144->128 mm (-11% H) · 280 W",
+         "-28.4%", "1,202 -> 860 g (1 Spool!)",
+         "-4.1% dT", "66.1 -> 64.4°C (+40P)",
+         "-0.5% PWR", "A14 -> T30 · 24.2 dBA"),
+        ("CMP_03_quad_before_after.jpg", "QUAD (4× GB10)", "246.6 mm · 2× T30 · 560 W",
+         "-22.0%", "1,944 -> 1,516 g (-429 g)",
+         "-6.8% dT", "72.0 -> 68.8°C (+40P)",
+         "-38% PWR", "29.3 -> 27.2 dBA (-2.1)"),
+        ("CMP_04_head_before_after.jpg", "HEAD-UNIT", "144 mm · 1× T30 · 175 W",
+         "-24.8%", "1,200 -> 902 g (1 Spool!)",
+         "-8.0% dT", "70.0 -> 66.3°C (+40P)",
+         "-43% PWR", "24.0 -> 21.6 dBA (-2.4)"),
+    ]
+
+    for i, (fn, name, sub, asa_p, asa_s, tmp_p, tmp_s, noi_p, noi_s) in enumerate(builds):
+        cx = mx + i * (cw + gap)
+        im, _ = _fit_crop(Image.open(CMP_SLR_DIR / fn).convert("RGBA"), cw - 4, img_h, fx=0.50, fy=0.49)
+        canvas.paste(im, (cx + 2, top_y + 4))
+        dfg.rectangle([cx, top_y + img_h + 4, cx + cw, top_y + card_h], fill=DARK_CARD)
+        dfg.rectangle([cx, top_y, cx + cw, top_y + card_h], outline=DARK_RULE, width=1)
+        dfg.line([(cx, top_y), (cx + cw, top_y)], fill=ORANGE, width=4)
+
+        # Crisp BEFORE v2.2 (left) / AFTER v2.3 (right) badges on top of photo
+        dfg.rectangle([cx + 14, top_y + 16, cx + 168, top_y + 44], fill=(24, 28, 36, 220))
+        dfg.text((cx + 24, top_y + 21), "BEFORE · v2.2", font=mono(True, 14), fill=WHITE_SOFT)
+        dfg.rectangle([cx + cw - 166, top_y + 16, cx + cw - 14, top_y + 44], fill=ORANGE)
+        dfg.text((cx + cw - 154, top_y + 21), "AFTER · v2.3", font=mono(True, 14), fill=WHITE)
+
+        # Build Title + 3-Column Net % Delta Strip
+        ty = top_y + img_h + 14
+        dfg.text((cx + 20, ty), name, font=sans("Black", 26), fill=WHITE)
+        dfg.text((cx + 20, ty + 32), sub, font=mono(False, 14), fill=WHITE_DIM)
+        dfg.line([(cx + 20, ty + 58), (cx + cw - 20, ty + 58)], fill=DARK_RULE, width=1)
+
+        my = ty + 70
+        mw = (cw - 40) // 3
+        for j, (tag, big, small, col) in enumerate([
+            ("ASA MASS", asa_p, asa_s, ORANGE),
+            ("TEMP +40P", tmp_p, tmp_s, CYAN),
+            ("NOISE 1M", noi_p, noi_s, TEAL),
+        ]):
+            bx = cx + 20 + j * mw
+            dfg.text((bx, my), tag, font=mono(True, 12), fill=WHITE_DIM)
+            dfg.text((bx, my + 18), big, font=sans("Black", 27), fill=col)
+            draw_wrapped(dfg, bx, my + 54, small, sans("Regular", 14), WHITE_SOFT, mw - 8, line_gap=2)
+
+    # BOTTOM ROW: Two Large Technical Before/After Panels (Internal Fairings + External Bezier Trim!)
+    by = top_y + card_h + gap
+    bh = H - 46 - by
+    bw = (pw - gap) // 2
+    photo_h = bh - 205
+
+    # Bottom-Left: CMP_05 — Internal Fairings & 3D Scimitar Blades (Before v2.2 vs After v2.3)
+    im5, _ = _fit_crop(Image.open(CMP_SLR_DIR / "CMP_05_internal_fairings_before_after.jpg").convert("RGBA"), bw - 4, photo_h, fx=0.50, fy=0.49)
+    canvas.paste(im5, (mx + 2, by + 4))
+    dfg.rectangle([mx, by + photo_h + 4, mx + bw, by + bh], fill=DARK_CARD)
+    dfg.rectangle([mx, by, mx + bw, by + bh], outline=DARK_RULE, width=1)
+    dfg.line([(mx, by), (mx + bw, by)], fill=CYAN, width=4)
+    dfg.rectangle([mx + 18, by + 18, mx + 295, by + 48], fill=(24, 28, 36, 225))
+    dfg.text((mx + 28, by + 23), "v2.2 STRAIGHT VANES & STOPS", font=mono(True, 14), fill=WHITE_SOFT)
+    dfg.rectangle([mx + bw - 355, by + 18, mx + bw - 18, by + 48], fill=ORANGE)
+    dfg.text((mx + bw - 343, by + 23), "v2.3 3D SCIMITAR FINS + COVES", font=mono(True, 14), fill=WHITE)
+
+    iy = by + photo_h + 14
+    dfg.text((mx + 24, iy), "INTERNAL AERODYNAMIC IMPROVEMENTS  (3.75M+ GPU SOLVES)", font=mono(True, 16), fill=CYAN)
+    for k, txt in enumerate([
+        "• 16-station 3D swept scimitar/crescent turbine fins (K_bend −28% to −46%, −44 g on Quad, breaks blade-pass tones)",
+        "• Crease-free 28-station 3D cove-airfoils (18 mm fillet replaces angular 90° L-brackets) + streamlined 32-seg M4 pods",
+        "• Organic S-curved variable-height floor & counter-inflected 40° ceiling relief + 2.67× teardrop petals + sidewall V-channels",
+        "• Pure circular Ø4.4 mm M4 bolt bores (zero cartoon teardrops) · 100% zero-support PASS (0 islands, 0 cantilevers)",
+    ]):
+        dfg.text((mx + 24, iy + 30 + k * 34), txt, font=sans("Regular", 18), fill=WHITE_SOFT)
+
+    # Bottom-Right: CMP_06 — External Bezier Trim & Volume Reduction (Before v2.2 vs After v2.3)
+    rx = mx + bw + gap
+    im6, _ = _fit_crop(Image.open(CMP_SLR_DIR / "CMP_06_bezier_trim_profile_before_after.jpg").convert("RGBA"), bw - 4, photo_h, fx=0.50, fy=0.48)
+    canvas.paste(im6, (rx + 2, by + 4))
+    dfg.rectangle([rx, by + photo_h + 4, rx + bw, by + bh], fill=DARK_CARD)
+    dfg.rectangle([rx, by, rx + bw, by + bh], outline=DARK_RULE, width=1)
+    dfg.line([(rx, by), (rx + bw, by)], fill=ORANGE, width=4)
+    dfg.rectangle([rx + 18, by + 18, rx + 345, by + 48], fill=(24, 28, 36, 225))
+    dfg.text((rx + 28, by + 23), "v2.2 BOXY 236 MM + RETAINER SLAB", font=mono(True, 14), fill=WHITE_SOFT)
+    dfg.rectangle([rx + bw - 375, by + 18, rx + bw - 18, by + 48], fill=ORANGE)
+    dfg.text((rx + bw - 363, by + 23), "v2.3 216 MM S-CURVE + 38° DECK", font=mono(True, 14), fill=WHITE)
+
+    iy2 = by + photo_h + 14
+    dfg.text((rx + 24, iy2), "EXTERNAL BEZIER REDUCTIONS & WHAT WE TRIMMED  (−22% TO −28.4% ASA)", font=mono(True, 16), fill=ORANGE)
+    for k, txt in enumerate([
+        "• Trimmed −20.0 mm dead depth (236 -> 216 mm) + carved 48-seg cubic-Bezier S-curve rear-left alcove (recesses NA-FC1)",
+        "• Deleted all separate Retainer STLs (merged into single-piece 10 mm cosh-bellmouth Bezel -> 3 parts/module, 35 -> 27 STLs)",
+        "• Shrunk Duo −16.0 mm (144 -> 128 mm) onto unified Phanteks T30 (2-fan ecosystem) & retired oversized Solo 92mm chassis",
+        "• Bauhaus exterior finish: 38° minimal diagonal top/bottom pinstripes + continuous wrapped 45° S-curve horizontal grooves",
+    ]):
+        dfg.text((rx + 24, iy2 + 30 + k * 34), txt, font=sans("Regular", 18), fill=WHITE_SOFT)
+
+    save_plate(canvas, ov_sh, ov_fg, "CAT_11_v22_vs_v23_evolution.png")
+
+
 def main():
-    for old in glob.glob(os.path.join(CAT_DIR, "CAT_*.png")):
+    global _CI
+    ci_path = REPO / "ci_report.json"
+    if ci_path.exists():
+        _CI = json.loads(ci_path.read_text())
+    for old in glob.glob(str(CAT_DIR / "CAT_*.png")):
         os.remove(old)
     page_01_cover()
     page_02_architecture()
@@ -1042,6 +1250,7 @@ def main():
     page_08_maintenance_fastening_teardown()
     page_09_rear_cable_and_io()
     page_10_craft_and_colophon()
+    page_11_v22_vs_v23_evolution()
 
 
 if __name__ == "__main__":

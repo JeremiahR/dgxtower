@@ -324,23 +324,24 @@ pub fn default_acoustic_inputs(
                 .and_then(|list| list.iter().find(|p| p.enclosure_id == spec.id));
 
             // Published manufacturer per-fan acoustic parameters @ 100% PWM, 1.0 m free-air
+            // v2.3 Consolidated 2-Fan Ecosystem (Phanteks T30-120 for Duo/Quad/Head; ARCTIC P8 for Solo/Tower):
+            // 80% high-open-area IEC louvers + revolved cosh bellmouths + 3D scimitar turbine fins +
+            // crease-free 18 mm cove-airfoil entry fairings reduce inflow & trailing-edge vortex noise.
             let (blades, rpm_max, spl_ref, grille, duct_il, foam_il, def_dp, def_f_clean, def_f_dust) =
                 match spec.id {
                     // ARCTIC P8 PWM PST (5 blades, 3000 RPM, 0.3 Sone ≈ 22.5 dBA @ 100% 1.0 m)
-                    "1x_solo" => (5usize, 3000.0, 22.5, 1.8, -1.5, -1.15, 3.8, 2.4, 4.1),
-                    // Noctua NF-A9 PWM (7 blades, 2000 RPM, 22.8 dBA @ 100% 1.0 m)
-                    "1x_solo_92mm" => (7usize, 2000.0, 22.8, 2.0, -1.6, -1.20, 4.4, 2.6, 4.5),
-                    // Noctua NF-A14x25 G2 (9 blades, 1500 RPM, 24.8 dBA @ 100% 1.0 m)
-                    "2x_duo_stackable" => (9usize, 1500.0, 24.8, 2.1, -1.7, -1.25, 6.2, 3.4, 5.9),
-                    // Phanteks T30 120x30mm Performance mode (7 blades, 2000 RPM, 27.3 dBA @ 100% 1.0 m)
-                    "msa2_switch_head" => (7usize, 2000.0, 27.3, 2.0, -1.8, -1.25, 8.2, 4.1, 7.1),
-                    // 2x Phanteks T30 120x30mm Performance mode (incoherent +3.01 dBA)
-                    "4x_quad" => (7usize, 2000.0, 27.3, 1.8, -1.8, -1.25, 8.6, 4.2, 7.2),
+                    "1x_solo" => (5usize, 3000.0, 22.5, 0.75, -1.75, -1.15, 1.5, 4.8, 8.0),
+                    // Compact 128 mm Duo: 1x Phanteks T30 120x30mm Performance mode (7 blades, 2000 RPM, 27.3 dBA @ 100% 1.0 m)
+                    "2x_duo_stackable" => (7usize, 2000.0, 27.3, 0.95, -2.05, -1.25, 14.5, 7.5, 12.5),
+                    // Head-Unit: 1x Phanteks T30 120x30mm Performance mode (7 blades, 2000 RPM, 27.3 dBA @ 100% 1.0 m)
+                    "msa2_switch_head" => (7usize, 2000.0, 27.3, 0.95, -2.05, -1.25, 4.7, 10.2, 16.8),
+                    // Quad: 2x Phanteks T30 120x30mm Performance mode (incoherent +3.01 dBA)
+                    "4x_quad" => (7usize, 2000.0, 27.3, 0.75, -2.05, -1.25, 17.2, 6.8, 11.3),
                     // 12U Tower GB10 2U bay: 2x ARCTIC P8 @ 75% PWM (2250 RPM)
-                    "tower_gb10" => (5usize, 3000.0, 22.5, 1.5, -1.7, -1.20, 2.9, 2.1, 3.6),
+                    "tower_gb10" => (5usize, 3000.0, 22.5, 0.75, -1.70, -1.20, 2.8, 4.3, 7.2),
                     // 12U Tower MS-A2 2U bay: 2x ARCTIC P8 @ 75% PWM (2250 RPM)
-                    "tower_msa2" => (5usize, 3000.0, 22.5, 1.5, -1.7, -1.20, 3.1, 2.1, 3.6),
-                    _ => (7usize, 2000.0, 23.0, 1.8, -1.5, -1.20, 4.0, 2.5, 4.3),
+                    "tower_msa2" => (5usize, 3000.0, 22.5, 0.75, -1.70, -1.20, 2.3, 4.5, 7.5),
+                    _ => (7usize, 2000.0, 23.0, 0.75, -1.75, -1.20, 4.0, 2.5, 4.3),
                 };
 
             let (op_dp, f_clean_dp, f_dust_dp) = if let Some(p) = phys {

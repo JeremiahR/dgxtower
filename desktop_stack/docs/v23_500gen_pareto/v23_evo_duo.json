@@ -1,0 +1,328 @@
+{
+  "module": "duo",
+  "generations": 500,
+  "population": 64,
+  "total_3d_solves": 32000,
+  "elapsed_s": 40.98,
+  "v22_baseline": {
+    "genome": {
+      "front_plenum_mm": 54.0,
+      "rear_overhang_mm": 32.0,
+      "right_wall_mm": 7.5,
+      "hollow_rear_cheek": 0.0,
+      "slim_fascia": 0.0,
+      "bellmouth_mm": 0.0,
+      "diffuser_deg": 0.0,
+      "louver_open_pct": 68.0,
+      "filter_area_mult": 1.0,
+      "vanes": 6,
+      "vane_camber": 0.68,
+      "vane_grad": 0.35,
+      "floor_chev_mm": 1.0,
+      "ceil_chev_mm": 0.0,
+      "diamonds": 1,
+      "venturi_taper_mm": 0.0,
+      "side_seal_mm": 0.0,
+      "bay_bias_top": 0.12,
+      "bay_top_gap_mm": 6.0,
+      "bay_bot_gap_mm": 10.0,
+      "rear_hood_mm": 40.0
+    },
+    "t_peak_bare_c": 69.53,
+    "t_peak_40p_c": 72.45,
+    "t_peak_dust_c": 74.02,
+    "bay_temps_c": [
+      69.53,
+      68.09
+    ],
+    "bay_spread_c": 1.44,
+    "q_bare_cfm": 48.8,
+    "q_filt_cfm": 40.56,
+    "dp_bare_pa": 14.66,
+    "dp_filter_only_pa": 7.14,
+    "nu_boost": 1.233,
+    "venturi_accel": 1.0,
+    "dba_bare": 23.66,
+    "dba_40p": 26.23,
+    "mass_g": 1253.6,
+    "mass_saved_pct": -0.3,
+    "dims_mm": [
+      232.0,
+      237.0,
+      144.0
+    ],
+    "mass_brk": {
+      "save_hollow_g": 0.0,
+      "save_depth_g": -3.6,
+      "save_wall_g": 0.0,
+      "save_fascia_g": 0.0,
+      "add_aero_g": 0.0
+    },
+    "feasible": true
+  },
+  "best_balanced_pareto": {
+    "genome": {
+      "front_plenum_mm": 54.0,
+      "rear_overhang_mm": 14.0,
+      "right_wall_mm": 4.0,
+      "hollow_rear_cheek": 1.0,
+      "slim_fascia": 1.0,
+      "bellmouth_mm": 7.5,
+      "diffuser_deg": 7.4,
+      "louver_open_pct": 82.0,
+      "filter_area_mult": 1.65,
+      "vanes": 7,
+      "vane_camber": 0.74,
+      "vane_grad": 0.4,
+      "floor_chev_mm": 1.82,
+      "ceil_chev_mm": 1.77,
+      "diamonds": 1,
+      "venturi_taper_mm": 2.6,
+      "side_seal_mm": 1.0,
+      "bay_bias_top": 0.059,
+      "bay_top_gap_mm": 6.0,
+      "bay_bot_gap_mm": 10.0,
+      "rear_hood_mm": 42.9
+    },
+    "t_peak_bare_c": 63.4,
+    "t_peak_40p_c": 65.3,
+    "t_peak_dust_c": 66.5,
+    "bay_temps_c": [
+      63.4,
+      63.39
+    ],
+    "bay_spread_c": 0.01,
+    "q_bare_cfm": 54.78,
+    "q_filt_cfm": 49.39,
+    "dp_bare_pa": 12.57,
+    "dp_filter_only_pa": 4.24,
+    "nu_boost": 1.556,
+    "venturi_accel": 1.16,
+    "dba_bare": 21.97,
+    "dba_40p": 23.5,
+    "mass_g": 786.9,
+    "mass_saved_pct": 37.1,
+    "dims_mm": [
+      228.5,
+      219.0,
+      144.0
+    ],
+    "mass_brk": {
+      "save_hollow_g": 337.5,
+      "save_depth_g": 61.2,
+      "save_wall_g": 57.8,
+      "save_fascia_g": 65.2,
+      "add_aero_g": 58.5
+    },
+    "feasible": true
+  },
+  "best_max_aero": {
+    "genome": {
+      "front_plenum_mm": 54.0,
+      "rear_overhang_mm": 14.0,
+      "right_wall_mm": 4.0,
+      "hollow_rear_cheek": 1.0,
+      "slim_fascia": 1.0,
+      "bellmouth_mm": 7.5,
+      "diffuser_deg": 7.4,
+      "louver_open_pct": 82.0,
+      "filter_area_mult": 1.65,
+      "vanes": 7,
+      "vane_camber": 0.74,
+      "vane_grad": 0.48,
+      "floor_chev_mm": 1.82,
+      "ceil_chev_mm": 1.77,
+      "diamonds": 1,
+      "venturi_taper_mm": 2.3,
+      "side_seal_mm": 1.01,
+      "bay_bias_top": 0.059,
+      "bay_top_gap_mm": 6.0,
+      "bay_bot_gap_mm": 10.0,
+      "rear_hood_mm": 37.2
+    },
+    "t_peak_bare_c": 63.4,
+    "t_peak_40p_c": 65.31,
+    "t_peak_dust_c": 66.51,
+    "bay_temps_c": [
+      63.4,
+      63.4
+    ],
+    "bay_spread_c": 0.0,
+    "q_bare_cfm": 54.89,
+    "q_filt_cfm": 49.47,
+    "dp_bare_pa": 12.53,
+    "dp_filter_only_pa": 4.25,
+    "nu_boost": 1.556,
+    "venturi_accel": 1.139,
+    "dba_bare": 21.96,
+    "dba_40p": 23.49,
+    "mass_g": 787.0,
+    "mass_saved_pct": 37.0,
+    "dims_mm": [
+      228.5,
+      219.0,
+      144.0
+    ],
+    "mass_brk": {
+      "save_hollow_g": 337.5,
+      "save_depth_g": 61.2,
+      "save_wall_g": 57.8,
+      "save_fascia_g": 65.2,
+      "add_aero_g": 58.6
+    },
+    "feasible": true
+  },
+  "best_ultra_compact": {
+    "genome": {
+      "front_plenum_mm": 29.7,
+      "rear_overhang_mm": 14.0,
+      "right_wall_mm": 4.0,
+      "hollow_rear_cheek": 1.0,
+      "slim_fascia": 1.0,
+      "bellmouth_mm": 5.0,
+      "diffuser_deg": 7.6,
+      "louver_open_pct": 82.0,
+      "filter_area_mult": 1.65,
+      "vanes": 7,
+      "vane_camber": 0.74,
+      "vane_grad": 0.48,
+      "floor_chev_mm": 1.81,
+      "ceil_chev_mm": 0.0,
+      "diamonds": 1,
+      "venturi_taper_mm": 2.6,
+      "side_seal_mm": 1.0,
+      "bay_bias_top": 0.059,
+      "bay_top_gap_mm": 6.0,
+      "bay_bot_gap_mm": 10.0,
+      "rear_hood_mm": 42.9
+    },
+    "t_peak_bare_c": 66.21,
+    "t_peak_40p_c": 67.69,
+    "t_peak_dust_c": 68.64,
+    "bay_temps_c": [
+      66.21,
+      66.19
+    ],
+    "bay_spread_c": 0.02,
+    "q_bare_cfm": 48.53,
+    "q_filt_cfm": 44.6,
+    "dp_bare_pa": 14.75,
+    "dp_filter_only_pa": 3.57,
+    "nu_boost": 1.34,
+    "venturi_accel": 1.16,
+    "dba_bare": 22.38,
+    "dba_40p": 23.67,
+    "mass_g": 670.8,
+    "mass_saved_pct": 46.3,
+    "dims_mm": [
+      228.5,
+      194.7,
+      144.0
+    ],
+    "mass_brk": {
+      "save_hollow_g": 337.5,
+      "save_depth_g": 148.8,
+      "save_wall_g": 57.8,
+      "save_fascia_g": 65.2,
+      "add_aero_g": 30.0
+    },
+    "feasible": true
+  },
+  "ablations": [
+    {
+      "feature": "Bellmouth + Diffuser",
+      "delta_bare_c": -1.79,
+      "delta_40p_c": -1.13,
+      "delta_mass_g": 16.5
+    },
+    {
+      "feature": "82% Open Louver",
+      "delta_bare_c": -0.6,
+      "delta_40p_c": -0.39,
+      "delta_mass_g": -14.5
+    },
+    {
+      "feature": "Expanded 40 PPI Filter Area",
+      "delta_bare_c": 0.0,
+      "delta_40p_c": -1.55,
+      "delta_mass_g": 0.0
+    },
+    {
+      "feature": "Dual-Surface Ceiling Chevrons",
+      "delta_bare_c": -0.36,
+      "delta_40p_c": -0.32,
+      "delta_mass_g": 23.0
+    },
+    {
+      "feature": "Converging Venturi Taper",
+      "delta_bare_c": -0.15,
+      "delta_40p_c": -0.18,
+      "delta_mass_g": 0.0
+    },
+    {
+      "feature": "Side-Bypass Labyrinth Seals",
+      "delta_bare_c": -1.48,
+      "delta_40p_c": -1.48,
+      "delta_mass_g": 10.0
+    },
+    {
+      "feature": "Rear-Cheek Weight Hollowing",
+      "delta_bare_c": 0.0,
+      "delta_40p_c": 0.0,
+      "delta_mass_g": -337.5
+    },
+    {
+      "feature": "Depth + Wall + Fascia Shrink",
+      "delta_bare_c": 0.0,
+      "delta_40p_c": 0.0,
+      "delta_mass_g": -173.3
+    }
+  ],
+  "convergence": [
+    {
+      "gen": 0,
+      "aero_bare_c": 64.95,
+      "aero_40p_c": 66.75,
+      "bal_bare_c": 64.95,
+      "bal_40p_c": 66.75,
+      "bal_mass_g": 945.3,
+      "bal_saved_pct": 24.4
+    },
+    {
+      "gen": 25,
+      "aero_bare_c": 63.56,
+      "aero_40p_c": 65.42,
+      "bal_bare_c": 63.59,
+      "bal_40p_c": 65.47,
+      "bal_mass_g": 801.2,
+      "bal_saved_pct": 35.9
+    },
+    {
+      "gen": 100,
+      "aero_bare_c": 63.43,
+      "aero_40p_c": 65.34,
+      "bal_bare_c": 63.45,
+      "bal_40p_c": 65.35,
+      "bal_mass_g": 789.2,
+      "bal_saved_pct": 36.9
+    },
+    {
+      "gen": 250,
+      "aero_bare_c": 63.41,
+      "aero_40p_c": 65.32,
+      "bal_bare_c": 63.41,
+      "bal_40p_c": 65.31,
+      "bal_mass_g": 787.1,
+      "bal_saved_pct": 37.0
+    },
+    {
+      "gen": 499,
+      "aero_bare_c": 63.4,
+      "aero_40p_c": 65.31,
+      "bal_bare_c": 63.4,
+      "bal_40p_c": 65.3,
+      "bal_mass_g": 786.9,
+      "bal_saved_pct": 37.1
+    }
+  ]
+}

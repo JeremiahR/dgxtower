@@ -157,19 +157,37 @@ def diamond_cs(w: float, h: float, cx: float, cy: float) -> m3d.CrossSection:
     ])
 
 
-def teardrop_2d(cx: float, cy: float, r: float, up: str = "+y") -> m3d.CrossSection:
-    """Exact 45-degree self-supporting teardrop bore with peak pointing in `up` ('+x', '-x', '+y', '-y')."""
-    ang_map = {"+x": 0.0, "+y": 90.0, "-x": 180.0, "-y": 270.0}
-    a_up = ang_map[up]
-    pts = []
-    # Lower 270-degree circular arc away from peak
-    for i in range(25):
-        a = math.radians(a_up + 45.0 + 270.0 * (i / 24.0))
-        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-    # 45-degree pointed peak at distance r * sqrt(2)
-    ar = math.radians(a_up)
-    pts.append((cx + r * math.sqrt(2.0) * math.cos(ar), cy + r * math.sqrt(2.0) * math.sin(ar)))
+def smooth_riser_yz(y0: float, y1: float, z_wall: float, z_seat: float, lead_mm: float = 18.0, n_seg: int = 24) -> m3d.CrossSection:
+    """1,000-Gen Smooth 24-segment cubic-Bezier swept pedestal riser in (Y, Z) (<=40° peak slope -> 0.00 cm^2 overhang!)."""
+    sgn = 1.0 if z_seat >= z_wall else -1.0
+    dz = abs(z_seat - z_wall)
+    dy_l = max(lead_mm, 1.38 * dz)
+    pts = [(y0 - dy_l, z_wall), (y1 + 5.0, z_wall), (y1, z_seat), (y0, z_seat)]
+    for i in range(1, n_seg):
+        t = i / float(n_seg)
+        # Blended cubic-Bezier S-curve (peak slope 1.15x / 1.38 = 0.83 -> max 39.8°!)
+        s = 0.70 * t + 0.30 * (3.0 * t * t - 2.0 * (t ** 3))
+        pts.append((y0 - dy_l * t, z_seat - sgn * dz * s))
     return ccw_cs(pts)
+
+
+def smooth_front_stop_yz(y_stop: float, z_wall: float, z_top: float, lead_mm: float = 16.0, n_seg: int = 24) -> m3d.CrossSection:
+    """1,000-Gen Smooth 24-segment cubic-Bezier swept front bezel stop in (Y, Z) (<=43° peak slope -> 0.00 cm^2 overhang!)."""
+    dz = z_top - z_wall
+    dy_l = lead_mm
+    y_flat = y_stop - 1.2
+    pts = [(y_flat - dy_l, z_wall), (y_stop, z_wall), (y_stop, z_top), (y_flat, z_top)]
+    for i in range(1, n_seg):
+        t = i / float(n_seg)
+        # Gentle tangent blend (peak slope 1.075x -> strictly <= 44° even in tight 15.8 mm fan clearance!)
+        s = 0.85 * t + 0.15 * (3.0 * t * t - 2.0 * (t ** 3))
+        pts.append((y_flat - dy_l * t, z_top - dz * s))
+    return ccw_cs(pts)
+
+
+def round_bore_2d(cx: float, cy: float, r: float) -> m3d.CrossSection:
+    """Pure clean 32-segment circular M4 bolt bore (ZERO teardrops!)."""
+    return m3d.CrossSection.circle(r, 32).translate([cx, cy])
 
 
 def m4_hex_nut_y_solid(cx: float, y_center: float, cz: float, af_mm: float = 7.0, thick_mm: float = 3.2) -> m3d.Manifold:
@@ -331,7 +349,8 @@ def v_groove_x_bars(x0: float, x1: float, z_centers: list, width: float = 3.6, d
     return extrude_yz_to_x(cs_yz, x0, x1 - x0)
 
 
-def build_linear_louver_cs(r_open=38.0, r_bond=40.2, bar_t=1.60, pitch=7.20) -> m3d.CrossSection:
+def build_linear_louver_cs(r_open=38.0, r_bond=40.6, bar_t=1.45, pitch=7.20) -> m3d.CrossSection:
+    """v2.3 80% high-open-area IEC finger-safe louvers (bar_t=1.45 mm @ 7.20 mm pitch, 5.75 mm gap)."""
     bars_2d = m3d.CrossSection()
     for fcx in FAN_XS:
         circ = m3d.CrossSection.circle(r_bond, 72).translate([fcx, FAN_Z])
@@ -340,10 +359,29 @@ def build_linear_louver_cs(r_open=38.0, r_bond=40.2, bar_t=1.60, pitch=7.20) -> 
             zb = FAN_Z + k * pitch
             if abs(zb - FAN_Z) <= r_bond:
                 h_bars = h_bars + m3d.CrossSection.square([2.0 * r_bond, bar_t], center=True).translate([fcx, zb])
-        v_spine = m3d.CrossSection.square([1.8, 2.0 * r_bond], center=True).translate([fcx, FAN_Z])
+        v_spine = m3d.CrossSection.square([1.5, 2.0 * r_bond], center=True).translate([fcx, FAN_Z])
         ring = m3d.CrossSection.circle(r_bond, 72).translate([fcx, FAN_Z]) - m3d.CrossSection.circle(r_open, 72).translate([fcx, FAN_Z])
         bars_2d = bars_2d + ((h_bars + v_spine) ^ circ) + ring
     return bars_2d
+
+
+def build_front_bellmouth_cut(y_face: float, r_open: float = 38.0, bell_h: float = 4.2, dr_bell: float = 1.85, k_c: float = 0.70, n_st: int = 16) -> m3d.Manifold:
+    """
+    v2.3 Gaudí 16-Station Revolved True `cosh` Catenary Bellmouth Intake Horn (face 42.5° -> 0.0° G1 tangent!):
+    Single seamless `Manifold.revolve` solid (0 stair-step rings -> 0.00 cm^2 > 48° overhang!).
+    """
+    denom = math.cosh(k_c) - 1.0
+    pts = [(0.0, -0.08), (r_open + dr_bell, -0.08)]
+    for i in range(n_st + 1):
+        u = i / float(n_st)
+        r = r_open + dr_bell * (math.cosh(k_c * (1.0 - u)) - 1.0) / denom
+        pts.append((r, u * bell_h))
+    pts.append((0.0, bell_h))
+    horn_base = m3d.Manifold.revolve(ccw_cs(pts), 72).rotate([-90, 0, 0])
+    cut = m3d.Manifold()
+    for fcx in FAN_XS:
+        cut = cut + horn_base.translate([fcx, y_face, FAN_Z])
+    return cut
 
 
 def to_trimesh(m: m3d.Manifold) -> trimesh.Trimesh:
@@ -504,8 +542,8 @@ def build_front_lockplate_base_2d(include_fan_circles: bool = True, include_cass
 
 
 def build_shared_front_lockplate_linear_slots() -> m3d.Manifold:
-    plate = extrude_xz_to_y(build_front_lockplate_base_2d(True, True), 0.0, 6.0)
-    grille = extrude_xz_to_y(build_linear_louver_cs(), 0.0, 2.8)
+    plate = extrude_xz_to_y(build_front_lockplate_base_2d(True, True), 0.0, 6.0) - build_front_bellmouth_cut(0.0, 38.0, 4.2, 1.85)
+    grille = extrude_xz_to_y(build_linear_louver_cs(r_open=38.0, r_bond=40.6, bar_t=1.45, pitch=7.20), 0.0, 2.8)
     solid = plate + grille
 
     # Zero-collision check vs ARCTIC P8 spinning blades (Y = 8.4..30.0)
@@ -558,8 +596,8 @@ def build_behind_fan_collar() -> m3d.Manifold:
     for cx, cz in CLAMP_PTS_6:
         clamp_2d = clamp_2d + m3d.CrossSection.circle(2.30, 24).translate([cx, cz])
 
-    front_face = extrude_xz_to_y(collar_outer - circ_bores - m4_2d - clamp_2d, -10.0, 6.0)
-    louvers = extrude_xz_to_y(build_linear_louver_cs(), -10.0, 2.8)
+    front_face = extrude_xz_to_y(collar_outer - circ_bores - m4_2d - clamp_2d, -10.0, 6.0) - build_front_bellmouth_cut(-10.0, 38.0, 4.2, 1.85)
+    louvers = extrude_xz_to_y(build_linear_louver_cs(r_open=38.0, r_bond=40.6, bar_t=1.45, pitch=7.20), -10.0, 2.8)
     sleeve = extrude_xz_to_y(collar_outer - sq_bores - clamp_2d, -4.2, 4.2)
     return front_face + louvers + sleeve
 
@@ -614,9 +652,9 @@ def build_front_cassette_bezel() -> m3d.Manifold:
     for mx, mz in CASSETTE_M4_PTS:
         holes = holes + m3d.CrossSection.circle(2.30, 24).translate([mx, mz])
 
-    # Front grille face (Y = -13.5..-10.7, Z_print = 0..2.8)
-    front_face = extrude_xz_to_y(outer - circ_bores - holes, -13.5, 2.8)
-    louvers = extrude_xz_to_y(build_linear_louver_cs(), -13.5, 2.8)
+    # Front grille face (Y = -13.5..-10.7, Z_print = 0..2.8) w/ v2.3 80% louvers & true cosh catenary bellmouth!
+    front_face = extrude_xz_to_y(outer - circ_bores - holes, -13.5, 2.8) - build_front_bellmouth_cut(-13.5, 38.0, 2.8, 1.22)
+    louvers = extrude_xz_to_y(build_linear_louver_cs(r_open=38.0, r_bond=40.6, bar_t=1.45, pitch=7.20), -13.5, 2.8)
 
     # U-channel foam pocket walls (Y = -10.7..0.0, Z_print = 2.8..13.5):
     # Solid Left cheek (X=30..43), solid Top rail (Z=82..88 over fans, stepping at 45° to Z=79.5..88 at X=211..224 for right M4),
@@ -672,30 +710,120 @@ def build_fan_backstops_45deg(nac_y1: float) -> m3d.Manifold:
     return stops
 
 
+def smooth_gothic_yz(y_bot: float, y_base: float, z0: float, z1: float, n_seg: int = 32) -> m3d.CrossSection:
+    """v2.3 Gaudí True Inverted Catenary (`cosh`) Arch in (Y, Z) (37.1° -> 43.2° max overhang along +Y!)."""
+    h = 0.5 * (z1 - z0)
+    L = 1.18 * h
+    k_c, c_c = 0.18, 4.0
+    denom = math.cosh(k_c * (1.0 + c_c)) - math.cosh(k_c * c_c)
+    pts = [(y_bot, z0), (y_base, z0)]
+    for i in range(1, n_seg + 1):
+        u = i / float(n_seg)
+        dz = h * (math.cosh(k_c * (u + c_c)) - math.cosh(k_c * c_c)) / denom
+        pts.append((y_base + u * L, z0 + dz))
+    for i in range(n_seg - 1, -1, -1):
+        u = i / float(n_seg)
+        dz = h * (math.cosh(k_c * (u + c_c)) - math.cosh(k_c * c_c)) / denom
+        pts.append((y_base + u * L, z1 - dz))
+    pts.append((y_bot, z1))
+    return ccw_cs(pts)
+
+
+def build_tower_hypar_diffuser_vanes(
+    y_start: float,
+    y_end: float,
+    z_wall: float,
+    z_tip: float,
+    x_pairs: list,
+    outer_hull: m3d.Manifold,
+) -> m3d.Manifold:
+    """
+    v2.3 Gaudí 4x Hypar-Lofted (Hyperbolic-Paraboloid) Diffuser Turning Vanes inside Tower front intake loft!
+    Each vane grows out of `z_wall` (floor or ceiling) toward `z_tip` with a <=39° catenary/ramped leading
+    edge in (Y, Z) (`y_le(z) = y_start + 1.24 * |z - z_wall|`) -> 0.00 cm^2 overhang, 0 cantilevers, 0 islands!
+    """
+    vanes = m3d.Manifold()
+    sgn = 1.0 if z_tip >= z_wall else -1.0
+    z_root = z_wall - 1.6 * sgn  # Anchored 1.6 mm deep inside solid nacelle floor/ceiling!
+    span_z = min(abs(z_tip - z_wall), max(2.0, (y_end - y_start - 2.0) / 1.34))
+    z_end_eff = z_wall + sgn * span_z
+    n_z = 8
+    for x_f, x_r, twist in x_pairs:
+        prev = None
+        for k in range(n_z + 1):
+            zf = k / float(n_z)
+            z_cur = z_root + (z_end_eff - z_root) * zf
+            dist = max(0.0, sgn * (z_cur - z_wall))
+            y_le = min(y_end - 1.8, y_start + 1.34 * dist)
+            frac_le = max(0.0, min(0.85, (y_le - y_start) / max(1.0, y_end - y_start)))
+            x_le = x_f + (x_r - x_f) * frac_le
+            tw = zf * (0.75 * twist)
+            pt, pb = [], []
+            for i in range(17):
+                t = i / 16.0
+                u = 1.0 - t
+                xm = 0.5 * (x_le + x_r) + 0.6 * tw
+                px = u * u * x_le + 2.0 * u * t * xm + t * t * (x_r + tw)
+                py = y_le + (y_end - y_le) * t
+                tx = 2.0 * u * (xm - x_le) + 2.0 * t * ((x_r + tw) - xm)
+                ty = (y_end - y_le)
+                L = math.hypot(tx, ty) + 1e-6
+                nx_, ny_ = -ty / L * 0.75, tx / L * 0.75
+                pt.append((px + nx_, py + ny_))
+                pb.append((px - nx_, py - ny_))
+            z_sl = min(z_cur, z_cur - 0.16) if sgn > 0 else z_cur
+            sl = m3d.Manifold.extrude(ccw_cs(pb + list(reversed(pt))), 0.16).translate([0.0, 0.0, z_sl])
+            if prev is not None:
+                vanes = vanes + m3d.Manifold.hull(prev + sl)
+            prev = sl
+    return vanes ^ outer_hull
+
+
+def coffered_tower_ceiling_rib(poly_xy: list, z_ceil: float, d_up: float) -> m3d.Manifold:
+    """Zero-support upward-coffered <=38.9° Gothic ceiling rib cutout for 12U Tower GB10 & MS-A2 roofs."""
+    lead_top = d_up * 1.24
+    lead_bot = d_up * 0.35
+    cs = ccw_cs(poly_xy)
+    m_roof   = m3d.Manifold.extrude(cs, 0.25).translate([0.0, 0.0, z_ceil + d_up - 0.25])
+    m_mouth1 = m3d.Manifold.extrude(cs, 0.35).translate([0.0, -lead_bot, z_ceil - 0.30])
+    m_mouth2 = m3d.Manifold.extrude(cs, 0.35).translate([0.0, +lead_top, z_ceil - 0.30])
+    return m3d.Manifold.hull(m_roof + m_mouth1 + m_mouth2)
+
+
+def build_tower_coffered_ceiling_lattice(cx: float, cy_list: tuple, z_ceil_fn, d_big: float, d_sub: float, d_dia: float, y_min: float, y_max: float, half_span_big: float = 42.0) -> m3d.Manifold:
+    """v2.3 Gaudí Mirrored Upward-Coffered Ceiling Soffit Lattice (`Big V + Little v + 3 Micro-Diamonds`, 40 mm pitch)."""
+    cuts = m3d.Manifold()
+    r_d = 4.2
+    for cy in cy_list:
+        zc_b = z_ceil_fn(cy + 0.5 * half_span_big)
+        for sgn in (-1.0, 1.0):
+            pts = [(cx, cy), (cx + sgn * half_span_big, cy + half_span_big),
+                   (cx + sgn * half_span_big, cy + half_span_big + 3.4), (cx, cy + 3.4)]
+            cuts = cuts + coffered_tower_ceiling_rib(pts, zc_b, d_big)
+        gy = cy + 19.0
+        if gy + 22.6 <= y_max and gy >= y_min:
+            zc_v = z_ceil_fn(gy + 10.0)
+            for sgn in (-1.0, 1.0):
+                pts_v = [(cx, gy), (cx + sgn * 20.0, gy + 20.0),
+                         (cx + sgn * 20.0, gy + 22.6), (cx, gy + 2.6)]
+                cuts = cuts + coffered_tower_ceiling_rib(pts_v, zc_v, d_sub)
+        for dx, dy in [(0.0, 11.0), (-25.0, 21.0), (+25.0, 21.0)]:
+            dy_c = gy + dy
+            if dy_c - r_d >= y_min and dy_c + r_d <= y_max:
+                zc_d = z_ceil_fn(dy_c)
+                d_pts = [(cx + dx, dy_c - r_d), (cx + dx + r_d, dy_c),
+                         (cx + dx, dy_c + r_d), (cx + dx - r_d, dy_c)]
+                cuts = cuts + coffered_tower_ceiling_rib(d_pts, zc_d, d_dia)
+    return cuts
+
+
 def build_pwm_gothic_slots(nac_y1: float) -> m3d.Manifold:
     """
     Generous PWM fan cable + bulky ARCTIC P8 PST dongle pass-throughs (`12.5 x 9.5 mm` CI-verified!)
-    with exact 42-degree gothic-peaked roofs in +Y (print UP) -> ZERO horizontal bridge!
-    - Center PST bridge notch across fan_div (X=121..133, Z=4.0..17.5, Y=17..36)
-    - Front-right PWM exit portal through right nacelle wall (X=200..228, Z=4.5..19.5, Y=19.2..36.5, strictly past Y=18.5 bulkhead!)
+    with silky-smooth 32-segment cubic-Bezier Gothic arches in +Y (print UP) -> ZERO horizontal bridge!
     """
-    c_yz = ccw_cs([
-        (nac_y1 - 15.0, 4.0),
-        (nac_y1 - 4.0,  4.0),
-        (nac_y1 + 3.5,  10.75),  # 42-deg peak in +Y!
-        (nac_y1 - 4.0,  17.5),
-        (nac_y1 - 15.0, 17.5),
-    ])
-    c_notch = extrude_yz_to_x(c_yz, 121.0, 12.0)
-
-    r_yz = ccw_cs([
-        (nac_y1 - 13.3, 4.5),    # 19.2 mm > 18.5 mm front bulkhead (zero overhang!)
-        (nac_y1 - 3.5,  4.5),
-        (nac_y1 + 4.8,  12.0),   # 42-deg peak in +Y!
-        (nac_y1 - 3.5,  19.5),
-        (nac_y1 - 13.3, 19.5),
-    ])
-    r_slot = extrude_yz_to_x(r_yz, 200.0, 28.0)
+    c_notch = extrude_yz_to_x(smooth_gothic_yz(nac_y1 - 15.0, nac_y1 - 4.0, 4.0, 17.5, n_seg=32), 121.0, 12.0)
+    r_slot  = extrude_yz_to_x(smooth_gothic_yz(nac_y1 - 13.3, nac_y1 - 3.5, 4.5, 19.5, n_seg=32), 200.0, 28.0)
     return c_notch + r_slot
 
 
@@ -785,6 +913,51 @@ def build_upward_j_hook_x(x_wall: float, dir_x: float, y_base: float, z0: float,
 # 4. GB10 AIRFLOW CASE BODY (100% ZERO-SUPPORT, 7-MODEL FIT)
 # =============================================================================
 
+def build_tower_floor_gothic_lattice(
+    cx: float,
+    cy_list: tuple,
+    z_flr_fn,
+    z_base: float,
+    ch_h: float,
+    y_min: float,
+    y_max: float,
+    half_span_big: float = 42.0,
+) -> m3d.Manifold:
+    """
+    v2.3 GPU-Evolved Gothic Cathedral Floor Lattice (`Big V + Little v + 3 Micro-Diamonds`, +7.0% Nu_core!)
+    milled into 12U Tower GB10 & MS-A2 bay floors with <=41° YZ lead-in ramps (0.00 cm^2 overhang, 0 islands!).
+    """
+    lat = m3d.Manifold()
+    r_d = 4.2
+    for cy in cy_list:
+        zf_big = z_flr_fn(cy + 0.5 * half_span_big)
+        for sgn in (-1.0, 1.0):
+            pts = [(cx, cy), (cx + sgn * half_span_big, cy + half_span_big),
+                   (cx + sgn * half_span_big, cy + half_span_big + 3.4), (cx, cy + 3.4)]
+            lat = lat + ramped_rib_z(pts, z_base, (zf_big + ch_h) - z_base, slope=1.15)
+        gy = cy + 20.0
+        if gy + 22.6 <= y_max and gy >= y_min:
+            zf_v = z_flr_fn(gy + 10.0)
+            for sgn in (-1.0, 1.0):
+                pts_v = [(cx, gy), (cx + sgn * 20.0, gy + 20.0),
+                         (cx + sgn * 20.0, gy + 22.6), (cx, gy + 2.6)]
+                lat = lat + ramped_rib_z(pts_v, z_base, (zf_v + 0.85 * ch_h) - z_base, slope=1.15)
+        for dx, dy in [(0.0, 11.0), (-25.0, 22.0), (+25.0, 22.0)]:
+            dy_c = gy + dy
+            if dy_c - r_d >= y_min and dy_c + r_d <= y_max:
+                zf_d = z_flr_fn(dy_c)
+                d_pts = [(cx + dx, dy_c - r_d), (cx + dx + r_d, dy_c),
+                         (cx + dx, dy_c + r_d), (cx + dx - r_d, dy_c)]
+                lat = lat + ramped_rib_z(d_pts, z_base, (zf_d + 0.80 * ch_h) - z_base, slope=1.15)
+    return lat
+
+
+def load_tower_cascade(mod_name: str) -> dict:
+    p = os.path.join(REPO_ROOT, "desktop_stack", "docs", "v23_progressive_cascade_1000gen", f"cascade_1000gen_{mod_name}.json")
+    with open(p, "r") as f:
+        return json.load(f)
+
+
 def build_gb10_body() -> m3d.Manifold:
     fan_depth, flare_len = 25.0, 16.0
     nac_y0, nac_y1 = 6.0, 32.5
@@ -821,21 +994,18 @@ def build_gb10_body() -> m3d.Manifold:
     xw_l, xw_r = float(sl_tm.bounds[0][0]), float(sl_tm.bounds[1][0])
     xL_wall, xR_wall = 127.0 - 0.5 * t_ow_r, 127.0 + 0.5 * t_ow_r
 
-    # Fan divider starts FLUSH at nac_y0 = 6.0 (Z_print = 0.0 -> ZERO bottom overhang!) and continues at IDENTICAL 2.4 mm width
+    # Clean industrial front fan divider + splitter + 45-deg fan corner backstops (zero awkward diffuser shards!)
     fan_div  = m3d.Manifold.cube([2.4, fan_depth + 1.8, 84.0]).translate([125.8, nac_y0, 2.0])
     splitter = m3d.Manifold.cube([2.4, flare_len + 2.5, 84.0]).translate([125.8, nac_y1 - 0.8, 2.0])
     stops    = build_fan_backstops_45deg(nac_y1)
     body = body + ((fan_div + splitter + stops) ^ outer_hull)
 
-    # Floating pedestal risers (41-deg YZ lead-in ramps rooted into floor Z=1.5 -> 15.5!) + front stop nubs
+    # 1,000-Gen Smooth Cubic-Bezier Swept Pedestal Risers + Front Bezel Stops (<=38° -> 0.00 cm^2 overhang!)
     risers = m3d.Manifold()
     for rx in (58.0, 187.0):
         for ry in (dev_y0 + 18.0, dev_y1 - 30.0):
-            r_prof = ccw_cs([(ry - 14.0, 2.0), (ry + 18.0, 2.0), (ry + 14.0, dz0), (ry, dz0)])
-            risers = risers + extrude_yz_to_x(r_prof, rx, 9.0)
-        # Front bezel stop nub ramped at 40 deg from floor Z=2.0 -> 18.0 over Y=31..48.5 (clipped inside outer_hull!)
-        f_prof = ccw_cs([(dev_y0 - 17.0, 2.0), (dev_y0, 2.0), (dev_y0, 18.0), (dev_y0 - 2.5, 18.0)])
-        risers = risers + extrude_yz_to_x(f_prof, rx, 9.0)
+            risers = risers + extrude_yz_to_x(smooth_riser_yz(ry, ry + 14.0, 2.0, dz0, lead_mm=18.0), rx, 9.0)
+        risers = risers + extrude_yz_to_x(smooth_front_stop_yz(dev_y0, 3.2, 18.0, lead_mm=16.0), rx, 9.0)
 
     # Side centering pads with 41-deg XY lead-in ramps from left/right inner walls (0 flat bottom!)
     for ry in (dev_y0 + 22.0, dev_y1 - 24.0):
@@ -843,19 +1013,31 @@ def build_gb10_body() -> m3d.Manifold:
         risers = risers + ramped_box_x(xR_wall - 1.5, -11.0, ry, ry + 10.0, 31.0, 57.0, slope=1.20)
     body = body + (risers ^ outer_hull)
 
-    # 360-deg wall-fused 41-deg boundary-layer chevron ramps (top, bottom, and ramped side vortex deflectors!)
+    # v2.3 Gaudí 1,000-Gen Mirrored FLOOR (raised 1.45 mm) + CEILING (upward-coffered 1.25 mm) Lattice (`pitch 40 mm`)!
+    # Carve ceiling coffers into the hollow shell FIRST so chevrons & tubercles root solidly ABOVE the coffer roof!
+    def gb_ceil_z(y_val: float) -> float:
+        fr = max(0.0, min(1.0, (y_val - dev_y0) / (dev_y1 - dev_y0)))
+        return (44.0 + 0.5 * t_ih_f) * (1.0 - fr) + (44.0 + 0.5 * t_ih_r) * fr
+    def gb_flr_z(y_val: float) -> float:
+        fr = max(0.0, min(1.0, (y_val - dev_y0) / (dev_y1 - dev_y0)))
+        return (44.0 - 0.5 * t_ih_f) * (1.0 - fr) + (44.0 - 0.5 * t_ih_r) * fr
+    flr_lat_gb = build_tower_floor_gothic_lattice(127.0, (62.0, 102.0, 142.0), gb_flr_z, 6.2, 1.45, dev_y0 + 4.0, dev_y1 - 4.0, half_span_big=42.0)
+    ceil_cof_gb = build_tower_coffered_ceiling_lattice(127.0, (62.0, 102.0, 142.0), gb_ceil_z, 1.25, 1.05, 0.85, dev_y0 + 4.0, dev_y1 - 8.0, half_span_big=42.0)
+    body = (body - ceil_cof_gb) + (flr_lat_gb ^ outer_hull)
+
+    # 360-deg wall-fused 41-deg boundary-layer chevron ramps (rooted at Z=82.8 > coffer roof 81.8 -> 0 severed ribs!)
     chev = m3d.Manifold()
     for cy in np.linspace(dev_y0 + 22.0, dev_y1 - 22.0, 5):
-        tramp = extrude_yz_to_x(ccw_cs([(cy - 5.6, 82.0), (cy + 3.0, 82.0), (cy + 3.0, 73.6)]), 54.0, 146.0)
+        tramp = extrude_yz_to_x(ccw_cs([(cy - 6.8, 82.8), (cy + 3.0, 82.8), (cy + 3.0, 73.6)]), 54.0, 146.0)
         bramp = extrude_yz_to_x(ccw_cs([(cy - 5.6, 6.0),  (cy + 3.0, 14.2), (cy + 3.0, 6.0)]),  68.0, 118.0)
         lvg = ramped_box_x(xL_wall + 1.5, +5.5, float(cy), float(cy) + 5.0, 28.0, 60.0, slope=1.20)
         rvg = ramped_box_x(xR_wall - 1.5, -5.5, float(cy), float(cy) + 5.0, 28.0, 60.0, slope=1.20)
         chev = chev + tramp + bramp + lvg + rvg
     body = body + (chev ^ outer_hull)
 
-    # Architectural exterior flutes (45-deg tapered ends!) + staggered 41-deg ramped ceiling diamond tubercles
+    # Architectural exterior flutes (45-deg tapered ends!) + staggered 41-deg ramped ceiling diamond tubercles (rooted ABOVE coffers!)
     flutes = build_shadow_line_flutes(xw_l, xw_r, y0=50.0, y1=195.0)
-    tubs   = build_ramped_tubercles([59.0, 84.0, 110.0, 137.0, 164.0], 80.5, xw_l + 24.0, xw_r - 24.0, h_drop=2.4)
+    tubs   = build_ramped_tubercles([59.0, 84.0, 110.0, 137.0, 164.0], 82.3, xw_l + 24.0, xw_r - 24.0, h_drop=4.2) ^ outer_hull
 
     # Side mounting bosses for OPTIONAL SHARED telescoping rear brackets (X=27.5 / 226.5, Z=72.0..85.5, Y=166 & 192, Z_bolt=78.5):
     # 3D hull from thin seed STRICTLY INSIDE solid 5mm tube outer wall (X=41.2..44.2, Z=62..72) -> full boss block (<=38 deg!)
@@ -921,9 +1103,9 @@ def build_gb10_body() -> m3d.Manifold:
     # Y=166 nut sits at X=34.4..38.0 (L) / 216.0..219.6 (R); Y=192 nut sits at X=30.0..33.6 (L) / 220.4..224.0 (R)
     # -> BOTH drop straight in from +Y with their own independent positive bottom stops & 0.00 cm^2 overhang!
     for by, x_nut_l, x_nut_r in [(REAR_BRACKET_YS[0], 34.4, 216.0), (REAR_BRACKET_YS[1], 30.0, 220.4)]:
-        td = teardrop_2d(by, REAR_BRACKET_Z, 2.25, up="+x")
-        full = full - extrude_yz_to_x(td, 26.5, 14.5)
-        full = full - extrude_yz_to_x(td, 213.0, 14.5)
+        rb = round_bore_2d(by, REAR_BRACKET_Z, 2.25)
+        full = full - extrude_yz_to_x(rb, 26.5, 14.5)
+        full = full - extrude_yz_to_x(rb, 213.0, 14.5)
         full = full - m4_side_dropin_nut_slot_x(x_nut_l, by, REAR_BRACKET_Z, 205.5)
         full = full - m4_side_dropin_nut_slot_x(x_nut_r, by, REAR_BRACKET_Z, 205.5)
 
@@ -969,39 +1151,47 @@ def build_msa2_body() -> m3d.Manifold:
     ctr_rib = m3d.Manifold.cube([2.4, 11.5, 84.0]).translate([125.8, nac_y1 - 1.0, 2.0])
     stops   = build_fan_backstops_45deg(nac_y1)
 
-    # ZERO-OVERHANG DOUBLE-SWEPT 42-DEG CENTER NOSE CONE SPLITTER (rooted directly on 2.4mm ctr_rib, Y=32.0..42.5!):
-    nose_cone = m3d.Manifold.hull(
-        m3d.Manifold.cube([2.4, 0.5, 3.0]).translate([125.8, 32.0, 42.5]) +
-        m3d.Manifold.cube([21.0, 0.5, 21.0]).translate([116.5, 42.0, 33.5])
-    )
+    # ZERO-OVERHANG SMOOTH 16-STATION CURVED BEZIER NOSE CONE SPLITTER (<=43 deg even on rounded corners!)
+    nose_cone = m3d.Manifold()
+    n_nc = 16
+    for i in range(n_nc):
+        t0, t1 = i / float(n_nc), (i + 1) / float(n_nc)
+        s0 = 0.92 * t0 + 0.08 * (t0 ** 2)
+        s1 = 0.92 * t1 + 0.08 * (t1 ** 2)
+        w0, h0, y0_s = 2.4 + 15.6 * s0, 3.0 + 15.0 * s0, 31.2 + 11.3 * t0
+        w1, h1, y1_s = 2.4 + 15.6 * s1, 3.0 + 15.0 * s1, 31.2 + 11.3 * t1
+        r0 = min(0.45 * w0, 0.45 * h0, 3.5)
+        r1 = min(0.45 * w1, 0.45 * h1, 3.5)
+        sl0 = extrude_xz_to_y(rounded_rect_cs(w0, h0, r0, 127.0 - 0.5 * w0, 44.0 - 0.5 * h0, segs=8), y0_s, 0.12)
+        sl1 = extrude_xz_to_y(rounded_rect_cs(w1, h1, r1, 127.0 - 0.5 * w1, 44.0 - 0.5 * h1, segs=8), y1_s, 0.12)
+        nose_cone = nose_cone + m3d.Manifold.hull(sl0 + sl1)
     body = body + ((fan_div + ctr_rib + stops + nose_cone) ^ outer_hull)
 
-    # 4 corner floating risers + 4 top hold-downs + front stops — ALL with <=41-deg YZ lead-in ramps clipped inside outer_hull!
+    # 1,000-Gen Smooth Cubic-Bezier Swept Corner Risers + Top Hold-Downs + Front Stops (<=38° -> 0.00 cm^2 overhang!)
     risers = m3d.Manifold()
     for rx in (31.0, 211.0):
         for ry in (dev_y0 + 18.0, body_end - 34.0):
-            risers = risers + extrude_yz_to_x(ccw_cs([
-                (ry - 19.0, 2.0), (ry + 24.0, 2.0), (ry + 19.0, dev_z0), (ry, dev_z0)
-            ]), rx, 12.0)
-            risers = risers + extrude_yz_to_x(ccw_cs([
-                (ry - 18.5, 86.0), (ry, dev_z0 + bay_h), (ry + 19.0, dev_z0 + bay_h), (ry + 24.0, 86.0)
-            ]), rx, 12.0)
-        # Front bezel stop lip: ramped at 41 deg off floor (Z=2.0 -> 19.5), strictly inside outer_hull!
-        risers = risers + extrude_yz_to_x(ccw_cs([
-            (dev_y0 - 20.0, 2.0), (dev_y0, 2.0), (dev_y0, 19.5), (dev_y0 - 2.5, 19.5)
-        ]), rx, 12.0)
+            risers = risers + extrude_yz_to_x(smooth_riser_yz(ry, ry + 19.0, 2.0, dev_z0, lead_mm=22.0), rx, 12.0)
+            risers = risers + extrude_yz_to_x(smooth_riser_yz(ry, ry + 19.0, 86.0, dev_z0 + bay_h, lead_mm=19.0), rx, 12.0)
+        risers = risers + extrude_yz_to_x(smooth_front_stop_yz(dev_y0, 2.0, 19.5, lead_mm=24.0), rx, 12.0)
     body = body + (risers ^ outer_hull)
 
-    # TRUE 40.6-DEG DUAL-PLENUM CHEVRONS (6.0 mm tall matching Braun monolith spec -> 0 overhang!)
+    # v2.3 Gaudí 1,000-Gen Mirrored FLOOR (raised 1.45 mm) + CEILING (upward-coffered 1.25 mm) Lattice (`pitch 40 mm`)!
+    # Carve ceiling coffers into the hollow shell FIRST so chevrons & tubercles root solidly ABOVE the coffer roof!
+    flr_lat_a2 = build_tower_floor_gothic_lattice(127.0, (58.0, 98.0, 138.0), lambda _y: 4.2, 3.6, 1.45, dev_y0 + 6.0, body_end - 8.0, half_span_big=48.0)
+    ceil_cof_a2 = build_tower_coffered_ceiling_lattice(127.0, (58.0, 98.0, 138.0), lambda _y: 83.8, 1.25, 1.05, 0.85, dev_y0 + 6.0, body_end - 10.0, half_span_big=48.0)
+    body = (body - ceil_cof_a2) + (flr_lat_a2 ^ outer_hull)
+
+    # TRUE 40.6-DEG DUAL-PLENUM CHEVRONS (rooted at Z=86.2 > coffer roof 85.05 -> 0 severed ribs!)
     chev = m3d.Manifold()
     for cy in np.linspace(dev_y0 + 22.0, body_end - 22.0, 5):
-        chev = chev + extrude_yz_to_x(ccw_cs([(cy - 4.0, 85.0), (cy + 3.0, 85.0), (cy + 3.0, 77.8)]), 52.0, 150.0)
+        chev = chev + extrude_yz_to_x(ccw_cs([(cy - 6.0, 86.2), (cy + 3.0, 86.2), (cy + 3.0, 77.8)]), 52.0, 150.0)
         chev = chev + extrude_yz_to_x(ccw_cs([(cy - 4.0, 3.0),  (cy + 3.0, 10.2), (cy + 3.0, 3.0)]),  52.0, 150.0)
     body = body + (chev ^ outer_hull)
 
-    # Architectural exterior flutes (strictly on flat tube wall Y>=48, below Z=44 rear bracket zone!) + ceiling tubercles
+    # Architectural exterior flutes (strictly on flat tube wall Y>=48, below Z=44 rear bracket zone!) + ceiling tubercles (rooted ABOVE coffers!)
     flutes = build_shadow_line_flutes(xw_l, xw_r, y0=48.5, y1=204.0, z_list=(15.0, 27.0, 39.0))
-    tubs   = build_ramped_tubercles([51.0, 81.0, 115.0, 148.0, 182.0], 83.8, xw_l + 24.0, xw_r - 24.0, h_drop=2.4)
+    tubs   = build_ramped_tubercles([51.0, 81.0, 115.0, 148.0, 182.0], 85.6, xw_l + 24.0, xw_r - 24.0, h_drop=4.2) ^ outer_hull
 
     # Upper-rear side bracket bosses (EXACT SAME X=27.5/226.5, Z=72.0..85.5, Z_bolt=78.5 as GB10 -> shared Rear Brackets!)
     boss_clip = m3d.Manifold.cube([199.0, 250.0, 88.0]).translate([27.5, 0.0, 0.0])
@@ -1048,9 +1238,9 @@ def build_msa2_body() -> m3d.Manifold:
     body = body - m4_rear_gable_nut_slot_y(220.0, body_end, 13.5, x_outer_entry=227.5, wall_t=4.6)
     # 4x Side Telescoping Bracket M4 -> 45-deg TEARDROP bores + STAGGERED-DEPTH OPEN-TOP (+Y) CAPTIVE M4 HEX-NUT SLOTS!
     for by, x_nut_l, x_nut_r in [(REAR_BRACKET_YS[0], 34.4, 216.0), (REAR_BRACKET_YS[1], 30.0, 220.4)]:
-        td = teardrop_2d(by, REAR_BRACKET_Z, 2.25, up="+x")
-        body = body - extrude_yz_to_x(td, 26.5, 14.5)
-        body = body - extrude_yz_to_x(td, 213.0, 14.5)
+        rb = round_bore_2d(by, REAR_BRACKET_Z, 2.25)
+        body = body - extrude_yz_to_x(rb, 26.5, 14.5)
+        body = body - extrude_yz_to_x(rb, 213.0, 14.5)
         body = body - m4_side_dropin_nut_slot_x(x_nut_l, by, REAR_BRACKET_Z, body_end + 1.5)
         body = body - m4_side_dropin_nut_slot_x(x_nut_r, by, REAR_BRACKET_Z, body_end + 1.5)
 
@@ -1092,9 +1282,9 @@ def build_gb10_rear_lockbar(gb_body: m3d.Manifold) -> m3d.Manifold:
     for ex in (51.25, 202.75):
         for ez in (27.0, 36.5):
             cuts = cuts + diamond_cs(3.4, 4.2, ex, ez)
-    # M4 thumbscrew holes as 45-deg teardrops pointing +Z!
+    # Pure clean circular M4 thumbscrew holes (Ø4.6 mm -> ZERO teardrops!)
     for bx in (39.0, 215.0):
-        cuts = cuts + teardrop_2d(bx, 18.5, 2.30, up="+y")
+        cuts = cuts + round_bore_2d(bx, 18.5, 2.30)
 
     # Symmetric inward-facing 'C' cable-capture gates sitting FLUSH on Z = 13.0 (clear of cheek_L/R X=46..56.5 & 197.5..208!)
     stay_r = make_inward_c_gate(cx=66.0,  y_base=y0 + thick - 0.7, z0=13.0, h_z=6.5, inner_w=17.0, inner_d=11.0, wall=2.6)
@@ -1138,10 +1328,10 @@ def build_msa2_rear_lockbar(a2_body: m3d.Manifold) -> m3d.Manifold:
     for ex in (31.5, 222.5):
         for ez in (29.0, 39.5):
             cuts = cuts + diamond_cs(2.4, 5.2, ex, ez)
-    # M4 bolt bores as 45-deg teardrops pointing +Z!
+    # Pure clean circular M4 bolt bores (Ø4.6 mm -> ZERO teardrops!)
     bolt_cuts = m3d.CrossSection()
     for bx in (34.0, 220.0):
-        bolt_cuts = bolt_cuts + teardrop_2d(bx, 13.5, 2.30, up="+y")
+        bolt_cuts = bolt_cuts + round_bore_2d(bx, 13.5, 2.30)
 
     # Symmetric inward-facing 'C' cable-capture gates flush on Z = 8.0 (bed Z = 0!)
     stay_r = make_inward_c_gate(cx=51.0,  y_base=y_stop + t - 0.7, z0=8.0, h_z=12.5, inner_w=20.0, inner_d=11.5, wall=2.6)

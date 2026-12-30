@@ -23,7 +23,7 @@
     {
       "id": "cad:desktop",
       "stage": "cad",
-      "description": "Generate all 22 zero-support Stackable Desktop Monolith STLs (Solo, Solo 92mm, Duo, Quad, MS-A2+Switch, NA-FC1 Clip)",
+      "description": "Generate all 14 zero-support v2.3 Option B Stackable Desktop Monolith STLs (2-fan ecosystem: Solo P8, 128mm T30 Duo, Quad, MS-A2+Switch, NA-FC1 Clip)",
       "deps": ["spec"],
       "inputs": [
         "hardware_spec.json",
@@ -61,7 +61,7 @@
     {
       "id": "ci:geometry",
       "stage": "ci",
-      "description": "Rust 0.20 mm zero-support slicer, watertight manifold, bed-fit & cantilever CI across all 35 STLs",
+      "description": "Rust 0.20 mm zero-support slicer, watertight manifold, bed-fit & cantilever CI across all 27 STLs (14 Desktop + 13 Tower)",
       "deps": ["cad:desktop", "cad:tower"],
       "inputs": [
         "desktop_stack/stls/**/*.stl",
@@ -84,7 +84,7 @@
     {
       "id": "ci:mechanics",
       "stage": "ci",
-      "description": "Rust 9-assembly joining, stacking interlock, rear occlusion, ISO 4032 M4 nut/bolt, NIC slide-out & cable-flow audit",
+      "description": "Rust 8-assembly joining, stacking interlock, rear occlusion, ISO 4032 M4 nut/bolt, NIC slide-out & cable-flow audit",
       "deps": ["ci:geometry"],
       "inputs": [
         "desktop_stack/stls/**/*.stl",
@@ -101,7 +101,7 @@
     {
       "id": "ci:thermals",
       "stage": "ci",
-      "description": "Rust 3D voxelized water-analog BFS, Darcy-Forchheimer 40 PPI airflow & 3D CHT thermal solve (7 enclosures + 2D field exports)",
+      "description": "Rust 3D voxelized water-analog BFS, Darcy-Forchheimer 40 PPI airflow & 3D CHT thermal solve (6 enclosures + 2D field exports)",
       "deps": ["ci:mechanics"],
       "inputs": [
         "desktop_stack/stls/**/*.stl",
@@ -140,7 +140,7 @@
     {
       "id": "ci:partners",
       "stage": "ci",
-      "description": "Rust GB10 OEM partner fit (0 colliding triangles) & 3D CHT matrix + unified SHA-256 ci_report.json",
+      "description": "Rust GB10 OEM partner fit (0 colliding triangles) & 3D CHT matrix (36/36) + unified SHA-256 ci_report.json",
       "deps": ["ci:acoustics"],
       "inputs": [
         "partner_models.json",
@@ -154,7 +154,7 @@
       "command": "cargo run --release --locked -- verify-all --repo . --layer-height 0.20 --out ci_report.json",
       "execution": {
         "kind": "cluster_shard",
-        "shards": ["1x_solo", "1x_solo_92mm", "2x_duo_stackable", "4x_quad", "tower_gb10"],
+        "shards": ["1x_solo", "2x_duo_stackable", "4x_quad", "tower_gb10"],
         "sync_in": ["Cargo.toml", "Cargo.lock", "engine", "partner_models.json", "desktop_stack/stls", "tower/stls"],
         "sync_out": ["ci_artifacts/partners_shard_{shard_index}.json"],
         "shard_command": "cargo build --release --locked --quiet && ./target/release/dgx-ci verify-partners --repo . --enclosures {shards_csv} --out ci_artifacts/partners_shard_{shard_index}.json"
@@ -179,6 +179,31 @@
       "command": "python3 pipeline/scientific/gen_scientific_figures.py",
       "execution": {
         "kind": "local"
+      }
+    },
+    {
+      "id": "slr:interior",
+      "stage": "slr",
+      "description": "Blender Cycles 12-MP (3464x3464) Hasselblad 6x6 architectural interior & monolith studies (10-frame curated edit fanned across 4 Sparks via live streaming)",
+      "deps": ["ci:partners"],
+      "inputs": [
+        "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
+        "desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
+        "pipeline/slr/render_quad_hasselblad_30.py",
+        "pipeline/slr/cluster_render_stream.py"
+      ],
+      "outputs": ["desktop_stack/media/interior/*.jpg"],
+      "cwd": ".",
+      "command": "python3 pipeline/slr/cluster_render_stream.py --script pipeline/slr/render_quad_hasselblad_30.py --out-rel desktop_stack/media/interior --glob 'INT_*.jpg' --shards 'INT_24B,INT_38,INT_06;INT_14,INT_22;INT_01,INT_11;INT_19,INT_21,CLOSER_10A_OMINOUS'",
+      "execution": {
+        "kind": "cluster_shard",
+        "shards": [
+          "INT_24B", "INT_38", "INT_06", "INT_14", "INT_22",
+          "INT_01", "INT_11", "INT_19", "INT_21", "CLOSER_10A_OMINOUS"
+        ],
+        "sync_in": ["desktop_stack/stls", "pipeline/slr"],
+        "sync_out": ["desktop_stack/media/interior"],
+        "shard_command": "blender --background --python pipeline/slr/render_quad_hasselblad_30.py -- --plates {shards_csv} --samples 112 --res 3464x3464 --backend OPTIX"
       }
     },
     {
@@ -261,12 +286,14 @@
     {
       "id": "magazine:desktop",
       "stage": "magazine",
-      "description": "Assemble Desktop Stack Dieter Rams architectural magazine catalog & Instagram carousel plates",
-      "deps": ["slr:desktop"],
+      "description": "Assemble 11-page Desktop Stack monograph catalog (including v2.2 vs v2.3 evolution spread) & 10-slide Instagram carousel",
+      "deps": ["slr:desktop", "slr:interior"],
       "inputs": [
         "ci_report.json",
         "desktop_stack/media/renders/*.jpg",
+        "desktop_stack/media/interior/*.jpg",
         "desktop_stack/media/figures/*.png",
+        "pipeline/slr/render_v22_vs_v23_comparison.py",
         "pipeline/brochure/apply_catalog_callouts.py",
         "pipeline/brochure/build_instagram_carousel.py"
       ],

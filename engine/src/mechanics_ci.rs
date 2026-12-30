@@ -100,10 +100,11 @@ struct DesktopModuleSpec {
     body_rel: &'static str,
     gate_rel: &'static str,
     bezel_rel: &'static str,
-    retainer_rel: &'static str,
     is_head: bool,
     z_top: f64,
     z_gate_min: f64,
+    y_bez_end: f64,
+    fan_win_y1: f64,
     /// (z_flr, z_seat, z_ceil) in Assembly coordinates
     bays: Vec<(f64, f64, f64)>,
     fan_depth_mm: f64,
@@ -118,7 +119,7 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
     for cz in [63.0, 183.0] {
         for dy in [-52.5, 52.5] {
             for dz in [-52.5, 52.5] {
-                quad_boss.push((-124.0 + dy, cz + dz));
+                quad_boss.push((-121.0 + dy, cz + dz));
             }
         }
     }
@@ -128,41 +129,21 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
             body_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
             gate_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
             bezel_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Bezel.stl",
-            retainer_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Retainer.stl",
             is_head: false,
             z_top: 84.0,
             z_gate_min: 0.8,
-            bays: vec![(4.5, 14.5, 78.5)],
+            y_bez_end: -30.0,
+            fan_win_y1: -86.5,
+            bays: vec![(3.6, 14.5, 80.2)],
             fan_depth_mm: 25.0,
-            fan_bolt_len_mm: 45.0,
+            fan_bolt_len_mm: 40.0,
             boss_pts: vec![
-                (-161.75, 6.25),
-                (-161.75, 77.75),
-                (-90.25, 6.25),
-                (-90.25, 77.75),
+                (-167.75, 6.25),
+                (-167.75, 77.75),
+                (-96.25, 6.25),
+                (-96.25, 77.75),
             ],
-            rear_bolt_pts: vec![(21.5, 14.0), (21.5, 70.0)],
-            check_nafc1_clip: false,
-        },
-        DesktopModuleSpec {
-            id: "1x_solo_92mm",
-            body_rel: "desktop_stack/stls/solo_92mm/DGX_Stack_Solo_92mm_Monolith_Body.stl",
-            gate_rel: "desktop_stack/stls/solo_92mm/DGX_Stack_Solo_92mm_Rear_Cable_Gate.stl",
-            bezel_rel: "desktop_stack/stls/solo_92mm/DGX_Stack_Solo_92mm_Side40PPI_Bezel.stl",
-            retainer_rel: "desktop_stack/stls/solo_92mm/DGX_Stack_Solo_92mm_Side40PPI_Retainer.stl",
-            is_head: false,
-            z_top: 96.0,
-            z_gate_min: 0.8,
-            bays: vec![(4.5, 18.5, 90.5)],
-            fan_depth_mm: 25.0,
-            fan_bolt_len_mm: 45.0,
-            boss_pts: vec![
-                (-167.25, 6.75),
-                (-167.25, 89.25),
-                (-84.75, 6.75),
-                (-84.75, 89.25),
-            ],
-            rear_bolt_pts: vec![(21.5, 14.0), (21.5, 82.0)],
+            rear_bolt_pts: vec![(-38.5, 14.0), (-38.5, 70.0)],
             check_nafc1_clip: false,
         },
         DesktopModuleSpec {
@@ -170,20 +151,21 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
             body_rel: "desktop_stack/stls/duo/DGX_Stack_Duo_Monolith_Body.stl",
             gate_rel: "desktop_stack/stls/duo/DGX_Stack_Duo_Rear_Cable_Gate.stl",
             bezel_rel: "desktop_stack/stls/duo/DGX_Stack_Duo_Side40PPI_Bezel.stl",
-            retainer_rel: "desktop_stack/stls/duo/DGX_Stack_Duo_Side40PPI_Retainer.stl",
             is_head: false,
-            z_top: 144.0,
+            z_top: 128.0,
             z_gate_min: 0.8,
-            bays: vec![(4.5, 14.5, 71.0), (74.5, 83.5, 139.5)],
-            fan_depth_mm: 25.0,
+            y_bez_end: -10.0,
+            fan_win_y1: -59.5,
+            bays: vec![(3.4, 7.0, 62.6), (65.0, 68.6, 124.2)],
+            fan_depth_mm: 30.0,
             fan_bolt_len_mm: 45.0,
             boss_pts: vec![
-                (-188.25, 9.75),
-                (-188.25, 134.25),
-                (-63.75, 9.75),
-                (-63.75, 134.25),
+                (-173.5, 11.5),
+                (-173.5, 116.5),
+                (-68.5, 11.5),
+                (-68.5, 116.5),
             ],
-            rear_bolt_pts: vec![(22.0, 14.0), (22.0, 130.0)],
+            rear_bolt_pts: vec![(-18.5, 14.0), (-18.5, 114.0)],
             check_nafc1_clip: false,
         },
         DesktopModuleSpec {
@@ -191,10 +173,11 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
             body_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
             gate_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
             bezel_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
-            retainer_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Retainer.stl",
             is_head: false,
             z_top: 246.6,
             z_gate_min: 0.8,
+            y_bez_end: -10.0,
+            fan_win_y1: -59.5,
             bays: vec![
                 (3.2, 6.2, 61.5),
                 (63.7, 66.7, 122.0),
@@ -202,9 +185,9 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
                 (184.7, 187.7, 243.0),
             ],
             fan_depth_mm: 30.0,
-            fan_bolt_len_mm: 50.0,
+            fan_bolt_len_mm: 45.0,
             boss_pts: quad_boss,
-            rear_bolt_pts: vec![(21.5, 14.0), (21.5, 123.3), (21.5, 232.6)],
+            rear_bolt_pts: vec![(-18.5, 14.0), (-18.5, 123.3), (-18.5, 232.6)],
             check_nafc1_clip: true,
         },
         DesktopModuleSpec {
@@ -212,21 +195,21 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
             body_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
             gate_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
             bezel_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl",
-            retainer_rel:
-                "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Retainer.stl",
             is_head: true,
             z_top: 144.0,
-            z_gate_min: 7.5,
-            bays: vec![(4.5, 14.5, 74.0), (77.5, 85.5, 139.5)],
+            z_gate_min: 6.6,
+            y_bez_end: -10.0,
+            fan_win_y1: -59.5,
+            bays: vec![(3.6, 14.5, 74.0), (76.6, 85.5, 140.2)],
             fan_depth_mm: 30.0,
-            fan_bolt_len_mm: 50.0,
+            fan_bolt_len_mm: 45.0,
             boss_pts: vec![
-                (-176.5, 19.5),
-                (-176.5, 124.5),
-                (-71.5, 19.5),
-                (-71.5, 124.5),
+                (-173.5, 19.5),
+                (-173.5, 124.5),
+                (-68.5, 19.5),
+                (-68.5, 124.5),
             ],
-            rear_bolt_pts: vec![(22.0, 14.0), (22.0, 130.0)],
+            rear_bolt_pts: vec![(-18.5, 14.0), (-18.5, 130.0)],
             check_nafc1_clip: false,
         },
     ]
@@ -236,30 +219,32 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
 // RESTORATION TRANSFORMS (PRE-ORIENTED Z=0 PRINT STL -> EXACT ASSEMBLY COORDS)
 // =============================================================================
 
-/// Desktop Body (`print_up = (0, 1, 0)`): `X=[-148,+84]`, `Y=[-206,+30]`, `Z=[-3.2, z_top]`.
+/// Desktop Body (`print_up = (0, 1, 0)`): `X=[-148.0,+83.2]`, `Y=[-186.0,+30.0]`, `Z=[-3.2, z_top]`.
 fn restore_desktop_body(mesh: &StlMesh) -> StlMesh {
     let rot = mesh.transformed(|p| [p[0], p[2], -p[1]]);
     let dx = -148.0 - rot.bbox_min[0];
-    let dy = -206.0 - rot.bbox_min[1];
+    let dy = -186.0 - rot.bbox_min[1];
     let dz = -3.2 - rot.bbox_min[2];
     rot.transformed(|p| [p[0] + dx, p[1] + dy, p[2] + dz])
 }
 
-/// Desktop Rear Gate (`print_up = (0, -1, 0)`): `X_max = +84.0`, `Y_max = +45.0`, `Z_min = z_gate_min`.
+/// Desktop Rear Gate (`print_up = (0, -1, 0)`): `X_max = +83.2`, `Y_max = +45.0`, `Z_min = z_gate_min`.
 fn restore_desktop_gate(mesh: &StlMesh, z_gate_min: f64) -> StlMesh {
     let rot = mesh.transformed(|p| [p[0], -p[2], p[1]]);
-    let dx = 84.0 - rot.bbox_max[0];
+    let dx = 83.2 - rot.bbox_max[0];
     let dy = 45.0 - rot.bbox_max[1];
     let dz = z_gate_min - rot.bbox_min[2];
     rot.transformed(|p| [p[0] + dx, p[1] + dy, p[2] + dz])
 }
 
-/// Desktop Side Fascia (`Bezel` or `Retainer`, `print_up = (1, 0, 0)` -> `rotate([0, -90, 0])`):
-/// Inverse maps `(x, y, z)_stl -> (z, y, -x)_asm`, anchored at `X_min = x_min_asm`, `Y = [-206, +30]`, `Z_mid = 0.5 * z_top`.
-fn restore_desktop_fascia(mesh: &StlMesh, x_min_asm: f64, z_top: f64) -> StlMesh {
+/// Desktop Single-Piece Merged Side 40PPI Bezel (`print_up = (1, 0, 0)` -> `rotate([0, -90, 0])`):
+/// Inverse maps `(x, y, z)_stl -> (z, y, -x)_asm`, anchored at `X_min = -158.0`,
+/// `Y_mid = 0.5 * (-186.0 + y_bez_end)`, `Z_mid = 0.5 * z_top`.
+fn restore_desktop_bezel(mesh: &StlMesh, x_min_asm: f64, y_bez_end: f64, z_top: f64) -> StlMesh {
     let rot = mesh.transformed(|p| [p[2], p[1], -p[0]]);
     let dx = x_min_asm - rot.bbox_min[0];
-    let dy = -88.0 - 0.5 * (rot.bbox_min[1] + rot.bbox_max[1]);
+    let y_mid = 0.5 * (-186.0 + y_bez_end);
+    let dy = y_mid - 0.5 * (rot.bbox_min[1] + rot.bbox_max[1]);
     let dz = 0.5 * z_top - 0.5 * (rot.bbox_min[2] + rot.bbox_max[2]);
     rot.transformed(|p| [p[0] + dx, p[1] + dy, p[2] + dz])
 }
@@ -1101,23 +1086,21 @@ fn audit_desktop_module(
     let body_raw = StlMesh::load(&repo.join(spec.body_rel))?;
     let gate_raw = StlMesh::load(&repo.join(spec.gate_rel))?;
     let bezel_raw = StlMesh::load(&repo.join(spec.bezel_rel))?;
-    let retainer_raw = StlMesh::load(&repo.join(spec.retainer_rel))?;
 
     let body = restore_desktop_body(&body_raw);
     let gate = restore_desktop_gate(&gate_raw, spec.z_gate_min);
-    let bezel = restore_desktop_fascia(&bezel_raw, -162.8, spec.z_top);
-    let retainer = restore_desktop_fascia(&retainer_raw, -152.0, spec.z_top);
+    let bezel = restore_desktop_bezel(&bezel_raw, -158.0, spec.y_bez_end, spec.z_top);
     let gate_pulled = gate.transformed(|p| [p[0], p[1] + 2.2, p[2]]);
 
     let mut reasons = Vec::new();
     let mut joining_checks = Vec::new();
 
-    // 1. Seated Body vs Rear Gate & Bezel vs Retainer joining checks
+    // 1. Seated Body vs Rear Gate & Body vs Single-Piece Merged Side 40PPI Bezel joining checks
     let seated_body_gate = count_mesh_intersections_in_roi(
         &body,
         &gate,
         [-150.0, 10.0, -4.0],
-        [86.0, 32.0, spec.z_top + 2.0],
+        [85.0, 32.0, spec.z_top + 2.0],
     );
     joining_checks.push(CableCorridorResult {
         name: "Body vs Seated Rear Cable Gate".to_string(),
@@ -1132,21 +1115,21 @@ fn audit_desktop_module(
         ));
     }
 
-    let bezel_ret_join = check_join_pair(
-        "Side 40PPI Bezel vs Flush Retainer",
-        "X=-152.0 mm fascia seam",
+    let body_bezel_join = check_join_pair(
+        "Body vs Single-Piece Side 40PPI Bezel",
+        "X=-148.0 mm merged bezel seam",
+        &body,
         &bezel,
-        &retainer,
-        [-164.0, -207.0, -1.0],
-        [-145.0, 31.0, spec.z_top + 1.0],
+        [-159.0, -187.0, -1.0],
+        [-147.0, spec.y_bez_end + 1.0, spec.z_top + 1.0],
     );
-    if !bezel_ret_join.pass {
+    if !body_bezel_join.pass {
         reasons.push(format!(
-            "Bezel vs Retainer collision ({} hits)",
-            bezel_ret_join.colliding_triangles
+            "Body vs Single-Piece Bezel collision ({} hits)",
+            body_bezel_join.colliding_triangles
         ));
     }
-    joining_checks.push(bezel_ret_join);
+    joining_checks.push(body_bezel_join);
 
     // 2. Desktop Stacking-Interlock Joining Test (stacked at Z = +z_top + 0.05 mm -> 0 collisions;
     //    shifted laterally +2.5 mm in X -> positive engagement proving pyramidal feet lock into top sockets!)
@@ -1154,15 +1137,15 @@ fn audit_desktop_module(
     let stack_seated_hits = count_mesh_intersections_in_roi(
         &body,
         &upper_seated,
-        [-149.0, -207.0, spec.z_top - 4.0],
-        [85.0, 31.0, spec.z_top + 1.0],
+        [-149.0, -187.0, spec.z_top - 4.0],
+        [84.5, 31.0, spec.z_top + 1.0],
     );
     let upper_shifted = body.transformed(|p| [p[0] + 2.5, p[1], p[2] + spec.z_top + 0.05]);
     let stack_lock_hits = count_mesh_intersections_in_roi(
         &body,
         &upper_shifted,
-        [-149.0, -207.0, spec.z_top - 4.0],
-        [87.5, 31.0, spec.z_top + 1.0],
+        [-149.0, -187.0, spec.z_top - 4.0],
+        [87.0, 31.0, spec.z_top + 1.0],
     );
     let stacking_pass = stack_seated_hits == 0 && stack_lock_hits > 0;
     joining_checks.push(CableCorridorResult {
@@ -1234,7 +1217,7 @@ fn audit_desktop_module(
     let mut m4_bolts_standard_length_ok = true;
     let mut m4_bolts_engagement_ok = true;
 
-    let fascia_asm = [&body, &bezel, &retainer];
+    let fascia_asm = [&body, &bezel];
     for &(by, bz) in &spec.boss_pts {
         m4_nuts_checked += 1;
         let (nhits, occ) = audit_captive_m4_nut_occlusion(
@@ -1253,7 +1236,7 @@ fn audit_desktop_module(
         let (std_ok, eng_ok, bhits) = audit_standard_m4_bolt(
             &fascia_asm,
             0,
-            -162.8,
+            -158.0,
             1.0,
             spec.fan_bolt_len_mm,
             x_nut_ctr,
@@ -1282,9 +1265,9 @@ fn audit_desktop_module(
         let (std_ok, eng_ok, bhits) = audit_standard_m4_bolt(
             &fascia_asm,
             0,
-            -162.8,
+            -158.0,
             1.0,
-            25.0,
+            20.0,
             x_rear_nut_ctr,
             by,
             bz,
@@ -1316,16 +1299,16 @@ fn audit_desktop_module(
     let mut hw_hits = 0usize;
     let eps = 0.05;
     if spec.is_head {
-        let msa2_mn = [-16.5 - 94.5 + eps, -168.0 + eps, spec.bays[0].1 + eps];
-        let msa2_mx = [-16.5 + 94.5 - eps, 28.0 - eps, spec.bays[0].1 + 48.0 - eps];
+        let msa2_mn = [-16.5 - 94.5 + eps, -166.5 + eps, spec.bays[0].1 + eps];
+        let msa2_mx = [-16.5 + 94.5 - eps, 29.5 - eps, spec.bays[0].1 + 48.0 - eps];
         hw_hits += count_box_hits(&body, msa2_mn, msa2_mx) + count_box_hits(&gate, msa2_mn, msa2_mx);
-        let sw_mn = [-16.5 - 90.0 + eps, 26.0 - 145.0 + eps, spec.bays[1].1 + 2.6 + eps];
-        let sw_mx = [-16.5 + 90.0 - eps, 26.0 - eps, spec.bays[1].1 + 2.6 + 34.0 - eps];
+        let sw_mn = [-16.5 - 90.0 + eps, 27.5 - 145.0 + eps, spec.bays[1].1 + 2.2 + eps];
+        let sw_mx = [-16.5 + 90.0 - eps, 27.5 - eps, spec.bays[1].1 + 2.2 + 34.0 - eps];
         hw_hits += count_box_hits(&body, sw_mn, sw_mx) + count_box_hits(&gate, sw_mn, sw_mx);
     } else {
         for &(_, z_seat, _) in &spec.bays {
-            let spk_mn = [-75.5 + eps, -152.0 + eps, z_seat + eps];
-            let spk_mx = [75.5 - eps, -1.0 - eps, z_seat + 54.5 - eps];
+            let spk_mn = [-75.5 + eps, -148.0 + eps, z_seat + eps];
+            let spk_mx = [75.5 - eps, 3.0 - eps, z_seat + 54.5 - eps];
             hw_hits += count_box_hits(&body, spk_mn, spk_mx) + count_box_hits(&gate, spk_mn, spk_mx);
         }
     }
@@ -1336,13 +1319,13 @@ fn audit_desktop_module(
         ));
     }
 
-    // 6. Airtight Rear-Left Plenum Check (25 rays along Y)
+    // 6. Airtight Rear-Left Plenum Check (25 rays along Y = -80..+34 through rear-left alcove bulkhead)
     let (x0, x1, z0, z1) = if spec.is_head {
-        (-138.0, -118.0, 78.0, 120.0)
+        (-142.0, -128.0, 78.0, 120.0)
     } else {
-        (-136.0, -102.0, 24.0, (spec.z_top - 24.0).max(34.0))
+        (-142.0, -99.0, 18.0, (spec.z_top - 18.0).max(34.0))
     };
-    let leak_rays = count_wall_leak_rays_y(&body, x0, x1, z0, z1, 15.0, 34.0);
+    let leak_rays = count_wall_leak_rays_y(&body, x0, x1, z0, z1, -80.0, 34.0);
     let rear_plenum_sealed_pass = leak_rays == 0;
     if !rear_plenum_sealed_pass {
         reasons.push(format!(
@@ -1371,15 +1354,15 @@ fn audit_desktop_module(
             "MS-A2 Rear I/O + 19V DC-IN Power Plug Sweep",
             "straight rear (+Y)",
             &both,
-            [-109.5, 28.5, spec.bays[0].1 + 0.8],
+            [-109.5, 29.6, spec.bays[0].1 + 0.8],
             [76.5, 75.0, spec.bays[0].1 + 44.5],
         ));
         corridors.push(check_corridor(
             "Switch/NIC Full-Width Rear Port Sweep",
             "straight rear (+Y)",
             &both,
-            [-109.5, 28.5, spec.bays[1].1 + 3.0],
-            [76.5, 75.0, spec.bays[1].1 + 49.0],
+            [-109.5, 29.6, spec.bays[1].1 + 2.7],
+            [76.5, 75.0, spec.bays[1].1 + 49.7],
         ));
         corridors.push(check_corridor(
             "Switch Under-Tray DC Power Cord Exit",
@@ -1388,27 +1371,28 @@ fn audit_desktop_module(
             [-84.0, 20.0, spec.bays[1].0 + 1.6],
             [51.0, 75.0, spec.bays[1].0 + 6.8],
         ));
-        // Standard 4-pin PWM flat ribbon (5.6 x 1.5 mm) & braided sleeve (Ø 3.8 mm) inside sleek 6.2 x 6.4 mm groove (X=-122.4..-116.2, Z=68.8..75.2)!
-        let (x_c, z_c) = (-119.3, 72.0);
+        // Standard 4-pin PWM flat ribbon (5.6 x 1.5 mm) & braided sleeve (Ø 3.8 mm) inside sleek 6.2 x 6.4 mm groove (X=-122.4..-116.2, Bay 0 Gothic apex Z=35.6..42.0 -> ctr 38.80 mm)!
+        let (x_c, z_c) = (-119.3, 38.8);
+        let fy1 = spec.fan_win_y1;
         let c_rib = check_corridor(
             "Left-Wall Standard 4-Pin PWM Ribbon (5.6x1.5 mm)",
             "fan chamber -> past Rear Gate (+Y)",
             &both,
-            [x_c - 2.8, -56.0, z_c - 0.75],
+            [x_c - 2.8, fy1 - 2.0, z_c - 0.75],
             [x_c + 2.8, 62.0, z_c + 0.75],
         );
         let c_slv = check_corridor(
             "Left-Wall Standard 4-Pin PWM Sleeved Cable (Ø 3.8 mm)",
             "fan chamber -> past Rear Gate (+Y)",
             &both,
-            [x_c - 1.9, -56.0, z_c - 1.9],
+            [x_c - 1.9, fy1 - 2.0, z_c - 1.9],
             [x_c + 1.9, 62.0, z_c + 1.9],
         );
         let c_dip = check_corridor(
             "Left-Wall Guarded 4.2 mm Side Dip-In PWM Slot",
             "open to Bay 1 interior (-X dip-in)",
             &[&body],
-            [x_c - 2.6, -52.0, z_c - 1.7],
+            [x_c - 2.6, fy1, z_c - 1.7],
             [-112.0, 29.5, z_c + 1.7],
         );
         if !c_rib.pass || !c_slv.pass || !c_dip.pass {
@@ -1419,7 +1403,7 @@ fn audit_desktop_module(
         corridors.push(c_dip);
 
         let (area, w, h, bounded) =
-            audit_pwm_aperture_tightness(&both, x_c, z_c, 18.0, 46.0, 7.5, 7.5, Some(-116.2));
+            audit_pwm_aperture_tightness(&both, x_c, z_c, 18.0, 46.0, 5.5, 7.5, Some(-116.2));
         pwm_max_area = area;
         pwm_max_w = w;
         pwm_max_h = h;
@@ -1467,12 +1451,7 @@ fn audit_desktop_module(
             [-84.0, 34.5, 2.6],
             [75.0, 38.8, 6.4],
         ));
-        let fy1 = match spec.id {
-            "1x_solo" => -74.0,
-            "1x_solo_92mm" => -70.0,
-            "2x_duo" => -52.0,
-            _ => -35.0,
-        };
+        let fy1 = spec.fan_win_y1;
         let pwm_bays: Vec<usize> = if spec.bays.len() == 4 {
             vec![0, 2]
         } else {
@@ -1607,13 +1586,13 @@ fn audit_desktop_module(
         cable_targets.push(c);
     }
     if spec.is_head {
-        // Head-Unit PWM fan cable routed dead-center through sleek 6.2 x 6.4 mm left-wall groove (X=-119.3, Z=72.0 mm)!
+        // Head-Unit PWM fan cable routed dead-center through sleek 6.2 x 6.4 mm left-wall groove (X=-119.3, Bay 0 Gothic apex Z=38.8 mm)!
         routed_cables.push(check_routed_cable_spline(
-            "Spline: PWM_Head (T30 -> 6.2x6.4 mm Groove Z=72.0 -> Rear Drop)",
+            "Spline: PWM_Head (T30 -> 6.2x6.4 mm Groove Z=38.8 -> Rear Drop)",
             1.8,
             &[
-                [-119.3, -54.0, 72.0],
-                [-119.3, 36.0, 72.0],
+                [-119.3, spec.fan_win_y1 - 2.0, 38.8],
+                [-119.3, 36.0, 38.8],
                 [-119.3, 36.0, 12.0],
             ],
             &cable_targets,
@@ -1638,12 +1617,7 @@ fn audit_desktop_module(
         ));
     } else {
         let z_gmax = spec.bays.last().unwrap().1 + 28.0;
-        let fy1 = match spec.id {
-            "1x_solo" => -74.0,
-            "1x_solo_92mm" => -70.0,
-            "2x_duo" => -52.0,
-            _ => -35.0,
-        };
+        let fy1 = spec.fan_win_y1;
         let pwm_bays: Vec<usize> = if spec.bays.len() == 4 {
             vec![0, 2]
         } else {

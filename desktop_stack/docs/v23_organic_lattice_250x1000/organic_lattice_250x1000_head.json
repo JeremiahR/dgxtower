@@ -1,0 +1,54 @@
+{
+  "module": "head",
+  "generations": 250,
+  "population": 1024,
+  "survivors": 100,
+  "total_solves": 256000,
+  "elapsed_s": 0.37,
+  "winner_metrics": {
+    "d_t_bare_c": -4.109,
+    "d_t_40p_c": -4.607,
+    "d_dba": -0.785,
+    "d_mass_g": -4.45,
+    "nu_gain_pct": 30.6,
+    "k_drop_pct": 34.9,
+    "print_pen": 0.0,
+    "basin_jumps": 10
+  },
+  "winner_genome": {
+    "cove_fairing": {
+      "cove_radius_mm": 18.0,
+      "fairing_chord_mm": 38.0,
+      "camber1": 0.345,
+      "camber2": 0.175,
+      "crest_taper_frac": 0.552,
+      "rail_blend_len_mm": 35.455
+    },
+    "organic_lattice": {
+      "base_angle_deg": 31.3,
+      "arm_bulge": 0.3,
+      "arm_scurve": 0.39,
+      "sub_scurve": 0.034,
+      "row_heights_mm": [
+        0.9,
+        1.58,
+        1.5
+      ],
+      "ceil_depths_mm": [
+        0.7,
+        1.22,
+        1.17
+      ],
+      "row_spans_mm": [
+        40.0,
+        44.8,
+        49.5
+      ],
+      "row_pitch_mm": 39.461,
+      "petal_aspect": 2.643,
+      "petal_camber": -0.248,
+      "petal_scale_grad": 1.235,
+      "ceil_scurve": -0.314
+    }
+  }
+}

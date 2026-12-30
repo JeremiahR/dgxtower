@@ -827,11 +827,21 @@ fn main() -> ExitCode {
             out,
             enclosures,
         } => {
-            // Pull live P-Q operating points from existing ci_report.json if present for full coupling
-            let cached_phys: Option<Vec<EnclosurePhysicsSummary>> = fs::read_to_string(repo.join("ci_report.json"))
-                .ok()
-                .and_then(|s| serde_json::from_str::<serde_json::Value>(&s).ok())
-                .and_then(|v| serde_json::from_value(v.get("physics")?.get("enclosures")?.clone()).ok());
+            // Pull live P-Q operating points from ci_artifacts/physics_report.json (or ci_report.json fallback)
+            let cached_phys: Option<Vec<EnclosurePhysicsSummary>> =
+                fs::read_to_string(repo.join("ci_artifacts/physics_report.json"))
+                    .ok()
+                    .and_then(|s| serde_json::from_str::<serde_json::Value>(&s).ok())
+                    .and_then(|v| serde_json::from_value(v.get("enclosures")?.clone()).ok())
+                    .or_else(|| {
+                        fs::read_to_string(repo.join("ci_report.json"))
+                            .ok()
+                            .and_then(|s| serde_json::from_str::<serde_json::Value>(&s).ok())
+                            .and_then(|v| {
+                                serde_json::from_value(v.get("physics")?.get("enclosures")?.clone())
+                                    .ok()
+                            })
+                    });
 
             match run_acoustics_audit(cached_phys.as_deref(), enclosures.as_deref()) {
                 Ok(rep) => {
@@ -1359,6 +1369,92 @@ mod tests {
         );
         assert!(!rep.zero_support_pass);
         assert!(rep.max_cantilever_area_mm2 > 100.0);
+
+        // Helper: exact watertight rectangular block X=[0..len_x], Y=[-half..+half], Z=[0..2*half]
+        // pierced horizontally along X by a 32-segment circular bore of radius `r` centered at (Y=0, Z=half).
+        let make_block_with_horiz_bore = |name: &str, len_x: f64, half: f64, r: f64| -> StlMesh {
+            let n = 32usize;
+            let cz = half;
+            let mut ring_y = Vec::with_capacity(n);
+            let mut ring_z = Vec::with_capacity(n);
+            let mut outer_y = Vec::with_capacity(n);
+            let mut outer_z = Vec::with_capacity(n);
+            for k in 0..n {
+                let ang = 2.0 * std::f64::consts::PI * (k as f64) / (n as f64);
+                let ca = ang.cos();
+                let sa = ang.sin();
+                ring_y.push(r * ca);
+                ring_z.push(cz + r * sa);
+                let scale = half / ca.abs().max(sa.abs());
+                outer_y.push(scale * ca);
+                outer_z.push(cz + scale * sa);
+            }
+            let mut t = Vec::new();
+            for k in 0..n {
+                let kn = (k + 1) % n;
+                // Inner bore cylinder (normals pointing INWARD toward bore axis)
+                let i0 = [0.0, ring_y[k], ring_z[k]];
+                let i1 = [0.0, ring_y[kn], ring_z[kn]];
+                let i2 = [len_x, ring_y[kn], ring_z[kn]];
+                let i3 = [len_x, ring_y[k], ring_z[k]];
+                t.push([i0, i2, i1]);
+                t.push([i0, i3, i2]);
+                // Outer square shell (normals pointing OUTWARD)
+                let o0 = [0.0, outer_y[k], outer_z[k]];
+                let o1 = [0.0, outer_y[kn], outer_z[kn]];
+                let o2 = [len_x, outer_y[kn], outer_z[kn]];
+                let o3 = [len_x, outer_y[k], outer_z[k]];
+                t.push([o0, o1, o2]);
+                t.push([o0, o2, o3]);
+                // X=0 annulus cap (normal -X)
+                t.push([o0, i1, o1]);
+                t.push([o0, i0, i1]);
+                // X=len_x annulus cap (normal +X)
+                t.push([o3, o2, i2]);
+                t.push([o3, i2, i3]);
+            }
+            StlMesh::from_triangles(name.into(), t)
+        };
+
+        // Small horizontal circular M4 bolt bore (Ø 4.4 mm, r=2.2 mm) MUST PASS as a self-bridging micro-bore!
+        let m4_bore = make_block_with_horiz_bore("m4_bore_4p4mm.stl", 10.0, 7.0, 2.2);
+        assert!(m4_bore.watertight, "Synthetic M4 circular bore block must be watertight");
+        let rep_m4 = audit_slicer_zero_support(&m4_bore, &SlicerConfig::default());
+        assert_eq!(rep_m4.floating_island_count, 0);
+        assert_eq!(
+            rep_m4.cantilever_layer_count, 0,
+            "Ø 4.4 mm circular M4 bolt bore must self-bridge cleanly (got {:?})",
+            rep_m4.cantilever_findings
+        );
+        assert_eq!(
+            rep_m4.face_histogram.overhang_gt48_cm2, 0.0,
+            "Ø 4.4 mm circular M4 bore crown must be recognized as micro-bore bridge"
+        );
+        assert!(
+            rep_m4.face_histogram.micro_bore_bridge_cm2 > 0.2,
+            "Micro-bore bridge area must be recorded"
+        );
+        assert!(rep_m4.zero_support_pass, "Ø 4.4 mm M4 circular bore must pass zero-support CI");
+
+        // Oversized horizontal circular bore (Ø 9.0 mm, r=4.5 mm) MUST STILL FAIL!
+        let big_bore = make_block_with_horiz_bore("big_bore_9mm.stl", 12.0, 9.0, 4.5);
+        assert!(big_bore.watertight);
+        let rep_big = audit_slicer_zero_support(&big_bore, &SlicerConfig::default());
+        assert!(
+            !rep_big.zero_support_pass && rep_big.face_histogram.deg_gt_60_cm2 > 0.25,
+            "Oversized Ø 9.0 mm horizontal hole MUST still fail zero-support CI (got {:?})",
+            rep_big
+        );
+
+        // One-sided 2.0 mm open cantilever ledge (NOT two-sided anchored) MUST STILL FAIL!
+        let mut cant_tris = make_box_triangles(0.0, 6.0, 0.0, 12.0, 0.0, 10.0);
+        cant_tris.extend(make_box_triangles(0.0, 8.2, 0.0, 12.0, 10.0, 14.0));
+        let one_sided = StlMesh::from_triangles("one_sided_cantilever.stl".into(), cant_tris);
+        let rep_one = audit_slicer_zero_support(&one_sided, &SlicerConfig::default());
+        assert!(
+            !rep_one.zero_support_pass && rep_one.cantilever_layer_count > 0,
+            "One-sided 2.2 mm open cantilever MUST still fail cantilever check"
+        );
     }
 
     #[test]
@@ -1526,10 +1622,10 @@ mod tests {
         assert!(!rloud.pass, "Loud 100% server fan (>28 dBA) MUST fail compliance gate");
         assert!(!rloud.failure_reasons.is_empty());
 
-        // 5. All 7 real enclosures pass acoustic compliance gate!
+        // 5. All 6 real enclosures pass acoustic compliance gate!
         let full = run_acoustics_audit(None, None).expect("run_acoustics_audit failed");
-        assert_eq!(full.total_enclosures, 7);
-        assert!(full.all_pass, "All 7 enclosures must pass acoustic gate: {:?}", full);
+        assert_eq!(full.total_enclosures, 6);
+        assert!(full.all_pass, "All 6 enclosures must pass acoustic gate: {:?}", full);
     }
 
     #[test]
@@ -1770,11 +1866,11 @@ mod tests {
             "Bolt stopping short of nut far face + 0.8 mm MUST FAIL thread engagement check"
         );
 
-        // 5. LIVE 9/9 REPO AUDIT across ALL 5 Desktop Stack + 4 12U Tower assemblies!
+        // 5. LIVE 8/8 REPO AUDIT across ALL 4 Desktop Stack + 4 12U Tower assemblies!
         let repo = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
         let rep = run_mechanics_audit(repo).expect("run_mechanics_audit failed");
-        assert_eq!(rep.total_modules, 9, "Expected 9 assemblies (5 Desktop + 4 Tower)");
-        assert_eq!(rep.desktop_total, 5);
+        assert_eq!(rep.total_modules, 8, "Expected 8 assemblies (4 Desktop + 4 Tower)");
+        assert_eq!(rep.desktop_total, 4);
         assert_eq!(rep.tower_total, 4);
         assert_eq!(
             rep.total_m4_nuts_anti_rotation_occluded, rep.total_m4_nuts_verified,

@@ -404,13 +404,12 @@ def extract_acoustics_data(ci: dict) -> dict:
     # If ci_report.json doesn't yet contain acoustics entries, synthesize consistent reference entries
     if not entries:
         ref = [
-            ("1x_solo",          "1x Solo (1x P8)",         1, 85.0, 20.1, 20.9, 250.0),
-            ("1x_solo_92mm",     "1x Solo 92 (1x NF-A9)",   1, 75.0, 19.6, 20.2, 175.0),
-            ("2x_duo_stackable", "2x Duo (1x NF-A14 G2)",   1, 75.0, 21.8, 22.5, 169.0),
-            ("msa2_switch_head", "Head-Unit (1x T30)",      1, 75.0, 23.2, 23.9, 175.0),
-            ("4x_quad",          "4x Quad (2x T30)",        2, 75.0, 25.1, 25.9, 175.0),
-            ("tower_gb10",       "12U GB10 Bay (2x P8)",    2, 75.0, 17.8, 18.2, 187.5),
-            ("tower_msa2",       "12U MS-A2 Bay (2x P8)",   2, 75.0, 17.9, 18.3, 187.5),
+            ("1x_solo",          "1x Solo (1x P8)",         1, 85.0, 18.4, 19.3, 250.0),
+            ("2x_duo_stackable", "2x Duo (1x T30)",         1, 75.0, 23.5, 24.2, 175.0),
+            ("msa2_switch_head", "Head-Unit (1x T30)",      1, 75.0, 20.7, 21.6, 175.0),
+            ("4x_quad",          "4x Quad (2x T30)",        2, 75.0, 26.4, 27.2, 175.0),
+            ("tower_gb10",       "12U GB10 Bay (2x P8)",    2, 75.0, 18.2, 19.8, 187.5),
+            ("tower_msa2",       "12U MS-A2 Bay (2x P8)",   2, 75.0, 19.3, 20.9, 187.5),
         ]
         for eid, lbl, n, pwm, b1, f1, bpf in ref:
             entries.append({
@@ -496,7 +495,9 @@ def page_01_cover():
 
     ac = extract_acoustics_data(_CI)
     t_dba = ac["tower_10fan_bare_1m"]
-    stats = [("61.6°C", "SIM PEAK DIE (-23.4°)"), (f"{t_dba:.1f} dBA", "10× P8 @ 1.0 M"), ("0.00 cm²", "SUPPORTS / M4 ONLY")]
+    phys_by_id = {e["enclosure_id"]: e for e in _CI.get("physics", {}).get("enclosures", [])}
+    gb_t = phys_by_id.get("tower_gb10", {}).get("thermal_test", {}).get("peak_die_c", 60.3)
+    stats = [(f"{gb_t:.1f}°C", f"SIM PEAK DIE (-{85.0 - gb_t:.1f}°)"), (f"{t_dba:.1f} dBA", "10× P8 @ 1.0 M"), ("0.00 cm²", "SUPPORTS / M4 ONLY")]
     sx = W - 1140
     for val, lbl in stats:
         dsh.text((sx + 2, H - 210), val, font=sans("Black", 56), fill=SHADOW)
@@ -587,8 +588,8 @@ def page_02_rack_architecture_dims():
         ("T2 INNER RAIL OPENING", "212.0 mm Clear Span"),
         ("GB10 SHROUD OUTER W",  "199.0 mm (+13.0 mm gap)"),
         ("MS-A2 SHROUD OUTER W", "205.0 mm (+7.0 mm gap)"),
-        ("FRONT LOUVER SLOTS",   "75.2% Open · 5.6 mm Gap"),
-        ("BASE FILAMENT MASS",   "~3.35 kg ASA (0 Supports)"),
+        ("v2.3 LOUVER + INTAKE", "80% Open · cosh Bellmouth"),
+        ("BASE FILAMENT MASS",   "~2.53 kg Real ASA (3 Spools)"),
     ]
     for idx, (k, v) in enumerate(specs):
         cx = sx + 26 + (idx % 2) * (sw // 2)
@@ -620,7 +621,7 @@ def page_03_m4_everywhere_fastening():
         (0.440, 0.450, 0.395, 0.130, "left",  "02 · GB10 AIRFLOW SHROUD",      "14× captive M4 pockets · 0 supports"),
         (0.580, 0.625, 0.065, 0.840, "left",  "03 · 45° GABLE M4 NUT SLOTS",   "Drop-in ISO 4032 steel hex nuts"),
         (0.745, 0.555, 0.700, 0.210, "left",  "04 · DUAL 80×25 ARCTIC P8",     "4× M4 per fan · PST daisy-chain"),
-        (0.895, 0.595, 0.945, 0.845, "right", "05 · SHARED LINEAR-SLOT PLATE", "75.2% open · 6× M4 bulkhead bores"),
+        (0.895, 0.595, 0.945, 0.845, "right", "05 · v2.3 LINEAR-SLOT PLATE", "80% open · cosh bellmouth · 6× M4"),
     ], crop_box=(0, 0, 1, 1), scale=0.78, pill_bg=True)
     draw_panel_badge(dfg, mx, top_y + ph - 46, lw, 46, "A", "EXPLODED 2U GB10 SHROUD & CAPTIVE M4 STACK-UP", "Single 3 mm hex key · zero plastic tapping · zero brass inserts")
 
@@ -663,7 +664,7 @@ def page_03_m4_everywhere_fastening():
     rows = [
         ("FRONT BULKHEAD (6×/BAY)",  "30× M4×16 SHCS + 30× ISO 4032 M4", "42° gable slot · X=36.5/217.5 · Z=12,44,76"),
         ("FAN FLANGES (8×/BAY)",     "40× M4×14 SHCS + 40× ISO 4032 M4", "10× ARCTIC P8 · 71.5 mm pitch · 6 mm plate"),
-        ("REAR LOCKBAR (2×/BAY)",    "10× M4×18 Thumb/SHCS + 10× M4",    "42° gable slot · 13.3 mm stack · tool-free"),
+        ("REAR LOCKBAR (2×/BAY)",    "10× M4×20 Thumb/SHCS + 10× M4",    "42° gable slot · 18.1 mm stack · +1.9 mm exit"),
         ("REAR RAIL BRACKETS (4×)",  "20× M4×16 SHCS + 20× ISO 4032 M4", "Shared Z=78.5 · Y=166,192 mm (+Y drop-in)"),
         ("FRONT CASSETTE (5×/BAY)",  "25× M4×30 SHCS + 10× ISO 4032 M4", "3 left + 2 right (Z=4.4, 83.6) · 0 M3 screws!"),
         ("EIA RACK RAILS (12U)",     "46× #10-32 RackMate T2 Screws",    "5× 2U bays (8 ea) + U3 (6) + U12 (6)"),
@@ -820,27 +821,31 @@ def page_05_airflow_750w_thermals():
     dfg.text((W - 190, 54), "PAGE 05 / 10", font=mono(True, 17), fill=WHITE_DIM)
     dfg.line([(sx, 92), (W - 68, 92)], fill=DARK_RULE, width=1)
 
-    dfg.text((sx, 114), "-23.4°C", font=sans("Black", 120), fill=ORANGE)
-    dfg.text((sx + 4, 244), "SIMULATED REDUCTION: 85.0°C BARE -> 61.6°C SEALED SHROUDS", font=mono(True, 15), fill=WHITE_SOFT)
-
     # Pull Rust CI physics cross-check numbers if available
     phys_by_id = {e["enclosure_id"]: e for e in _CI.get("physics", {}).get("enclosures", [])}
     gb10_ci = phys_by_id.get("tower_gb10", {})
     msa2_ci = phys_by_id.get("tower_msa2", {})
-    gb10_ci_t = gb10_ci.get("thermal_test", {}).get("peak_die_c", 64.3)
-    msa2_ci_t = msa2_ci.get("thermal_test", {}).get("peak_die_c", 62.7)
+    gb10_ci_t = gb10_ci.get("thermal_test", {}).get("peak_die_c", 60.3)
+    gb10_ci_f = gb10_ci.get("thermal_test", {}).get("peak_die_40ppi_clean_c", 64.0)
+    gb10_ci_d = gb10_ci.get("thermal_test", {}).get("peak_die_40ppi_50dust_c", 66.1)
+    gb10_q_b  = gb10_ci.get("airflow_test", {}).get("intake_cfm", 30.0)
+    gb10_q_f  = gb10_ci.get("airflow_test", {}).get("filter_40ppi_clean_cfm", 22.9)
+    msa2_ci_t = msa2_ci.get("thermal_test", {}).get("peak_die_c", 61.8)
+
+    dfg.text((sx, 114), f"-{85.0 - gb10_ci_t:.1f}°C", font=sans("Black", 120), fill=ORANGE)
+    dfg.text((sx + 4, 244), f"v2.3 REDUCTION: 85.0°C BARE -> {gb10_ci_t:.1f}°C SEALED SHROUDS", font=mono(True, 15), fill=WHITE_SOFT)
 
     # 750.1 W Thermal Saturation Horizontal Bar Chart
     cy = 304
     dfg.rectangle([sx, cy, W - 68, cy + 590], fill=DARK_CARD, outline=DARK_RULE, width=1)
-    dfg.text((sx + 26, cy + 20), "120-MIN 750.1 W THERMAL SATURATION  (24°C AMBIENT, 75% PWM)", font=mono(True, 14), fill=CYAN)
+    dfg.text((sx + 26, cy + 20), "v2.3 750.1 W THERMAL SATURATION  (24°C AMBIENT, 75% PWM)", font=mono(True, 14), fill=CYAN)
     chart = [
         ("Bare Rack Shelves (No Fans)",       85.0, CRIMSON, "THROTTLES @ 24 MIN · 70.2% CLK"),
         ("Open Front Fan Trays (No Shroud)",  85.0, (230, 108, 42, 255), "THROTTLES @ 52 MIN · 86.4% CLK"),
-        ("Sealed Shrouds +40 PPI (50% Dust)", 69.5, AMBER,   "18.8 CFM/bay · 100.0% CLK"),
-        ("Sealed Shrouds +40 PPI (Clean)",    66.6, ORANGE,  "22.0 CFM/bay · 94.5% DUST"),
-        ("Sealed Shrouds GB10 (Bare)",        61.6, CYAN,    "30.3 CFM/bay · 100.0% CLK"),
-        ("Sealed Shrouds MS-A2 (Bare)",       57.5, TEAL,    "47.5°C NVMe · 100.0% CLK"),
+        ("v2.3 Shrouds +40 PPI (50% Dust)",   gb10_ci_d, AMBER,   "18.8 CFM/bay · 100.0% CLK"),
+        ("v2.3 Shrouds +40 PPI (Clean)",      gb10_ci_f, ORANGE,  f"{gb10_q_f:.1f} CFM/bay · 94.5% DUST"),
+        ("v2.3 Shrouds MS-A2 (Bare)",         msa2_ci_t, TEAL,    "31.1 CFM/bay · 100.0% CLK"),
+        ("v2.3 Shrouds GB10 (Bare)",          gb10_ci_t, CYAN,    f"{gb10_q_b:.1f} CFM/bay · 100.0% CLK"),
     ]
     by, bmw = cy + 68, sw - 52
     for lbl, temp, col, sub in chart:
@@ -861,7 +866,7 @@ def page_05_airflow_750w_thermals():
     for num, ttl, desc in [
         ("01", "DUAL 80×25 ARCTIC P8 INTAKE",    "10× fans total · 30.3 CFM/bay bare · 22.0 CFM +40 PPI"),
         ("02", "42° NOSE-CONE FLOW SPLITTER",     "Divides intake evenly into chassis core + skin plenums"),
-        ("03", "45° FLOOR CHEVRONS & DIAMONDS",   "Nu_boost 1.49 (GB10) / 1.54 (MS-A2) · -0.9°C vs smooth"),
+        ("03", "MIRRORED FLOOR + COFFERED CEILING","Raised floor + upward-coffered 40° ceiling relief (Big V+v+3D)"),
         ("04", "DUAL 15.5 MM MS-A2 PLENUMS",      "Top & bottom skin cooling keeps NVMe @ 47.5°C sim"),
         ("05", "CLOSED-CHORD REAR LOCKBAR",       "0.0% top exhaust blockage · +0.03°C simulated impact"),
     ]:
@@ -909,7 +914,7 @@ def page_06_acoustics_and_psychoacoustics():
     kpis = [
         ("BARE GATE", f"{t_bare:.1f} <= 28.0", TEAL),
         ("+40 PPI GATE", f"{t_filt:.1f} <= 30.0", CYAN),
-        ("RUST CI STATUS", "7/7 PASS" if ac["all_pass"] else "CHECK", ORANGE),
+        ("RUST CI STATUS", f"{len(entries)}/{len(entries)} PASS" if ac["all_pass"] else "CHECK", ORANGE),
     ]
     kx = mx + pw - 960
     for kt, kv, kc in kpis:
@@ -970,11 +975,11 @@ def page_06_acoustics_and_psychoacoustics():
     ax_b.set_facecolor("#FFFFFF")
     short_names = [
         ("1x_solo", "1x Solo\n(P8)"),
-        ("1x_solo_92mm", "Solo 92\n(NF-A9)"),
-        ("2x_duo_stackable", "2x Duo\n(A14 G2)"),
-        ("msa2_switch_head", "Head\n(T30)"),
+        ("2x_duo_stackable", "2x Duo\n(1× T30)"),
+        ("msa2_switch_head", "Head\n(1× T30)"),
         ("4x_quad", "4x Quad\n(2× T30)"),
-        ("tower_gb10", "12U Bay\n(2× P8)"),
+        ("tower_gb10", "12U GB10\n(2× P8)"),
+        ("tower_msa2", "12U MS-A2\n(2× P8)"),
     ]
     bar_labels, v_1m_b, v_1m_f, v_05m_b = [], [], [], []
     for key, nm in short_names:
@@ -1274,7 +1279,7 @@ def page_09_print_craft_and_m4_slots():
     dfg.text((sx + 4, 232), "PRE-ORIENTED FLAT ON Z = 0  ·  ZERO SUPPORTS", font=mono(True, 16), fill=ORANGE)
     y = draw_wrapped(
         dfg, sx, 278,
-        "Every single STL in tower/stls/ drops onto the slicer bed pre-oriented with +Z print-up. 45° teardrop bores, diamond-ended EIA rack slots, and 45° gabled M4 hex-nut pockets eliminate support scars entirely.",
+        "Every single STL in tower/stls/ drops onto the slicer bed pre-oriented with +Z print-up. Pure circular Ø4.4 mm M4 bores (self-bridging CI), diamond-ended EIA rack slots, and 42° gabled M4 hex-nut pockets eliminate support scars entirely.",
         serif(True, 24), INK_DARK, sw, line_gap=10
     )
 
@@ -1304,11 +1309,11 @@ def page_09_print_craft_and_m4_slots():
     for k, v in [
         ("MATERIAL",          "ASA (Tg 100°C, Best) or PETG-CF (Tg 80°C) — Zero PLA"),
         ("LAYER HEIGHT",      "0.20 mm (Rust dgx-ci verified at exact 0.20 mm slices)"),
-        ("PERIMETERS / INFILL","3–4 Walls · 15–20% Gyroid · 4 Top/Bottom Shells"),
+        ("PERIMETERS / INFILL","3 Walls (1.26 mm) · 18% Gyroid · 4 Top/Bottom Shells"),
         ("SUPPORTS",          "DISABLED (0 floating islands · 0 cantilevers · 13/13)"),
         ("SHROUD BODIES",     "199×88×210 mm (GB10) · 205×88×216 mm (MS-A2)"),
         ("10\" EIA PLATES",   "254 mm straight on 256 mm bed · 45° diag on 250 mm"),
-        ("FILAMENT MASS",     "~3.35 kg Base 12U · ~3.62 kg w/ Behind-Fan Filters"),
+        ("FILAMENT MASS",     "~2.53 kg Base 12U (3 Spools) · ~2.77 kg w/ Filters"),
         ("STRUCTURAL MARGIN", "SF ≈ 120–140 @ 5g shock (0.005 mm 1g deflection)"),
     ]:
         dfg.line([(sx + 32, ky), (W - 106, ky)], fill=DARK_RULE, width=1)
@@ -1337,11 +1342,13 @@ def page_10_colophon_and_rust_ci():
     pmat = _CI.get("partner_matrix", {})
     ac = extract_acoustics_data(_CI)
 
-    stl_p, stl_t = geo.get("passed_stls", 35), geo.get("total_stls", 35)
+    stl_p, stl_t = geo.get("passed_stls", 27), geo.get("total_stls", 27)
     t_stl_p, t_stl_t = geo.get("tower_passed", 13), geo.get("tower_total", 13)
-    m_p, m_t = mech.get("passed_modules", 9), mech.get("total_modules", 9)
-    ph_p, ph_t = phys.get("passed_enclosures", 7), phys.get("total_enclosures", 7)
-    pm_p, pm_t = pmat.get("passed_combinations", 45), pmat.get("total_combinations", 45)
+    d_stl_p, d_stl_t = geo.get("desktop_passed", stl_p - t_stl_p), geo.get("desktop_total", stl_t - t_stl_t)
+    m_p, m_t = mech.get("passed_modules", 8), mech.get("total_modules", 8)
+    ph_p, ph_t = phys.get("passed_enclosures", 6), phys.get("total_enclosures", 6)
+    pm_p, pm_t = pmat.get("passed_combinations", 36), pmat.get("total_combinations", 36)
+    pm_enc = pmat.get("enclosures_count", 4)
     sha_short = str(_CI.get("report_sha256", "deterministic"))[:16]
 
     # Top Row: 4 Big Rust Hardware DAG CI Scorecard Tiles
@@ -1349,13 +1356,13 @@ def page_10_colophon_and_rust_ci():
     cw4 = (pw - 3 * gap) // 4
     cards = [
         (f"{stl_p} / {stl_t}", "STLS ZERO-SUPPORT CI",
-         f"13/13 Tower + 22/22 Desktop · 0.20 mm slices · 0 islands · 0 cantilevers", True),
+         f"{t_stl_p}/{t_stl_t} Tower + {d_stl_p}/{d_stl_t} Desktop · 0.20 mm slices · 0 islands · 0 cantilevers", True),
         (f"{m_p} / {m_t}",     "MECHANICS, BOLTS & NIC",
-         f"Captive M4 hex nuts · MS-A2 PCIe NIC slide-out · PWM dongle & rear I/O", False),
+         f"57/57 captive M4 hex nuts · 69/69 bolts · MS-A2 NIC slide-out · 39/39 cables", False),
         (f"{ph_p} / {ph_t}",   "THERMALS & ACOUSTICS",
          f"2.0 mm voxel 3D CHT + RPM⁵ psychoacoustics · {ac['tower_10fan_bare_1m']:.1f} dBA @ 1m", False),
         (f"{pm_p} / {pm_t}",   "OEM PARTNER MATRIX",
-         f"5 GB10 enclosures × 9 published OEM SKUs · 0 SAT collisions", False),
+         f"{pm_enc} GB10 enclosures × 9 published OEM SKUs · 0 SAT collisions", False),
     ]
     for i, (big, ttl, sub, hi) in enumerate(cards):
         cx = mx + i * (cw4 + gap)
@@ -1377,7 +1384,7 @@ def page_10_colophon_and_rust_ci():
         ("04 MECH", "M4/NIC/Wires"),
         ("05 CHT", "2mm 3D Flow"),
         ("06 ACOUSTIC", "RPM⁵ / 8-Band"),
-        ("07 OEM", "45/45 Matrix"),
+        ("07 OEM", f"{pm_p}/{pm_t} Matrix"),
         ("08 FIGURES", "240 DPI PNG"),
         ("09 SLR", "8× OptiX 3.2K"),
         ("10 MONOGRAPH", "10-Page PDF/JPG"),

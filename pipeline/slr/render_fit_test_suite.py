@@ -62,8 +62,6 @@ if HAS_BPY:
 PLATE_SPECS = {
     "FIT_01": (DESK_OUT,  "FIT_01_solo80_assembled_wires.jpg"),
     "FIT_02": (DESK_OUT,  "FIT_02_solo80_exploded_dropin.jpg"),
-    "FIT_03": (DESK_OUT,  "FIT_03_solo92_assembled_wires.jpg"),
-    "FIT_04": (DESK_OUT,  "FIT_04_solo92_exploded_dropin.jpg"),
     "FIT_05": (DESK_OUT,  "FIT_05_duo_assembled_wires.jpg"),
     "FIT_06": (DESK_OUT,  "FIT_06_duo_exploded_dropin.jpg"),
     "FIT_07": (DESK_OUT,  "FIT_07_quad_assembled_wires.jpg"),
@@ -74,47 +72,43 @@ PLATE_SPECS = {
     "FIT_12": (TOWER_OUT, "FIT_12_tower_gb10_msa2_exploded_fit.jpg"),
 }
 
-# Exact Desktop Stack module specs (all assembly coords in mm matching build_stackable_family_cad.py)
+# Exact Desktop Stack v2.3 Option B (2-Fan Unified Ecosystem) module specs matching build_stackable_family_cad.py
 MOD_SPECS = {
     "solo": {
         "dir": "solo", "prefix": "DGX_Stack_Solo",
         "z_top": 84.0, "bays": [14.5], "gate_z_min": 0.8,
-        "fans": [(-126.0, 42.0, 80.0, 25.0)], "foam_h": 72.0, "foam_w": 82.0,
-        "fan_bolts": [(-126.0 + dy, 42.0 + dz) for dy in (-35.75, 35.75) for dz in (-35.75, 35.75)],
-        "rear_bolts": [(+21.5, 14.0), (+21.5, 70.0)],
-        "pwm_x": -86.9, "pwm_zs": [41.50],
-    },
-    "solo_92mm": {
-        "dir": "solo_92mm", "prefix": "DGX_Stack_Solo_92mm",
-        "z_top": 96.0, "bays": [18.5], "gate_z_min": 0.8,
-        "fans": [(-126.0, 48.0, 92.0, 25.0)], "foam_h": 84.0, "foam_w": 94.0,
-        "fan_bolts": [(-126.0 + dy, 48.0 + dz) for dy in (-41.25, 41.25) for dz in (-41.25, 41.25)],
-        "rear_bolts": [(+21.5, 14.0), (+21.5, 82.0)],
-        "pwm_x": -86.9, "pwm_zs": [47.50],
+        "fans": [(-132.0, 42.0, 80.0, 25.0)], "foam_cy": -132.0, "foam_h": 74.0, "foam_w": 92.0,
+        "fan_bolts": [(-132.0 + dy, 42.0 + dz) for dy in (-35.75, 35.75) for dz in (-35.75, 35.75)],
+        "rear_bolts": [(-38.5, 14.0), (-38.5, 70.0)],
+        "fan_bolt_len": 40.0,
+        "pwm_x": -86.9, "pwm_zs": [41.90],
     },
     "duo": {
         "dir": "duo", "prefix": "DGX_Stack_Duo",
-        "z_top": 144.0, "bays": [14.5, 83.5], "gate_z_min": 0.8,
-        "fans": [(-126.0, 72.0, 140.0, 25.0)], "foam_h": 132.0, "foam_w": 136.0,
-        "fan_bolts": [(-126.0 + dy, 72.0 + dz) for dy in (-62.25, 62.25) for dz in (-62.25, 62.25)],
-        "rear_bolts": [(+22.0, 14.0), (+22.0, 130.0)],
-        "pwm_x": -86.9, "pwm_zs": [37.75],
+        "z_top": 128.0, "bays": [7.0, 68.6], "gate_z_min": 0.8,
+        "fans": [(-121.0, 64.0, 120.0, 30.0)], "foam_cy": -121.0, "foam_h": 116.0, "foam_w": 122.0,
+        "fan_bolts": [(-121.0 + dy, 64.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)],
+        "rear_bolts": [(-18.5, 14.0), (-18.5, 114.0)],
+        "fan_bolt_len": 45.0,
+        "pwm_x": -86.9, "pwm_zs": [33.00],
     },
     "quad": {
         "dir": "quad", "prefix": "DGX_Stack_Quad",
         "z_top": 246.6, "bays": [6.2, 66.7, 127.2, 187.7], "gate_z_min": 0.8,
-        "fans": [(-124.0, 63.0, 120.0, 30.0), (-124.0, 183.0, 120.0, 30.0)], "foam_h": 234.0, "foam_w": 124.0,
-        "fan_bolts": [(-124.0 + dy, cz + dz) for cz in (63.0, 183.0) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)],
-        "rear_bolts": [(+21.5, 14.0), (+21.5, 123.3), (+21.5, 232.6)],
+        "fans": [(-121.0, 63.0, 120.0, 30.0), (-121.0, 183.0, 120.0, 30.0)], "foam_cy": -121.0, "foam_h": 234.0, "foam_w": 122.0,
+        "fan_bolts": [(-121.0 + dy, cz + dz) for cz in (63.0, 183.0) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)],
+        "rear_bolts": [(-18.5, 14.0), (-18.5, 123.3), (-18.5, 232.6)],
+        "fan_bolt_len": 45.0,
         "pwm_x": -86.9, "pwm_zs": [32.35, 153.35],
     },
     "head": {
         "dir": "msa2_switch_head", "prefix": "DGX_Stack_MSA2Switch",
         "z_top": 144.0, "bays": [], "gate_z_min": 7.5,
-        "fans": [(-124.0, 72.0, 120.0, 30.0)], "foam_h": 118.0, "foam_w": 118.0,
-        "fan_bolts": [(-124.0 + dy, 72.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)],
-        "rear_bolts": [(+22.0, 14.0), (+22.0, 130.0)],
-        "pwm_x": -119.3, "pwm_zs": [72.00],
+        "fans": [(-121.0, 72.0, 120.0, 30.0)], "foam_cy": -121.0, "foam_h": 122.0, "foam_w": 122.0,
+        "fan_bolts": [(-121.0 + dy, 72.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)],
+        "rear_bolts": [(-18.5, 14.0), (-18.5, 130.0)],
+        "fan_bolt_len": 45.0,
+        "pwm_x": -119.3, "pwm_zs": [38.80],
     },
 }
 
@@ -281,12 +275,11 @@ def load_desktop_module(mod_key: str) -> dict:
     d, pfx, z_top = sp["dir"], sp["prefix"], sp["z_top"]
     gate_fn = f"{d}/{pfx}_Rear_Gate.stl" if mod_key == "head" else f"{d}/{pfx}_Rear_Cable_Gate.stl"
     res = {
-        "body":     HR.load_body(f"{d}/{pfx}_Monolith_Body.stl", z_top),
-        "retainer": HR.load_fascia(f"{d}/{pfx}_Side40PPI_Retainer.stl", -152.0, z_top),
-        "bezel":    HR.load_fascia(f"{d}/{pfx}_Side40PPI_Bezel.stl", -162.8, z_top),
-        "gate":     HR.load_gate(gate_fn, +84.0, 45.0, sp["gate_z_min"]),
-        "tray":     HR.load_tray(f"{d}/{pfx}_Tray_Insert.stl", -16.5, -70.0, 85.5) if mod_key == "head" else None,
-        "spec":     sp,
+        "body":  HR.load_body(f"{d}/{pfx}_Monolith_Body.stl", z_top),
+        "bezel": HR.load_fascia(f"{d}/{pfx}_Side40PPI_Bezel.stl", -158.0, z_top),
+        "gate":  HR.load_gate(gate_fn, +83.2, 45.0, sp["gate_z_min"]),
+        "tray":  HR.load_tray(f"{d}/{pfx}_Tray_Insert.stl", -16.5, -68.5, 85.5) if mod_key == "head" else None,
+        "spec":  sp,
     }
     return res
 
@@ -318,8 +311,8 @@ def add_pc_fan_x(tag, cx, cy, cz, size_mm, depth_mm, mats, parent, is_noctua=Fal
 
 
 def add_desktop_gb10(tag, z_seat, mats, pm, parent, dy_slide=0.0):
-    """Champagne-Gold NVIDIA DGX Spark seated in Desktop bay (X=-75..+75, Y=-152..-2, Z=z_seat..z_seat+50.5)."""
-    x0, y0, z0 = -75.0, -152.0 + dy_slide, z_seat
+    """Champagne-Gold NVIDIA DGX Spark seated in Desktop v2.3 bay (X=-75..+75, Y=-148..+2, Z=z_seat..z_seat+50.5)."""
+    x0, y0, z0 = -75.0, -148.0 + dy_slide, z_seat
     TWR.mk_box(f"{tag}_Core", x0 + 3.0, y0 + 2.0, z0 + 3.0, 144.0, 146.0, 44.0, mats["msa2_trim"], parent)
     TWR.mk_box(f"{tag}_Top",  x0, y0, z0 + 42.5, 150.0, 150.0, 8.0, mats["spark_gold"], parent, bevel_mm=1.4)
     TWR.mk_box(f"{tag}_Bot",  x0, y0, z0,        150.0, 150.0, 6.5, mats["spark_gold"], parent, bevel_mm=1.2)
@@ -346,8 +339,8 @@ def add_desktop_gb10(tag, z_seat, mats, pm, parent, dy_slide=0.0):
 
 
 def add_desktop_msa2_and_switch(tag, z_base, mats, pm, parent, dy_a2=0.0, dy_sw=0.0):
-    """Minisforum MS-A2 + installed low-profile PCIe x16 dual-SFP28 NIC + TL-SG108 Switch in Head-Unit coords."""
-    x0, y0, z0 = -111.0, -168.0 + dy_a2, z_base + 14.5
+    """Minisforum MS-A2 + installed low-profile PCIe x16 dual-SFP28 NIC + TL-SG108 Switch in v2.3 Head-Unit coords."""
+    x0, y0, z0 = -111.0, -166.5 + dy_a2, z_base + 14.5
     TWR.mk_box(f"{tag}_A2Core", x0 + 4.0, y0 + 3.0, z0 + 3.0, 181.0, 190.0, 42.0, mats["msa2_trim"], parent)
     TWR.mk_box(f"{tag}_A2Bot",  x0, y0, z0, 189.0, 196.0, 5.5, mats["msa2_gun"], parent, bevel_mm=1.2)
     TWR.mk_box(f"{tag}_A2SL",   x0, y0, z0, 5.0, 196.0, 48.0, mats["msa2_gun"], parent)
@@ -372,8 +365,8 @@ def add_desktop_msa2_and_switch(tag, z_base, mats, pm, parent, dy_a2=0.0, dy_sw=
         TWR.mk_box(f"{tag}_A2RL{ri}", rx - 4.5, y_io + 1.6, zc + 3.5,  1.8, 1.6,  1.8, mats["led_green"], parent)
 
     # TP-Link TL-SG108 Switch sitting on Signal-Orange Ventilated Tray
-    z_sw = z_base + 88.1
-    y_s0 = -75.0 + dy_sw
+    z_sw = z_base + 87.7
+    y_s0 = -73.5 + dy_sw
     TWR.mk_box(f"{tag}_SW", -95.5, y_s0, z_sw, 158.0, 101.0, 25.0, mats["sw_blk"], parent, bevel_mm=1.0)
     y_sio = y_s0 + 100.8
     zc_sw = z_sw + 12.5
@@ -413,11 +406,11 @@ def get_desktop_module_cables(mod_key, z_base=0.0, include_nafc1=False):
 
     if mod_key == "head":
         zc_a2 = z_base + 14.5 + 15.0
-        zc_sw = z_base + 88.1 + 12.5
+        zc_sw = z_base + 87.7 + 12.5
         cables.append({
             "name": "Head_Pwr_A2", "radius": 2.05, "mat": "pwr", "boot": "blk", "tab": False,
             "pts": [
-                (+60.0, +29.0, zc_a2), (+60.0, +35.0, zc_a2),
+                (+60.0, +30.5, zc_a2), (+60.0, +35.0, zc_a2),
                 (+72.5, +36.2, zc_a2), (+72.5, +36.2, z_base + 12.0),
                 (+72.5, +36.2, z_base + 2.5), (+72.5, +48.0, z_base + 2.5), (+72.5, +68.0, z_base + 3.0),
             ],
@@ -425,7 +418,7 @@ def get_desktop_module_cables(mod_key, z_base=0.0, include_nafc1=False):
         cables.append({
             "name": "Head_Pwr_SW", "radius": 1.40, "mat": "pwr", "boot": "blk", "tab": False,
             "pts": [
-                (+36.0, +18.0, z_base + 81.8), (+36.0, +38.0, z_base + 81.8), (+36.0, +52.0, z_base + 81.8),
+                (+36.0, +18.0, z_base + 81.2), (+36.0, +38.0, z_base + 81.2), (+36.0, +52.0, z_base + 81.2),
                 (+46.0, +53.0, z_base + 72.0), (+68.0, +52.0, z_base + 36.0),
                 (+74.0, +52.0, z_base + 12.0), (+74.0, +72.0, z_base + 5.0),
             ],
@@ -433,15 +426,15 @@ def get_desktop_module_cables(mod_key, z_base=0.0, include_nafc1=False):
         cables.append({
             "name": "Head_Cat6_A2", "radius": 1.50, "mat": "cat6", "boot": "blk", "tab": False,
             "pts": [
-                (-4.0, +29.0, zc_a2), (-4.0, +51.0, zc_a2),
+                (-4.0, +30.5, zc_a2), (-4.0, +51.0, zc_a2),
                 (-14.5, +51.0, zc_sw - 4.0), (-14.5, +51.0, zc_sw),
-                (-14.5, +36.0, zc_sw), (-14.5, +27.5, zc_sw),
+                (-14.5, +36.0, zc_sw), (-14.5, +28.5, zc_sw),
             ],
         })
         cables.append({
             "name": "Head_Uplink", "radius": 1.60, "mat": "uplink", "boot": "blk", "tab": False,
             "pts": [
-                (+33.5, +27.5, zc_sw), (+52.0, +36.0, zc_sw),
+                (+33.5, +28.5, zc_sw), (+52.0, +36.0, zc_sw),
                 (+67.5, +36.0, zc_sw), (+67.5, +36.0, zc_sw - 26.0),
                 (+67.5, +36.0, z_base + 12.0), (+67.5, +36.0, z_base + 2.5),
                 (+67.5, +48.0, z_base + 2.5), (+67.5, +68.0, z_base + 3.0),
@@ -449,7 +442,7 @@ def get_desktop_module_cables(mod_key, z_base=0.0, include_nafc1=False):
         })
         cables.append({
             "name": "Head_NIC_SFP0", "radius": 2.20, "mat": "ring", "boot": "cop", "tab": True,
-            "pts": [(-38.0, +29.5, z_base + 51.0), (-44.0, +54.0, z_base + 48.0), (-58.0, +74.0, z_base + 24.0)],
+            "pts": [(-38.0, +31.0, z_base + 51.0), (-44.0, +54.0, z_base + 48.0), (-58.0, +74.0, z_base + 24.0)],
         })
         return cables
 
@@ -461,13 +454,13 @@ def get_desktop_module_cables(mod_key, z_base=0.0, include_nafc1=False):
         ty = +34.5 + (bi // 2) * 2.8
         if bi == 0:
             p_pts = [
-                (+51.0, 0.0, zp), (+51.0, +24.0, zp - 2.0),
+                (+51.0, +4.0, zp), (+51.0, +24.0, zp - 2.0),
                 (+55.0, +36.0, z_notch), (tx, ty, z_notch),
                 (tx, ty, z_base + 11.0), (+70.5, +50.0, z_base + 8.0), (+72.0, +68.0, z_base + 6.8),
             ]
         else:
             p_pts = [
-                (+51.0, 0.0, zp), (+51.0, +24.0, zp - 2.0),
+                (+51.0, +4.0, zp), (+51.0, +24.0, zp - 2.0),
                 (+55.0, +36.0, z_notch), (tx, ty, z_notch),
                 (tx, ty, z_notch - 16.0), (tx, ty, z_base + 24.0), (tx, ty, z_base + 11.0),
                 (+70.5, +50.0, z_base + 8.0), (+72.0, +68.0, z_base + 6.8),
@@ -478,12 +471,12 @@ def get_desktop_module_cables(mod_key, z_base=0.0, include_nafc1=False):
         z_exit = z_base + bays[0] + 15.0
         if bi == 0:
             c_pts = [
-                (-8.0, 0.0, zp), (-8.0, +24.0, zp),
+                (-8.0, +4.0, zp), (-8.0, +24.0, zp),
                 (lx, +36.2, z_exit), (lx, +54.0, z_exit), (lx, +72.0, z_base + 6.5),
             ]
         else:
             c_pts = [
-                (-8.0, 0.0, zp), (-8.0, +24.0, zp),
+                (-8.0, +4.0, zp), (-8.0, +24.0, zp),
                 (lx, +36.2, zp), (lx, +36.2, z_exit + 6.0),
                 (lx, +36.2, z_exit), (lx, +54.0, z_exit), (lx, +72.0, z_base + 6.5),
             ]
@@ -494,7 +487,7 @@ def get_desktop_module_cables(mod_key, z_base=0.0, include_nafc1=False):
         zp = z_base + bays[0] + 17.5
         cables.append({
             "name": f"{mod_key}_QSFP0", "radius": 2.75, "mat": "ring", "boot": "cop", "tab": True,
-            "pts": [(-32.0, 0.0, zp), (-32.0, +28.0, zp), (-36.0, +48.0, zp), (-44.0, +70.0, z_base + 12.0)],
+            "pts": [(-32.0, +4.0, zp), (-32.0, +28.0, zp), (-36.0, +48.0, zp), (-44.0, +70.0, z_base + 12.0)],
         })
     else:
         for i in range(len(bays) - 1):
@@ -504,19 +497,19 @@ def get_desktop_module_cables(mod_key, z_base=0.0, include_nafc1=False):
             cables.append({
                 "name": f"{mod_key}_QSFP_{i}", "radius": 2.80, "mat": "ring", "boot": "cop", "tab": True,
                 "pts": [
-                    (-32.0, 0.0, z_lo), (-32.0, +24.0, z_lo), (-32.0, +44.0, z_lo), (-32.0, +56.0, z_lo),
+                    (-32.0, +4.0, z_lo), (-32.0, +24.0, z_lo), (-32.0, +44.0, z_lo), (-32.0, +56.0, z_lo),
                     (-43.5, arc_y, 0.5 * (z_lo + z_hi)),
-                    (-55.0, +56.0, z_hi), (-55.0, +44.0, z_hi), (-55.0, +24.0, z_hi), (-55.0, 0.0, z_hi),
+                    (-55.0, +56.0, z_hi), (-55.0, +44.0, z_hi), (-55.0, +24.0, z_hi), (-55.0, +4.0, z_hi),
                 ],
             })
         if len(bays) == 4:
             cables.append({
                 "name": f"{mod_key}_QSFP_Close", "radius": 2.70, "mat": "ring", "boot": "cop", "tab": True,
                 "pts": [
-                    (-32.0, 0.0, z_base + bays[3] + 17.5), (-32.0, +24.0, z_base + bays[3] + 17.5),
+                    (-32.0, +4.0, z_base + bays[3] + 17.5), (-32.0, +24.0, z_base + bays[3] + 17.5),
                     (-43.0, +36.2, z_base + bays[3] + 17.5), (-43.0, +36.2, z_base + 165.0),
                     (-43.0, +36.2, z_base + 68.0), (-43.0, +36.2, z_base + bays[0] + 17.5),
-                    (-55.0, +24.0, z_base + bays[0] + 17.5), (-55.0, 0.0, z_base + bays[0] + 17.5),
+                    (-55.0, +24.0, z_base + bays[0] + 17.5), (-55.0, +4.0, z_base + bays[0] + 17.5),
                 ],
             })
 
@@ -562,7 +555,7 @@ def place_desktop_fit_unit(tag, mod_key, mats, pm, loc_mm=(0, 0, 3.2), rot_z_deg
     bpy.context.scene.collection.objects.link(root)
     root.location = (loc_mm[0] * MM, loc_mm[1] * MM, loc_mm[2] * MM)
     root.rotation_euler = (0.0, 0.0, math.radians(rot_z_deg))
-    ox, oy = +32.0, +88.0
+    ox, oy = +32.0, +76.0
     mloc = bpy.data.objects.new(f"Fit_{tag}_Loc", None)
     bpy.context.scene.collection.objects.link(mloc)
     mloc.location = (ox * MM, oy * MM, 0.0)
@@ -572,17 +565,16 @@ def place_desktop_fit_unit(tag, mod_key, mats, pm, loc_mm=(0, 0, 3.2), rot_z_deg
     HR.add_mesh(f"{tag}_Body", mod["body"], mats["body"], (0, 0, 0)).parent = mloc
 
     if not exploded:
-        # Assembled unit: seated Retainer, 40 PPI foam, Bezel, M4 screws, Fans, Rigid Drop-In Orange Rear Gate, Devices & Wires!
-        HR.add_mesh(f"{tag}_Ret",   mod["retainer"], mats["orange"], (0, 0, 0)).parent = mloc
-        HR.add_mesh(f"{tag}_Bezel", mod["bezel"],    mats["bezel"],  (0, 0, 0)).parent = mloc
+        # Assembled unit: Single-piece merged Bezel (NO Retainer!), expanded 40 PPI foam, M4 screws, Fans, Rigid Drop-In Orange Rear Gate, Devices & Wires!
+        HR.add_bezel_two_tone(f"{tag}_Bezel", mod["bezel"], mats["bezel"], mats["orange"], (0, 0, 0)).parent = mloc
         HR.add_mesh(f"{tag}_Gate",  mod["gate"],     mats["orange"], (0, 0, 0)).parent = mloc
         if mod["tray"] is not None:
             HR.add_mesh(f"{tag}_Tray", mod["tray"], mats["orange"], (0, 0, 0)).parent = mloc
-        TWR.mk_box(f"{tag}_Foam", -159.0, -125.0 - 0.5 * sp["foam_w"], 6.0, 6.5, sp["foam_w"], sp["foam_h"], mats["foam_40ppi"], mloc)
+        TWR.mk_box(f"{tag}_Foam", -155.6, sp["foam_cy"] - 0.5 * sp["foam_w"], 0.5 * (sp["z_top"] - sp["foam_h"]), 5.4, sp["foam_w"], sp["foam_h"], mats["foam_40ppi"], mloc)
         for fi, (fy, fz, fsz, fdp) in enumerate(sp["fans"]):
-            add_pc_fan_x(f"{tag}_Fan{fi}", -135.0, fy, fz, fsz, fdp, mats, mloc, is_noctua=(fsz in (92.0, 140.0)))
+            add_pc_fan_x(f"{tag}_Fan{fi}", -148.0 + 0.5 * fdp, fy, fz, fsz, fdp, mats, mloc, is_noctua=(fsz in (92.0, 140.0)))
         for bi, (by, bz) in enumerate(sp["fan_bolts"] + sp["rear_bolts"]):
-            TWR.add_m4_bolt_x(f"{tag}_M4_{bi}", -162.8, by, bz, 0.0, mats, mloc, "+X")
+            TWR.add_m4_bolt_x(f"{tag}_M4_{bi}", -158.0, by, bz, 0.0, mats, mloc, "+X")
         if mod_key == "head":
             add_desktop_msa2_and_switch(f"{tag}_HW", 0.0, mats, pm, mloc)
         else:
@@ -591,24 +583,23 @@ def place_desktop_fit_unit(tag, mod_key, mats, pm, loc_mm=(0, 0, 3.2), rot_z_deg
         if with_wires:
             add_desktop_module_cables(mod_key, mats, pm, mloc, z_base=0.0, include_nafc1=with_nafc1)
     else:
-        # EXPLODED FIT VIEW:
+        # EXPLODED FIT VIEW (v2.3 Option B 3-Part Architecture — Single-Piece Merged Bezel, NO Retainer!):
         #  - Rigid Drop-In Signal-Orange Rear Gate lifted +5.0 mm UP and pulled +56 mm REARWARD so the rigid 45-deg L-hooks & keyhole pockets are unmistakable!
-        #  - Devices slid +28 mm rearward out of bays (or MS-A2 + Switch + Orange Tray neatly stepped out!)
-        #  - Side Fan(s) (-52 mm), Signal-Orange Retainer (-108 mm), 40 PPI Foam (-150 mm), Bezel (-194 mm), M4 bolts (-235 mm) + silver steel M4 hex nuts hovering outside slots!
+        #  - Devices slid +24 mm rearward out of bays (or MS-A2 + Switch + Orange Tray neatly stepped out!)
+        #  - Side Fan(s) (-50 mm), Expanded 40 PPI Foam (-106 mm), Single-Piece Merged Bezel (-154 mm), M4x40/M4x45 & M4x20 bolts (-196 mm) + silver steel M4 hex nuts hovering outside slots!
         HR.add_mesh(f"{tag}_GateExp", mod["gate"], mats["orange"], (0.0, +58.0, +5.0)).parent = mloc
         if mod["tray"] is not None:
             HR.add_mesh(f"{tag}_TrayExp", mod["tray"], mats["orange"], (0.0, +48.0, 0.0)).parent = mloc
         for fi, (fy, fz, fsz, fdp) in enumerate(sp["fans"]):
-            add_pc_fan_x(f"{tag}_Fan{fi}", -135.0 - 52.0, fy, fz, fsz, fdp, mats, mloc, is_noctua=(fsz in (92.0, 140.0)))
-        HR.add_mesh(f"{tag}_RetExp",   mod["retainer"], mats["orange"], (-108.0, 0.0, 0.0)).parent = mloc
-        TWR.mk_box(f"{tag}_FoamExp", -159.0 - 150.0, -125.0 - 0.5 * sp["foam_w"], 6.0, 6.5, sp["foam_w"], sp["foam_h"], mats["foam_40ppi"], mloc)
-        HR.add_mesh(f"{tag}_BezelExp", mod["bezel"],    mats["bezel"],  (-196.0, 0.0, 0.0)).parent = mloc
+            add_pc_fan_x(f"{tag}_Fan{fi}", -148.0 + 0.5 * fdp - 50.0, fy, fz, fsz, fdp, mats, mloc, is_noctua=(fsz in (92.0, 140.0)))
+        TWR.mk_box(f"{tag}_FoamExp", -155.6 - 106.0, sp["foam_cy"] - 0.5 * sp["foam_w"], 0.5 * (sp["z_top"] - sp["foam_h"]), 5.4, sp["foam_w"], sp["foam_h"], mats["foam_40ppi"], mloc)
+        HR.add_bezel_two_tone(f"{tag}_BezelExp", mod["bezel"], mats["bezel"], mats["orange"], (-154.0, 0.0, 0.0)).parent = mloc
         for bi, (by, bz) in enumerate(sp["fan_bolts"]):
-            TWR.add_m4_bolt_x(f"{tag}_FB_{bi}", -162.8 - 236.0, by, bz, 48.0, mats, mloc, "+X")
+            TWR.add_m4_bolt_x(f"{tag}_FB_{bi}", -158.0 - 196.0, by, bz, sp["fan_bolt_len"], mats, mloc, "+X")
             TWR.add_m4_hex_nut(f"{tag}_FN_{bi}", -118.0 - 16.0, by, bz, "X", mats, mloc)
         for bi, (by, bz) in enumerate(sp["rear_bolts"]):
-            TWR.add_m4_bolt_x(f"{tag}_RB_{bi}", -162.8 - 232.0, by, bz, 25.0, mats, mloc, "+X")
-            TWR.add_m4_hex_nut(f"{tag}_RN_{bi}", -144.0 - 16.0, by, bz, "X", mats, mloc)
+            TWR.add_m4_bolt_x(f"{tag}_RB_{bi}", -158.0 - 192.0, by, bz, 20.0, mats, mloc, "+X")
+            TWR.add_m4_hex_nut(f"{tag}_RN_{bi}", -143.8 - 16.0, by, bz, "X", mats, mloc)
         if mod_key == "head":
             add_desktop_msa2_and_switch(f"{tag}_HW", 0.0, mats, pm, mloc, dy_a2=+24.0, dy_sw=+54.0)
         else:
@@ -732,11 +723,11 @@ def render_fit_plate(plate_key: str, samples: int, res: tuple, backend: str = "O
         #   Right (Quad + Head):    INTENTIONAL +28.0 mm exploded-interlock lift with signal-orange
         #                           45-deg pyramidal foot highlight caps & alignment guide ticks!
         configs = [
-            ("S92_Hd", ["solo_92mm", "head"], -355.0,  0.0),
-            ("Duo_Hd", ["duo",       "head"],    0.0,  0.0),
-            ("Qd_Hd",  ["quad",      "head"], +355.0, 28.0),
+            ("S80_Hd", ["solo", "head"], -355.0,  0.0),
+            ("Duo_Hd", ["duo",  "head"],    0.0,  0.0),
+            ("Qd_Hd",  ["quad", "head"], +355.0, 28.0),
         ]
-        stack_pins_xy = [(-98.0, -192.0), (+72.0, -192.0), (+72.0, +18.0), (-79.5, +18.0)]
+        stack_pins_xy = [(-98.0, -174.0), (+71.0, -174.0), (+71.0, +18.0), (-79.5, +18.0)]
         for tag, mks, x_pos, head_gap in configs:
             z_cur = 3.2
             for mi, mk in enumerate(mks):

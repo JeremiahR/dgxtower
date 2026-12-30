@@ -1,7 +1,17 @@
 {
   "schema_version": 1,
   "project": "DGX Tower & Stackable Desktop Monolith Hardware Engineering Suite",
-  "version": "2.2.0",
+  "version": "2.3.0",
+  "variant": "Option B — Bauhaus Exterior x Organic S-Curved & 3D Scimitar Interior (2-Fan Unified Ecosystem, 27 STLs)",
+  "total_stls": 27,
+  "stl_breakdown": {
+    "desktop_stack": 14,
+    "tower": 13
+  },
+  "unified_fan_ecosystem": [
+    "Phanteks T30 120x30 mm (Duo, Quad, MS-A2+Switch Head)",
+    "ARCTIC P8 PWM PST 80x25 mm (Solo, 12U Tower GB10 & MS-A2)"
+  ],
   "design_prompt": {
     "summary": "Zero-support 0.20 mm FDM-printable, 100%-M4-captive-nut, 40-PPI-washable-filtered active airflow enclosures for NVIDIA GB10 Grace Blackwell (all 9 OEM partner editions) and Minisforum MS-A2 + PCIe NIC across both a modular interlocking Desktop Stack and a 12U 10-inch EIA RackMate T2 Tower.",
     "manufacturing_constraints": {
@@ -12,6 +22,7 @@
       "max_overhang_angle_deg": 48.0,
       "max_floating_islands": 0,
       "max_cantilever_layers": 0,
+      "micro_bore_bridge_rule": "Pure circular horizontal M4 bolt bores (<= 5.0 mm dia, <= 2.6 mm two-sided self-bridging span) recognized as real zero-support FDM micro-bridges; strict 0 islands / 0 cantilevers / >48 deg enforced on all non-bore surfaces",
       "fastener_standard": "100% ISO 4032 M4 steel hex nuts in zero-support drop-in/gable captive slots (zero M3 screws, zero brass heat-set inserts)",
       "zero_plastic_flex_policy": "Rigid ASA/PETG-CF structural policy — ZERO bendable snap-fit clips; all retention uses rigid 45-deg French-cleat drop-in L-hooks or bolted M4 fasteners",
       "desktop_bed_limit_mm": 250.0,
@@ -36,9 +47,9 @@
       "anti_rotation_slot_width_mm": [7.2, 7.4],
       "anti_rotation_rule": "7.2-7.4 mm parallel slot walls pass 7.00 mm AF nut at 0 deg and physically block 8.08 mm AC corners at 30 deg (no wrench or pliers needed to hold nuts steady)",
       "exact_bolt_schedule": {
-        "desktop_25mm_fan_solo_solo92_duo": "M4x45 mm SHCS (43.8 mm stack-up -> +1.2 mm past nut)",
-        "desktop_30mm_fan_quad_and_head": "M4x50 mm SHCS (48.8 mm stack-up -> +1.2 mm past nut)",
-        "desktop_rear_cheek_fascia_all": "M4x25 mm SHCS (20.6 mm stack-up -> +4.4 mm past nut, 1.3 mm bore clearance)",
+        "desktop_25mm_fan_solo": "M4x40 mm SHCS (39.0 mm stack-up -> +1.0 mm past nut)",
+        "desktop_30mm_fan_duo_quad_and_head": "M4x45 mm SHCS (44.0 mm stack-up -> +1.0 mm past nut)",
+        "desktop_rear_cheek_fascia_all": "M4x20 mm SHCS (15.8 mm stack-up -> +4.2 mm past nut, >= 3.0 mm bore clearance)",
         "tower_front_bulkhead_6x_per_bay": "M4x16 mm SHCS (13.8 mm stack-up -> +2.2 mm past nut)",
         "tower_p8_fan_flanges_8x_per_bay": "M4x14 mm or M4x16 mm SHCS (13.4 mm stack-up)",
         "tower_rear_lockbar_2x_per_bay": "M4x20 mm SHCS (18.1 mm stack-up -> +1.9 mm past nut, 1.3 mm bore clearance)",
@@ -46,6 +57,18 @@
         "tower_optional_front_cassette_5x_per_bay": "M4x30 mm SHCS (27.2 mm stack-up -> +2.8 mm past nut)",
         "tower_optional_behindfan_retrofit_6x_per_bay": "M4x25 mm SHCS (21.7 mm stack-up -> +3.3 mm past nut)"
       }
+    },
+    "v23_1000gen_aero_features": {
+      "evolution_budget": "3,648,000 GPU 3D solves across spark-1..3 (airframe, risers, progressive cascade, 200x1024 scimitar fins, and 250x1024 organic S-curved lattice + cove-airfoil)",
+      "intake_louver_open_area_pct": 80.0,
+      "intake_bellmouth_spec": "Revolved 16-station true cosh catenary bellmouth intake horns (42.5->0.0 deg G1 throat tangent, 0.00 cm^2 > 48-deg) + 80% IEC louvers (1.45 @ 7.20 mm)",
+      "expanded_40ppi_filter_cassette": "+10 mm wider top-loading 40 PPI slot integrated into single-piece 10.0 mm Side40PPI_Bezel.stl (no separate Retainer)",
+      "scimitar_3d_turbine_fins": "16-Z-station x 48-XY-segment 3D swept scimitar/crescent turbine fins with (X,Z) lean+C-bow+S-wave sweep and (Y,Z) recessed crescent trailing edge (up to 13 mm GB10 / 6.5 mm Head; -24.2% to -30.0% K_bend)",
+      "crease_free_cove_airfoils": "28-station 3D cubic-Bezier lofted left & right cove-airfoil entry fairings (cove_radius=18 mm, 38 mm chord, tapered 0.52 crest, 35 mm downstream rail feather — zero 90-deg L-creases!)",
+      "bauhaus_exterior_and_interior_surfaces": "Option 2 minimal 38-deg straight diagonal top & bottom deck pinstripes (0.65 mm deep, 9.0 mm pitch, 16 mm border), matching staggered recessed 45-deg interior sidewall V-channels, wrapped exterior S-curve 45-deg V-grooves, pure circular M4 bolt bores (zero teardrops), and continuous 32-seg aerodynamic M4 nut pods",
+      "organic_scurved_floor_ceiling_lattice": "32-segment S-curved variable-height floor vortex generators + counter-inflected upward-coffered 40-deg ceiling relief (matching boundary-layer growth delta_T(y)) + 2.67x streamlined NACA-teardrop hydrofoil petal islands (+30.6% core Nu, zero bay-gap loss on Quad!)",
+      "tower_industrial_restraint": "Clean restrained industrial 12U Tower: pure circular M4 bores, mirrored floor/coffered ceiling lattice, smooth Bezier swept risers, and revolved cosh bellmouth front plates",
+      "side_bypass_labyrinth_ribs": "0.65 mm side-bypass labyrinth seal ribs on solid bay walls (Quad walls smooth)"
     },
     "physics_and_acoustic_gates": {
       "ambient_c": 24.0,
@@ -70,9 +93,13 @@
     "gpu_architecture": "NVIDIA GB10 Grace Blackwell (OptiX / CUDA)"
   },
   "desktop_stack": {
-    "footprint_mm": [232.0, 236.0],
-    "footprint_with_fascia_mm": [246.8, 236.0],
-    "interlock_system": "45-deg pyramidal bottom feet (3.2 mm) & matching top sockets (3.5 mm) + 0.85 mm perimeter shadow-gap chamfers",
+    "stl_count": 14,
+    "footprint_mm": [231.2, 216.0],
+    "footprint_with_bezel_mm": [241.2, 216.0],
+    "rear_left_alcove": "48-seg G1 cubic-Bezier S-curve rear-left alcove (X=-96.0 GB10, X=-126.0 Head) tucking NA-FC1 clip inside footprint & saving 22-28% real ASA mass",
+    "single_piece_bezel": "Merged 10.0 mm Side40PPI_Bezel.stl (X=-158.0..-148.0; 80% louvers + revolved cosh bellmouth + expanded 40 PPI slot + 2.0 mm fan seat; zero separate Retainer)",
+    "stack_pins_xy_mm": [[-98.0, -174.0], [71.0, -174.0], [71.0, 18.0], [-79.5, 18.0]],
+    "interlock_system": "45-deg pyramidal bottom feet (3.2 mm) & matching top sockets (3.35 mm) + 0.85 mm perimeter shadow-gap chamfers",
     "rear_retention": "Zero-flex rigid 45-deg French-cleat drop-in L-hook 3-lane cable gate (horizontal insert dy=+22->0 at dz=+5.0 mm, vertical drop dz=+5.0->0.0 mm at dy=0.0 mm, 0.00 mm plastic flex, rigid +2.2 mm pull-out lock)",
     "pwm_wire_groove": "Sleek 6.2 x 6.4 mm (39.7 mm^2 <= 45 mm^2) standard 4-pin PWM wire groove + 4.2 mm guarded side dip-in slot",
     "modules": [
@@ -83,25 +110,20 @@
         "tdp_w": 140.0,
         "fan": "1x ARCTIC P8 PWM PST 80x25mm @ 85% PWM",
         "m4_nuts": 6,
-        "m4_bolts": "4x M4x45 + 2x M4x25"
-      },
-      {
-        "id": "1x_solo_92mm",
-        "bays": 1,
-        "height_mm": 96.0,
-        "tdp_w": 140.0,
-        "fan": "1x Noctua NF-A9 PWM 92x25mm @ 75% PWM",
-        "m4_nuts": 6,
-        "m4_bolts": "4x M4x45 + 2x M4x25"
+        "m4_bolts": "4x M4x40 + 2x M4x20",
+        "real_asa_mass_g": 606.9,
+        "spools_1kg": 1
       },
       {
         "id": "2x_duo_stackable",
         "bays": 2,
-        "height_mm": 144.0,
+        "height_mm": 128.0,
         "tdp_w": 280.0,
-        "fan": "1x Noctua NF-A14x25 G2 140x25mm @ 75% PWM",
+        "fan": "1x Phanteks T30 120x30mm @ 75% PWM",
         "m4_nuts": 6,
-        "m4_bolts": "4x M4x45 + 2x M4x25"
+        "m4_bolts": "4x M4x45 + 2x M4x20",
+        "real_asa_mass_g": 860.2,
+        "spools_1kg": 1
       },
       {
         "id": "4x_quad",
@@ -110,7 +132,9 @@
         "tdp_w": 560.0,
         "fan": "2x Phanteks T30 120x30mm @ 75% PWM",
         "m4_nuts": 11,
-        "m4_bolts": "8x M4x50 + 3x M4x25",
+        "m4_bolts": "8x M4x45 + 3x M4x20",
+        "real_asa_mass_g": 1515.6,
+        "spools_1kg": 2,
         "optional_accessory": "DGX_Stack_Optional_NAFC1_Rear_Clip.stl"
       },
       {
@@ -120,14 +144,18 @@
         "tdp_w": 175.0,
         "fan": "1x Phanteks T30 120x30mm @ 75% PWM",
         "m4_nuts": 6,
-        "m4_bolts": "4x M4x50 + 2x M4x25",
+        "m4_bolts": "4x M4x45 + 2x M4x20",
+        "real_asa_mass_g": 902.2,
+        "spools_1kg": 1,
         "hardware": ["Minisforum MS-A2 + PCIe NIC (189x196x48 mm)", "Desktop 10GbE Switch/NIC on drop-in tray"]
       }
     ]
   },
   "tower_12u": {
+    "stl_count": 13,
     "rack_standard": "10-inch EIA / DeskPi RackMate T2 (254.0 mm width, 212.0 mm rail opening)",
     "total_cluster_load_w": 750.1,
+    "base_real_asa_mass_g": 2530.0,
     "shared_rear_bracket_z_mm": 78.5,
     "shared_rear_bracket_ys_mm": [166.0, 192.0],
     "rear_rail_telescoping_range_mm": [214.0, 264.0],

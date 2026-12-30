@@ -25,15 +25,16 @@ import bmesh
 from mathutils import Vector, Euler
 import trimesh
 
-ROOT      = "/home/jeremiah/code/msa2frame"
-REPO      = os.path.join(ROOT, "dgxtower_repo")
-OUT_DIR   = os.path.join(ROOT, "desktop_dual_spark", "renders", "hyperreal_4k")
-ASSET_DIR = os.path.join(OUT_DIR, "assets")
-TEX_DIR   = os.path.join(ROOT, "desktop_dual_spark", "renders", "colorways_sunset_4k", "textures")
-MM        = 0.001
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT       = "/home/jeremiah/code/msa2frame"
+REPO       = os.path.join(ROOT, "dgxtower_repo")
+OUT_DIR    = os.path.join(ROOT, "desktop_dual_spark", "renders", "hyperreal_4k")
+ASSET_DIR  = os.path.join(OUT_DIR, "assets")
+TEX_DIR    = os.path.join(ROOT, "desktop_dual_spark", "renders", "colorways_sunset_4k", "textures")
+MM         = 0.001
 
-sys.path.insert(0, os.path.join(ROOT, "video_pipeline"))
-sys.path.insert(0, os.path.join(REPO, "pipeline", "slr"))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
 import enable_gb10_optix as OPTIX
 import hardware_ports_and_cables as HPC
 import cable_occlusion_validator as COV
@@ -55,7 +56,7 @@ def load_body(rel, z_top, z_shift=0.0):
     v = tm.vertices
     va = np.column_stack([v[:, 0], v[:, 2], -v[:, 1]])
     va[:, 0] += -148.0 - va[:, 0].min()
-    va[:, 1] += -206.0 - va[:, 1].min()
+    va[:, 1] += -186.0 - va[:, 1].min()
     va[:, 2] += (z_top + z_shift) - va[:, 2].max()
     tm.vertices = va
     return tm
@@ -66,7 +67,7 @@ def load_fascia(rel, x_min_asm, z_top, z_shift=0.0):
     v = tm.vertices
     va = np.column_stack([v[:, 2], v[:, 1], -v[:, 0]])
     va[:, 0] += x_min_asm - va[:, 0].min()
-    va[:, 1] += -206.0 - va[:, 1].min()
+    va[:, 1] += -186.0 - va[:, 1].min()
     va[:, 2] += (0.5 * z_top + z_shift) - 0.5 * (va[:, 2].min() + va[:, 2].max())
     tm.vertices = va
     return tm
@@ -394,6 +395,23 @@ def add_mesh(name, tm, mat, loc_mm=(0, 0, 0), rot_z_deg=0.0):
     obj = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(obj)
     obj.data.materials.append(mat)
+    obj.location = (loc_mm[0] * MM, loc_mm[1] * MM, loc_mm[2] * MM)
+    obj.rotation_euler = (0.0, 0.0, math.radians(rot_z_deg))
+    return obj
+
+
+def add_bezel_two_tone(name, tm, mat_outer, mat_seam, loc_mm=(0, 0, 0), rot_z_deg=0.0, x_seam_mm=-150.15):
+    """Single-piece merged v2.3 Bezel (`X = -158..-148 mm`) with a crisp 2.0 mm AMS/M600 Signal-Orange accent seam at the body mating face."""
+    me = bpy.data.meshes.new(name)
+    me.from_pydata((tm.vertices * MM).tolist(), [], tm.faces.tolist())
+    me.update()
+    me.materials.append(mat_outer)
+    me.materials.append(mat_seam)
+    x_thr = x_seam_mm * MM
+    for p in me.polygons:
+        p.material_index = 1 if p.center.x >= x_thr else 0
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(obj)
     obj.location = (loc_mm[0] * MM, loc_mm[1] * MM, loc_mm[2] * MM)
     obj.rotation_euler = (0.0, 0.0, math.radians(rot_z_deg))
     return obj
@@ -977,13 +995,14 @@ def make_colorway_mats(preset: str):
         raise ValueError(preset)
 
 
-def add_m4_socket_screws(tag, ox, oy, root, m_bolt, m_hex):
-    """Places real black-oxide M4 socket-head cap screws into all 17 bezel mounting bores (zero empty holes!)."""
-    x_head = -163.6 + ox
-    # Quad: 8 fan M4x50 + 3 rear cheek M4x25 (middle rear bolt at Z=102.0 clear of NA-FC1 dial!)
-    q_pts = [(-124.0 + dy, cz + dz) for cz in (63.0, 183.0) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(+21.5, 14.0), (+21.5, 102.0), (+21.5, 232.6)]
-    # MS-A2+Switch Head (Z + 246.6): 4 fan M4x50 + 2 rear cheek M4x25
-    h_pts = [(-124.0 + dy, 246.6 + 72.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(+22.0, 246.6 + 14.0), (+22.0, 246.6 + 130.0)]
+def add_m4_socket_screws(tag, ox, oy, root, m_bolt, m_hex, z_gap_mm=0.0):
+    """Places real black-oxide M4 socket-head cap screws into all 17 v2.3 Option B merged-bezel bores."""
+    x_head = -158.6 + ox
+    zh = 246.6 + z_gap_mm
+    # Quad: 8 fan M4x45 + 3 rear cheek M4x20 at Y=-18.5
+    q_pts = [(-121.0 + dy, cz + dz) for cz in (63.0, 183.0) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, 14.0), (-18.5, 123.3), (-18.5, 232.6)]
+    # MS-A2+Switch Head: 4 fan M4x45 + 2 rear cheek M4x20 at Y=-18.5
+    h_pts = [(-121.0 + dy, zh + 72.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, zh + 14.0), (-18.5, zh + 130.0)]
     for i, (by, bz) in enumerate(q_pts + h_pts):
         sc_o = add_cyl(f"{tag}_M4_{i}", 0, 0, 0, 3.5, 3.2, m_bolt, verts=20)
         sc_o.rotation_euler = (0.0, math.radians(90.0), 0.0)
@@ -1092,11 +1111,11 @@ def add_desktop_rear_ports_and_cables(tag, ox, oy, root, z_gap_mm=0.0):
                         tb.scale = (0.0042, 0.013, 0.0015); tb.data.materials.append(pull_tab); tb.parent = root
         return ob
 
-    # 1. 4x NVIDIA DGX SPARKS (X in [-75..+75], Y in [-152..-2], Z_seat = [6.2, 66.7, 127.2, 187.7])
+    # 1. 4x NVIDIA DGX SPARKS (v2.3 Option B: X in [-75..+75], Y in [-148..+2], Z_seat = [6.2, 66.7, 127.2, 187.7])
     gb_zs = [6.2, 66.7, 127.2, 187.7]
     for bi, zs in enumerate(gb_zs):
-        mk_box(f"{tag}_GB{bi}", (150.0, 150.0, 50.5), (-75.0, -152.0, zs), m_gold)
-        y_io = -1.8
+        mk_box(f"{tag}_GB{bi}", (150.0, 150.0, 50.5), (-75.0, -148.0, zs), m_gold)
+        y_io = +1.8
         zc = zs + 17.5
         mk_box(f"{tag}_GBIO{bi}", (142.0, 1.8, 20.0), (-71.0, y_io, zc - 10.0), pm["io_bezel"])
         for vx in range(-66, 68, 7):
@@ -1115,11 +1134,11 @@ def add_desktop_rear_ports_and_cables(tag, ox, oy, root, z_gap_mm=0.0):
             mk_box(f"{tag}_GQH{bi}_{qi}", (16.4, 2.2, 8.2),  (qx - 8.2, y_io + 1.5, zc - 4.1), pm["port_hole"])
             mk_box(f"{tag}_GQL{bi}_{qi}", (2.0, 1.6, 1.8),   (qx - 1.0, y_io + 1.8, zc + 5.8), pm["led_green"])
 
-    # 2. MINISFORUM MS-A2 (Head-Unit Bay 1: X in [-111..+78], Y in [-168..+28], Z in [zh+14.5..zh+62.5])
+    # 2. MINISFORUM MS-A2 (v2.3 Option B Head Bay 1: X in [-111..+78], Y in [-166.5..+29.5], Z in [zh+14.5..zh+62.5])
     zh = 246.6 + z_gap_mm
     z_a2 = zh + 14.5
-    mk_box(f"{tag}_MSA2", (189.0, 196.0, 48.0), (-111.0, -168.0, z_a2), m_gun)
-    y_a2 = +27.8
+    mk_box(f"{tag}_MSA2", (189.0, 196.0, 48.0), (-111.0, -166.5, z_a2), m_gun)
+    y_a2 = +29.3
     zc_a2 = z_a2 + 15.0
     mk_box(f"{tag}_A2IO", (178.0, 1.8, 22.0), (-105.5, y_a2, zc_a2 - 11.0), pm["io_bezel"])
     # PCIe x16 Low-Profile Dual-Port 100G NIC bracket above motherboard I/O!
@@ -1138,10 +1157,10 @@ def add_desktop_rear_ports_and_cables(tag, ox, oy, root, z_gap_mm=0.0):
     for ui, ux in enumerate([-64.0, -78.0, -92.0]):
         mk_box(f"{tag}_A2U{ui}", (11.5, 1.8, 5.4), (ux - 5.75, y_a2 + 0.8, zc_a2 - 2.7), pm["cage_metal"])
 
-    # 3. DESKTOP SWITCH TL-SG108 ON SIGNAL-ORANGE VENTILATED TRAY (Head-Unit Bay 2: Z=zh+88.1=334.7!)
-    z_sw = zh + 88.1
-    mk_box(f"{tag}_SW", (158.0, 101.0, 25.0), (-95.5, -75.0, z_sw), m_sw)
-    y_sw = +25.8
+    # 3. DESKTOP SWITCH TL-SG108 ON SIGNAL-ORANGE VENTILATED TRAY (v2.3 Head Bay 2: Z=zh+87.7!)
+    z_sw = zh + 87.7
+    mk_box(f"{tag}_SW", (158.0, 101.0, 25.0), (-95.5, -73.5, z_sw), m_sw)
+    y_sw = +27.3
     zc_sw = z_sw + 12.5
     mk_box(f"{tag}_SWIO", (148.0, 1.6, 18.0), (-90.5, y_sw, zc_sw - 9.0), pm["io_bezel"])
     for pi in range(8):
@@ -1229,54 +1248,47 @@ def place_quad_plus_head(tag, stls, preset, x_desk_mm, y_desk_mm, rot_z_deg=0.0,
     bpy.context.scene.collection.objects.link(root)
     root.location = (x_desk_mm * MM, y_desk_mm * MM, 3.2 * MM)
     root.rotation_euler = (0.0, 0.0, math.radians(rot_z_deg))
-    ox, oy = +32.0, +88.0
+    ox, oy = +32.0, +76.0
 
     def attach(obj):
         obj.parent = root
         return obj
 
-    q4_b, q4_r, q4_f, q4_g, hd_b, hd_r, hd_f, hd_g, hd_t = stls
+    q4_b, q4_f, q4_g, hd_b, hd_f, hd_g, hd_t = stls
 
     attach(add_mesh(f"{tag}_Q4B", q4_b, m_b, (ox, oy, 0.0)))
-    attach(add_mesh(f"{tag}_Q4R", q4_r, m_r, (ox, oy, 0.0)))
-    attach(add_mesh(f"{tag}_Q4F", q4_f, m_f, (ox, oy, 0.0)))
+    attach(add_bezel_two_tone(f"{tag}_Q4F", q4_f, m_f, m_r, (ox, oy, 0.0)))
     attach(add_mesh(f"{tag}_Q4G", q4_g, m_g, (ox, oy, 0.0)))
-    attach(add_box(f"{tag}_Fm4", -156.0 + ox, -124.0 + oy, 6.0, 6.5, 124.0, 234.0, m_foam))
+    attach(add_box(f"{tag}_Fm4", -153.0 + ox, -121.0 + oy, 6.0, 5.4, 122.0, 234.0, m_foam))
     for fz in (63.0, 183.0):
-        add_real_t30_fan(f"{tag}_F4_{int(fz)}", -135.0 + ox, -124.0 + oy, fz, m_fan, m_fan, root)
+        add_real_t30_fan(f"{tag}_F4_{int(fz)}", -133.0 + ox, -121.0 + oy, fz, m_fan, m_fan, root)
 
     zh = 246.6
     attach(add_mesh(f"{tag}_HDB", hd_b, m_b, (ox, oy, zh)))
-    attach(add_mesh(f"{tag}_HDR", hd_r, m_r, (ox, oy, zh)))
-    attach(add_mesh(f"{tag}_HDF", hd_f, m_f, (ox, oy, zh)))
+    attach(add_bezel_two_tone(f"{tag}_HDF", hd_f, m_f, m_r, (ox, oy, zh)))
     attach(add_mesh(f"{tag}_HDG", hd_g, m_g, (ox, oy, zh)))
     attach(add_mesh(f"{tag}_HDT", hd_t, m_t, (ox, oy, zh)))
-    attach(add_box(f"{tag}_FmH", -156.0 + ox, -124.0 + oy, zh + 14.0, 6.5, 118.0, 118.0, m_foam))
-    add_real_t30_fan(f"{tag}_FH", -135.0 + ox, -124.0 + oy, zh + 72.0, m_fan, m_fan, root)
+    attach(add_box(f"{tag}_FmH", -153.0 + ox, -121.0 + oy, zh + 11.0, 5.4, 122.0, 122.0, m_foam))
+    add_real_t30_fan(f"{tag}_FH", -133.0 + ox, -121.0 + oy, zh + 72.0, m_fan, m_fan, root)
 
-    # Real black-oxide M4 socket-head screws seated in all 17 bezel bores!
+    # Real black-oxide M4 socket-head screws seated in all 17 merged-bezel bores!
     add_m4_socket_screws(tag, ox, oy, root, m_bolt, m_hex)
 
     if full_rear_cables:
         add_desktop_rear_ports_and_cables(tag, ox, oy, root)
     else:
         for i, zs in enumerate([6.2, 66.7, 127.2, 187.7]):
-            attach(add_box(f"{tag}_Spk{i}", 0.0 + ox, -77.0 + oy, zs, 150.0, 150.0, 50.5, m_al, bevel_mm=1.8))
-        attach(add_box(f"{tag}_A2", -16.5 + ox, -70.0 + oy, zh + 14.5, 189.0, 196.0, 48.0, m_a2, bevel_mm=1.5))
-        attach(add_box(f"{tag}_SW", -16.5 + ox, -24.5 + oy, zh + 88.1, 158.0, 101.0, 25.0, m_al, bevel_mm=1.0))
+            attach(add_box(f"{tag}_Spk{i}", 0.0 + ox, -73.0 + oy, zs, 150.0, 150.0, 50.5, m_al, bevel_mm=1.8))
+        attach(add_box(f"{tag}_A2", -16.5 + ox, -68.5 + oy, zh + 14.5, 189.0, 196.0, 48.0, m_a2, bevel_mm=1.5))
+        attach(add_box(f"{tag}_SW", -16.5 + ox, -23.0 + oy, zh + 87.7, 158.0, 101.0, 25.0, m_al, bevel_mm=1.0))
 
 
 def place_disassembled_winner_showcase(stls):
     """
-    Tabletop industrial-design teardown & stacking showcase ON the hyperrealistic walnut desk
-    using the winner colorway (`Gray Fascia / Signal Orange Seam / Matte White Body`):
-      - LEFT-CENTER: Quad White Monolith Body standing upright w/ 45° top stacking sockets & 4x GB10 Sparks visible,
-        with its 2x Phanteks T30-120 full frames, Signal Orange Retainer, 40 PPI Charcoal Foam, Gray Louvered Bezel,
-        and real M4x50 / M4x25 black-oxide bolts + steel M4 hex nuts exploded cleanly outward to the left!
-      - RIGHT-CENTER (SIDE-BY-SIDE): MS-A2 + Switch Head-Unit sitting side-by-side on the walnut desk (showing its
-        45° pyramidal interlocking bottom feet + Gray fascia + Orange seam + open bays) with its Signal Orange
-        ventilated diamond switch tray, Gray Rear Gate, MS-A2, TL-SG108 Switch, and Noctua NA-FC1 controller
-        (plus spare M4x50/M4x25 bolts & steel M4 hex nuts) neatly arranged in front!
+    v2.3 Option B tabletop industrial-design teardown & stacking showcase ON the oiled walnut desk:
+      - Single-piece merged Bezel (NO separate Retainer STL!), expanded 40 PPI foam, 2x Phanteks T30,
+        M4x45 fan bolts + M4x20 rear cheek bolts + captive ISO 4032 steel M4 hex nuts!
+      - Sculpted Bezier rear-left alcove + optional vertical slide-on NA-FC1 Rear Clip!
     """
     m_b, m_f, m_r, m_g, m_t = make_colorway_mats("twotone_dark_gray_orange")
     m_al   = make_metal_mat("Dis_SparkGold", (188, 162, 120), rough=0.22, metal=0.90)
@@ -1290,10 +1302,10 @@ def place_disassembled_winner_showcase(stls):
     m_nc   = make_simple_mat("Dis_NAFC1",    (22, 22, 24),    rough=0.42)
     m_dial = make_metal_mat("Dis_NocDial",   (118, 62, 36),   rough=0.26, metal=0.65)
 
-    q4_b, q4_r, q4_f, q4_g, hd_b, hd_r, hd_f, hd_g, hd_t = stls
-    ox, oy = +32.0, +88.0
+    q4_b, q4_f, q4_g, hd_b, hd_f, hd_g, hd_t = stls
+    ox, oy = +32.0, +76.0
 
-    # 1. LEFT-CENTER: QUAD MONOLITH BODY + EXPLODED SIDE-FAN / CAPTIVE-NUT / FILTER SANDWICH!
+    # 1. LEFT-CENTER: QUAD MONOLITH BODY + EXPLODED SIDE-FAN / CAPTIVE-NUT / SINGLE-PIECE MERGED BEZEL!
     q_root = bpy.data.objects.new("Dis_Quad_Root", None)
     bpy.context.scene.collection.objects.link(q_root)
     q_root.location = (-135.0 * MM, +75.0 * MM, 3.2 * MM)
@@ -1306,28 +1318,26 @@ def place_disassembled_winner_showcase(stls):
     qa(add_mesh("Dis_Q4B", q4_b, m_b, (ox, oy, 0.0)))
     qa(add_mesh("Dis_Q4G", q4_g, m_g, (ox, oy, 0.0)))
     for i, zs in enumerate([6.2, 66.7, 127.2, 187.7]):
-        qa(add_box(f"Dis_Spk{i}", 0.0 + ox, -77.0 + oy, zs, 150.0, 150.0, 50.5, m_al, bevel_mm=1.8))
+        qa(add_box(f"Dis_Spk{i}", 0.0 + ox, -73.0 + oy, zs, 150.0, 150.0, 50.5, m_al, bevel_mm=1.8))
 
-    # Exploded along -X (showing every mechanical layer cleanly spaced out!):
-    #   - Captive steel M4 hex nuts hovering just outside their slide-in boss slots!
-    #   - 2x Phanteks T30-120 full frames at dx = -55 mm
-    #   - Signal Orange Retainer at dx = -120 mm
-    #   - 40 PPI Charcoal Filter Foam at dx = -175 mm
-    #   - Cool Gray Louvered Bezel at dx = -225 mm
-    #   - Real M4x50 & M4x25 black-oxide socket bolts aligned outside the bezel at dx = -275 mm!
+    # Exploded along -X (3-part v2.3 architecture — ZERO Retainer!):
+    #   - Captive steel M4 hex nuts hovering outside sculpted teardrop nut bosses
+    #   - 2x Phanteks T30-120 full frames at dx = -56 mm
+    #   - Expanded 40 PPI Charcoal Filter Foam at dx = -124 mm
+    #   - Single-Piece Merged Louvered Bezel (w/ Signal-Orange mating collar) at dx = -176 mm
+    #   - Real M4x45 & M4x20 black-oxide socket bolts aligned outside the bezel at dx = -226 mm!
     for fz in (63.0, 183.0):
-        add_real_t30_fan(f"Dis_T30_{int(fz)}", -135.0 - 55.0 + ox, -124.0 + oy, fz, m_fan, m_fan, q_root, include_square_frame=True)
-    qa(add_mesh("Dis_Q4R", q4_r, m_r, (ox - 120.0, oy, 0.0)))
-    qa(add_box("Dis_Q4Fm", -156.0 - 172.0 + ox, -124.0 + oy, 6.0, 7.0, 124.0, 234.0, m_foam))
-    qa(add_mesh("Dis_Q4F", q4_f, m_f, (ox - 225.0, oy, 0.0)))
+        add_real_t30_fan(f"Dis_T30_{int(fz)}", -133.0 - 56.0 + ox, -121.0 + oy, fz, m_fan, m_fan, q_root, include_square_frame=True)
+    qa(add_box("Dis_Q4Fm", -153.0 - 124.0 + ox, -121.0 + oy, 6.0, 5.4, 122.0, 234.0, m_foam))
+    qa(add_bezel_two_tone("Dis_Q4F", q4_f, m_f, m_r, (ox - 176.0, oy, 0.0)))
 
-    q_fan_pts = [(-124.0 + dy, cz + dz) for cz in (63.0, 183.0) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)]
+    q_fan_pts = [(-121.0 + dy, cz + dz) for cz in (63.0, 183.0) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)]
     for i, (by, bz) in enumerate(q_fan_pts):
-        add_full_m4_bolt_and_nut(f"Dis_FBolt_{i}", -162.8 - 270.0 + ox, by + oy, bz, 50.0, m_bolt, m_hex, m_nut, q_root, nut_x_mm=-115.6 - 18.0 + ox)
-    for i, (by, bz) in enumerate([(+21.5, 14.0), (+21.5, 102.0), (+21.5, 232.6)]):
-        add_full_m4_bolt_and_nut(f"Dis_RBolt_{i}", -162.8 - 262.0 + ox, by + oy, bz, 25.0, m_bolt, m_hex, m_nut, q_root, nut_x_mm=-143.8 - 18.0 + ox)
+        add_full_m4_bolt_and_nut(f"Dis_FBolt_{i}", -158.0 - 224.0 + ox, by + oy, bz, 45.0, m_bolt, m_hex, m_nut, q_root, nut_x_mm=-115.6 - 18.0 + ox)
+    for i, (by, bz) in enumerate([(-18.5, 14.0), (-18.5, 123.3), (-18.5, 232.6)]):
+        add_full_m4_bolt_and_nut(f"Dis_RBolt_{i}", -158.0 - 216.0 + ox, by + oy, bz, 20.0, m_bolt, m_hex, m_nut, q_root, nut_x_mm=-143.8 - 18.0 + ox)
 
-    # 2. RIGHT-CENTER (SIDE-BY-SIDE!): MS-A2 + SWITCH HEAD-UNIT (angled slightly showing interlocking feet, Gray fascia & Orange seam!)
+    # 2. RIGHT-CENTER (SIDE-BY-SIDE!): MS-A2 + SWITCH HEAD-UNIT
     h_root = bpy.data.objects.new("Dis_Head_Root", None)
     bpy.context.scene.collection.objects.link(h_root)
     h_root.location = (+255.0 * MM, +65.0 * MM, 3.2 * MM)
@@ -1338,23 +1348,19 @@ def place_disassembled_winner_showcase(stls):
         return obj
 
     ha(add_mesh("Dis_HDB", hd_b, m_b, (ox, oy, 0.0)))
-    ha(add_mesh("Dis_HDR", hd_r, m_r, (ox, oy, 0.0)))
-    ha(add_mesh("Dis_HDF", hd_f, m_f, (ox, oy, 0.0)))
-    add_real_t30_fan("Dis_HDT30", -135.0 + ox, -124.0 + oy, 72.0, m_fan, m_fan, h_root)
-    ha(add_box("Dis_HDFm", -156.0 + ox, -124.0 + oy, 14.0, 6.5, 118.0, 118.0, m_foam))
-    # Head-unit M4 screws seated flush in Gray Bezel
-    for i, (by, bz) in enumerate([(-124.0 + dy, 72.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(+22.0, 14.0), (+22.0, 130.0)]):
+    ha(add_bezel_two_tone("Dis_HDF", hd_f, m_f, m_r, (ox, oy, 0.0)))
+    add_real_t30_fan("Dis_HDT30", -133.0 + ox, -121.0 + oy, 72.0, m_fan, m_fan, h_root)
+    ha(add_box("Dis_HDFm", -153.0 + ox, -121.0 + oy, 11.0, 5.4, 122.0, 122.0, m_foam))
+    for i, (by, bz) in enumerate([(-121.0 + dy, 72.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, 14.0), (-18.5, 130.0)]):
         sc_o = add_cyl(f"Dis_HM4_{i}", 0, 0, 0, 3.5, 3.2, m_bolt, verts=20)
         sc_o.rotation_euler = (0.0, math.radians(90.0), 0.0)
-        sc_o.location = ((-163.6 + ox) * MM, (by + oy) * MM, bz * MM); sc_o.parent = h_root
+        sc_o.location = ((-158.6 + ox) * MM, (by + oy) * MM, bz * MM); sc_o.parent = h_root
         hx = add_cyl(f"Dis_HM4H_{i}", 0, 0, 0, 1.75, 1.0, m_hex, verts=6)
         hx.rotation_euler = (0.0, math.radians(90.0), 0.0)
-        hx.location = ((-164.9 + ox) * MM, (by + oy) * MM, bz * MM); hx.parent = h_root
+        hx.location = ((-159.9 + ox) * MM, (by + oy) * MM, bz * MM); hx.parent = h_root
 
     # 3. FOREGROUND TABLETOP LAYOUT OF KEY COMPONENTS ON THE WALNUT DESK:
-    #    - Signal Orange ventilated diamond Switch Tray lying flat on desk (centered around X=+115, Y=-175, Z=0)!
     add_mesh("Dis_TrayFlat", hd_t, m_t, (+132.0, -105.0, -85.5), rot_z_deg=0.0)
-    #    - Detailed TL-SG108 Switch resting beside the Orange Tray (with 8x metallic RJ45 port cages & LEDs)!
     pm = HPC.make_port_and_cable_mats()
     sw_r = bpy.data.objects.new("Dis_SW_Root", None); bpy.context.scene.collection.objects.link(sw_r)
     sw_r.location = (+335.0 * MM, -195.0 * MM, 0.0); sw_r.rotation_euler = (0.0, 0.0, math.radians(-12.0))
@@ -1364,7 +1370,6 @@ def place_disassembled_winner_showcase(stls):
         add_box(f"Dis_SWRJ_{pi}", px, -50.8, 6.5, 13.0, 1.8, 11.2, pm["cage_metal"]).parent = sw_r
         add_box(f"Dis_SWRH_{pi}", px, -51.2, 7.8, 10.5, 1.6, 8.6,  pm["port_hole"]).parent = sw_r
         add_box(f"Dis_SWLD_{pi}", px - 4.0, -51.3, 18.5, 1.8, 1.2, 1.8, pm["led_green"]).parent = sw_r
-    #    - Detailed Minisforum MS-A2 resting flat on desk to the right (with front power button, USB-C, & top heatsink grille)!
     a2_r = bpy.data.objects.new("Dis_A2_Root", None); bpy.context.scene.collection.objects.link(a2_r)
     a2_r.location = (+555.0 * MM, -110.0 * MM, 0.0); a2_r.rotation_euler = (0.0, 0.0, math.radians(-22.0))
     add_box("Dis_MSA2_Desk", 0.0, 0.0, 0.0, 189.0, 196.0, 48.0, m_a2, bevel_mm=1.8).parent = a2_r
@@ -1373,9 +1378,7 @@ def place_disassembled_winner_showcase(stls):
     add_box("Dis_MSA2_LED",  +58.0, -98.4, 23.0, 2.2, 1.4, 2.2, pm["led_green"]).parent = a2_r
     for vx in range(-66, 68, 9):
         add_box(f"Dis_MSA2_TopV_{vx}", vx, 0.0, 47.4, 4.5, 145.0, 1.4, pm["port_hole"]).parent = a2_r
-    #    - Gray MS-A2+Switch Open-Port Rear Gate standing cleanly separated to the rear-right of Head-Unit!
     add_mesh("Dis_HDGateFlat", hd_g, m_g, (+545.0, +135.0, -14.5), rot_z_deg=-26.0)
-    #    - Noctua NA-FC1 Fan Controller + v2.1 Optional Snap-On Rear Clip resting side-by-side on the foreground desk!
     nc_root = bpy.data.objects.new("Dis_NAFC1_Hero", None)
     bpy.context.scene.collection.objects.link(nc_root)
     nc_root.location = (-85.0 * MM, -245.0 * MM, 0.0)
@@ -1384,21 +1387,21 @@ def place_disassembled_winner_showcase(stls):
     add_cyl("Dis_NAFC1_DialTop", 0.0, 0.0, 13.5, 8.5, 8.0, m_dial, verts=32).parent = nc_root
     clip_m = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", 0.0, 0.0, 0.0)
     add_mesh("Dis_NAFC1_RearClip", clip_m, m_g, (-25.0, -268.0, 0.0), rot_z_deg=-22.0)
-    #    - Neatly aligned hardware row in front foreground: 4x M4x50 bolts, 2x M4x25 bolts & 6x steel ISO 4032 M4 hex nuts!
+    # Neatly aligned hardware row in front foreground: 4x M4x45 bolts, 2x M4x20 bolts & 6x steel ISO 4032 M4 hex nuts!
     for k in range(4):
-        b_sh = add_cyl(f"Dis_FG_B50_{k}", 0, 0, 0, 2.0, 50.0, m_bolt, verts=16)
+        b_sh = add_cyl(f"Dis_FG_B45_{k}", 0, 0, 0, 2.0, 45.0, m_bolt, verts=16)
         b_sh.rotation_euler = (math.radians(90.0), 0.0, math.radians(8.0))
         b_sh.location = ((-245.0 + k * 14.0) * MM, -255.0 * MM, 3.5 * MM)
-        b_hd = add_cyl(f"Dis_FG_H50_{k}", 0, 0, 0, 3.5, 4.0, m_bolt, verts=20)
+        b_hd = add_cyl(f"Dis_FG_H45_{k}", 0, 0, 0, 3.5, 4.0, m_bolt, verts=20)
         b_hd.rotation_euler = (math.radians(90.0), 0.0, math.radians(8.0))
-        b_hd.location = ((-245.0 + k * 14.0 + 3.8) * MM, -281.5 * MM, 3.5 * MM)
+        b_hd.location = ((-245.0 + k * 14.0 + 3.4) * MM, -279.0 * MM, 3.5 * MM)
     for k in range(2):
-        b_sh = add_cyl(f"Dis_FG_B25_{k}", 0, 0, 0, 2.0, 25.0, m_bolt, verts=16)
+        b_sh = add_cyl(f"Dis_FG_B20_{k}", 0, 0, 0, 2.0, 20.0, m_bolt, verts=16)
         b_sh.rotation_euler = (math.radians(90.0), 0.0, math.radians(8.0))
         b_sh.location = ((-180.0 + k * 14.0) * MM, -267.0 * MM, 3.5 * MM)
-        b_hd = add_cyl(f"Dis_FG_H25_{k}", 0, 0, 0, 3.5, 4.0, m_bolt, verts=20)
+        b_hd = add_cyl(f"Dis_FG_H20_{k}", 0, 0, 0, 3.5, 4.0, m_bolt, verts=20)
         b_hd.rotation_euler = (math.radians(90.0), 0.0, math.radians(8.0))
-        b_hd.location = ((-180.0 + k * 14.0 + 1.8) * MM, -281.0 * MM, 3.5 * MM)
+        b_hd.location = ((-180.0 + k * 14.0 + 1.6) * MM, -278.5 * MM, 3.5 * MM)
     for k in range(6):
         add_cyl(f"Dis_FG_Nut_{k}", -245.0 + k * 15.0, -215.0, 0.0, 4.04, 3.2, m_nut, verts=6)
 
@@ -1630,14 +1633,12 @@ def main():
 
     stls = (
         load_body("quad/DGX_Stack_Quad_Monolith_Body.stl", 246.6),
-        load_fascia("quad/DGX_Stack_Quad_Side40PPI_Retainer.stl", -152.0, 246.6),
-        load_fascia("quad/DGX_Stack_Quad_Side40PPI_Bezel.stl", -162.8, 246.6),
-        load_gate("quad/DGX_Stack_Quad_Rear_Cable_Gate.stl", +84.0, 45.0, 0.8),
+        load_fascia("quad/DGX_Stack_Quad_Side40PPI_Bezel.stl", -158.0, 246.6),
+        load_gate("quad/DGX_Stack_Quad_Rear_Cable_Gate.stl", +83.2, 45.0, 0.8),
         load_body("msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl", 144.0),
-        load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Retainer.stl", -152.0, 144.0),
-        load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -162.8, 144.0),
-        load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +84.0, 45.0, 7.5),
-        load_tray("msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl", -16.5, -70.0, 85.5),
+        load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -158.0, 144.0),
+        load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, 7.5),
+        load_tray("msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl", -16.5, -68.5, 85.5),
     )
 
     build_penthouse_studio(args.shot)

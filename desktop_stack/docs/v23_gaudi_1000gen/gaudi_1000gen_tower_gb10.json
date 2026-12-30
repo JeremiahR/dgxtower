@@ -1,0 +1,128 @@
+{
+  "module": "tower_gb10",
+  "generations": 1000,
+  "population": 64,
+  "total_solves": 64000,
+  "elapsed_s": 54.1,
+  "baseline": {
+    "genome": {
+      "catenary_arch_curv": 0.0,
+      "hypar_vane_twist": 0.0,
+      "n_vanes": 2,
+      "floor_big_v_mm": 1.2,
+      "floor_sub_v_mm": 0.0,
+      "floor_diamonds_n": 0,
+      "ceil_big_v_mm": 0.0,
+      "ceil_sub_v_mm": 0.0,
+      "ceil_diamonds_n": 0,
+      "lattice_pitch_mm": 42.0,
+      "tree_column_pods": 0.0,
+      "catenary_arcade": 0.0,
+      "catenary_bellmouth": 0.0,
+      "filter_area_mult": 1.0,
+      "bay_bias_top": 0.0
+    },
+    "t_bare_c": 66.8,
+    "t_40p_c": 71.01,
+    "t_dust_c": 73.11,
+    "bay_temps_c": [
+      66.8
+    ],
+    "bay_spread_c": 0.0,
+    "q_bare_cfm": 25.79,
+    "q_filt_cfm": 19.84,
+    "nu_floor": 1.172,
+    "nu_ceil": 1.0,
+    "dba_bare": 20.44,
+    "dba_40p": 21.92,
+    "mass_g": 469.6,
+    "mass_delta_g": 4.6,
+    "feasible": true
+  },
+  "gaudi_winner": {
+    "genome": {
+      "catenary_arch_curv": 1.0,
+      "hypar_vane_twist": 1.0,
+      "n_vanes": 4,
+      "floor_big_v_mm": 1.45,
+      "floor_sub_v_mm": 1.15,
+      "floor_diamonds_n": 3,
+      "ceil_big_v_mm": 1.45,
+      "ceil_sub_v_mm": 1.15,
+      "ceil_diamonds_n": 3,
+      "lattice_pitch_mm": 39.9,
+      "tree_column_pods": 1.0,
+      "catenary_arcade": 1.0,
+      "catenary_bellmouth": 1.0,
+      "filter_area_mult": 1.45,
+      "bay_bias_top": 0.0
+    },
+    "t_bare_c": 64.52,
+    "t_40p_c": 67.47,
+    "t_dust_c": 69.17,
+    "bay_temps_c": [
+      64.52
+    ],
+    "bay_spread_c": 0.0,
+    "q_bare_cfm": 27.49,
+    "q_filt_cfm": 23.16,
+    "nu_floor": 1.326,
+    "nu_ceil": 1.326,
+    "dba_bare": 18.94,
+    "dba_40p": 19.97,
+    "mass_g": 433.1,
+    "mass_delta_g": -31.9,
+    "feasible": true
+  },
+  "ablations": [
+    {
+      "gaudi_feature": "Inverted Catenary Vault Arches",
+      "d_bare_c": -0.29,
+      "d_40p_c": -0.16,
+      "d_dba_40p": -0.18,
+      "d_mass_g": -12.0
+    },
+    {
+      "gaudi_feature": "Hypar Lofted Cubic Bezier Vanes",
+      "d_bare_c": -0.38,
+      "d_40p_c": -0.21,
+      "d_dba_40p": 0.03,
+      "d_mass_g": 0.0
+    },
+    {
+      "gaudi_feature": "Floor Big-V + Little-v + Diamonds",
+      "d_bare_c": -0.26,
+      "d_40p_c": -0.24,
+      "d_dba_40p": -0.02,
+      "d_mass_g": 4.4
+    },
+    {
+      "gaudi_feature": "Mirrored Ceiling Big-V+v+Diamonds",
+      "d_bare_c": -0.6,
+      "d_40p_c": -0.56,
+      "d_dba_40p": -0.03,
+      "d_mass_g": 9.0
+    },
+    {
+      "gaudi_feature": "Arborescent Tree-Column M4 Pods",
+      "d_bare_c": -0.21,
+      "d_40p_c": -0.11,
+      "d_dba_40p": -0.33,
+      "d_mass_g": -10.0
+    },
+    {
+      "gaudi_feature": "Catenary Lightweighting Arcade",
+      "d_bare_c": 0.0,
+      "d_40p_c": 0.0,
+      "d_dba_40p": 0.0,
+      "d_mass_g": -28.0
+    },
+    {
+      "gaudi_feature": "Catenary Bellmouth + Expanded 40P",
+      "d_bare_c": -0.64,
+      "d_40p_c": -2.15,
+      "d_dba_40p": -1.43,
+      "d_mass_g": 0.0
+    }
+  ]
+}

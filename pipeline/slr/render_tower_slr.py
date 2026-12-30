@@ -1132,10 +1132,10 @@ def render_plate(plate_key: str, samples: int, res: tuple, out_dir: str, backend
             for di, (dx, dz) in enumerate([(-mo, -mo), (mo, -mo), (-mo, mo), (mo, mo)]):
                 add_m4_bolt_y(f"T05_FB_{fi}_{di}", fx + dx, -166.0, FAN_Z + dz, 32.0, mats, tloc, "+Y")
 
-        # Exploded Rear (+Y): GB10 Rear LockBar + 2x M4 bolts + hovering steel M4 hex nuts!
+        # Exploded Rear (+Y): GB10 Rear LockBar + 2x M4x20 bolts + hovering steel M4 hex nuts!
         HR.add_mesh("T05_RearLock", stls["gb10_lock"], mats["lockbar"], (0, +135.0, 0)).parent = tloc
         for ri, bx in enumerate((39.0, 215.0)):
-            add_m4_bolt_y(f"T05_RLB_{ri}", bx, 368.0, 18.5, 16.0, mats, tloc, "-Y")
+            add_m4_bolt_y(f"T05_RLB_{ri}", bx, 372.0, 18.5, 20.0, mats, tloc, "-Y")
             nx = 20.0 if bx < 127.0 else 234.0
             add_m4_hex_nut(f"T05_RLN_{ri}", nx, 190.0, 18.5, "Y", mats, tloc)
 

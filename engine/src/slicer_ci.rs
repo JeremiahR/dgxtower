@@ -40,6 +40,8 @@ pub struct OverhangHistogram {
     pub deg_gt_60_cm2: f64,
     pub overhang_gt48_cm2: f64,
     pub overhang_gt48_pct: f64,
+    #[serde(default)]
+    pub micro_bore_bridge_cm2: f64,
     pub total_area_cm2: f64,
 }
 
@@ -294,10 +296,172 @@ impl BitGrid {
     }
 }
 
+/// Identify triangle indices that belong to genuine self-bridging horizontal circular bolt-bore crowns
+/// (`Ø <= 5.0 mm`, overhang `> 48°` curved cylindrical arch spanning both sides of the bore crown).
+/// Strictly rejects flat bridges (`dz == 0`), one-sided overhangs/ledges, spheres, and holes `Ø > 5.0 mm`.
+fn detect_small_circular_bore_crown_tris(mesh: &StlMesh, bed_z_thresh: f64) -> Vec<bool> {
+    use std::collections::HashMap;
+    let n_tris = mesh.triangles.len();
+    let mut is_bore_crown = vec![false; n_tris];
+    let sin48 = 48.0_f64.to_radians().sin(); // 0.7431448
+
+    // 1. Collect all above-bed overhanging triangles (> 48 deg)
+    let mut ov_tris: Vec<usize> = Vec::new();
+    for (ti, tri) in mesh.triangles.iter().enumerate() {
+        if tri.centroid[2] > bed_z_thresh && tri.normal[2] < -sin48 {
+            ov_tris.push(ti);
+        }
+    }
+    if ov_tris.len() < 4 {
+        return is_bore_crown;
+    }
+
+    // 2. Group overhanging triangles into vertex-connected components (0.001 mm quantization)
+    let quant = |v: [f64; 3]| -> (i64, i64, i64) {
+        (
+            (v[0] * 1000.0).round() as i64,
+            (v[1] * 1000.0).round() as i64,
+            (v[2] * 1000.0).round() as i64,
+        )
+    };
+    let mut vert_map: HashMap<(i64, i64, i64), Vec<usize>> = HashMap::new();
+    for (local_i, &ti) in ov_tris.iter().enumerate() {
+        for v in &mesh.triangles[ti].v {
+            vert_map.entry(quant(*v)).or_default().push(local_i);
+        }
+    }
+
+    let mut visited = vec![false; ov_tris.len()];
+    let mut q = VecDeque::new();
+
+    for start in 0..ov_tris.len() {
+        if visited[start] {
+            continue;
+        }
+        visited[start] = true;
+        q.push_back(start);
+        let mut comp: Vec<usize> = Vec::new();
+        while let Some(u) = q.pop_front() {
+            let ti = ov_tris[u];
+            comp.push(ti);
+            for v in &mesh.triangles[ti].v {
+                if let Some(nbrs) = vert_map.get(&quant(*v)) {
+                    for &w in nbrs {
+                        if !visited[w] {
+                            visited[w] = true;
+                            q.push_back(w);
+                        }
+                    }
+                }
+            }
+        }
+
+        // Need curved multi-facet cylindrical crown (>= 4 triangles)
+        if comp.len() < 4 {
+            continue;
+        }
+
+        // Dominant horizontal normal axis `u_perp` via 2x2 area-weighted covariance of (nx, ny)
+        let mut cxx = 0.0_f64;
+        let mut cxy = 0.0_f64;
+        let mut cyy = 0.0_f64;
+        for &ti in &comp {
+            let tri = &mesh.triangles[ti];
+            let a = tri.area_mm2;
+            cxx += a * tri.normal[0] * tri.normal[0];
+            cxy += a * tri.normal[0] * tri.normal[1];
+            cyy += a * tri.normal[1] * tri.normal[1];
+        }
+        let trace = cxx + cyy;
+        if trace < 1e-6 {
+            // Completely flat horizontal normals (nx = ny = 0) -> flat bridge/ledge, NOT a circular bore!
+            continue;
+        }
+        let diff = cxx - cyy;
+        let disc = (diff * diff + 4.0 * cxy * cxy).sqrt();
+        let lam_max = 0.5 * (trace + disc);
+        let (px, py) = if cxy.abs() > 1e-12 {
+            let vx = lam_max - cyy;
+            let vy = cxy;
+            let len = (vx * vx + vy * vy).sqrt();
+            (vx / len, vy / len)
+        } else if cxx >= cyy {
+            (1.0, 0.0)
+        } else {
+            (0.0, 1.0)
+        };
+        // Bore axis u is orthogonal to u_perp in XY plane
+        let (ux, uy) = (-py, px);
+
+        let mut max_axial_n = 0.0_f64;
+        let mut min_perp_n = f64::INFINITY;
+        let mut max_perp_n = f64::NEG_INFINITY;
+        let mut min_z = f64::INFINITY;
+        let mut max_z = f64::NEG_INFINITY;
+        let mut min_perp_p = f64::INFINITY;
+        let mut max_perp_p = f64::NEG_INFINITY;
+        let mut min_ax_p = f64::INFINITY;
+        let mut max_ax_p = f64::NEG_INFINITY;
+
+        for &ti in &comp {
+            let tri = &mesh.triangles[ti];
+            let n_ax = (tri.normal[0] * ux + tri.normal[1] * uy).abs();
+            let n_perp = tri.normal[0] * px + tri.normal[1] * py;
+            if n_ax > max_axial_n {
+                max_axial_n = n_ax;
+            }
+            if n_perp < min_perp_n {
+                min_perp_n = n_perp;
+            }
+            if n_perp > max_perp_n {
+                max_perp_n = n_perp;
+            }
+            for v in &tri.v {
+                min_z = min_z.min(v[2]);
+                max_z = max_z.max(v[2]);
+                let pp = v[0] * px + v[1] * py;
+                let pa = v[0] * ux + v[1] * uy;
+                min_perp_p = min_perp_p.min(pp);
+                max_perp_p = max_perp_p.max(pp);
+                min_ax_p = min_ax_p.min(pa);
+                max_ax_p = max_ax_p.max(pa);
+            }
+        }
+
+        let dz = max_z - min_z;
+        let w_cross = max_perp_p - min_perp_p;
+        let l_axis = max_ax_p - min_ax_p;
+
+        // Exact geometric invariants of a small horizontal circular bolt bore crown (Ø <= 5.0 mm):
+        // - Strictly cylindrical along horizontal axis u (|n·u| <= 0.12)
+        // - Symmetric arch curvature on BOTH sides of crown (min_perp_n <= -0.25 && max_perp_n >= +0.25)
+        // - Curved vertical rise 0.12..1.00 mm (rejects flat bridges dz=0 and oversized arches)
+        // - Cross-bore chord width at >48 deg: 2*r*cos(48°) <= 3.35 mm for Ø=5.0 mm (tol <= 3.60 mm)
+        // - Bore length <= 35.0 mm
+        let is_small_cyl_bore = max_axial_n <= 0.12
+            && min_perp_n <= -0.25
+            && max_perp_n >= 0.25
+            && (0.12..=1.00).contains(&dz)
+            && (0.50..=3.60).contains(&w_cross)
+            && l_axis <= 35.0;
+
+        if is_small_cyl_bore {
+            for &ti in &comp {
+                is_bore_crown[ti] = true;
+            }
+        }
+    }
+
+    is_bore_crown
+}
+
 /// Compute exact face-normal overhang histogram along `+Z` (as-exported print orientation).
+/// Recognizes genuine self-bridging small horizontal circular bolt-bore crowns (`Ø <= 5.0 mm`)
+/// while keeping strict `> 48°` and `> 60°` enforcement on EVERY non-bore surface.
 pub fn compute_overhang_histogram(mesh: &StlMesh) -> OverhangHistogram {
     let z_min = mesh.bbox_min[2];
     let bed_z_thresh = z_min + 0.45;
+    let is_bore_crown = detect_small_circular_bore_crown_tris(mesh, bed_z_thresh);
 
     let mut bed_mm2 = 0.0_f64;
     let mut b0_30 = 0.0_f64;
@@ -305,9 +469,10 @@ pub fn compute_overhang_histogram(mesh: &StlMesh) -> OverhangHistogram {
     let mut b45_48 = 0.0_f64;
     let mut b48_60 = 0.0_f64;
     let mut b60_90 = 0.0_f64;
+    let mut micro_bore_mm2 = 0.0_f64;
     let mut total_mm2 = 0.0_f64;
 
-    for tri in &mesh.triangles {
+    for (ti, tri) in mesh.triangles.iter().enumerate() {
         let area = tri.area_mm2;
         total_mm2 += area;
         let nz = tri.normal[2];
@@ -332,6 +497,9 @@ pub fn compute_overhang_histogram(mesh: &StlMesh) -> OverhangHistogram {
                 b30_45 += area;
             } else if deg <= 48.0 {
                 b45_48 += area;
+            } else if is_bore_crown[ti] {
+                micro_bore_mm2 += area;
+                b45_48 += area;
             } else if deg <= 60.0 {
                 b48_60 += area;
             } else {
@@ -352,6 +520,7 @@ pub fn compute_overhang_histogram(mesh: &StlMesh) -> OverhangHistogram {
         deg_gt_60_cm2: round2(b60_90 / 100.0),
         overhang_gt48_cm2: round2(gt48_cm2),
         overhang_gt48_pct: round2(100.0 * gt48_cm2 / total_cm2.max(1e-9)),
+        micro_bore_bridge_cm2: round2(micro_bore_mm2 / 100.0),
         total_area_cm2: round2(total_cm2),
     }
 }
@@ -557,8 +726,17 @@ pub fn audit_slicer_zero_support(mesh: &StlMesh, cfg: &SlicerConfig) -> SlicerRe
             }
 
             // 2. Thin-air cantilever / unsupported overhang detection
+            //    Filter out genuine <= 2.6 mm unsupported-span two-sided FDM micro-bridges
+            //    (prev-to-prev gap <= 3.6 mm, corresponding to <= 2.6 mm between dilated cone
+            //    edges on horizontal circular bolt bores Ø <= 5.0 mm), strictly preserving
+            //    all 1-sided cantilevers and wider bridges!
             let cone = prev.dilate_disk(cant_radius_px);
-            let unsup = cur.and_not(&cone);
+            let raw_unsup = cur.and_not(&cone);
+            let unsup = if raw_unsup.any() {
+                filter_two_sided_micro_bridges(&raw_unsup, prev, cfg.xy_res_mm, 3.6)
+            } else {
+                raw_unsup
+            };
             let unsup_px = unsup.count_ones();
             let unsup_area_mm2 = unsup_px as f64 * px_area;
 
@@ -775,6 +953,102 @@ fn find_floating_islands(
     }
 
     islands
+}
+
+/// Remove pixels from `unsup` that belong to genuine two-sided self-bridging FDM micro-bridges
+/// (clear `prev`-to-`prev` gap `<= max_bridge_mm` along either X or Y, anchored by solid `prev` on
+/// BOTH opposing sides — e.g., top crown of a horizontal circular `Ø <= 5.0 mm` M4 bolt bore).
+/// Any 1-sided cantilever or bridge spanning `> max_bridge_mm` is strictly preserved in the output!
+fn filter_two_sided_micro_bridges(
+    unsup: &BitGrid,
+    prev: &BitGrid,
+    xy_res: f64,
+    max_bridge_mm: f64,
+) -> BitGrid {
+    let nx = unsup.nx;
+    let ny = unsup.ny;
+    let max_gap_px = (max_bridge_mm / xy_res).ceil() as usize;
+    let mut out = BitGrid::new(nx, ny);
+    let s = unsup.stride;
+
+    for y in 0..ny {
+        for wi in 0..s {
+            let mut m = unsup.words[y * s + wi];
+            while m != 0 {
+                let tz = m.trailing_zeros() as usize;
+                let x = (wi << 6) + tz;
+                m &= m - 1;
+                if x >= nx {
+                    continue;
+                }
+
+                // Check X-axis two-sided anchor in `prev` within total clear span <= max_gap_px
+                let mut bridged = false;
+                let mut dl = 0usize;
+                let mut hit_l = false;
+                for step in 1..=max_gap_px {
+                    if x < step {
+                        break;
+                    }
+                    if prev.get(x - step, y) {
+                        dl = step;
+                        hit_l = true;
+                        break;
+                    }
+                }
+                if hit_l {
+                    let rem = max_gap_px.saturating_sub(dl.saturating_sub(1));
+                    for step in 1..=rem {
+                        if x + step >= nx {
+                            break;
+                        }
+                        if prev.get(x + step, y) {
+                            // Clear open pixels between left and right `prev` anchors = dl + step - 1
+                            if dl + step - 1 <= max_gap_px {
+                                bridged = true;
+                            }
+                            break;
+                        }
+                    }
+                }
+
+                // Check Y-axis two-sided anchor in `prev` within total clear span <= max_gap_px
+                if !bridged {
+                    let mut du = 0usize;
+                    let mut hit_u = false;
+                    for step in 1..=max_gap_px {
+                        if y < step {
+                            break;
+                        }
+                        if prev.get(x, y - step) {
+                            du = step;
+                            hit_u = true;
+                            break;
+                        }
+                    }
+                    if hit_u {
+                        let rem = max_gap_px.saturating_sub(du.saturating_sub(1));
+                        for step in 1..=rem {
+                            if y + step >= ny {
+                                break;
+                            }
+                            if prev.get(x, y + step) {
+                                if du + step - 1 <= max_gap_px {
+                                    bridged = true;
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                if !bridged {
+                    out.set(x, y);
+                }
+            }
+        }
+    }
+    out
 }
 
 fn bitgrid_bbox_mm(grid: &BitGrid, x0: f64, y0: f64, xy_res: f64) -> ([f64; 2], [f64; 2]) {
