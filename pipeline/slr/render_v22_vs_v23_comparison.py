@@ -274,6 +274,10 @@ def render_pair_module(plate_key, folder, prefix, h_v22, h_v23, samples, res, ba
     add_mesh(sc, "v23_Body", v, f, m_v23)
     v, f = load_stl_transformed(os.path.join(V23_DIR, folder, f"{prefix}_Side40PPI_Bezel.stl"), "fascia", -158.0, -186.0, h_v23, x_shift=xR)
     add_mesh(sc, "v23_Bezel", v, f, m_v23_bez)
+    guard_p = os.path.join(V23_DIR, folder, f"{prefix}_Orange_FilterGuard.stl")
+    if os.path.exists(guard_p):
+        v, f = load_stl_transformed(guard_p, "fascia", -151.4, -186.0, h_v23, x_shift=xR)
+        add_mesh(sc, "v23_Guard", v, f, m_v23)
 
     zm = 0.5 * max(h_v22, h_v23)
     # Matched symmetrical dual-rake studio lighting so BOTH v2.2 (left) and v2.3 (right) read with identical dramatic clarity!

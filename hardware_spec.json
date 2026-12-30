@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project": "DGX Tower & Stackable Desktop Monolith Hardware Engineering Suite",
-  "version": "2.3.0",
-  "variant": "Option B — Bauhaus Exterior x Sagrada Familia Interior (2-Fan Unified Ecosystem, 3.4 mm Orange PETG Anti-Suck Filter-Guard Sandwich, 31 STLs)",
+  "version": "2.4.0",
+  "variant": "Option B — Bauhaus Exterior x Sagrada Familia Interior (v2.4 Universal Case-Mounted French-Cleat NA-FC1, Triangle-Free Solid Rear Gates, >=1.60 mm Pocket Walls, 57/57 Gravity-Captive M4 Nuts, 31 STLs)",
   "total_stls": 31,
   "stl_breakdown": {
     "desktop_stack": 18,
@@ -100,7 +100,7 @@
     "two_piece_bezel_and_orange_guard": "6.6 mm Matte Black PETG-CF Side40PPI_Bezel.stl (X=-158.0..-151.4; 80% louvers + revolved cosh bellmouth + top-loading 40 PPI slot) + 3.4 mm Sandwiched Signal-Orange PETG Orange_FilterGuard.stl (X=-151.4..-148.0; 91.2% open anti-suck-in mesh + 2.0 mm fan registration collar; total 10.0 mm, 0.0 mm wider, zero AMS swaps)",
     "stack_pins_xy_mm": [[-98.0, -174.0], [71.0, -174.0], [71.0, 18.0], [-79.5, 18.0]],
     "interlock_system": "45-deg pyramidal bottom feet (3.2 mm) & matching top sockets (3.35 mm) + 0.85 mm perimeter shadow-gap chamfers",
-    "rear_retention": "Zero-flex rigid 45-deg French-cleat drop-in L-hook 3-lane cable gate (horizontal insert dy=+22->0 at dz=+5.0 mm, vertical drop dz=+5.0->0.0 mm at dy=0.0 mm, 0.00 mm plastic flex, rigid +2.2 mm pull-out lock)",
+    "rear_retention": "Zero-flex rigid 45-deg French-cleat drop-in L-hook triangle-free 3-lane cable gate (horizontal insert dy=+22->0 at dz=+5.0 mm, vertical drop dz=+5.0->0.0 mm at dy=0.0 mm, 0.00 mm plastic flex, rigid +2.2 mm pull-out lock); universal case-mounted rigid 45-deg French-cleat NA-FC1 rear clip fits all 4 Monolith Bodies independently of removing any Rear Gate (26/26 body pockets >= 1.60 mm solid walls)",
     "pwm_wire_groove": "Sleek 6.2 x 6.4 mm (39.7 mm^2 <= 45 mm^2) standard 4-pin PWM wire groove + 4.2 mm guarded side dip-in slot",
     "modules": [
       {
@@ -111,8 +111,9 @@
         "fan": "1x ARCTIC P8 PWM PST 80x25mm @ 85% PWM",
         "m4_nuts": 6,
         "m4_bolts": "4x M4x40 + 2x M4x20",
-        "real_asa_mass_g": 606.9,
-        "spools_1kg": 1
+        "real_asa_mass_g": 620.6,
+        "spools_1kg": 1,
+        "optional_accessory": "DGX_Stack_Optional_NAFC1_Rear_Clip.stl (case-mounted French-cleat L-hooks @ Z=24.0..76.0 mm, 27.2 mm desk plug clearance)"
       },
       {
         "id": "2x_duo_stackable",
@@ -122,9 +123,9 @@
         "fan": "1x Phanteks T30 120x30mm @ 75% PWM",
         "m4_nuts": 6,
         "m4_bolts": "4x M4x45 + 2x M4x20",
-        "real_asa_mass_g": 870.7,
+        "real_asa_mass_g": 874.5,
         "spools_1kg": 1,
-        "optional_accessory": "DGX_Stack_Optional_NAFC1_Rear_Clip.stl (blind-bottom gravity stop @ Z=44.0..96.0 mm)"
+        "optional_accessory": "DGX_Stack_Optional_NAFC1_Rear_Clip.stl (case-mounted French-cleat L-hooks @ Z=44.0..96.0 mm)"
       },
       {
         "id": "4x_quad",
@@ -134,9 +135,9 @@
         "fan": "2x Phanteks T30 120x30mm @ 75% PWM",
         "m4_nuts": 11,
         "m4_bolts": "8x M4x45 + 3x M4x20",
-        "real_asa_mass_g": 1535.5,
+        "real_asa_mass_g": 1542.5,
         "spools_1kg": 2,
-        "optional_accessory": "DGX_Stack_Optional_NAFC1_Rear_Clip.stl (blind-bottom gravity stop @ Z=94.0..146.0 mm)"
+        "optional_accessory": "DGX_Stack_Optional_NAFC1_Rear_Clip.stl (case-mounted French-cleat L-hooks @ Z=94.0..146.0 mm)"
       },
       {
         "id": "msa2_switch_head",
@@ -146,9 +147,10 @@
         "fan": "1x Phanteks T30 120x30mm @ 75% PWM",
         "m4_nuts": 6,
         "m4_bolts": "4x M4x45 + 2x M4x20",
-        "real_asa_mass_g": 902.2,
+        "real_asa_mass_g": 922.1,
         "spools_1kg": 1,
-        "hardware": ["Minisforum MS-A2 + PCIe NIC (189x196x48 mm)", "Desktop 10GbE Switch/NIC on drop-in tray"]
+        "optional_accessory": "DGX_Stack_Optional_NAFC1_Rear_Clip.stl (case-mounted French-cleat L-hooks @ Z=54.0..106.0 mm)",
+        "hardware": ["Minisforum MS-A2 + PCIe NIC (189x196x48 mm)", "Desktop 10GbE Switch/NIC on drop-in tray (3.5 mm rear retention lip @ Z=91.2 mm)"]
       }
     ]
   },

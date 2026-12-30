@@ -16,18 +16,16 @@ import subprocess
 import wave
 import numpy as np
 
-ROOT = "/home/jeremiah/code/msa2frame"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
+ROOT = os.path.abspath(os.path.join(REPO, ".."))
 PIPE = os.path.join(ROOT, "video_pipeline")
-ap0 = argparse.ArgumentParser()
-ap0.add_argument("--config", default=os.path.join(PIPE, "config.json"))
-ap0.add_argument("--nvenc", action="store_true", help="Use NVIDIA h264_nvenc hardware encoder on spark cluster")
-ARGS = ap0.parse_args()
-CFG  = json.load(open(ARGS.config))
-BDIR = os.path.join(PIPE, CFG.get("build_dir", "build"))
-VO_M = json.load(open(os.path.join(BDIR, "vo_manifest.json")))
-CH_DIR = os.path.join(BDIR, "chapters")
-AUD_DIR = os.path.join(BDIR, "audio")
-os.makedirs(AUD_DIR, exist_ok=True)
+ARGS = None
+CFG  = None
+BDIR = None
+VO_M = None
+CH_DIR = None
+AUD_DIR = None
 
 
 def probe_dur(p: str) -> float:
@@ -203,5 +201,28 @@ def master():
         print(f"[POSTER] Updated hero poster frame -> {out_poster}", flush=True)
 
 
-if __name__ == "__main__":
+def main():
+    global ARGS, CFG, BDIR, VO_M, CH_DIR, AUD_DIR
+    ap0 = argparse.ArgumentParser()
+    ap0.add_argument("--config", default=os.path.join(PIPE, "config.json"))
+    ap0.add_argument("--nvenc", action="store_true", help="Use NVIDIA h264_nvenc hardware encoder on spark cluster")
+    ARGS = ap0.parse_args()
+    if not os.path.exists(ARGS.config):
+        raise SystemExit(f"Master film config not found: {ARGS.config} (pass --config <path>)")
+    with open(ARGS.config, "r", encoding="utf-8") as fh:
+        CFG = json.load(fh)
+    cfg_dir = os.path.dirname(os.path.abspath(ARGS.config))
+    BDIR = os.path.join(cfg_dir, CFG.get("build_dir", "build"))
+    vo_path = os.path.join(BDIR, "vo_manifest.json")
+    if not os.path.exists(vo_path):
+        raise SystemExit(f"Narration manifest not found: {vo_path}")
+    with open(vo_path, "r", encoding="utf-8") as fh:
+        VO_M = json.load(fh)
+    CH_DIR = os.path.join(BDIR, "chapters")
+    AUD_DIR = os.path.join(BDIR, "audio")
+    os.makedirs(AUD_DIR, exist_ok=True)
     master()
+
+
+if __name__ == "__main__":
+    main()

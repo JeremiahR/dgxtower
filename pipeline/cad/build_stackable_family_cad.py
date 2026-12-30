@@ -152,14 +152,23 @@ def wrap_body_v_grooves(
         ])
     g_front = CAD.extrude_yz_to_x(cs_front_yz, X_OUT_L - 1.0, (X_OUT_R - X_OUT_L) + 2.0)
 
-    cs_right_xz = m3d.CrossSection()
+    # Right wall V-grooves: feather smoothly to 0 at Y = +12.5 mm (strictly ahead of Y = +14.6 Rear Gate pockets!)
+    # Guarantees >= 1.60 mm solid outer ASA skin behind EVERY Right Gate pocket across Solo, Duo, Quad & Head!
+    g_right_parts = []
+    ext_r = 0.35
+    y_r_pts = [Y_FRONT - 1.0, +10.0, +12.5]
     for zc in z_centers:
-        cs_right_xz = cs_right_xz + ccw_cs([
-            (X_OUT_R + 0.2, zc - hw - 0.2),
-            (X_OUT_R - depth, zc),
-            (X_OUT_R + 0.2, zc + hw + 0.2),
-        ])
-    g_right = extrude_xz_to_y(cs_right_xz, Y_FRONT - 1.0, (Y_REAR - Y_FRONT) + 2.0)
+        st_r = []
+        for idx, yv in enumerate(y_r_pts):
+            d_loc = -0.05 if idx == 2 else depth
+            hw_loc = hw * (0.15 if idx == 2 else 1.0)
+            st_r.append((
+                (X_OUT_R + ext_r, yv, zc - hw_loc - ext_r),
+                (X_OUT_R - d_loc, yv, zc),
+                (X_OUT_R + ext_r, yv, zc + hw_loc + ext_r),
+            ))
+        g_right_parts.append(_ribbon_prism_manifold(st_r))
+    g_right = m3d.Manifold.batch_boolean(g_right_parts, m3d.OpType.Add)
 
     if y_bez_end is None or x_alcove is None:
         return g_front + g_right
@@ -318,8 +327,7 @@ def alcove_monolith_outer_xy(y_bez_end: float, x_alcove: float, y_alc_hit: float
         [X_OUT_L + c, Y_FRONT],
         [X_OUT_R - c, Y_FRONT],
         [X_OUT_R,     Y_FRONT + c],
-        [X_OUT_R,     Y_REAR - c],
-        [X_OUT_R - c, Y_REAR],
+        [X_OUT_R,     Y_REAR],       # Square rear-right edge flush w/ Rear Gate spine -> >=1.60 mm outer skin on ALL Right Gate pockets!
         [x_alcove,    Y_REAR],
     ]
     if y1 < Y_REAR - 0.1:
@@ -1180,34 +1188,65 @@ def verify_plenum_airtight_rays(body: m3d.Manifold, x0: float, x1: float, z0: fl
 
 def build_optional_nafc1_rear_clip() -> m3d.Manifold:
     """
-    Zero-Support Vertical Slide-On External Holster for Noctua NA-FC1 PWM Fan Controller!
-    Tucks cleanly inside the v2.3 Option B 45° rear-left alcove (X = -104.0 .. -81.25, Y = +30.2 .. +59.0,
-    44 mm recessed inside the -148.0 left profile!) on the Duo/Quad Rear Gate Left Spine's
-    blind-bottom gravity-stopped 45° undercut keyway (Duo @ Z=44.0..96.0 mm, Quad @ Z=94.0..146.0 mm).
-      - Uniform 0.25 mm sliding clearance on all 3 keyway faces -> effortless zero-flex slide-in + >45 mm³ -X lock
-      - Widened 18.6 mm dial window (Y=+35.4..+54.0) clears Ø17.0 mm rotary dial by +0.8 mm/side while keeping
-        solid 3.2 mm front/rear retaining cheeks against -X pull-out
-      - Bottom shelf supports NA-FC1 body against gravity (-Z) with 10.4x14.0 mm 4-pin Molex pass-through cutout
+    Zero-Support Rigid 45° French-Cleat Drop-In Holster for Noctua NA-FC1 PWM Fan Controller!
+    Universal Case-Mount — hooks with TWO identical rigid 45° French-cleat drop-in L-hooks
+    (X = -87.5..-84.3, Z_shank = 8 & 36 mm) directly into ALL 4 Desktop Monolith Bodies:
+      - Solo (X_max=-94.9, Z=24..76), Duo (X_max=-84.3, Z=44..96), Quad (X_max=-84.3, Z=94..146),
+        and MS-A2+Switch Head (X_max=-118.9, Z=54..106) — flush in the rear-left alcove (Y=+59.4 mm)
+        and 100% independent of removing any Rear Cable Gate!
+      - Prints flat on its Right Wall (X = -84.3 on build plate, -X UP) -> L-hooks lie 100% flat on bed
+        with continuous planar filament loops (0.00 cm² > 48° overhang, maximum shear strength!)
+      - 25.60 mm Y-cavity (+0.60 mm clearance over official 25.0 mm Noctua spec -> zero ASA shrinkage jam!)
+      - 14.15 mm clear X inside 0.25 mm retention ribs (14.40 mm full cavity > 13.8 mm NA-FC1 body)
+      - 20.4 mm open -X dial/button/LED window (Y=+34.6..+55.0, clears Ø17.0 mm dial at ±6 mm offset!)
+      - Open-side 14.0 mm bottom cable pass-through slot between front & rear gravity support shelves
     """
-    shell_2d = m3d.CrossSection.square([20.2, 28.8]).translate([-104.0, +30.2])
-    dovetail_tongue_2d = ccw_cs([
-        (-84.2,  +32.35),
-        (-83.5,  +32.35),
-        (-80.25, +35.60),
-        (-80.25, +42.90),
-        (-83.5,  +39.65),
-        (-84.2,  +39.65),
-    ])
-    na_cav_2d   = m3d.CrossSection.square([14.4, 25.0]).translate([-101.6, +32.2])
-    dial_win_2d = m3d.CrossSection.square([6.5, 18.6]).translate([-105.0, +35.4])
-    rear_op_2d  = m3d.CrossSection.square([10.0, 5.0]).translate([-99.4, +55.5])
-    wall_2d = (shell_2d + dovetail_tongue_2d) - na_cav_2d - dial_win_2d - rear_op_2d
+    x_r = -84.3       # Print bed plane (-X UP)
+    x_in = -87.5      # 3.2 mm right wall (flush with 3.2 mm L-hook thickness!)
+    x_cav = -101.9    # 14.4 mm NA-FC1 cavity width (-101.9 .. -87.5)
+    x_bevel = -104.5  # 2.6 mm 45° self-supporting retaining bevel (-104.5 .. -101.9)
+    x_l = -105.5      # 1.0 mm crisp flat outer lip (-105.5 .. -104.5 -> 5 layers x 4.4 mm wide!)
+    h_clip = 52.0
 
-    floor_2d = (shell_2d + dovetail_tongue_2d) - m3d.CrossSection.square([10.4, 14.0]).translate([-99.6, +37.5])
-    clip_body = m3d.Manifold.extrude(floor_2d, 2.4) + m3d.Manifold.extrude(wall_2d, 49.6).translate([0.0, 0.0, 2.4])
-    rib1 = m3d.Manifold.cube([0.45, 3.0, 44.0]).translate([-87.65, +36.0, 4.0])
-    rib2 = m3d.Manifold.cube([0.45, 3.0, 44.0]).translate([-87.65, +49.0, 4.0])
-    return clip_body + rib1 + rib2
+    # 1. Right wall (X = -87.5 .. -84.3, Y = +30.2 .. +59.4) + TWO rigid 45° French-cleat drop-in L-hooks flat on bed!
+    right_wall = m3d.Manifold.cube([x_r - x_in, 29.2, h_clip]).translate([x_in, +30.2, 0.0])
+    hook_bot = build_gate_rigid_dropin_lhook(x_in, x_r, 8.0)
+    hook_top = build_gate_rigid_dropin_lhook(x_in, x_r, 36.0)
+
+    # 2. Front wall (Y = +30.2..+32.0, 1.8 mm) & Rear wall (Y = +57.6..+59.4, 1.8 mm) -> 25.60 mm cavity (+0.60 mm clear!)
+    #    45° retaining cheeks expand 2.6 mm inward strictly outside X < -101.9 -> 0.00 cm² overhang!
+    #    Open dial/button/LED window Y = +34.6 .. +55.0 (20.4 mm clear > Ø17.0 mm dial!)
+    front_wall_xy = ccw_cs([
+        (x_in,    +30.2),
+        (x_in,    +32.0),
+        (x_cav,   +32.0),
+        (x_bevel, +34.6),
+        (x_l,     +34.6),
+        (x_l,     +30.2),
+    ])
+    rear_wall_xy = ccw_cs([
+        (x_in,    +57.6),
+        (x_in,    +59.4),
+        (x_l,     +59.4),
+        (x_l,     +55.0),
+        (x_bevel, +55.0),
+        (x_cav,   +57.6),
+    ])
+    front_wall = m3d.Manifold.extrude(front_wall_xy, h_clip)
+    rear_wall  = m3d.Manifold.extrude(rear_wall_xy, h_clip)
+
+    # 3. Bottom gravity support shelves (Z = 0..2.4 mm) on front (Y=30.2..37.8) & rear (Y=51.8..59.4),
+    #    leaving a wide-open 14.0 mm bottom cable pass-through (Y=+37.8..+51.8) for 4-pin Molex / 12V leads!
+    shelf_f = m3d.Manifold.cube([x_r - x_cav, 7.6, 2.4]).translate([x_cav, +30.2, 0.0])
+    shelf_r = m3d.Manifold.cube([x_r - x_cav, 7.6, 2.4]).translate([x_cav, +51.8, 0.0])
+    # Subtle 0.25 mm retention ribs along right interior wall (14.15 mm clear X > 13.8 mm NA-FC1 body!)
+    rib1 = m3d.Manifold.cube([0.25, 3.0, 44.0]).translate([x_in - 0.25, +36.2, 4.0])
+    rib2 = m3d.Manifold.cube([0.25, 3.0, 44.0]).translate([x_in - 0.25, +49.4, 4.0])
+
+    return m3d.Manifold.batch_boolean(
+        [right_wall, hook_bot, hook_top, front_wall, rear_wall, shelf_f, shelf_r, rib1, rib2],
+        m3d.OpType.Add,
+    )
 
 
 def _s_curved_arm_ribbon(
@@ -1543,7 +1582,7 @@ def build_single_piece_merged_bezel(
 
 
 def build_stack_module(n_sparks: int, solo_fan_mm: int = 80) -> dict:
-    x_alcove = -96.0  # 6.0 mm outside the -90.0..-83.8 PWM wire groove!
+    x_alcove = -102.0 if (n_sparks == 1 and solo_fan_mm == 80) else -96.0  # >=3.6 mm outside NA-FC1 / PWM groove!
     if n_sparks == 1 and solo_fan_mm == 80:
         z_top = 84.0
         bays = [(3.6, 14.5, 80.2)]
@@ -1735,9 +1774,23 @@ def build_stack_module(n_sparks: int, solo_fan_mm: int = 80) -> dict:
                 if ry - 2.0 >= y_left_solid:
                     adds.append(ramped_labyrinth_rib_x(X_CAV_L, +0.65, ry, ry + 4.0, z_seat + 4.0, z_ceil - 4.0))
 
-        # Rigid 45° French-Cleat drop-in keyhole pockets (Right pocket X=+77.8..+81.4 -> 1.8 mm solid skin to +83.2!)
-        hsubs.append(build_body_rigid_dropin_pocket(-81.6, -77.8, z_seat + 7.5))
-        hsubs.append(build_body_rigid_dropin_pocket(+77.8, +81.4, z_seat + 7.5))
+        # Rigid 45° French-Cleat drop-in keyhole pockets (>= 1.60 mm solid walls on BOTH inner & outer faces!)
+        # Left: -81.8..-78.1 (1.60 mm to X_CAV_L=-76.5, 2.20 mm to NA-FC1=-84.0); Right: +78.1..+81.6 (1.60 mm to +76.5 & +83.2!)
+        hsubs.append(build_body_rigid_dropin_pocket(-81.8, -78.1, z_seat + 7.5))
+        hsubs.append(build_body_rigid_dropin_pocket(+78.1, +81.6, z_seat + 7.5))
+
+    # Matching Rigid 45° French-Cleat drop-in keyhole pockets for Optional NA-FC1 Rear Clip directly on ALL Monolith Bodies!
+    # Solo @ X=-98.4..-94.6, Z=24..76 mm (4.6 mm solid wall to PWM groove, 27.2 mm desk plug room, 8 mm clear below roof!);
+    # Duo  @ X=-87.8..-84.0, Z=44..96 mm; Quad @ X=-87.8..-84.0, Z=94..146 mm.
+    nafc1_cfg = {
+        1: (-98.4, -94.6, 24.0),
+        2: (-87.8, -84.0, 44.0),
+        4: (-87.8, -84.0, 94.0),
+    }.get(n_sparks, None)
+    if nafc1_cfg is not None:
+        nx0, nx1, nz0 = nafc1_cfg
+        hsubs.append(build_body_rigid_dropin_pocket(nx0, nx1, nz0 + 8.0))
+        hsubs.append(build_body_rigid_dropin_pocket(nx0, nx1, nz0 + 36.0))
 
     # 100% Wall-Anchored Gaudí Arborescent Tree-Column M4 Nut Pods + open-top (+Y) captive M4 hex-nut slots!
     anchor_walls = [fz0, fz1] if n_sparks != 4 else [2.4, bays[1][2], bays[2][0], 244.2]
@@ -1922,9 +1975,9 @@ def build_zero_support_rear_gate(bays) -> m3d.Manifold:
             - m3d.Manifold.cube([8.0, 12.0, 14.0]).translate([+57.0, Y_REAR + 0.2, z_seat + 3.0])
         )
 
-        # RIGID 45° FRENCH-CLEAT DROP-IN L-HOOKS (Left X=-81.3..-78.1, Right X=+78.1..+81.1!)
-        parts.append(build_gate_rigid_dropin_lhook(-81.3, -78.1, z_seat + 7.5))
-        parts.append(build_gate_rigid_dropin_lhook(+78.1, +81.1, z_seat + 7.5))
+        # RIGID 45° FRENCH-CLEAT DROP-IN L-HOOKS (Left X=-81.5..-78.4, Right X=+78.4..+81.3 -> 0.3 mm/side in >=1.6 mm pockets!)
+        parts.append(build_gate_rigid_dropin_lhook(-81.5, -78.4, z_seat + 7.5))
+        parts.append(build_gate_rigid_dropin_lhook(+78.4, +81.3, z_seat + 7.5))
 
     parts.append(m3d.Manifold.cube([6.0, y_out - (Y_REAR + 0.2), z_max - z_min]).translate([-83.5, Y_REAR + 0.2, z_min]))
     parts.append(m3d.Manifold.cube([11.0, 2.2, z_max - z_min]).translate([-83.5, y_out - 2.2, z_min]))
@@ -1947,45 +2000,6 @@ def build_zero_support_rear_gate(bays) -> m3d.Manifold:
         m3d.Manifold.cube([14.5, 16.0, 12.0]).translate([+63.0, Y_REAR - 1.0, z_max - 8.0]),
         m3d.Manifold.cube([162.5, 12.4, (z_tr_top - 1.2) - (z_min + 1.4)]).translate([-85.0, Y_REAR, z_min + 1.4]),
     ]
-    # Blind-bottom gravity-stopped 45° undercut keyway on Duo (Z=44.0..96.6) & Quad (Z=94.0..215.7)!
-    # Because the Rear Gate prints flat rear-face-down (-Y UP), Z lies horizontally on the build plate, so the
-    # solid blind bottom floor at z_clip_stop - 0.20 mm is a pure 0° vertical wall (0.00 cm² overhang!) that
-    # physically supports the Noctua NA-FC1 Rear Clip against gravity (-Z) with 100% vertical gate engagement!
-    z_clip_stop = {2: 44.0, 4: 94.0}.get(len(bays), None)
-    if z_clip_stop is not None:
-        z_slot_bot = z_clip_stop - 0.20
-        final_cuts.append(
-            m3d.Manifold.extrude(ccw_cs([
-                (-84.5, +32.0),
-                (-83.5, +32.0),
-                (-80.0, +35.5),
-                (-80.0, +43.5),
-                (-83.5, +40.0),
-                (-84.5, +40.0),
-            ]), (z_max - z_slot_bot) + 2.0).translate([0.0, 0.0, z_slot_bot])
-        )
-    # v2.3 Gaudí Catenary-Arched Lightweighting Arcades punched through non-sealing comb divider ribs (X=-20.4..-18.0 & +17.0..+19.4)!
-    # Gate prints -Y UP -> arches open toward +Y (bed) and close in a true <=43° cosh catenary peak toward -Y (0.00 cm² overhang!)
-    for bi, (_, z_seat, _) in enumerate(bays):
-        za0, za1 = z_seat + 3.5, z_seat + 22.5  # 19.0 mm span -> half = 9.5 mm, L = 1.18*9.5 = 11.2 mm (Y = 42.5 -> 31.3!)
-        # Build arch pointing -Y from Y = 42.4 down to Y = 31.2!
-        h_a = 0.5 * (za1 - za0)
-        L_a = 1.18 * h_a
-        k_c, c_c = 0.18, 4.0
-        den = math.cosh(k_c * (1.0 + c_c)) - math.cosh(k_c * c_c)
-        apts = [(y_out - 2.4, za0)]
-        for i in range(1, 25):
-            u = i / 24.0
-            dz = h_a * (math.cosh(k_c * (u + c_c)) - math.cosh(k_c * c_c)) / den
-            apts.append(((y_out - 2.4) - u * L_a, za0 + dz))
-        for i in range(23, -1, -1):
-            u = i / 24.0
-            dz = h_a * (math.cosh(k_c * (u + c_c)) - math.cosh(k_c * c_c)) / den
-            apts.append(((y_out - 2.4) - u * L_a, za1 - dz))
-        apts.append((y_out - 2.4, za1))
-        arch_cs = ccw_cs(apts)
-        final_cuts.append(CAD.extrude_yz_to_x(arch_cs, -22.0, 5.0))
-        final_cuts.append(CAD.extrude_yz_to_x(arch_cs, +16.0, 5.0))
     return gate - m3d.Manifold.batch_boolean(final_cuts, m3d.OpType.Add)
 
 
@@ -2137,9 +2151,18 @@ def build_msa2_switch_head() -> dict:
             if ry - 2.0 >= y_left_solid:
                 adds.append(ramped_labyrinth_rib_x(x_cav_l, +0.65, ry, ry + 4.0, z_seat + 4.0, z_ceil - 4.0))
 
-        # Rigid 45° French-Cleat drop-in pockets (Right pocket X=+79.3..+81.9 -> 1.3 mm solid outer skin to +83.2!)
-        hsubs.append(build_body_rigid_dropin_pocket(-116.0, -112.4, z_seat + 9.0))
-        hsubs.append(build_body_rigid_dropin_pocket(+79.3, +81.9, z_seat + 9.0))
+        # Rigid 45° French-Cleat drop-in pockets (>= 1.60 mm solid walls, ZERO sub-nozzle slivers!)
+        # Bay 0 @ z_seat+6.0 (20.5 -> pocket top 31.95 mm, 3.65 mm solid ASA below 35.60 mm PWM groove!), Bay 1 @ z_seat+9.0 (94.5)
+        # Left: -117.0..-113.6 (1.60 mm to x_cav_l=-112.0 & 1.60 mm to NA-FC1=-118.6);
+        # Right: +78.8..+81.5 (cleanly open to +79.0 cavity, 1.70 mm solid outer skin to +83.2!)
+        z_hk = z_seat + (6.0 if bi == 0 else 9.0)
+        hsubs.append(build_body_rigid_dropin_pocket(-117.0, -113.6, z_hk))
+        hsubs.append(build_body_rigid_dropin_pocket(+78.8,  +81.5,  z_hk))
+
+    # Matching Rigid 45° French-Cleat drop-in keyhole pockets for Optional NA-FC1 Rear Clip directly on MS-A2+Switch Head!
+    # X = -122.4 .. -118.6 (3.6 mm solid wall to S-curve alcove -126.0; 1.60 mm to Head Gate pocket -117.0!), Z = 54..106 mm (+12 mm above PWM!)
+    hsubs.append(build_body_rigid_dropin_pocket(-122.4, -118.6, 54.0 + 8.0))
+    hsubs.append(build_body_rigid_dropin_pocket(-122.4, -118.6, 54.0 + 36.0))
 
     boss_r = 7.2
     for by, bz in boss_pts:
@@ -2211,7 +2234,8 @@ def build_msa2_switch_head() -> dict:
 
     msa2_rear_io = m3d.Manifold.cube([186.0, 50.0, 44.0]).translate([cx_bay - 93.0, y_dev_r + 0.1, bays[0][1] + 0.5])
     assert float((full ^ msa2_rear_io).volume()) == 0.0, "MS-A2 rear port or 19V DC-IN power port blocked!"
-    sw_rear_io = m3d.Manifold.cube([186.0, 50.0, 47.0]).translate([cx_bay - 93.0, y_dev_r + 0.1, bays[1][1] + 2.7])
+    # Bay 2 Switch rear IO sweep starts at Z = 91.4 mm (3.7 mm above 87.7 mm tray top -> clears 3.5 mm anti-escape retention lip!)
+    sw_rear_io = m3d.Manifold.cube([186.0, 50.0, 45.0]).translate([cx_bay - 93.0, y_dev_r + 0.1, bays[1][1] + 5.9])
     assert float((full ^ sw_rear_io).volume()) == 0.0, "Switch rear ports blocked!"
     dc_under_exit = m3d.Manifold.cube([136.0, 60.0, 5.5]).translate([cx_bay - 68.0, y_dev_r - 10.0, bays[1][0] + 1.5])
     assert float((full ^ dc_under_exit).volume()) == 0.0, "Switch under-tray DC power cord exit blocked!"
@@ -2225,6 +2249,9 @@ def build_msa2_switch_head() -> dict:
         sw_box = m3d.Manifold.cube([sw_w, sw_d, sw_h]).translate([cx_bay - 0.5 * sw_w, y_dev_r - sw_d - 1.5, bays[1][1] + 2.6])
         cv = float((full ^ sw_box).volume())
         assert cv == 0.0, f"Switch collision on {sw_name}: {cv}"
+        # Verify switch (even lifted on 2.0 mm stock rubber feet!) is positively blocked from sliding out +Y by Head_Gate!
+        sw_pull = m3d.Manifold.cube([sw_w, sw_d, sw_h]).translate([cx_bay - 0.5 * sw_w, y_dev_r - sw_d + 22.0, bays[1][1] + 4.2])
+        assert float((gate ^ sw_pull).volume()) > 200.0, f"Switch {sw_name} (w/ 2 mm feet) escaped +Y past Head_Gate!"
         if sw_d <= 155.0:
             dc_front_plug = m3d.Manifold.cube([sw_w - 8.0, 35.0, 22.0]).translate([cx_bay - 0.5 * (sw_w - 8.0), y_dev_r - sw_d - 37.0, bays[1][1] + 3.0])
             assert float((full ^ dc_front_plug).volume()) == 0.0, f"Front DC power plug blocked on {sw_name}!"
@@ -2267,39 +2294,45 @@ def build_msa2_switch_rear_gate(x_cav_l: float, x_cav_r: float, bays) -> m3d.Man
     """
     Weight-relieved Zero-Flex Rigid 45° French-Cleat Drop-In Rear Lock Gate for MS-A2 + Switch Head!
     Flush with X_OUT_R = +83.2 mm and Y_out = +45.0 mm (prints flat rear-face-down -Y up -> 0.00 cm² overhang!).
+    Includes 3.5 mm Bay 2 Switch anti-escape bottom retention lip (clean solid spines, zero extra holes!).
     """
     y_out = Y_REAR + 15.0  # +45.0 mm
-    x0 = x_cav_l - 4.0     # -116.0 mm
+    x0 = x_cav_l - 4.0     # -116.0 mm (keeps Head Bay 0 PWM groove X=-122.4..-116.2 @ Z=35.6..42.0 100% clear!)
     x_r = X_OUT_R          # +83.2 mm
     w_gate = x_r - x0
     cx = 0.5 * (x_cav_l + x_cav_r)
-    z_min, z_max = bays[0][0] + 3.0, bays[1][2]  # 7.5 .. 139.5 mm
+    z_min, z_max = bays[0][0] + 3.0, bays[1][2]  # 6.6 .. 140.2 mm exact!
 
     outer = m3d.CrossSection.square([w_gate, z_max - z_min]).translate([x0, z_min])
     cut_b1 = m3d.CrossSection.square([x_cav_r - x_cav_l - 3.0, 56.5]).translate([x_cav_l + 1.5, bays[0][1]])
-    cut_b2 = m3d.CrossSection.square([x_cav_r - x_cav_l - 3.0, 48.8]).translate([x_cav_l + 1.5, bays[1][1] + 2.6])
+    # Bay 2 cutout starts at Z = 91.2 mm (bays[1][1] + 5.7 -> 3.5 mm solid anti-escape lip above 87.7 mm tray top!)
+    cut_b2 = m3d.CrossSection.square([x_cav_r - x_cav_l - 3.0, 45.7]).translate([x_cav_l + 1.5, bays[1][1] + 5.7])
     cut_dc_under = m3d.CrossSection.square([140.0, 6.5]).translate([cx - 70.0, bays[1][0] + 1.0])
     ear_l = m3d.CrossSection.square([3.0, 4.0]).translate([x_cav_l + 1.5, bays[0][1] + 46.0])
     ear_r = m3d.CrossSection.square([3.0, 4.0]).translate([x_cav_r - 4.5, bays[0][1] + 46.0])
     frame_2d = (outer - cut_b1 - cut_b2 - cut_dc_under) + ear_l + ear_r
 
     # Weight-relieved: crisp 3.0 mm rear faceplate at Y=+42.0..+45.0 + structural vertical spines & bay divider!
-    face_plate = extrude_xz_to_y(frame_2d, y_out - 3.0, 3.0)
+    face_plate  = extrude_xz_to_y(frame_2d, y_out - 3.0, 3.0)
     left_spine  = m3d.Manifold.cube([5.5, y_out - (Y_REAR + 0.2), z_max - z_min]).translate([x0, Y_REAR + 0.2, z_min])
+    # Hook-backing pads (-117.2..-110.5) cleanly below (Z=6.6..33.5) and above (Z=44.0..140.2) the Z=35.6..42.0 PWM exit!
+    pad_bot     = m3d.Manifold.cube([6.7, y_out - (Y_REAR + 0.2), 33.5 - z_min]).translate([-117.2, Y_REAR + 0.2, z_min])
+    pad_top     = m3d.Manifold.cube([6.7, y_out - (Y_REAR + 0.2), z_max - 44.0]).translate([-117.2, Y_REAR + 0.2, 44.0])
     right_spine = m3d.Manifold.cube([x_r - 77.5, y_out - (Y_REAR + 0.2), z_max - z_min]).translate([+77.5, Y_REAR + 0.2, z_min])
     mid_bar     = m3d.Manifold.cube([x_r - x0, y_out - (Y_REAR + 0.2), 4.0]).translate([x0, Y_REAR + 0.2, bays[0][2] - 0.5])
     top_bar     = m3d.Manifold.cube([x_r - x0, y_out - (Y_REAR + 0.2), 3.0]).translate([x0, Y_REAR + 0.2, z_max - 3.0])
     bot_bar     = m3d.Manifold.cube([x_r - x0, y_out - (Y_REAR + 0.2), 3.2]).translate([x0, Y_REAR + 0.2, z_min])
 
-    frame = m3d.Manifold.batch_boolean([face_plate, left_spine, right_spine, mid_bar, top_bar, bot_bar], m3d.OpType.Add)
+    frame = m3d.Manifold.batch_boolean([face_plate, left_spine, pad_bot, pad_top, right_spine, mid_bar, top_bar, bot_bar], m3d.OpType.Add)
     trunk_drop = m3d.Manifold.cube([14.5, 13.4, z_max - z_min + 4.0]).translate([+63.0, Y_REAR - 1.0, z_min - 2.0])
     frame = frame - trunk_drop
 
-    # 4 RIGID 45° FRENCH-CLEAT DROP-IN L-HOOKS (Right hooks X=+79.6..+81.6 -> 0.3 mm clear in +79.3..+81.9 pocket!)
+    # 4 RIGID 45° FRENCH-CLEAT DROP-IN L-HOOKS (Left X=-116.7..-113.9, Right X=+79.1..+81.2 -> 0.3 mm clear in >=1.6 mm pockets!)
     clips = []
-    for _, z_seat, _ in bays:
-        clips.append(build_gate_rigid_dropin_lhook(-115.7, -112.7, z_seat + 9.0))
-        clips.append(build_gate_rigid_dropin_lhook(+79.6, +81.6, z_seat + 9.0))
+    for bi, (_, z_seat, _) in enumerate(bays):
+        z_hk = z_seat + (6.0 if bi == 0 else 9.0)
+        clips.append(build_gate_rigid_dropin_lhook(-116.7, -113.9, z_hk))
+        clips.append(build_gate_rigid_dropin_lhook(+79.1,  +81.2,  z_hk))
     return m3d.Manifold.batch_boolean([frame] + clips, m3d.OpType.Add)
 
 
@@ -2375,47 +2408,52 @@ def main():
     mass_summary["msa2_switch_head"] = {"v22_g": v22_h, "v23_g": round(tot_h, 1), "delta_g": round(tot_h - v22_h, 1), "delta_pct": round(dh_pct, 1)}
     print(f"  >>> head     TOTAL REAL FDM (3w+18%): {v22_h:.1f}g -> {tot_h:.1f}g ({dh_pct:+.1f}%) | Bezel L={head['bezel_meta']['length_mm']}mm, Open={head['bezel_meta']['louver_open_pct']}%")
 
-    # Optional Zero-Flex Gravity-Stopped Vertical Slide-On NA-FC1 Rear Clip tucked inside the rear-left alcove!
+    # Optional Zero-Flex Rigid 45° French-Cleat Drop-In NA-FC1 Rear Clip hooking into ALL 4 Monolith Bodies AND ALL 4 Rear Cable Gates!
     clip_m = build_optional_nafc1_rear_clip()
-    na_dev = m3d.Manifold.cube([13.5, 24.5, 47.5]).translate([-101.2, +32.4, 2.6])
-    na_dial = m3d.Manifold.cylinder(10.0, 8.5, 8.5, 32).rotate([0, -90, 0]).translate([-101.0, +44.65, 26.35])
-    na_plug_bot = m3d.Manifold.cube([6.5, 11.5, 20.0]).translate([-97.65, +38.9, -10.0])
-    # Top-down drop-in of NA-FC1 body + Ø17.0 mm rotary dial, gravity floor stop, -X lip retention & bottom Molex plug!
+    # Test official Noctua NA-FC1 spec (13.8 x 25.0 x 48.0 mm!) + Ø17.0 mm dial at BOTH -6.0 mm and +6.0 mm lengthwise offsets!
+    na_dev = m3d.Manifold.cube([13.8, 25.0, 48.0]).translate([-101.7, +32.3, 2.6])
+    na_dial_lo = m3d.Manifold.cylinder(10.0, 8.5, 8.5, 32).rotate([0, -90, 0]).translate([-101.5, +44.8, 26.6 - 6.0])
+    na_dial_hi = m3d.Manifold.cylinder(10.0, 8.5, 8.5, 32).rotate([0, -90, 0]).translate([-101.5, +44.8, 26.6 + 6.0])
+    na_plug_bot = m3d.Manifold.cube([6.5, 11.5, 20.0]).translate([-98.0, +39.05, -10.0])
+    # Top-down drop-in of official 25.0 mm NA-FC1 body + Ø17.0 mm rotary dial (±6 mm), gravity floor stop, -X lips & bottom Molex plug!
     for dz_d in np.linspace(50.0, 0.0, 15):
-        assert float((clip_m ^ (na_dev + na_dial).translate([0.0, 0.0, float(dz_d)])).volume()) < 1e-3, f"NA-FC1 body+dial drop-in collision at dz=+{dz_d:.1f}mm!"
+        assert float((clip_m ^ (na_dev + na_dial_lo + na_dial_hi).translate([0.0, 0.0, float(dz_d)])).volume()) < 1e-3, f"NA-FC1 body+dial drop-in collision at dz=+{dz_d:.1f}mm!"
     assert float((clip_m ^ na_plug_bot).volume()) < 1e-3, "NA-FC1 bottom 4-pin Molex plug blocked by clip floor!"
     assert float((clip_m ^ na_dev.translate([0.0, 0.0, -2.0])).volume()) > 250.0, "NA-FC1 body failed -Z gravity floor stop!"
-    assert float((clip_m ^ na_dev.translate([-2.0, 0.0, 0.0])).volume()) > 400.0, "NA-FC1 body failed -X retaining lips!"
+    assert float((clip_m ^ na_dev.translate([-3.0, 0.0, 0.0])).volume()) > 250.0, "NA-FC1 body failed -X retaining lips!"
 
-    # Verify clip fit, 100% gate vertical engagement, zero-flex slide-on, gravity (-Z) stop & 5-DOF lock on BOTH Duo AND Quad!
-    for mod_k, z_clip_stop in [("2x", 44.0), ("4x", 94.0)]:
-        mod_body = mods[mod_k]["body_m"]
-        mod_gate = mods[mod_k]["gate_m"]
+    # Verify rigid 45° French-cleat drop-in path (dy=+22->0 @ dz=+5, drop dz=+5->0), gravity (-Z) & 5-DOF lock on ALL 4 Desktop Monolith Bodies
+    # (Solo, Duo, Quad, MS-A2+Switch Head — clean solid Rear Cable Gates, clip tucks flush in alcove & stays independent of Gate)!
+    for label, mod_obj, x_shift, y_shift, z_clip_stop, anchor_part in [
+        ("1x_body",   mods["1x"], -10.6,   0.0, 24.0, "body"),  # Solo Body: X_max=-94.9, Z=24..76 (27.2 mm desk plug room!)
+        ("2x_body",   mods["2x"],   0.0,   0.0, 44.0, "body"),  # Duo Body:  X_max=-84.3, Z=44..96
+        ("4x_body",   mods["4x"],   0.0,   0.0, 94.0, "body"),  # Quad Body: X_max=-84.3, Z=94..146
+        ("head_body", head,       -34.6,   0.0, 54.0, "body"),  # Head Body: X_max=-118.9, Z=54..106
+    ]:
+        mod_body = mod_obj["body_m"]
+        mod_gate = mod_obj["gate_m"]
         mod_asm = mod_body + mod_gate
-        gate_z_max = mods[mod_k]["bays"][-1][1] + 28.0
-        assert z_clip_stop >= 0.8 and (z_clip_stop + 52.0) <= gate_z_max, (
-            f"{mod_k} NA-FC1 clip Z=[{z_clip_stop}, {z_clip_stop+52.0}] overhangs gate Z=[0.8, {gate_z_max}]!"
-        )
-        for dz_c in np.linspace(100.0, 0.0, 25):
-            cv_c = float((mod_asm ^ clip_m.translate([0.0, 0.0, z_clip_stop + float(dz_c)])).volume())
-            assert cv_c == 0.0, f"{mod_k} NA-FC1 clip vertical slide-on failed at dz=+{dz_c:.1f}mm: {cv_c:.4f} mm³!"
-        clip_seated = clip_m.translate([0.0, 0.0, z_clip_stop])
-        clip_grav_z = float((mod_gate ^ clip_seated.translate([0.0, 0.0, -2.0])).volume())
-        assert clip_grav_z > 25.0, f"{mod_k} NA-FC1 clip failed -Z GRAVITY stop: {clip_grav_z:.1f} mm³!"
-        clip_lock_x = float((mod_gate ^ clip_seated.translate([-1.5, 0.0, 0.0])).volume())
-        assert clip_lock_x > 80.0, f"{mod_k} NA-FC1 keyway failed -X pull-out lock: {clip_lock_x:.1f} mm³!"
-        clip_lock_y = float((mod_gate ^ clip_seated.translate([0.0, +2.0, 0.0])).volume())
-        assert clip_lock_y > 100.0, f"{mod_k} NA-FC1 keyway failed +Y pull-out lock: {clip_lock_y:.1f} mm³!"
-        clip_lock_diag = float((mod_asm ^ clip_seated.translate([-2.0, -2.0, 0.0])).volume())
-        assert clip_lock_diag > 400.0, f"{mod_k} NA-FC1 clip failed (-X,-Y) body-blocked lock: {clip_lock_diag:.1f} mm³!"
-        print(f"  [NA-FC1 CONNECTOR {mod_k} @ Z={z_clip_stop:.1f}..{z_clip_stop+52.0:.1f}mm] grav_-Z={clip_grav_z:.1f}mm³ | lock_-X={clip_lock_x:.1f}mm³ | lock_+Y={clip_lock_y:.1f}mm³ | lock_diag={clip_lock_diag:.1f}mm³")
-        # Also verify Gate + seated Clip can drop in together onto Body without unstacking!
-        gate_plus_clip = mod_gate + clip_seated
-        for dy_gc in np.linspace(22.0, 0.0, 10):
-            assert float((mod_body ^ gate_plus_clip.translate([0.0, float(dy_gc), +5.0])).volume()) == 0.0, f"{mod_k} Gate+Clip insert collision!"
-        for dz_gc in np.linspace(5.0, 0.0, 8):
-            assert float((mod_body ^ gate_plus_clip.translate([0.0, 0.0, float(dz_gc)])).volume()) == 0.0, f"{mod_k} Gate+Clip drop collision!"
-    clip_stl = save_fam_stl(clip_m, "DGX_Stack_Optional_NAFC1_Rear_Clip.stl", (0, 0, 1), "Bottom shelf flat on bed (+Z up)")
+        anchor_m = mod_body if anchor_part == "body" else mod_gate
+        clip_seated = clip_m.translate([x_shift, y_shift, z_clip_stop])
+        # Step 1: Horizontal insert dy=+22->0 at dz=+5.0 mm (1 mm fine steps, 0 collisions vs Body + Gate!)
+        for dy_c in np.linspace(22.0, 0.0, 23):
+            cv_c = float((mod_asm ^ clip_seated.translate([0.0, float(dy_c), +5.0])).volume())
+            assert cv_c == 0.0, f"{label} NA-FC1 French-cleat insert collision at dy=+{dy_c:.1f}mm: {cv_c:.4f} mm³!"
+        # Step 2: Vertical drop dz=+5.0->0.0 mm at dy=0.0 mm (0 collisions!)
+        for dz_c in np.linspace(5.0, 0.0, 11):
+            cv_c = float((mod_asm ^ clip_seated.translate([0.0, 0.0, float(dz_c)])).volume())
+            assert cv_c == 0.0, f"{label} NA-FC1 French-cleat drop collision at dz=+{dz_c:.2f}mm: {cv_c:.4f} mm³!"
+        assert float((mod_asm ^ clip_seated).volume()) == 0.0, f"{label} NA-FC1 seated collision!"
+        clip_grav_z = float((anchor_m ^ clip_seated.translate([0.0, 0.0, -2.0])).volume())
+        assert clip_grav_z > 80.0, f"{label} NA-FC1 clip failed -Z GRAVITY stop: {clip_grav_z:.1f} mm³!"
+        clip_lock_y = float((anchor_m ^ clip_seated.translate([0.0, +2.2, 0.0])).volume())
+        assert clip_lock_y > 30.0, f"{label} NA-FC1 French-cleat L-hooks failed +Y pull-out lock: {clip_lock_y:.1f} mm³!"
+        clip_lock_nx = float((anchor_m ^ clip_seated.translate([-2.0, 0.0, 0.0])).volume())
+        assert clip_lock_nx > 100.0, f"{label} NA-FC1 clip failed -X lateral lock: {clip_lock_nx:.1f} mm³!"
+        clip_lock_px = float((anchor_m ^ clip_seated.translate([+2.0, 0.0, 0.0])).volume())
+        assert clip_lock_px > 100.0, f"{label} NA-FC1 clip failed +X lateral lock: {clip_lock_px:.1f} mm³!"
+        print(f"  [NA-FC1 FRENCH-CLEAT {label:9s} @ X_max={-84.3+x_shift:6.1f}, Y={30.2+y_shift:4.1f}, Z={z_clip_stop:4.1f}..{z_clip_stop+52.0:5.1f}] grav_-Z={clip_grav_z:.1f} | pull_+Y={clip_lock_y:.1f} | ±X={clip_lock_nx:.0f}/{clip_lock_px:.0f}mm³")
+    clip_stl = save_fam_stl(clip_m, "DGX_Stack_Optional_NAFC1_Rear_Clip.stl", (-1, 0, 0), "Right wall + 2x French-cleat L-hooks flat on bed (-X up)")
     assert clip_stl["watertight"] and clip_stl["fdm_zero_support_audit"]["true_zero_support"], f"Clip audit failed: {clip_stl}"
     print(f"  {clip_stl['file']:44s} | ext={str(clip_stl['extents_mm']):24s} | >48°={clip_stl['fdm_zero_support_audit']['overhang_gt48deg_cm2']:4.2f}cm² | {clip_stl['est_asa_mass_g']:5.1f}g | ZERO-SUP=True")
 

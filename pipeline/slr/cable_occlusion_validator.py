@@ -810,13 +810,14 @@ def _load_duo2_head_stack_meshes(repo_root: str, z_gap_mm: float = 0.6) -> tuple
         tm.vertices = v
         return tm
 
-    def load_clip(rel, x_min_asm=-104.0, y_min_asm=30.2, z_min_asm=44.0):
+    def load_clip(rel, x_max_asm=-84.3, y_max_asm=59.4, z_min_asm=44.0):
         tm = trimesh.load(desk_p(rel), force="mesh").copy()
-        v = tm.vertices.copy()
-        v[:, 0] += x_min_asm - v[:, 0].min()
-        v[:, 1] += y_min_asm - v[:, 1].min()
-        v[:, 2] += z_min_asm - v[:, 2].min()
-        tm.vertices = v
+        v = tm.vertices
+        va = np.column_stack([-v[:, 2], v[:, 1], v[:, 0]])
+        va[:, 0] += x_max_asm - va[:, 0].max()
+        va[:, 1] += y_max_asm - va[:, 1].max()
+        va[:, 2] += z_min_asm - va[:, 2].min()
+        tm.vertices = va
         return tm
 
     z_d2 = 128.0 + z_gap_mm
@@ -833,9 +834,9 @@ def _load_duo2_head_stack_meshes(repo_root: str, z_gap_mm: float = 0.6) -> tuple
         "Head_Body":  load_body("msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl", 144.0, zh),
         "Head_Bezel": load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -158.0, 144.0, zh),
         "Head_Guard": load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl", -151.4, 144.0, zh),
-        "Head_Gate":  load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, zh + 7.5),
+        "Head_Gate":  load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, zh + 6.6),
         "Head_Tray":  load_tray("msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl", -16.5, -68.5, zh + 85.5),
-        "NAFC1_Clip": load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, 30.2, 44.0),
+        "NAFC1_Clip": load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -84.3, 59.4, 44.0),
     }
     hw_aabbs = {
         "GB0":   ((-75.0, -148.0, 7.0),           (+75.0, +2.0, 57.5)),
@@ -844,7 +845,7 @@ def _load_duo2_head_stack_meshes(repo_root: str, z_gap_mm: float = 0.6) -> tuple
         "GB3":   ((-75.0, -148.0, z_d2 + 68.6),   (+75.0, +2.0, z_d2 + 119.1)),
         "MSA2":  ((-111.0, -166.5, zh + 14.5),    (+78.0, +29.5, zh + 62.5)),
         "SW":    ((-95.5, -73.5, zh + 87.7),      (+62.5, +27.5, zh + 112.7)),
-        "NAFC1": ((-101.2, +32.4, 46.6),          (-87.7, +56.9, 94.1)),
+        "NAFC1": ((-101.7, +32.3, 46.6),          (-87.9, +57.3, 94.6)),
     }
     return meshes, hw_aabbs
 
@@ -896,25 +897,28 @@ def _load_desktop_stack_meshes(repo_root: str, z_gap_mm: float = 0.0) -> tuple[d
         tm.vertices = v
         return tm
 
-    def load_clip(rel, x_min_asm=-104.0, y_min_asm=30.2, z_min_asm=94.0):
+    def load_clip(rel, x_max_asm=-84.3, y_max_asm=59.4, z_min_asm=94.0):
         tm = trimesh.load(desk_p(rel), force="mesh").copy()
-        v = tm.vertices.copy()
-        v[:, 0] += x_min_asm - v[:, 0].min()
-        v[:, 1] += y_min_asm - v[:, 1].min()
-        v[:, 2] += z_min_asm - v[:, 2].min()
-        tm.vertices = v
+        v = tm.vertices
+        va = np.column_stack([-v[:, 2], v[:, 1], v[:, 0]])
+        va[:, 0] += x_max_asm - va[:, 0].max()
+        va[:, 1] += y_max_asm - va[:, 1].max()
+        va[:, 2] += z_min_asm - va[:, 2].min()
+        tm.vertices = va
         return tm
 
     zh = 246.6 + z_gap_mm
     meshes = {
         "Quad_Body":  load_body("quad/DGX_Stack_Quad_Monolith_Body.stl", 246.6, 0.0),
         "Quad_Bezel": load_fascia("quad/DGX_Stack_Quad_Side40PPI_Bezel.stl", -158.0, 246.6, 0.0),
+        "Quad_Guard": load_fascia("quad/DGX_Stack_Quad_Orange_FilterGuard.stl", -151.4, 246.6, 0.0),
         "Quad_Gate":  load_gate("quad/DGX_Stack_Quad_Rear_Cable_Gate.stl", +83.2, 45.0, 0.8),
         "Head_Body":  load_body("msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl", 144.0, zh),
         "Head_Bezel": load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -158.0, 144.0, zh),
-        "Head_Gate":  load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, zh + 7.5),
+        "Head_Guard": load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl", -151.4, 144.0, zh),
+        "Head_Gate":  load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, zh + 6.6),
         "Head_Tray":  load_tray("msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl", -16.5, -68.5, zh + 85.5),
-        "NAFC1_Clip": load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, 30.2, 94.0),
+        "NAFC1_Clip": load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -84.3, 59.4, 94.0),
     }
 
     hw_aabbs = {
@@ -924,7 +928,7 @@ def _load_desktop_stack_meshes(repo_root: str, z_gap_mm: float = 0.0) -> tuple[d
         "GB3":   ((-75.0, -148.0, 187.7), (+75.0, +2.0, 238.2)),
         "MSA2":  ((-111.0, -166.5, zh + 14.5), (+78.0, +29.5, zh + 62.5)),
         "SW":    ((-95.5, -73.5, zh + 87.7),   (+62.5, +27.5, zh + 112.7)),
-        "NAFC1": ((-101.2, +32.4, 96.6),       (-87.7, +56.9, 144.1)),
+        "NAFC1": ((-101.7, +32.3, 96.6),       (-87.9, +57.3, 144.6)),
     }
     return meshes, hw_aabbs
 
@@ -976,13 +980,14 @@ def _validate_fit_test_modules(repo_root: str, step_mm: float = 2.0, clearance_m
         tm.vertices = v
         return tm
 
-    def load_clip(rel, x_min_asm=-104.0, y_min_asm=30.2, z_min_asm=94.0):
+    def load_clip(rel, x_max_asm=-84.3, y_max_asm=59.4, z_min_asm=94.0):
         tm = trimesh.load(desk_p(rel), force="mesh").copy()
-        v = tm.vertices.copy()
-        v[:, 0] += x_min_asm - v[:, 0].min()
-        v[:, 1] += y_min_asm - v[:, 1].min()
-        v[:, 2] += z_min_asm - v[:, 2].min()
-        tm.vertices = v
+        v = tm.vertices
+        va = np.column_stack([-v[:, 2], v[:, 1], v[:, 0]])
+        va[:, 0] += x_max_asm - va[:, 0].max()
+        va[:, 1] += y_max_asm - va[:, 1].max()
+        va[:, 2] += z_min_asm - va[:, 2].min()
+        tm.vertices = va
         return tm
 
     for mk in ("solo", "duo", "quad", "head"):
@@ -992,6 +997,7 @@ def _validate_fit_test_modules(repo_root: str, step_mm: float = 2.0, clearance_m
         meshes = {
             f"{mk}_Body":  load_body(f"{d}/{pfx}_Monolith_Body.stl", z_top),
             f"{mk}_Bezel": load_fascia(f"{d}/{pfx}_Side40PPI_Bezel.stl", -158.0, z_top),
+            f"{mk}_Guard": load_fascia(f"{d}/{pfx}_Orange_FilterGuard.stl", -151.4, z_top),
             f"{mk}_Gate":  load_gate(gate_fn, +83.2, 45.0, sp["gate_z_min"]),
         }
         hw = {}
@@ -1002,17 +1008,19 @@ def _validate_fit_test_modules(repo_root: str, step_mm: float = 2.0, clearance_m
         else:
             for bi, zs in enumerate(sp["bays"]):
                 hw[f"GB{bi}"] = ((-75.0, -148.0, zs), (+75.0, +2.0, zs + 50.5))
-        if mk == "quad":
-            meshes["NAFC1_Clip"] = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, 30.2, 94.0)
-            hw["NAFC1"] = ((-101.2, +32.4, 96.6), (-87.7, +56.9, 144.1))
-        cables = FIT.get_desktop_module_cables(mk, z_base=0.0, include_nafc1=(mk == "quad"))
+        has_nafc1 = mk in ("duo", "quad")
+        if has_nafc1:
+            zc_fit = 44.0 if mk == "duo" else 94.0
+            meshes["NAFC1_Clip"] = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -84.3, 59.4, zc_fit)
+            hw["NAFC1"] = ((-101.7, +32.3, zc_fit + 2.6), (-87.9, +57.3, zc_fit + 50.6))
+        cables = FIT.get_desktop_module_cables(mk, z_base=0.0, include_nafc1=has_nafc1)
         for c in cables:
-            if c["name"] == "Quad_PWM_12V":
+            if c["name"].endswith("_PWM_12V"):
                 c.setdefault("hw_trim_start_mm", 6.0)
                 c.setdefault("hw_trim_end_mm", 0.0)
             else:
                 c.setdefault("hw_trim_start_mm", 0.0 if "PWM" in c["name"] else 4.0)
-                c.setdefault("hw_trim_end_mm", 6.0 if ("PWM" in c["name"] and mk == "quad") else 4.0)
+                c.setdefault("hw_trim_end_mm", 6.0 if ("PWM" in c["name"] and has_nafc1) else 4.0)
         print(f"\n=== FIT-TEST MODULE CABLE AUDIT: {mk} ===", flush=True)
         validate_cables(cables, meshes, hardware_aabbs=hw, step_mm=step_mm, clearance_mm=clearance_mm, raise_on_fail=True, verbose=True)
 

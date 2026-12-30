@@ -347,7 +347,7 @@ def page_01_cover():
     ov_fg, ov_sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
 
-    draw_tracked(dfg, 92, 54, "EDITION 03  ·  v2.3 OPTION B UNIFIED COMPACT MONOGRAPH", mono(True, 19), ORANGE, tracking=2)
+    draw_tracked(dfg, 92, 54, "EDITION 04  ·  v2.4 OPTION B UNIFIED COMPACT MONOGRAPH", mono(True, 19), ORANGE, tracking=2)
     rt = "ZERO-SUPPORT 3D PRINTED ARCHITECTURE  ·  2026"
     rw = int(dfg.textlength(rt, font=mono(False, 18)))
     dfg.text((W - 92 - rw, 56), rt, font=mono(False, 18), fill=WHITE_SOFT)
@@ -357,7 +357,7 @@ def page_01_cover():
     dfg.text((88, 104), "DGX STACK", font=sans("Black", 172), fill=WHITE)
 
     dfg.rectangle([W - 375, 128, W - 92, 232], fill=(14, 16, 22, 182), outline=(255, 255, 255, 145), width=1)
-    dfg.text((W - 352, 142), "v2.3 · PAGES 01–11", font=mono(True, 18), fill=ORANGE)
+    dfg.text((W - 352, 142), "v2.4 · PAGES 01–11", font=mono(True, 18), fill=ORANGE)
     dfg.text((W - 352, 172), "2× DUO + HEAD STACK", font=mono(False, 16), fill=WHITE)
     dfg.text((W - 352, 198), "SOLO · DUO · MS-A2", font=mono(False, 16), fill=WHITE_SOFT)
 
@@ -941,7 +941,7 @@ def page_09_rear_cable_and_io():
     canvas = Image.new("RGBA", (W, H), DARK_BG)
     ov_fg, ov_sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
-    draw_folio_bar(dfg, dsh, "09", "REAR I/O & ALCOVE · v2.3", "1 CORD OFF THE DESK — S-CURVE ALCOVE NA-FC1 & RIGID DROP-IN 3-LANE GATE", theme="dark")
+    draw_folio_bar(dfg, dsh, "09", "REAR I/O & ALCOVE · v2.4", "1 CORD OFF THE DESK — FRENCH-CLEAT NA-FC1 & TRIANGLE-FREE DROP-IN 3-LANE GATE", theme="dark")
 
     mx, top_y, gap = 72, 92, 24
     pw, ph = W - 2 * mx, H - 48 - 92
@@ -956,7 +956,7 @@ def page_09_rear_cable_and_io():
         ("02", 0.595, 0.195),
         ("03", 0.595, 0.312),
         ("04", 0.574, 0.455),
-        ("05", 0.648, 0.745),
+        ("05", 0.648, 0.725),
         ("06", 0.494, 0.780),
         ("07", 0.610, 0.720),
     ], radius=19)
@@ -972,7 +972,7 @@ def page_09_rear_cable_and_io():
     keys = [
         ("01", "Port-8 Cat6a Uplink"), ("02", "8-Port Switch (Bay 2)"),
         ("03", "MS-A2 + PCIe NIC (Bay 1)"), ("04", "Center Cat6a Channel"),
-        ("05", "Zero-Flex Slide-On NA-FC1"), ("06", "Right Power Trunk + Exit"),
+        ("05", "French-Cleat NA-FC1 (4 Bodies)"), ("06", "Right Power Trunk + Exit"),
         ("07", "200GbE QSFP28 Raceway"),
     ]
     for i, (n, lbl) in enumerate(keys):
@@ -1010,11 +1010,11 @@ def page_09_rear_cable_and_io():
     dfg.rectangle([rx, rby, rx + rbw, rby + rbh], outline=DARK_RULE, width=1)
     draw_callouts(dfg, dsh, rx, rby, rbw, rbh, [
         (0.545, 0.105, 0.665, 0.130, "left",  "6.2×6.4 MM PWM NOTCH", "Tight 4-pin groove · 0% leak"),
-        (0.520, 0.480, 0.395, 0.250, "right", "SLIDE-ON NA-FC1",      "Zero-flex drop-in clip"),
-        (0.592, 0.505, 0.665, 0.555, "left",  "ROTARY DIAL",          "Fingertip rear access"),
+        (0.520, 0.480, 0.455, 0.250, "right", "FRENCH-CLEAT NA-FC1",  "Universal 4-body L-hook clip"),
+        (0.592, 0.505, 0.665, 0.555, "left",  "20.4 MM DIAL WINDOW",  "Fingertip rear access"),
         (0.778, 0.358, 0.665, 0.330, "left",  "CAPTIVE M4 SLOT",      "0.00 cm² overhang"),
     ], crop_box=cb_r2, scale=0.72, pill_bg=True)
-    draw_panel_badge(dfg, rx, rby + rbh - 44, rbw, 44, "C", "ZERO-FLEX NA-FC1 CLIP & 6.2×6.4 MM PWM NOTCH", "")
+    draw_panel_badge(dfg, rx, rby + rbh - 44, rbw, 44, "C", "FRENCH-CLEAT NA-FC1 CLIP & 6.2×6.4 MM PWM NOTCH", "")
 
     rx2 = rx + rbw + gap
     rw2 = W - mx - rx2
@@ -1067,13 +1067,13 @@ def page_10_craft_and_colophon():
     ph_p, ph_t = phys.get("passed_enclosures", 6), phys.get("total_enclosures", 6)
     pm_p, pm_t = pmat.get("passed_combinations", 36), pmat.get("total_combinations", 36)
 
-    dfg.text((sx, 54), f"COLOPHON  ·  v2.3 OPTION B  ·  SHA {sha_short}", font=mono(True, 16), fill=ORANGE)
+    dfg.text((sx, 54), f"COLOPHON  ·  v2.4 OPTION B  ·  SHA {sha_short}", font=mono(True, 16), fill=ORANGE)
     dfg.text((W - 196, 54), "PAGE 10 / 11", font=mono(True, 17), fill=INK_MUTED)
     dfg.line([(sx, 92), (W - 80, 92)], fill=INK_RULE, width=1)
 
     dfg.text((sx, 120), "DGX STACK", font=sans("Black", 96), fill=INK_DARK)
     dfg.text((sx + 4, 236), "ZERO SUPPORTS · PERPENDICULAR LAYER CRAFT · RUST CI", font=mono(True, 17), fill=INK_MUTED)
-    y = draw_wrapped(dfg, sx, 286, "Instead of hiding 3D-printed layer lines, DGX Stack v2.3 orchestrates them — +X flat bezel & Orange Guard strata meeting +Y upright body micro-grain, wrapped S-curve V-grooves, and pure circular Ø4.4 mm M4 bores.", serif(True, 25), INK_DARK, sw, line_gap=10)
+    y = draw_wrapped(dfg, sx, 286, "Instead of hiding 3D-printed layer lines, DGX Stack v2.4 orchestrates them — +X flat bezel & Orange Guard strata meeting +Y upright body micro-grain, wrapped S-curve V-grooves, universal French-cleat NA-FC1, and pure circular Ø4.4 mm M4 bores.", serif(True, 25), INK_DARK, sw, line_gap=10)
 
     cards = [
         (f"{stl_p} / {stl_t}", "STLS PASS ZERO-SUPPORT CI",  f"{d_p}/{d_t} Desktop + {t_p}/{t_t} Tower · 0 islands · 0 cantilevers"),

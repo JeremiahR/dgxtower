@@ -26,11 +26,20 @@ from mathutils import Vector, Euler
 import trimesh
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-ROOT       = "/home/jeremiah/code/msa2frame"
-REPO       = os.path.join(ROOT, "dgxtower_repo")
-OUT_DIR    = os.path.join(ROOT, "desktop_dual_spark", "renders", "hyperreal_4k")
-ASSET_DIR  = os.path.join(OUT_DIR, "assets")
-TEX_DIR    = os.path.join(ROOT, "desktop_dual_spark", "renders", "colorways_sunset_4k", "textures")
+REPO       = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
+ROOT       = os.path.abspath(os.path.join(REPO, ".."))
+OUT_DIR    = os.path.join(REPO, "desktop_stack", "media", "renders")
+_LEGACY_ROOT = "/home/jeremiah/code/msa2frame"
+ASSET_DIR  = (
+    os.path.join(ROOT, "desktop_dual_spark", "renders", "hyperreal_4k", "assets")
+    if os.path.isdir(os.path.join(ROOT, "desktop_dual_spark", "renders", "hyperreal_4k", "assets"))
+    else os.path.join(_LEGACY_ROOT, "desktop_dual_spark", "renders", "hyperreal_4k", "assets")
+)
+TEX_DIR    = (
+    os.path.join(ROOT, "desktop_dual_spark", "renders", "colorways_sunset_4k", "textures")
+    if os.path.isdir(os.path.join(ROOT, "desktop_dual_spark", "renders", "colorways_sunset_4k", "textures"))
+    else os.path.join(_LEGACY_ROOT, "desktop_dual_spark", "renders", "colorways_sunset_4k", "textures")
+)
 MM         = 0.001
 
 if SCRIPT_DIR not in sys.path:
@@ -129,13 +138,14 @@ def load_tray(rel, cx_asm, y_mid_asm, z_min_asm):
     return tm
 
 
-def load_clip(rel, x_min_asm=-104.0, y_min_asm=30.2, z_min_asm=94.0):
+def load_clip(rel, x_max_asm=-84.3, y_max_asm=59.4, z_min_asm=94.0):
     tm = trimesh.load(desk_p(rel), force="mesh").copy()
-    v = tm.vertices.copy()
-    v[:, 0] += x_min_asm - v[:, 0].min()
-    v[:, 1] += y_min_asm - v[:, 1].min()
-    v[:, 2] += z_min_asm - v[:, 2].min()
-    tm.vertices = v
+    v = tm.vertices
+    va = np.column_stack([-v[:, 2], v[:, 1], v[:, 0]])
+    va[:, 0] += x_max_asm - va[:, 0].max()
+    va[:, 1] += y_max_asm - va[:, 1].max()
+    va[:, 2] += z_min_asm - va[:, 2].min()
+    tm.vertices = va
     return tm
 
 
@@ -1205,17 +1215,16 @@ def add_desktop_rear_ports_and_cables(tag, ox, oy, root, z_gap_mm=0.0):
         if pi < 5 or pi == 7:
             mk_box(f"{tag}_SWLD{pi}", (1.6, 1.5, 1.6), (px - 4.5, y_sw + 1.4, zc_sw + 3.2), pm["led_green"])
 
-    # 4. v2.1 OPTIONAL EXTERNAL SNAP-ON NOCTUA NA-FC1 REAR CLIP (snapped onto Quad Rear Gate Left Spine X=-83.5..-77.5,
-    #    Z=98..150 mm -> 100% SOLID AIRTIGHT REAR-LEFT PLENUM WALL, 0% empty-remote leak!)
-    clip_m = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, +30.2, 94.0)
+    # 4. v2.4 OPTIONAL UNIVERSAL RIGID 45° FRENCH-CLEAT NOCTUA NA-FC1 REAR CLIP (hooks directly into Monolith Body OR any Rear Cable Gate!)
+    clip_m = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -84.3, +59.4, 94.0)
     m_clip = make_hyper_fdm_mat(f"{tag}_ClipASA", (56, 60, 68), rough=0.40)
     add_mesh(f"{tag}_NAFC1_Clip", clip_m, m_clip, (ox, oy, 0.0)).parent = root
-    # Noctua NA-FC1 controller seated snugly inside the gravity-stopped rear holster (-101.2..-87.7, +32.4..+56.9, 96.6..144.1)
-    mk_box(f"{tag}_NAFC1", (13.5, 24.5, 47.5), (-101.2, +32.4, 96.6), pm["boot_blk"])
+    # Noctua NA-FC1 controller seated snugly inside the French-cleat rear holster (-101.7..-87.9, +32.3..+57.3, 96.6..144.6)
+    mk_box(f"{tag}_NAFC1", (13.8, 25.0, 48.0), (-101.7, +32.3, 96.6), pm["boot_blk"])
     dial = add_cyl(f"{tag}_NAFC1_Dial", 0, 0, 0, 8.5, 8.0, m_nc_d, verts=28)
     dial.rotation_euler = (0.0, math.radians(-90.0), 0.0)
-    dial.location = ((-101.2 + ox) * MM, (+44.65 + oy) * MM, 120.35 * MM); dial.parent = root
-    mk_box(f"{tag}_NAFC1_LED", (2.0, 2.0, 2.0), (-95.5, +56.8, 134.0), pm["led_green"])
+    dial.location = ((-101.7 + ox) * MM, (+44.8 + oy) * MM, 120.6 * MM); dial.parent = root
+    mk_box(f"{tag}_NAFC1_LED", (2.0, 2.0, 2.0), (-102.2, +44.8, 134.5), pm["led_green"])
 
     # 5. ALL 21 VALIDATED 0-CLIPPING DESKTOP REAR CABLES (single source of truth from cable_occlusion_validator.py!)
     #    Every spline is verified via trimesh signed_distance + raycast at 1.0 mm steps against ALL 10 STL meshes
@@ -1377,14 +1386,14 @@ def add_duo2_head_rear_ports_and_cables(tag, ox, oy, root, z_gap_mm=0.6):
         if pi < 5 or pi == 7:
             mk_box(f"{tag}_SWLD{pi}", (1.6, 1.5, 1.6), (px - 4.5, y_sw + 1.4, zc_sw + 3.2), pm["led_green"])
 
-    clip_m = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -104.0, +30.2, 44.0)
+    clip_m = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -84.3, +59.4, 44.0)
     m_clip = make_hyper_fdm_mat(f"{tag}_ClipASA", (56, 60, 68), rough=0.40)
     add_mesh(f"{tag}_NAFC1_Clip", clip_m, m_clip, (ox, oy, 0.0)).parent = root
-    mk_box(f"{tag}_NAFC1", (13.5, 24.5, 47.5), (-101.2, +32.4, 46.6), pm["boot_blk"])
+    mk_box(f"{tag}_NAFC1", (13.8, 25.0, 48.0), (-101.7, +32.3, 46.6), pm["boot_blk"])
     dial = add_cyl(f"{tag}_NAFC1_Dial", 0, 0, 0, 8.5, 8.0, m_nc_d, verts=28)
     dial.rotation_euler = (0.0, math.radians(-90.0), 0.0)
-    dial.location = ((-101.2 + ox) * MM, (+44.65 + oy) * MM, 70.35 * MM); dial.parent = root
-    mk_box(f"{tag}_NAFC1_LED", (2.0, 2.0, 2.0), (-95.5, +56.8, 84.0), pm["led_green"])
+    dial.location = ((-101.7 + ox) * MM, (+44.8 + oy) * MM, 70.6 * MM); dial.parent = root
+    mk_box(f"{tag}_NAFC1_LED", (2.0, 2.0, 2.0), (-102.2, +44.8, 84.5), pm["led_green"])
 
     m_uplink = make_simple_mat(f"{tag}_Cat6Uplink", (175, 184, 196), rough=0.38)
     mat_lookup  = {"pwm": m_pwm, "cbl_ring": pm["cbl_ring"], "cbl_25g": pm["cbl_25g"], "uplink": m_uplink, "cbl_pwr": pm["cbl_pwr"]}
@@ -1571,15 +1580,21 @@ def place_disassembled_winner_showcase(stls):
     add_box("Dis_MSA2_LED",  +58.0, -98.4, 23.0, 2.2, 1.4, 2.2, pm["led_green"]).parent = a2_r
     for vx in range(-66, 68, 9):
         add_box(f"Dis_MSA2_TopV_{vx}", vx, 0.0, 47.4, 4.5, 145.0, 1.4, pm["port_hole"]).parent = a2_r
-    add_mesh("Dis_HDGateFlat", hd_g, m_g, (+545.0, +135.0, -14.5), rot_z_deg=-26.0)
+    add_mesh("Dis_HDGateFlat", hd_g, m_g, (+545.0, +135.0, -6.6), rot_z_deg=-26.0)
     nc_root = bpy.data.objects.new("Dis_NAFC1_Hero", None)
     bpy.context.scene.collection.objects.link(nc_root)
     nc_root.location = (-85.0 * MM, -245.0 * MM, 0.0)
     nc_root.rotation_euler = (0.0, 0.0, math.radians(18.0))
-    add_box("Dis_NAFC1_Body", 0.0, 0.0, 0.0, 47.5, 24.5, 13.5, m_nc, bevel_mm=1.2).parent = nc_root
-    add_cyl("Dis_NAFC1_DialTop", 0.0, 0.0, 13.5, 8.5, 8.0, m_dial, verts=32).parent = nc_root
-    clip_m = load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", 0.0, 0.0, 0.0)
-    add_mesh("Dis_NAFC1_RearClip", clip_m, m_g, (-25.0, -268.0, 0.0), rot_z_deg=-22.0)
+    add_box("Dis_NAFC1_Body", 0.0, 0.0, 0.0, 48.0, 25.0, 13.8, m_nc, bevel_mm=1.2).parent = nc_root
+    add_cyl("Dis_NAFC1_DialTop", 0.0, 0.0, 13.8, 8.5, 8.0, m_dial, verts=32).parent = nc_root
+    # Lay pre-oriented NA-FC1 Clip flat on its print base (Z=0, open dial window facing +Z UP) beside the flat NA-FC1 hero!
+    clip_m = trimesh.load(desk_p("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl"), force="mesh").copy()
+    vc = clip_m.vertices.copy()
+    vc[:, 0] -= 0.5 * (vc[:, 0].min() + vc[:, 0].max())
+    vc[:, 1] -= 0.5 * (vc[:, 1].min() + vc[:, 1].max())
+    vc[:, 2] -= vc[:, 2].min()
+    clip_m.vertices = vc
+    add_mesh("Dis_NAFC1_RearClip", clip_m, m_g, (-20.0, -252.0, 0.0), rot_z_deg=-22.0)
     # Neatly aligned hardware row in front foreground: 4x M4x45 bolts, 2x M4x20 bolts & 6x steel ISO 4032 M4 hex nuts!
     for k in range(4):
         b_sh = add_cyl(f"Dis_FG_B45_{k}", 0, 0, 0, 2.0, 45.0, m_bolt, verts=16)
@@ -1802,18 +1817,44 @@ def setup_optical_compositor(sc):
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     ap = argparse.ArgumentParser()
-    ap.add_argument("--shot", required=True, choices=["lineup", "front_winner", "rear_winner", "disassembled"])
+    ap.add_argument("--shot", default=None, choices=["lineup", "front_winner", "rear_winner", "disassembled"])
+    ap.add_argument("--plates", default=None, help="Comma-separated list of shots (lineup,front_winner,rear_winner,disassembled)")
+    ap.add_argument("--out-dir", default=OUT_DIR, help="Output directory (defaults to desktop_stack/media/renders)")
     ap.add_argument("--samples", type=int, default=384)
     ap.add_argument("--res", default="1920x1080")
     args = ap.parse_args(argv)
+    valid_shots = ("lineup", "front_winner", "rear_winner", "disassembled")
+    if args.plates:
+        shot_list = [s.strip() for s in args.plates.split(",") if s.strip()]
+        for s in shot_list:
+            if s not in valid_shots:
+                raise SystemExit(f"Unknown plate '{s}', expected one of {valid_shots}")
+    else:
+        shot_list = [args.shot or "front_winner"]
 
-    os.makedirs(OUT_DIR, exist_ok=True)
+    os.makedirs(args.out_dir, exist_ok=True)
     rw, rh = [int(x) for x in args.res.split("x")]
 
+    stls = (
+        load_body("quad/DGX_Stack_Quad_Monolith_Body.stl", 246.6),
+        load_fascia("quad/DGX_Stack_Quad_Side40PPI_Bezel.stl", -158.0, 246.6),
+        load_gate("quad/DGX_Stack_Quad_Rear_Cable_Gate.stl", +83.2, 45.0, 0.8),
+        load_body("msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl", 144.0),
+        load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -158.0, 144.0),
+        load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, 6.6),
+        load_tray("msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl", -16.5, -68.5, 85.5),
+    )
+
+    for shot_name in shot_list:
+        _render_single_hyperreal_shot(shot_name, stls, rw, rh, args.samples, out_dir=args.out_dir)
+
+
+def _render_single_hyperreal_shot(shot_name: str, stls, rw: int, rh: int, samples: int, out_dir: str = OUT_DIR):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
-    OPTIX.enable_gb10_gpu(sc, samples=args.samples, res=(rw, rh))
-    sc.render.image_settings.file_format = "PNG"
+    OPTIX.enable_gb10_gpu(sc, samples=samples, res=(rw, rh))
+    sc.render.image_settings.file_format = "JPEG"
+    sc.render.image_settings.quality = 93
     sc.render.image_settings.color_mode = "RGB"
     sc.cycles.max_bounces = 12
     sc.cycles.diffuse_bounces = 6
@@ -1824,18 +1865,8 @@ def main():
     # Cinema punchy AgX + S-curve with rich architectural exposure (zero washed-out blown whites!)
     HPC.apply_punchy_look(sc, exposure=-0.52, contrast_strength=1.10)
 
-    stls = (
-        load_body("quad/DGX_Stack_Quad_Monolith_Body.stl", 246.6),
-        load_fascia("quad/DGX_Stack_Quad_Side40PPI_Bezel.stl", -158.0, 246.6),
-        load_gate("quad/DGX_Stack_Quad_Rear_Cable_Gate.stl", +83.2, 45.0, 0.8),
-        load_body("msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl", 144.0),
-        load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -158.0, 144.0),
-        load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, 7.5),
-        load_tray("msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl", -16.5, -68.5, 85.5),
-    )
-
-    build_penthouse_studio(args.shot)
-    setup_hdri_and_crosslight(sc, is_rear=(args.shot == "rear_winner"))
+    build_penthouse_studio(shot_name)
+    setup_hdri_and_crosslight(sc, is_rear=(shot_name == "rear_winner"))
     try:
         setup_optical_compositor(sc)
     except Exception as e:
@@ -1849,43 +1880,49 @@ def main():
     sc.collection.objects.link(cam_o)
     sc.camera = cam_o
 
-    tag_res = f"{rh}p"
-    if args.shot == "lineup":
+    if shot_name == "lineup":
         xs = [-540.0, -180.0, +180.0, +540.0]
-        presets = ["black_orange", "gray_orange", "gray_orange_white", "offwhite_orange"]
+        presets = ["black_orange", "twotone_dark_gray_orange", "gray_orange", "gray_orange_white"]
         for i, (px, pr) in enumerate(zip(xs, presets)):
             place_quad_plus_head(f"W{i}_{pr}", stls, pr, px, +10.0, rot_z_deg=28.0)
         cam_d.lens = 42.0
         cam_o.location = (-0.02, -2.30, 0.42)
         tgt = Vector((0.0, 0.05, 0.21))
         cam_d.dof.focus_distance = (tgt - cam_o.location).length
-        out_name = f"01_lineup_all4_hyperreal_{tag_res}.png"
-    elif args.shot == "front_winner":
+        out_name = "01_lineup_all4_colorways_slr.jpg"
+    elif shot_name == "front_winner":
         place_quad_plus_head("WinnerFront", stls, "gray_orange_white", +185.0, +15.0, rot_z_deg=32.0)
         cam_d.lens = 45.0
         cam_o.location = (-0.30, -1.44, 0.35)
         tgt = Vector((0.18, 0.06, 0.21))
         cam_d.dof.focus_distance = (Vector((0.185, 0.015, 0.20)) - cam_o.location).length
-        out_name = f"02_winner_front_hyperreal_{tag_res}.png"
-    elif args.shot == "rear_winner":
+        out_name = "02_hero_front_34_desk_slr.jpg"
+    elif shot_name == "rear_winner":
         # Rear 3/4 cabled view showing ALL 4 GB10s, closed QSFP28 copper-boot ring, Cat6a to top switch, MS-A2, & hidden NA-FC1!
         place_quad_plus_head("WinnerRear", stls, "gray_orange_white", +60.0, +10.0, rot_z_deg=214.0, full_rear_cables=True)
         cam_d.lens = 50.0
         cam_o.location = (-0.36, -1.18, 0.36)
         tgt = Vector((0.06, 0.02, 0.20))
         cam_d.dof.focus_distance = (Vector((0.06, 0.01, 0.20)) - cam_o.location).length
-        out_name = f"03_winner_rear_cabled_hyperreal_{tag_res}.png"
+        out_name = "11_rear_34_full_cabled_slr.jpg"
     else:
-        # Disassembled / side-by-side & stacking showcase of Gray/Orange/White winner ON the hyperreal walnut desk!
-        place_disassembled_winner_showcase(stls)
+        # Disassembled / side-by-side & stacking showcase of Flagship 2x Duo + Head ON the hyperreal walnut desk!
+        duo_stls = (
+            load_body("duo/DGX_Stack_Duo_Monolith_Body.stl", 128.0),
+            load_fascia("duo/DGX_Stack_Duo_Side40PPI_Bezel.stl", -158.0, 128.0),
+            load_gate("duo/DGX_Stack_Duo_Rear_Cable_Gate.stl", +83.2, 45.0, 0.8),
+            stls[3], stls[4], stls[5], stls[6],
+        )
+        place_disassembled_winner_showcase(duo_stls)
         cam_d.lens = 38.0
         cam_o.location = (+0.02, -1.78, 0.62)
         tgt = Vector((0.04, -0.02, 0.13))
         cam_d.dof.focus_distance = (tgt - cam_o.location).length
-        out_name = f"04_winner_disassembled_stacking_hyperreal_{tag_res}.png"
+        out_name = "16_disassembled_full_tabletop_slr.jpg"
 
     cam_o.rotation_euler = (tgt - cam_o.location).to_track_quat("-Z", "Y").to_euler()
-    out_path = os.path.join(OUT_DIR, out_name)
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, out_name)
     sc.render.filepath = out_path
     bpy.ops.render.render(write_still=True)
     print(f"[HYPERREAL DONE] {out_path}")

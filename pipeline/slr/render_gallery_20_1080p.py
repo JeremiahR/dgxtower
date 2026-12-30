@@ -45,7 +45,7 @@ def load_all_stls():
         HR.load_gate("duo/DGX_Stack_Duo_Rear_Cable_Gate.stl", +83.2, 45.0, 0.8),
         HR.load_body("msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl", 144.0),
         HR.load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -158.0, 144.0),
-        HR.load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, 7.5),
+        HR.load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, 6.6),
         HR.load_tray("msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl", -16.5, -68.5, 85.5),
     )
 
@@ -145,27 +145,26 @@ def place_stacked_with_gap(tag, stls, preset, x_desk_mm, y_desk_mm, rot_z_deg=32
 
 
 def place_unstacked_pair(stls):
-    """Side-by-side unstacked arrangement on the walnut desk: Quad on left, MS-A2+Switch Head on right + Coke can center!"""
+    """Side-by-side unstacked arrangement on the walnut desk: Duo on left, MS-A2+Switch Head on right + Coke can center!"""
     m_b, m_f, m_r, m_g, m_t = HR.make_colorway_mats("twotone_dark_gray_orange")
     m_foam = HR.make_simple_mat("Pair_Foam",(14, 16, 19),    rough=0.96, metal=0.0)
     m_fan  = HR.make_simple_mat("Pair_Fan", (20, 22, 26),    rough=0.40, metal=0.14)
     m_bolt = HR.make_metal_mat("Pair_Bolt", (26, 28, 32),    rough=0.24, metal=0.92)
     m_hex  = HR.make_simple_mat("Pair_Hex", (8, 9, 11),      rough=0.65)
-    q4_b, q4_f, q4_g, hd_b, hd_f, hd_g, hd_t = stls
+    d2_b, d2_f, d2_g, hd_b, hd_f, hd_g, hd_t = stls
     ox, oy = +32.0, +76.0
 
-    # Left: Quad
-    qr = bpy.data.objects.new("Pair_Quad", None); bpy.context.scene.collection.objects.link(qr)
+    # Left: Duo (128.0 mm tall, single Phanteks T30-120 @ Z=64.0, 116 mm 40PPI foam, 6x M4 SHCS)
+    qr = bpy.data.objects.new("Pair_Duo", None); bpy.context.scene.collection.objects.link(qr)
     qr.location = (-175.0 * MM, +20.0 * MM, 3.2 * MM); qr.rotation_euler = (0.0, 0.0, math.radians(32.0))
-    HR.add_mesh("P_QB", q4_b, m_b, (ox, oy, 0.0)).parent = qr
-    HR.add_bezel_two_tone("P_QF", q4_f, m_f, m_r, (ox, oy, 0.0)).parent = qr
-    HR.add_mesh("P_QG", q4_g, m_g, (ox, oy, 0.0)).parent = qr
-    HR.add_box("P_Fm4", -153.0 + ox, -121.0 + oy, 6.0, 5.4, 122.0, 234.0, m_foam).parent = qr
-    for fz in (63.0, 183.0):
-        HR.add_real_t30_fan(f"P_F4_{int(fz)}", -133.0 + ox, -121.0 + oy, fz, m_fan, m_fan, qr)
-    for i, (by, bz) in enumerate([(-121.0 + dy, cz + dz) for cz in (63.0, 183.0) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, 14.0), (-18.5, 123.3), (-18.5, 232.6)]):
-        s = HR.add_cyl(f"PQ_M4_{i}", 0, 0, 0, 3.5, 3.2, m_bolt, verts=20); s.rotation_euler = (0.0, math.radians(90.0), 0.0); s.location = ((-158.6 + ox) * MM, (by + oy) * MM, bz * MM); s.parent = qr
-        h = HR.add_cyl(f"PQ_H_{i}", 0, 0, 0, 1.75, 1.0, m_hex, verts=6); h.rotation_euler = (0.0, math.radians(90.0), 0.0); h.location = ((-159.9 + ox) * MM, (by + oy) * MM, bz * MM); h.parent = qr
+    HR.add_mesh("P_DB", d2_b, m_b, (ox, oy, 0.0)).parent = qr
+    HR.add_bezel_two_tone("P_DF", d2_f, m_f, m_r, (ox, oy, 0.0)).parent = qr
+    HR.add_mesh("P_DG", d2_g, m_g, (ox, oy, 0.0)).parent = qr
+    HR.add_box("P_Fm2", -153.0 + ox, -121.0 + oy, 6.0, 5.4, 122.0, 116.0, m_foam).parent = qr
+    HR.add_real_t30_fan("P_F2_64", -133.0 + ox, -121.0 + oy, 64.0, m_fan, m_fan, qr)
+    for i, (by, bz) in enumerate([(-121.0 + dy, 64.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)] + [(-18.5, 14.0), (-18.5, 114.0)]):
+        s = HR.add_cyl(f"PD_M4_{i}", 0, 0, 0, 3.5, 3.2, m_bolt, verts=20); s.rotation_euler = (0.0, math.radians(90.0), 0.0); s.location = ((-158.6 + ox) * MM, (by + oy) * MM, bz * MM); s.parent = qr
+        h = HR.add_cyl(f"PD_H_{i}", 0, 0, 0, 1.75, 1.0, m_hex, verts=6); h.rotation_euler = (0.0, math.radians(90.0), 0.0); h.location = ((-159.9 + ox) * MM, (by + oy) * MM, bz * MM); h.parent = qr
 
     # Right: MS-A2 + Switch Head-Unit
     hr = bpy.data.objects.new("Pair_Head", None); bpy.context.scene.collection.objects.link(hr)

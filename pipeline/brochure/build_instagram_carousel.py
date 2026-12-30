@@ -195,7 +195,7 @@ def ig_01_cover():
     ov_fg, ov_sh = Image.new("RGBA", (S, S), (0, 0, 0, 0)), Image.new("RGBA", (S, S), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
 
-    dfg.text((64, 54), "v2.3 · BAUHAUS OUTSIDE · GAUDÍ INSIDE", font=mono(True, 25), fill=ORANGE)
+    dfg.text((64, 54), "v2.4 · BAUHAUS OUTSIDE · GAUDÍ INSIDE", font=mono(True, 25), fill=ORANGE)
     draw_slide_num(dfg, "01", "dark")
 
     dsh.text((64, 102), "DGX STACK", font=sans("Black", 156), fill=SHADOW)
@@ -224,7 +224,7 @@ def ig_02_footprint_scale():
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
 
     # Clean Warm Paper Header Band
-    dfg.text((64, 52), "UNIFIED COMPACT FOOTPRINT · v2.3", font=mono(True, 24), fill=ORANGE)
+    dfg.text((64, 52), "UNIFIED COMPACT FOOTPRINT · v2.4", font=mono(True, 24), fill=ORANGE)
     draw_slide_num(dfg, "02", "paper")
     dfg.text((64, 98), "241 × 216 MM", font=sans("Black", 104), fill=INK_DARK)
     dfg.text((64, 218), "2× Duo + Head · 401 mm H · 0 mid-print spool swaps", font=sans("Medium", 35), fill=INK_MUTED)
@@ -436,7 +436,7 @@ def ig_08_filter_and_hardware():
     im1, cb1 = fit_crop(load_slr("26_filter_slide_out_cleaning_slr.png"), S, th, fx=0.47, fy=0.48)
     im1 = add_vignette(im1, top_h=230, bot_h=100, top_a=195, bot_a=130)
     canvas.paste(im1, (0, 0))
-    dfg.text((64, 48), "PETG-CF BEZEL + 3.4 MM ORANGE GUARD · v2.3", font=mono(True, 24), fill=ORANGE)
+    dfg.text((64, 48), "PETG-CF BEZEL + 3.4 MM ORANGE GUARD · v2.4", font=mono(True, 24), fill=ORANGE)
     draw_slide_num(dfg, "08", "dark")
     dsh.text((66, 90), "ANTI-SUCK 40 PPI FILTER", font=sans("Black", 66), fill=SHADOW)
     dfg.text((64, 88), "ANTI-SUCK 40 PPI FILTER", font=sans("Black", 66), fill=WHITE)
@@ -476,7 +476,7 @@ def ig_09_one_cord():
     # Just 3 crystal-clear, separate, large pill tags with generous right margin!
     draw_pill_tag(dfg, dsh, 0, 0, S, S, cb, 0.595, 0.195, 0.675, 0.190, "left", "8-PORT SWITCH")
     draw_pill_tag(dfg, dsh, 0, 0, S, S, cb, 0.595, 0.312, 0.675, 0.320, "left", "MS-A2 + PCIE NIC")
-    draw_pill_tag(dfg, dsh, 0, 0, S, S, cb, 0.655, 0.745, 0.685, 0.745, "left", "SLIDE-ON NA-FC1")
+    draw_pill_tag(dfg, dsh, 0, 0, S, S, cb, 0.655, 0.725, 0.685, 0.725, "left", "FRENCH-CLEAT NA-FC1")
 
     save_ig(base, ov_sh, ov_fg, "IG_09_one_cord.png")
 
@@ -496,7 +496,7 @@ def ig_10_zero_supports_cta():
     # Bottom 43%: Bold Warm Archival Paper Open-Source CTA Closer!
     y0 = th + 54
     dfg.text((64, y0), "ZERO SUPPORTS.", font=sans("Black", 122), fill=INK_DARK)
-    dfg.text((64, y0 + 148), "v2.3 · -21% to -28% FDM · -38% to -45% noise", font=sans("Bold", 38), fill=INK_MUTED)
+    dfg.text((64, y0 + 148), "v2.4 · -21% to -27% FDM · -38% to -45% noise", font=sans("Bold", 38), fill=INK_MUTED)
 
     geo = _CI.get("geometry", {})
     pmat = _CI.get("partner_matrix", {})

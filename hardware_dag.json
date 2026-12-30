@@ -169,6 +169,8 @@
         "ci_report.json",
         "ci_artifacts/fields/*.json",
         "partner_models.json",
+        "desktop_stack/stls/**/*.stl",
+        "tower/stls/*.stl",
         "pipeline/scientific/gen_scientific_figures.py"
       ],
       "outputs": [
@@ -188,6 +190,7 @@
       "deps": ["ci:partners"],
       "inputs": [
         "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
+        "desktop_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl",
         "desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
         "pipeline/slr/render_quad_hasselblad_30.py",
         "pipeline/slr/cluster_render_stream.py"
@@ -209,7 +212,7 @@
     {
       "id": "slr:fit_tests",
       "stage": "slr",
-      "description": "Blender Cycles technical bright-studio fit-test & exploded assembly renders across every Desktop & Tower hardware product (12 plates fanned across 4 Sparks)",
+      "description": "Blender Cycles technical bright-studio fit-test & exploded assembly renders across every Desktop & Tower hardware product (10 plates fanned across 4 Sparks)",
       "deps": ["ci:partners"],
       "inputs": [
         "desktop_stack/stls/**/*.stl",
@@ -228,7 +231,7 @@
       "execution": {
         "kind": "cluster_shard",
         "shards": [
-          "FIT_01", "FIT_02", "FIT_03", "FIT_04",
+          "FIT_01", "FIT_02",
           "FIT_05", "FIT_06", "FIT_07", "FIT_08",
           "FIT_09", "FIT_10", "FIT_11", "FIT_12"
         ],
@@ -251,10 +254,10 @@
       ],
       "outputs": ["desktop_stack/media/renders/*.jpg"],
       "cwd": ".",
-      "command": "blender --background --python pipeline/slr/render_hyperreal_4k.py",
+      "command": "blender --background --python pipeline/slr/render_hyperreal_4k.py -- --plates lineup,front_winner,rear_winner,disassembled",
       "execution": {
         "kind": "cluster_shard",
-        "shards": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08"],
+        "shards": ["lineup", "front_winner", "rear_winner", "disassembled"],
         "sync_in": ["desktop_stack/stls", "pipeline/slr"],
         "sync_out": ["desktop_stack/media/renders"],
         "shard_command": "blender --background --python pipeline/slr/render_hyperreal_4k.py -- --plates {shards_csv}"
@@ -328,24 +331,27 @@
     {
       "id": "video:launch",
       "stage": "video",
-      "description": "Master end-to-end 1080p/4K launch film & technical showcase videos from verified renders and magazines",
+      "description": "Master end-to-end 1080p technical launch & thermal flow videos directly from verified v2.4 STLs and ci_report.json",
       "deps": ["magazine:desktop", "magazine:tower"],
       "inputs": [
         "ci_report.json",
+        "desktop_stack/stls/**/*.stl",
+        "tower/stls/*.stl",
         "desktop_stack/media/catalog/*.jpg",
         "tower/media/brochure/*.jpg",
-        "pipeline/video/render_technical_videos.py",
-        "pipeline/video/04_master_film.py"
+        "pipeline/slr/render_tower_slr.py",
+        "pipeline/slr/enable_gb10_optix.py",
+        "pipeline/video/render_technical_videos.py"
       ],
       "outputs": [
-        "desktop_stack/media/videos/*.mp4",
-        "tower/media/videos/*.mp4"
+        "desktop_stack/media/videos/dgx_stack_launch_1080p.mp4",
+        "tower/media/videos/dgxtower_launch_1080p.mp4"
       ],
       "cwd": ".",
-      "command": "python3 pipeline/video/render_technical_videos.py && python3 pipeline/video/04_master_film.py",
+      "command": "blender --background --python pipeline/video/render_technical_videos.py -- --stage render --video desktop && python3 pipeline/video/render_technical_videos.py --stage encode --video desktop && blender --background --python pipeline/video/render_technical_videos.py -- --stage render --video tower && python3 pipeline/video/render_technical_videos.py --stage encode --video tower",
       "execution": {
         "kind": "cluster_gpu",
-        "sync_in": ["ci_report.json", "desktop_stack/media", "tower/media", "pipeline/video"],
+        "sync_in": ["ci_report.json", "desktop_stack/stls", "tower/stls", "desktop_stack/media", "tower/media", "pipeline/slr", "pipeline/video"],
         "sync_out": ["desktop_stack/media/videos", "tower/media/videos"]
       }
     }

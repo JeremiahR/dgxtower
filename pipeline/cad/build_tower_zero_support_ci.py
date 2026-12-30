@@ -1218,13 +1218,14 @@ def build_msa2_body() -> m3d.Manifold:
     # 45-deg gothic PWM cable pass-throughs (keep fan_div continuous to ceiling -> 0 islands, 100% rigid splitter!)
     body = body - build_pwm_gothic_slots(nac_y1)
 
-    # Symmetric rear-lip cable chases (open to Y=222 -> 0 overhang!)
+    # Symmetric rear-lip cable chases (open to Y=222 -> 0 overhang; lower cubes shifted inboard to X=41..73 & 181..213
+    # matching LockBar C-gates so both Rear LockBar M4 nut bosses at X=27.5..40.5 & 213.5..226.5 stay 100% solid & captive!)
     chase_l = (
-        m3d.Manifold.cube([38.0, 20.0, 16.5]).translate([184.0, 204.0, -0.5]) +
+        m3d.Manifold.cube([32.0, 20.0, 16.5]).translate([181.0, 204.0, -0.5]) +
         m3d.Manifold.cube([38.0, 20.0, 16.5]).translate([184.0, 204.0, 72.0])
     )
     chase_r = (
-        m3d.Manifold.cube([38.0, 20.0, 16.5]).translate([32.0, 204.0, -0.5]) +
+        m3d.Manifold.cube([32.0, 20.0, 16.5]).translate([41.0, 204.0, -0.5]) +
         m3d.Manifold.cube([38.0, 20.0, 16.5]).translate([32.0, 204.0, 72.0])
     )
     body = body - chase_l - chase_r

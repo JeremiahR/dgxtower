@@ -55,6 +55,12 @@ pub struct ModuleMechanicsReport {
     pub rear_plenum_leak_rays: usize,
     pub rear_plenum_sealed_pass: bool,
     pub optional_nafc1_clip_pass: Option<bool>,
+    #[serde(default)]
+    pub pocket_min_wall_mm: Option<f64>,
+    #[serde(default)]
+    pub pocket_walls_pass: Option<bool>,
+    #[serde(default)]
+    pub pocket_wall_audits: Vec<PocketWallAudit>,
     pub stacking_interlock_collisions: Option<usize>,
     pub stacking_interlock_lock_hits: Option<usize>,
     pub stacking_interlock_pass: Option<bool>,
@@ -73,6 +79,26 @@ pub struct ModuleMechanicsReport {
     pub routed_cables_pass: bool,
     pub pass: bool,
     pub failure_reasons: Vec<String>,
+}
+
+pub const MIN_POCKET_SOLID_WALL_MM: f64 = 1.50;
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PocketWallAudit {
+    pub pocket_name: String,
+    pub x_range_mm: [f64; 2],
+    pub z_shank_mm: f64,
+    pub min_nx_mm: Option<f64>,
+    pub min_px_mm: f64,
+    pub min_ny_mm: f64,
+    pub min_nz_mm: f64,
+    pub min_pz_mm: f64,
+    pub min_load_bearing_mm: f64,
+    pub overall_min_mm: f64,
+    pub worst_wall: String,
+    pub worst_xyz_mm: [f64; 3],
+    pub breach_rays: usize,
+    pub pass: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -112,7 +138,8 @@ struct DesktopModuleSpec {
     fan_bolt_len_mm: f64,
     boss_pts: Vec<(f64, f64)>,
     rear_bolt_pts: Vec<(f64, f64)>,
-    nafc1_clip_z_mount: Option<f64>,
+    /// Optional universal NA-FC1 French-cleat mount `(x_max_asm, z_mount)` directly on Monolith Body
+    nafc1_clip_mount: Option<(f64, f64)>,
 }
 
 fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
@@ -146,7 +173,7 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
                 (-96.25, 77.75),
             ],
             rear_bolt_pts: vec![(-38.5, 14.0), (-38.5, 70.0)],
-            nafc1_clip_z_mount: None,
+            nafc1_clip_mount: Some((-94.9, 24.0)),
         },
         DesktopModuleSpec {
             id: "2x_duo",
@@ -169,7 +196,7 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
                 (-68.5, 116.5),
             ],
             rear_bolt_pts: vec![(-18.5, 14.0), (-18.5, 114.0)],
-            nafc1_clip_z_mount: Some(44.0),
+            nafc1_clip_mount: Some((-84.3, 44.0)),
         },
         DesktopModuleSpec {
             id: "4x_quad",
@@ -192,7 +219,7 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
             fan_bolt_len_mm: 45.0,
             boss_pts: quad_boss,
             rear_bolt_pts: vec![(-18.5, 14.0), (-18.5, 123.3), (-18.5, 232.6)],
-            nafc1_clip_z_mount: Some(94.0),
+            nafc1_clip_mount: Some((-84.3, 94.0)),
         },
         DesktopModuleSpec {
             id: "msa2_switch_head",
@@ -215,7 +242,7 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
                 (-68.5, 124.5),
             ],
             rear_bolt_pts: vec![(-18.5, 14.0), (-18.5, 130.0)],
-            nafc1_clip_z_mount: None,
+            nafc1_clip_mount: Some((-118.9, 54.0)),
         },
     ]
 }
@@ -254,16 +281,19 @@ pub fn restore_desktop_bezel(mesh: &StlMesh, x_min_asm: f64, y_bez_end: f64, z_t
     rot.transformed(|p| [p[0] + dx, p[1] + dy, p[2] + dz])
 }
 
-/// Desktop Optional NA-FC1 Rear Clip (`print_up = (0, 0, 1)`).
-pub fn restore_clip_assembly(mesh: &StlMesh, z_mount: f64) -> StlMesh {
-    let dx = -104.0 - mesh.bbox_min[0];
-    let dy = 30.2 - mesh.bbox_min[1];
-    let dz = z_mount - mesh.bbox_min[2];
-    mesh.transformed(|p| [p[0] + dx, p[1] + dy, p[2] + dz])
+/// Desktop Optional NA-FC1 Rear Clip (`print_up = (-1, 0, 0)` -> `rotate([0, +90, 0])`):
+/// Right wall + 2x rigid 45° French-cleat drop-in L-hooks lie flat on print bed!
+/// Inverse maps `(x, y, z)_stl -> (-z, y, x)_asm`, anchored at `X_max = x_max_asm`, `Y_max = +59.4`, `Z_min = z_mount`.
+pub fn restore_clip_assembly(mesh: &StlMesh, x_max_asm: f64, z_mount: f64) -> StlMesh {
+    let rot = mesh.transformed(|p| [-p[2], p[1], p[0]]);
+    let dx = x_max_asm - rot.bbox_max[0];
+    let dy = 59.4 - rot.bbox_max[1];
+    let dz = z_mount - rot.bbox_min[2];
+    rot.transformed(|p| [p[0] + dx, p[1] + dy, p[2] + dz])
 }
 
 /// Tower Front Plate / Router (`print_up = (0, 1, 0)`): `X=[0, 254]`, `Y_min = 0.0`, `Z_min = 0.0`.
-fn restore_tower_front_plate(mesh: &StlMesh) -> StlMesh {
+pub fn restore_tower_front_plate(mesh: &StlMesh) -> StlMesh {
     let rot = mesh.transformed(|p| [p[0], p[2], -p[1]]);
     let dx = 127.0 - 0.5 * (rot.bbox_min[0] + rot.bbox_max[0]);
     let dy = 0.0 - rot.bbox_min[1];
@@ -271,10 +301,28 @@ fn restore_tower_front_plate(mesh: &StlMesh) -> StlMesh {
     rot.transformed(|p| [p[0] + dx, p[1] + dy, p[2] + dz])
 }
 
+/// Tower Forward Fan Collar / FrontCassette Bezel (`print_up = (0, 1, 0)`): centered at `X = 127.0`, `Y_min = y_min_asm`, `Z_min = 0.0`.
+pub fn restore_tower_collar(mesh: &StlMesh, y_min_asm: f64) -> StlMesh {
+    let rot = mesh.transformed(|p| [p[0], p[2], -p[1]]);
+    let dx = 127.0 - 0.5 * (rot.bbox_min[0] + rot.bbox_max[0]);
+    let dy = y_min_asm - rot.bbox_min[1];
+    let dz = 0.0 - rot.bbox_min[2];
+    rot.transformed(|p| [p[0] + dx, p[1] + dy, p[2] + dz])
+}
+
+/// Tower Behind-Fan 40 PPI Foam Cage (`print_up = (0, -1, 0)`): centered at `(cx_asm, cz_asm)`, `Y_min = y_min_asm`.
+pub fn restore_tower_foam_cage(mesh: &StlMesh, cx_asm: f64, y_min_asm: f64, cz_asm: f64) -> StlMesh {
+    let rot = mesh.transformed(|p| [p[0], -p[2], p[1]]);
+    let dx = cx_asm - 0.5 * (rot.bbox_min[0] + rot.bbox_max[0]);
+    let dy = y_min_asm - rot.bbox_min[1];
+    let dz = cz_asm - 0.5 * (rot.bbox_min[2] + rot.bbox_max[2]);
+    rot.transformed(|p| [p[0] + dx, p[1] + dy, p[2] + dz])
+}
+
 /// Tower Shroud Body (`GB10_Airflow_Case_Body` / `MSA2_Airflow_Case_Body`, `print_up = (0, 1, 0)`):
 /// Anchors `X = 127.0` using the symmetric front solid bulkhead (`Y_local < 10.0` -> `X in [30..224]`) so
 /// asymmetric right-wall PWM cable clips NEVER bias X alignment! `Y_min = 6.0`, `Z_min = 0.0`.
-fn restore_tower_body(mesh: &StlMesh) -> StlMesh {
+pub fn restore_tower_body(mesh: &StlMesh) -> StlMesh {
     let rot = mesh.transformed(|p| [p[0], p[2], -p[1]]);
     let y0 = rot.bbox_min[1];
     let mut bx_min = f64::INFINITY;
@@ -303,7 +351,7 @@ fn restore_tower_body(mesh: &StlMesh) -> StlMesh {
 }
 
 /// Tower Rear LockBar (`print_up = (0, 0, 1)`): symmetric in X around 127.0, `Y_min = y_min_asm`, `Z_min = z_min_asm`.
-fn restore_tower_lockbar(mesh: &StlMesh, y_min_asm: f64, z_min_asm: f64) -> StlMesh {
+pub fn restore_tower_lockbar(mesh: &StlMesh, y_min_asm: f64, z_min_asm: f64) -> StlMesh {
     let dx = 127.0 - 0.5 * (mesh.bbox_min[0] + mesh.bbox_max[0]);
     let dy = y_min_asm - mesh.bbox_min[1];
     let dz = z_min_asm - mesh.bbox_min[2];
@@ -312,7 +360,7 @@ fn restore_tower_lockbar(mesh: &StlMesh, y_min_asm: f64, z_min_asm: f64) -> StlM
 
 /// Tower Rear Rail Bracket Left (`print_up = (-1, 0, 0)` -> `rotate([0, +90, 0])`):
 /// Inverse maps `(x, y, z)_stl -> (-z, y, x)_asm`, anchored at `X_min=0.0, Y_min=126.0, Z_min=44.0` (nominal Y=240).
-fn restore_tower_bracket_left(mesh: &StlMesh) -> StlMesh {
+pub fn restore_tower_bracket_left(mesh: &StlMesh) -> StlMesh {
     let rot = mesh.transformed(|p| [-p[2], p[1], p[0]]);
     let dx = 0.0 - rot.bbox_min[0];
     let dy = 126.0 - rot.bbox_min[1];
@@ -322,7 +370,7 @@ fn restore_tower_bracket_left(mesh: &StlMesh) -> StlMesh {
 
 /// Tower Rear Rail Bracket Right (`print_up = (+1, 0, 0)` -> `rotate([0, -90, 0])`):
 /// Inverse maps `(x, y, z)_stl -> (z, y, -x)_asm`, anchored at `X_max=254.0, Y_min=126.0, Z_min=44.0` (nominal Y=240).
-fn restore_tower_bracket_right(mesh: &StlMesh) -> StlMesh {
+pub fn restore_tower_bracket_right(mesh: &StlMesh) -> StlMesh {
     let rot = mesh.transformed(|p| [p[2], p[1], -p[0]]);
     let dx = RACK_W - rot.bbox_max[0];
     let dy = 126.0 - rot.bbox_min[1];
@@ -331,7 +379,7 @@ fn restore_tower_bracket_right(mesh: &StlMesh) -> StlMesh {
 }
 
 /// Split a multi-shell STL into its connected triangle components sorted by triangle count descending.
-fn split_connected_components(mesh: &StlMesh) -> Vec<StlMesh> {
+pub fn split_connected_components(mesh: &StlMesh) -> Vec<StlMesh> {
     let n = mesh.triangles.len();
     if n == 0 {
         return Vec::new();
@@ -719,7 +767,22 @@ pub fn audit_captive_m4_nut_occlusion(
         center[2] + 2.0 * stop_dir[2],
     ];
     let stop_hits = check_fastener_collisions(&[body], &make_nut(stop_c, 0.0, true));
-    let occluded_ok = seated_hits == 0 && rot30_hits > 0 && clamp_hits > 0 && stop_hits > 0;
+    // Gravity (-Z) & diagonal (stop_dir + -Z) retention: ensures no cable chase or relief cutout
+    // amputates the nut pocket floor so the M4 hex nut can fall out under gravity!
+    let grav_c = [center[0], center[1], center[2] - 1.8];
+    let grav_neg_z_hits = check_fastener_collisions(&[body], &make_nut(grav_c, 0.0, true));
+    let diag_c = [
+        center[0] + 1.8 * stop_dir[0],
+        center[1] + 1.8 * stop_dir[1],
+        center[2] - 1.8,
+    ];
+    let diag_stop_grav_hits = check_fastener_collisions(&[body], &make_nut(diag_c, 0.0, true));
+    let occluded_ok = seated_hits == 0
+        && rot30_hits > 0
+        && clamp_hits > 0
+        && stop_hits > 0
+        && grav_neg_z_hits > 0
+        && diag_stop_grav_hits > 0;
     (seated_hits, occluded_ok)
 }
 
@@ -1055,9 +1118,219 @@ pub fn audit_pwm_aperture_tightness(
     (round2(area), round2(width), round2(height), border_all_solid)
 }
 
-/// Verify Zero-Flex Rigid Drop-In & Hook Assembly Path for a Rear Gate against its Body:
-///   - Step 1 (Horizontal Insert at `dz = +drop_z_mm`): sweeps `dy` from `+22.0 -> 0.0 mm` (`0` collisions!)
-///   - Step 2 (Vertical Drop at `dy = 0.0 mm`): sweeps `dz` from `+drop_z_mm -> 0.0 mm` (`0` collisions!)
+/// Exact Moller-Trumbore ray-triangle hit distance `t > 0` along unit ray `origin + t * dir`
+/// (inclusive of shared triangle boundaries so rays never slip between adjacent facets).
+fn ray_tri_distance(origin: Vec3, dir: Vec3, tri: &Triangle) -> Option<f64> {
+    let e1 = sub3(tri.v[1], tri.v[0]);
+    let e2 = sub3(tri.v[2], tri.v[0]);
+    let h = cross3(dir, e2);
+    let a = dot3(e1, h);
+    if a.abs() < 1e-11 {
+        return None;
+    }
+    let f = 1.0 / a;
+    let s = sub3(origin, tri.v[0]);
+    let u = f * dot3(s, h);
+    if !(-1e-6..=(1.0 + 1e-6)).contains(&u) {
+        return None;
+    }
+    let q = cross3(s, e1);
+    let v = f * dot3(dir, q);
+    if v < -1e-6 || u + v > 1.0 + 1e-6 {
+        return None;
+    }
+    let t = f * dot3(e2, q);
+    if t > 1e-6 {
+        Some(t)
+    } else {
+        None
+    }
+}
+
+/// Measure exact first solid wall thickness (mm) from pocket boundary point `wall_pt` along outward unit `dir`.
+/// Returns `(thickness_mm, breached)` where `breached = true` (`thickness_mm = 0.0`) if the pocket wall is missing/breached.
+pub fn measure_local_wall_ray(local_tris: &[&Triangle], wall_pt: Vec3, dir: Vec3) -> (f64, bool) {
+    let p_start = [
+        wall_pt[0] - 0.05 * dir[0],
+        wall_pt[1] - 0.05 * dir[1],
+        wall_pt[2] - 0.05 * dir[2],
+    ];
+    let mut hits = Vec::new();
+    for &tri in local_tris {
+        if let Some(t) = ray_tri_distance(p_start, dir, tri) {
+            hits.push(t);
+        }
+    }
+    if hits.is_empty() {
+        return (0.0, true);
+    }
+    hits.sort_by(|a, b| a.total_cmp(b));
+    let mut dedup: Vec<f64> = Vec::with_capacity(hits.len());
+    for h in hits {
+        if dedup.last().map_or(true, |&last| (h - last).abs() > 1e-3) {
+            dedup.push(h);
+        }
+    }
+    if dedup.len() < 2 || dedup[0] > 0.35 {
+        return (0.0, true);
+    }
+    (dedup[1] - dedup[0], false)
+}
+
+/// Measure exact minimum solid wall thickness around a rigid 45° French-cleat keyhole pocket
+/// (`X = [x0..x1]`, `Y = [+14.6..+30.0]`, `Z = [z_shank_bot - 4.55 .. z_shank_bot + 11.45]`)
+/// across ALL solid faces (`-X` if `check_nx`, `+X`, `-Y`, `-Z`, `+Z`), explicitly capturing
+/// exterior V-groove roots, corner chamfers, interior V-channels, PWM grooves, and neighbor pockets!
+pub fn audit_pocket_wall_thickness(
+    body: &StlMesh,
+    pocket_name: &str,
+    x0: f64,
+    x1: f64,
+    z_shank_bot: f64,
+    check_nx: bool,
+) -> PocketWallAudit {
+    // Keep full body extent along every ray-travel direction so walls thicker than 26 mm
+    // (e.g. -Y bulkhead 40..200 mm or +Z roof 35..58 mm) always register their true exit face!
+    let pad_t = 1.5;
+    let z_p0 = z_shank_bot - 4.55;
+    let z_p1 = z_shank_bot + 11.45;
+    let tris_x: Vec<&Triangle> = body
+        .triangles
+        .iter()
+        .filter(|t| {
+            let (mn, mx) = tri_aabb(t);
+            mx[1] >= 14.6 - pad_t && mn[1] <= 30.2 && mx[2] >= z_p0 - pad_t && mn[2] <= z_p1 + pad_t
+        })
+        .collect();
+    let tris_y: Vec<&Triangle> = body
+        .triangles
+        .iter()
+        .filter(|t| {
+            let (mn, mx) = tri_aabb(t);
+            mx[0] >= x0 - pad_t && mn[0] <= x1 + pad_t && mx[2] >= z_p0 - pad_t && mn[2] <= z_p1 + pad_t
+        })
+        .collect();
+    let tris_z: Vec<&Triangle> = body
+        .triangles
+        .iter()
+        .filter(|t| {
+            let (mn, mx) = tri_aabb(t);
+            mx[0] >= x0 - pad_t && mn[0] <= x1 + pad_t && mx[1] >= 14.6 - pad_t && mn[1] <= 30.2
+        })
+        .collect();
+
+    let pocket_z_min = |y: f64| -> f64 {
+        if y <= 18.6 {
+            z_shank_bot - 4.55
+        } else if y <= 22.8 {
+            (z_shank_bot - 4.55) + (y - 18.6)
+        } else {
+            z_shank_bot - 0.35
+        }
+    };
+
+    let mut min_nx = f64::INFINITY;
+    let mut min_px = f64::INFINITY;
+    let mut min_ny = f64::INFINITY;
+    let mut min_nz = f64::INFINITY;
+    let mut min_pz = f64::INFINITY;
+    let mut min_load_bearing = f64::INFINITY;
+    let mut overall_min = f64::INFINITY;
+    let mut worst_wall = String::new();
+    let mut worst_xyz = [x0, 14.6, z_shank_bot];
+    let mut breach_rays = 0usize;
+
+    let mut record = |wall: &str, t: f64, breached: bool, pt: Vec3, in_hook_zone: bool| {
+        if breached {
+            breach_rays += 1;
+        }
+        if in_hook_zone && t < min_load_bearing {
+            min_load_bearing = t;
+        }
+        if t < overall_min {
+            overall_min = t;
+            worst_wall = wall.to_string();
+            worst_xyz = [round2(pt[0]), round2(pt[1]), round2(pt[2])];
+        }
+    };
+
+    // 1. Scan -X and +X lateral pocket walls across full pocket depth Y = 14.85 .. 29.60 mm (0.45 mm grid)
+    let mut y = 14.8513_f64;
+    while y <= 29.62 {
+        let in_hook = y <= 27.50;
+        let z_lo = pocket_z_min(y) + 0.22;
+        let z_hi = z_shank_bot + 11.45 - 0.22;
+        let mut z = z_lo + 0.0017;
+        while z <= z_hi {
+            if check_nx {
+                let pt = [x0, y, z];
+                let (t, br) = measure_local_wall_ray(&tris_x, pt, [-1.0, 0.0, 0.0]);
+                min_nx = min_nx.min(t);
+                record("-X", t, br, pt, in_hook);
+            }
+            let pt_p = [x1, y, z];
+            let (tp, brp) = measure_local_wall_ray(&tris_x, pt_p, [1.0, 0.0, 0.0]);
+            min_px = min_px.min(tp);
+            record("+X", tp, brp, pt_p, in_hook);
+            z += 0.45;
+        }
+        y += 0.45;
+    }
+
+    // 2. Scan -Y front stop wall (Y = 14.60 mm), -Z bottom chin wall, and +Z top roof wall
+    let x_scan_lo = if check_nx { x0 + 0.25 } else { (x0 + 0.25).max(79.25) };
+    let x_scan_hi = x1 - 0.25;
+    let mut x = x_scan_lo + 0.0011;
+    while x <= x_scan_hi + 1e-6 {
+        let mut zf = (z_shank_bot - 4.30) + 0.0019;
+        while zf <= z_shank_bot + 11.20 {
+            let pt = [x, 14.6, zf];
+            let (t, br) = measure_local_wall_ray(&tris_y, pt, [0.0, -1.0, 0.0]);
+            min_ny = min_ny.min(t);
+            record("-Y", t, br, pt, true);
+            zf += 0.60;
+        }
+        let mut yc = 14.8513_f64;
+        while yc <= 18.35 {
+            let pt = [x, yc, z_shank_bot - 4.55];
+            let (t, br) = measure_local_wall_ray(&tris_z, pt, [0.0, 0.0, -1.0]);
+            min_nz = min_nz.min(t);
+            record("-Z", t, br, pt, true);
+            yc += 0.60;
+        }
+        let mut yr = 14.8513_f64;
+        while yr <= 29.40 {
+            let pt = [x, yr, z_shank_bot + 11.45];
+            let (t, br) = measure_local_wall_ray(&tris_z, pt, [0.0, 0.0, 1.0]);
+            min_pz = min_pz.min(t);
+            record("+Z", t, br, pt, yr <= 27.50);
+            yr += 0.60;
+        }
+        x += 0.50;
+    }
+
+    let pass = overall_min >= MIN_POCKET_SOLID_WALL_MM && breach_rays == 0;
+    PocketWallAudit {
+        pocket_name: pocket_name.to_string(),
+        x_range_mm: [round2(x0), round2(x1)],
+        z_shank_mm: round2(z_shank_bot),
+        min_nx_mm: if check_nx { Some(round2(min_nx)) } else { None },
+        min_px_mm: round2(min_px),
+        min_ny_mm: round2(min_ny),
+        min_nz_mm: round2(min_nz),
+        min_pz_mm: round2(min_pz),
+        min_load_bearing_mm: round2(min_load_bearing),
+        overall_min_mm: round2(overall_min),
+        worst_wall,
+        worst_xyz_mm: worst_xyz,
+        breach_rays,
+        pass,
+    }
+}
+
+/// Verify Zero-Flex Rigid Drop-In & Hook Assembly Path for a Rear Gate / Clip against its Body:
+///   - Step 1 (Horizontal Insert at `dz = +drop_z_mm`): sweeps `dy` from `+22.0 -> 0.0 mm` at fine `1.0 mm` steps (`0` collisions!)
+///   - Step 2 (Vertical Drop at `dy = 0.0 mm`): sweeps `dz` from `+drop_z_mm -> 0.0 mm` at fine `0.5 mm` steps (`0` collisions!)
 /// Returns `(insert_collisions, drop_collisions)`.
 pub fn audit_rigid_dropin_path(
     body: &StlMesh,
@@ -1067,13 +1340,15 @@ pub fn audit_rigid_dropin_path(
     roi_max: Vec3,
 ) -> (usize, usize) {
     let mut insert_hits = 0usize;
-    for dy in [22.0_f64, 18.0, 14.0, 10.0, 6.0, 4.0, 2.0, 1.0, 0.0] {
+    for step_y in 0..=22usize {
+        let dy = (22 - step_y) as f64;
         let g = gate.transformed(|p| [p[0], p[1] + dy, p[2] + drop_z_mm]);
         insert_hits += count_mesh_intersections_in_roi(body, &g, roi_min, roi_max);
     }
     let mut drop_hits = 0usize;
-    for frac in [1.0_f64, 0.8, 0.6, 0.4, 0.2, 0.1, 0.0] {
-        let dz = drop_z_mm * frac;
+    let n_dz = ((drop_z_mm / 0.5).round() as usize).max(1);
+    for step_z in 0..=n_dz {
+        let dz = drop_z_mm * ((n_dz - step_z) as f64) / (n_dz as f64);
         let g = gate.transformed(|p| [p[0], p[1], p[2] + dz]);
         drop_hits += count_mesh_intersections_in_roi(body, &g, roi_min, roi_max);
     }
@@ -1396,7 +1671,107 @@ fn audit_desktop_module(
         ));
     }
 
-    // 5. Rack in full hardware models & check 0 collisions + GRAVITY (-Z) & Front/Rear (-Y/+Y) Retention!
+    // 4b. Body Keyhole Pocket Minimum Solid Wall-Thickness Gate (>= 1.50 mm hard gate across ALL NA-FC1 + Rear Gate pockets!)
+    let mut pocket_wall_audits = Vec::new();
+    if spec.is_head {
+        for (bi, &(_, z_seat, _)) in spec.bays.iter().enumerate() {
+            let z_hk = z_seat + if bi == 0 { 6.0 } else { 9.0 };
+            pocket_wall_audits.push(audit_pocket_wall_thickness(
+                &body,
+                &format!("Gate_Left_B{}", bi),
+                -117.0,
+                -113.6,
+                z_hk,
+                true,
+            ));
+            // Head Right Gate pocket is intentionally open on -X into +79.0 bay cavity (zero thin sliver); check +X/-Y/-Z/+Z!
+            pocket_wall_audits.push(audit_pocket_wall_thickness(
+                &body,
+                &format!("Gate_Right_B{}", bi),
+                78.8,
+                81.5,
+                z_hk,
+                false,
+            ));
+        }
+    } else {
+        for (bi, &(_, z_seat, _)) in spec.bays.iter().enumerate() {
+            let z_hk = z_seat + 7.5;
+            pocket_wall_audits.push(audit_pocket_wall_thickness(
+                &body,
+                &format!("Gate_Left_B{}", bi),
+                -81.8,
+                -78.1,
+                z_hk,
+                true,
+            ));
+            pocket_wall_audits.push(audit_pocket_wall_thickness(
+                &body,
+                &format!("Gate_Right_B{}", bi),
+                78.1,
+                81.6,
+                z_hk,
+                true,
+            ));
+        }
+    }
+    if let Some((x_clip_max, z_clip)) = spec.nafc1_clip_mount {
+        let nx0 = x_clip_max - 3.5;
+        let nx1 = x_clip_max + 0.3;
+        pocket_wall_audits.push(audit_pocket_wall_thickness(
+            &body,
+            "NAFC1_Bot",
+            nx0,
+            nx1,
+            z_clip + 8.0,
+            true,
+        ));
+        pocket_wall_audits.push(audit_pocket_wall_thickness(
+            &body,
+            "NAFC1_Top",
+            nx0,
+            nx1,
+            z_clip + 36.0,
+            true,
+        ));
+    }
+    let pocket_min_wall = pocket_wall_audits
+        .iter()
+        .map(|p| p.overall_min_mm)
+        .fold(f64::INFINITY, f64::min);
+    let pocket_walls_ok = pocket_wall_audits.iter().all(|p| p.pass);
+    let pocket_breaches_tot: usize = pocket_wall_audits.iter().map(|p| p.breach_rays).sum();
+    joining_checks.push(CableCorridorResult {
+        name: format!(
+            "Keyhole Pocket Minimum Solid Wall-Thickness Gate (min={:.2} mm, limit >={:.2} mm)",
+            pocket_min_wall, MIN_POCKET_SOLID_WALL_MM
+        ),
+        direction: format!(
+            "{} pockets scanned ({} breach rays)",
+            pocket_wall_audits.len(),
+            pocket_breaches_tot
+        ),
+        colliding_triangles: pocket_breaches_tot,
+        pass: pocket_walls_ok,
+    });
+    for pw in &pocket_wall_audits {
+        if !pw.pass {
+            reasons.push(format!(
+                "Pocket '{}' failed >={:.2} mm solid wall gate: min={:.2} mm on {} @ ({:.2}, {:.2}, {:.2}) mm (hook-zone min={:.2} mm, breach_rays={})",
+                pw.pocket_name,
+                MIN_POCKET_SOLID_WALL_MM,
+                pw.overall_min_mm,
+                pw.worst_wall,
+                pw.worst_xyz_mm[0],
+                pw.worst_xyz_mm[1],
+                pw.worst_xyz_mm[2],
+                pw.min_load_bearing_mm,
+                pw.breach_rays
+            ));
+        }
+    }
+
+    // 5. Rack in full hardware models & check 0 collisions + GRAVITY (-Z), Front/Rear (-Y/+Y) & Lateral (+/-X) Retention!
     let mut hw_hits = 0usize;
     let eps = 0.05;
     if spec.is_head {
@@ -1412,6 +1787,11 @@ fn audit_desktop_module(
             &tray,
             [-115.0, -170.0, spec.bays[1].1 - 1.0],
             [82.0, 32.0, spec.bays[1].1 + 4.0],
+        ) + count_mesh_intersections_in_roi(
+            &gate,
+            &tray,
+            [-115.0, 20.0, spec.bays[1].1 - 1.0],
+            [82.0, 46.0, spec.bays[1].1 + 4.0],
         );
         let tray_grav_hits = count_mesh_intersections_in_roi(
             &body,
@@ -1419,10 +1799,16 @@ fn audit_desktop_module(
             [-115.0, -170.0, spec.bays[1].1 - 3.0],
             [82.0, 32.0, spec.bays[1].1 + 2.0],
         );
-        if tray_seated_hits > 0 || tray_grav_hits == 0 {
+        let tray_gate_block = count_mesh_intersections_in_roi(
+            &gate,
+            &tray.transformed(|p| [p[0], p[1] + 16.0, p[2]]),
+            [-116.0, 25.0, spec.bays[1].1 - 1.0],
+            [83.0, 46.0, spec.bays[1].1 + 4.0],
+        );
+        if tray_seated_hits > 0 || tray_grav_hits == 0 || tray_gate_block == 0 {
             reasons.push(format!(
-                "Head Switch Tray fit/gravity failed (seated_hits={}, grav_-Z_hits={})",
-                tray_seated_hits, tray_grav_hits
+                "Head Switch Tray fit/gravity/gate-lock failed (seated_hits={}, grav_-Z_hits={}, gate_+Y_block={})",
+                tray_seated_hits, tray_grav_hits, tray_gate_block
             ));
         }
 
@@ -1434,30 +1820,87 @@ fn audit_desktop_module(
             [msa2_mn[0], msa2_mn[1], msa2_mn[2] - 2.0],
             [msa2_mx[0], msa2_mx[1], msa2_mx[2] - 2.0],
         );
+        let msa2_front_stop = count_box_hits(
+            &body,
+            [msa2_mn[0], msa2_mn[1] - 4.0, msa2_mn[2]],
+            [msa2_mx[0], msa2_mx[1] - 4.0, msa2_mx[2]],
+        );
         let msa2_rear_stop = count_box_hits(
             &gate,
             [msa2_mn[0], msa2_mn[1] + 15.0, msa2_mn[2]],
             [msa2_mx[0], msa2_mx[1] + 15.0, msa2_mx[2]],
         );
-        if msa2_grav == 0 || msa2_rear_stop == 0 {
+        let msa2_nx_stop = count_box_hits(
+            &body,
+            [msa2_mn[0] - 3.0, msa2_mn[1], msa2_mn[2]],
+            [msa2_mx[0] - 3.0, msa2_mx[1], msa2_mx[2]],
+        );
+        let msa2_px_stop = count_box_hits(
+            &body,
+            [msa2_mn[0] + 3.0, msa2_mn[1], msa2_mn[2]],
+            [msa2_mx[0] + 3.0, msa2_mx[1], msa2_mx[2]],
+        );
+        if msa2_grav == 0
+            || msa2_front_stop == 0
+            || msa2_rear_stop == 0
+            || msa2_nx_stop == 0
+            || msa2_px_stop == 0
+        {
             reasons.push(format!(
-                "Head MS-A2 gravity/rear retention failed (grav_-Z={}, rear_+Y_stop={})",
-                msa2_grav, msa2_rear_stop
+                "Head MS-A2 retention failed (grav_-Z={}, front_-Y={}, rear_+Y={}, -X={}, +X={})",
+                msa2_grav, msa2_front_stop, msa2_rear_stop, msa2_nx_stop, msa2_px_stop
             ));
         }
 
-        let sw_mn = [-16.5 - 90.0 + eps, 27.5 - 145.0 + eps, spec.bays[1].1 + 2.2 + eps];
-        let sw_mx = [-16.5 + 90.0 - eps, 27.5 - eps, spec.bays[1].1 + 2.2 + 34.0 - eps];
+        // Switch seated on Tray_Insert (87.7 mm top) WITH +1.5 mm stock rubber feet (Z_bot = 89.2 mm)!
+        let z_sw_1p5 = spec.bays[1].1 + 2.2 + 1.5;
+        let sw_mn = [-16.5 - 90.0 + eps, 27.5 - 145.0 + eps, z_sw_1p5 + eps];
+        let sw_mx = [-16.5 + 90.0 - eps, 27.5 - eps, z_sw_1p5 + 34.0 - eps];
         hw_hits += count_box_hits(&body, sw_mn, sw_mx)
             + count_box_hits(&gate, sw_mn, sw_mx)
             + count_box_hits(&tray, sw_mn, sw_mx);
         let sw_grav = count_box_hits(
             &tray,
-            [sw_mn[0], sw_mn[1], sw_mn[2] - 2.0],
-            [sw_mx[0], sw_mx[1], sw_mx[2] - 2.0],
+            [sw_mn[0], sw_mn[1], sw_mn[2] - 2.5],
+            [sw_mx[0], sw_mx[1], sw_mx[2] - 2.5],
         );
-        if sw_grav == 0 {
-            reasons.push("Head Switch failed -Z gravity support on Tray_Insert".to_string());
+        // Must NOT slide out +Y past Head_Gate's Z=91.2 mm anti-escape lip (checked with BOTH 1.5 mm AND 2.5 mm rubber feet!)
+        let sw_rear_stop = count_box_hits(
+            &gate,
+            [sw_mn[0], sw_mn[1] + 20.0, sw_mn[2]],
+            [sw_mx[0], sw_mx[1] + 20.0, sw_mx[2]],
+        );
+        let sw_rear_stop_2p5 = count_box_hits(
+            &gate,
+            [sw_mn[0], sw_mn[1] + 20.0, sw_mn[2] + 1.0],
+            [sw_mx[0], sw_mx[1] + 20.0, sw_mx[2] + 1.0],
+        );
+        let sw_front_stop = count_box_hits(
+            &body,
+            [sw_mn[0], -183.0, sw_mn[2]],
+            [sw_mx[0], -38.0, sw_mx[2]],
+        );
+        let sw_nx_stop = count_box_hits(
+            &body,
+            [sw_mn[0] - 7.5, sw_mn[1], sw_mn[2]],
+            [sw_mx[0] - 7.5, sw_mx[1], sw_mx[2]],
+        );
+        let sw_px_stop = count_box_hits(
+            &body,
+            [sw_mn[0] + 7.5, sw_mn[1], sw_mn[2]],
+            [sw_mx[0] + 7.5, sw_mx[1], sw_mx[2]],
+        );
+        if sw_grav == 0
+            || sw_rear_stop == 0
+            || sw_rear_stop_2p5 == 0
+            || sw_front_stop == 0
+            || sw_nx_stop == 0
+            || sw_px_stop == 0
+        {
+            reasons.push(format!(
+                "Head Switch (+1.5/2.5 mm feet) retention failed (grav_-Z={}, rear_+Y_1.5mm={}, rear_+Y_2.5mm={}, front_-Y={}, -X={}, +X={})",
+                sw_grav, sw_rear_stop, sw_rear_stop_2p5, sw_front_stop, sw_nx_stop, sw_px_stop
+            ));
         }
     } else {
         for (bi, &(_, z_seat, _)) in spec.bays.iter().enumerate() {
@@ -1479,10 +1922,25 @@ fn audit_desktop_module(
                 [spk_mn[0], spk_mn[1] + 20.0, spk_mn[2]],
                 [spk_mx[0], spk_mx[1] + 20.0, spk_mx[2]],
             );
-            if spk_grav == 0 || spk_front_stop == 0 || spk_rear_stop == 0 {
+            let spk_nx_stop = count_box_hits(
+                &body,
+                [spk_mn[0] - 2.5, spk_mn[1], spk_mn[2]],
+                [spk_mx[0] - 2.5, spk_mx[1], spk_mx[2]],
+            );
+            let spk_px_stop = count_box_hits(
+                &body,
+                [spk_mn[0] + 2.5, spk_mn[1], spk_mn[2]],
+                [spk_mx[0] + 2.5, spk_mx[1], spk_mx[2]],
+            );
+            if spk_grav == 0
+                || spk_front_stop == 0
+                || spk_rear_stop == 0
+                || spk_nx_stop == 0
+                || spk_px_stop == 0
+            {
                 reasons.push(format!(
-                    "Bay {} GB10 gravity/retention failed (grav_-Z={}, front_-Y={}, rear_+Y={})",
-                    bi + 1, spk_grav, spk_front_stop, spk_rear_stop
+                    "Bay {} GB10 gravity/retention failed (grav_-Z={}, front_-Y={}, rear_+Y={}, -X={}, +X={})",
+                    bi + 1, spk_grav, spk_front_stop, spk_rear_stop, spk_nx_stop, spk_px_stop
                 ));
             }
         }
@@ -1536,8 +1994,8 @@ fn audit_desktop_module(
             "Switch/NIC Full-Width Rear Port Sweep",
             "straight rear (+Y)",
             &both,
-            [-109.5, 29.6, spec.bays[1].1 + 2.7],
-            [76.5, 75.0, spec.bays[1].1 + 49.7],
+            [-109.5, 29.6, spec.bays[1].1 + 5.9],
+            [76.5, 75.0, spec.bays[1].1 + 50.9],
         ));
         corridors.push(check_corridor(
             "Switch Under-Tray DC Power Cord Exit",
@@ -1711,119 +2169,148 @@ fn audit_desktop_module(
         }
     }
 
-    // 8. Optional External Back-Mount Noctua NA-FC1 Rear Clip Verification (on Duo @ Z=44 & Quad @ Z=94!)
-    //    Checks: 100% gate vertical engagement (zero floating overhang!), zero-flex vertical slide-on,
-    //    blind-bottom GRAVITY (-Z) stop, 5-DOF retention (-X/+X/+Y/-Y/diag), NA-FC1 body + Ø17mm dial
-    //    top-drop-in & gravity floor stop, bottom 4-pin Molex pass-through, and Gate+Clip combined drop-in!
+    // 8. Universal External Back-Mount Noctua NA-FC1 Rear Clip Verification across ALL 4 Desktop Modules!
+    //    (Solo @ X=-94.9, Z=24..76 | Duo @ X=-84.3, Z=44..96 | Quad @ X=-84.3, Z=94..146 | Head @ X=-118.9, Z=54..106)
+    //    Uses TWO rigid 45° French-cleat drop-in L-hooks directly into the Monolith Body rear wall!
     let mut optional_clip_pass = None;
     let mut clip_mesh_opt: Option<StlMesh> = None;
-    if let Some(z_clip) = spec.nafc1_clip_z_mount {
+    if let Some((x_clip_max, z_clip)) = spec.nafc1_clip_mount {
         let clip_path =
             repo.join("desktop_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl");
         let clip_raw = StlMesh::load(&clip_path)?;
-        let clip = restore_clip_assembly(&clip_raw, z_clip);
+        let clip = restore_clip_assembly(&clip_raw, x_clip_max, z_clip);
+        let x_sh = x_clip_max - (-84.3);
 
-        // 8a. 100% Vertical Gate Engagement (clip MUST stay strictly inside [gate.bbox_min[2], gate.bbox_max[2]]!)
+        // 8a. Clip stays inside module height envelope [0.8, spec.z_top - 8.0] AND gives >= 26.0 mm desk plug clearance above feet (Z=-3.2)!
+        let desk_plug_clearance_mm = z_clip - (-3.2);
+        let desk_plug_clearance_ok = desk_plug_clearance_mm >= 26.0;
         let vertical_engaged =
-            clip.bbox_min[2] >= gate.bbox_min[2] - 0.05 && clip.bbox_max[2] <= gate.bbox_max[2] + 0.05;
+            clip.bbox_min[2] >= 0.8 && clip.bbox_max[2] <= spec.z_top - 8.0 && desk_plug_clearance_ok;
 
-        // 8b. Zero-Flex Vertical Slide-On Path (dz = +60 -> 0 mm, 0 collisions at EVERY step!)
-        let mut slide_hits = 0usize;
-        for dz in [60.0_f64, 45.0, 30.0, 20.0, 12.0, 6.0, 2.0, 0.0] {
-            let cs = clip.transformed(|p| [p[0], p[1], p[2] + dz]);
-            slide_hits += count_mesh_intersections_in_roi(
-                &body,
-                &cs,
-                [-106.0, 28.0, z_clip - 2.0 + dz],
-                [-72.0, 62.0, z_clip + 56.0 + dz],
-            );
-            slide_hits += count_mesh_intersections_in_roi(
-                &gate,
-                &cs,
-                [-106.0, 28.0, z_clip - 2.0 + dz],
-                [-72.0, 62.0, z_clip + 56.0 + dz],
-            );
-        }
-
-        // 8c. GRAVITY (-Z) Blind Bottom Stop + 5-DOF Retention Lock (-X, +X, +Y, -Y, diag -X/-Y)!
-        let clip_roi_min = [-106.0, 26.0, z_clip - 6.0];
-        let clip_roi_max = [-74.0, 64.0, z_clip + 56.0];
-        let grav_hits = count_mesh_intersections_in_roi(
+        // 8b. Zero-Flex Rigid 45° French-Cleat Up-and-Out Path (1.0 mm steps!) against BOTH Body AND installed Rear Gate,
+        //     PLUS verify Rear Gate lifts & removes independently of the seated NA-FC1 Clip!
+        let (clip_ins_body, clip_drop_body) = audit_rigid_dropin_path(
+            &body,
+            &clip,
+            5.0,
+            [-108.0 + x_sh, 12.0, z_clip - 6.0],
+            [-82.0 + x_sh, 84.0, z_clip + 60.0],
+        );
+        let (clip_ins_gate, clip_drop_gate) = audit_rigid_dropin_path(
             &gate,
+            &clip,
+            5.0,
+            [-108.0 + x_sh, 12.0, z_clip - 6.0],
+            [-80.0 + x_sh, 84.0, z_clip + 60.0],
+        );
+        let (gate_ind_ins, gate_ind_drop) = audit_rigid_dropin_path(
+            &clip,
+            &gate,
+            5.0,
+            [-108.0 + x_sh, 12.0, z_clip - 6.0],
+            [-78.0 + x_sh, 84.0, z_clip + 60.0],
+        );
+        let gate_indep_hits = gate_ind_ins + gate_ind_drop;
+        let seated_hits = count_mesh_intersections_in_roi(
+            &body,
+            &clip,
+            [-108.0 + x_sh, 12.0, z_clip - 4.0],
+            [-82.0 + x_sh, 62.0, z_clip + 56.0],
+        ) + count_mesh_intersections_in_roi(
+            &gate,
+            &clip,
+            [-108.0 + x_sh, 12.0, z_clip - 4.0],
+            [-80.0 + x_sh, 62.0, z_clip + 56.0],
+        );
+        let slide_hits = clip_ins_body
+            + clip_drop_body
+            + clip_ins_gate
+            + clip_drop_gate
+            + seated_hits
+            + gate_indep_hits;
+
+        // 8c. GRAVITY (-Z) Support + Straight Pull-Out (+Y) Lock + Lateral (-X/+X) Pocket Lock on Body!
+        let clip_roi_min = [-108.0 + x_sh, 12.0, z_clip - 6.0];
+        let clip_roi_max = [-80.0 + x_sh, 64.0, z_clip + 56.0];
+        let grav_hits = count_mesh_intersections_in_roi(
+            &body,
             &clip.transformed(|p| [p[0], p[1], p[2] - 2.0]),
             clip_roi_min,
             clip_roi_max,
         );
+        let lock_py_hits = count_mesh_intersections_in_roi(
+            &body,
+            &clip.transformed(|p| [p[0], p[1] + 2.2, p[2]]),
+            clip_roi_min,
+            clip_roi_max,
+        );
         let lock_nx_hits = count_mesh_intersections_in_roi(
-            &gate,
-            &clip.transformed(|p| [p[0] - 1.5, p[1], p[2]]),
+            &body,
+            &clip.transformed(|p| [p[0] - 2.0, p[1], p[2]]),
             clip_roi_min,
             clip_roi_max,
         );
         let lock_px_hits = count_mesh_intersections_in_roi(
-            &gate,
-            &clip.transformed(|p| [p[0] + 1.5, p[1], p[2]]),
-            clip_roi_min,
-            clip_roi_max,
-        );
-        let lock_py_hits = count_mesh_intersections_in_roi(
-            &gate,
-            &clip.transformed(|p| [p[0], p[1] + 2.0, p[2]]),
-            clip_roi_min,
-            clip_roi_max,
-        );
-        let lock_diag_hits = count_mesh_intersections_in_roi(
             &body,
-            &clip.transformed(|p| [p[0] - 2.0, p[1] - 2.0, p[2]]),
+            &clip.transformed(|p| [p[0] + 2.0, p[1], p[2]]),
+            clip_roi_min,
+            clip_roi_max,
+        );
+        let lock_ny_hits = count_mesh_intersections_in_roi(
+            &body,
+            &clip.transformed(|p| [p[0], p[1] - 2.0, p[2]]),
             clip_roi_min,
             clip_roi_max,
         );
 
-        // 8d. Noctua NA-FC1 Body (13.5x24.5x47.5 mm) + Ø17.0 mm Rotary Dial (r=8.5 mm) Top Drop-In,
-        //     Gravity (-Z) Floor Stop, -X Retaining Lips & Bottom 4-Pin Molex Plug Pass-Through!
+        // 8d. Official Noctua NA-FC1 Body (13.8 x 25.0 x 48.0 mm) + Ø17.0 mm Rotary Dial (r=8.5 mm)
+        //     at BOTH -6.0 mm and +6.0 mm lengthwise offsets: Top Drop-In, Gravity (-Z) Floor Stop,
+        //     -X Retaining Lips & Bottom 4-Pin Molex Plug Pass-Through!
         let mut na_drop_hits = 0usize;
-        for dz_d in [45.0_f64, 30.0, 15.0, 5.0, 0.0] {
+        for dz_d in [50.0_f64, 40.0, 30.0, 20.0, 10.0, 5.0, 2.0, 0.0] {
             na_drop_hits += count_box_hits(
                 &clip,
-                [-101.2 + eps, 32.4 + eps, z_clip + 2.6 + dz_d + eps],
-                [-87.7 - eps, 56.9 - eps, z_clip + 50.1 + dz_d - eps],
+                [-101.70 + x_sh + eps, 32.30 + eps, z_clip + 2.50 + dz_d + eps],
+                [-87.90 + x_sh - eps, 57.30 - eps, z_clip + 50.50 + dz_d - eps],
             );
-            let dial = make_prism_mesh_rot(
-                "nafc1_dial",
-                0,
-                -110.0,
-                -101.1,
-                44.65,
-                z_clip + 26.35 + dz_d,
-                8.45,
-                24,
-                0.0,
-            );
-            na_drop_hits += check_fastener_collisions(&[&clip], &dial);
+            for z_dial_off in [-6.0_f64, 6.0] {
+                let dial = make_prism_mesh_rot(
+                    "nafc1_dial",
+                    0,
+                    -110.5 + x_sh,
+                    -101.75 + x_sh,
+                    44.80,
+                    z_clip + 26.50 + z_dial_off + dz_d,
+                    8.48,
+                    24,
+                    0.0,
+                );
+                na_drop_hits += check_fastener_collisions(&[&clip], &dial);
+            }
         }
         let na_grav_hits = count_box_hits(
             &clip,
-            [-101.2 + eps, 32.4 + eps, z_clip + 0.6],
-            [-87.7 - eps, 56.9 - eps, z_clip + 48.1],
+            [-101.70 + x_sh + eps, 32.30 + eps, z_clip + 0.50],
+            [-87.90 + x_sh - eps, 57.30 - eps, z_clip + 48.50],
         );
         let na_ret_nx_hits = count_box_hits(
             &clip,
-            [-103.2, 32.4 + eps, z_clip + 2.6 + eps],
-            [-89.7, 56.9 - eps, z_clip + 50.1 - eps],
+            [-104.5 + x_sh, 32.30 + eps, z_clip + 2.50 + eps],
+            [-91.0 + x_sh, 57.30 - eps, z_clip + 50.50 - eps],
         );
         let molex_bot_hits = count_box_hits(
             &clip,
-            [-97.65, 38.9, z_clip - 10.0],
-            [-91.15, 50.4, z_clip + 3.0],
+            [-98.0 + x_sh, 39.05, z_clip - 10.0],
+            [-91.5 + x_sh, 50.55, z_clip + 3.0],
         );
 
         let ok = vertical_engaged
             && slide_hits == 0
             && grav_hits > 0
+            && lock_py_hits > 0
             && lock_nx_hits > 0
             && lock_px_hits > 0
-            && lock_py_hits > 0
-            && lock_diag_hits > 0
+            && lock_ny_hits > 0
             && na_drop_hits == 0
             && na_grav_hits > 0
             && na_ret_nx_hits > 0
@@ -1831,18 +2318,20 @@ fn audit_desktop_module(
         optional_clip_pass = Some(ok);
         joining_checks.push(CableCorridorResult {
             name: format!(
-                "Optional NA-FC1 Rear Clip @ Z={:.1}..{:.1} mm (Slide-On, Gravity -Z Stop, 5-DOF Lock, Ø17mm Dial)",
+                "Universal NA-FC1 Rear Clip @ X={:.1}, Z={:.1}..{:.1} mm (13.8x25.0x48.0 + Ø17mm Dial ±6mm, DeskClr={:.1}mm, GateIndep)",
+                x_clip_max,
                 z_clip,
-                z_clip + 52.0
+                z_clip + 52.0,
+                desk_plug_clearance_mm
             ),
-            direction: "100% gate engaged, blind -Z gravity stop, top drop-in controller".to_string(),
+            direction: "direct-to-body 45-deg French-cleat L-hooks (1.0mm steps, independent of Rear Gate)".to_string(),
             colliding_triangles: slide_hits + na_drop_hits + molex_bot_hits,
             pass: ok,
         });
         if !ok {
             reasons.push(format!(
-                "Optional NA-FC1 Rear Clip failed @ Z={:.1} (engaged={}, slide={}, grav_-Z={}, lock[-X={},+X={},+Y={},diag={}], na_drop={}, na_grav={}, na_lip={}, molex_bot={})",
-                z_clip, vertical_engaged, slide_hits, grav_hits, lock_nx_hits, lock_px_hits, lock_py_hits, lock_diag_hits, na_drop_hits, na_grav_hits, na_ret_nx_hits, molex_bot_hits
+                "Universal NA-FC1 Rear Clip failed @ X={:.1}, Z={:.1} (engaged={}, desk_clr={:.1}mm>=26={}, path_hits={}, gate_indep_hits={}, grav_-Z={}, lock[+Y={},-Y={},-X={},+X={}], na_drop={}, na_grav={}, na_lip={}, molex_bot={})",
+                x_clip_max, z_clip, vertical_engaged, desk_plug_clearance_mm, desk_plug_clearance_ok, slide_hits, gate_indep_hits, grav_hits, lock_py_hits, lock_ny_hits, lock_nx_hits, lock_px_hits, na_drop_hits, na_grav_hits, na_ret_nx_hits, molex_bot_hits
             ));
         }
         clip_mesh_opt = Some(clip);
@@ -1896,11 +2385,14 @@ fn audit_desktop_module(
             let (z_flr_p, _, z_ceil_p) = spec.bays[pbi];
             let z_pwm_mid = 0.5 * (z_flr_p + z_ceil_p); // Exact 6.2 x 6.4 mm groove centerline (Quad: 32.35 & 153.35 mm)!
             let mut wps = vec![[-86.9, fy1 - 2.0, z_pwm_mid], [-86.9, 35.0, z_pwm_mid]];
-            if let Some(z_clip) = spec.nafc1_clip_z_mount {
-                // Route cleanly outboard of Left Spine into NA-FC1 Rear Clip bottom (z_clip - 3) or top (z_clip + 56)!
-                let z_target = if pbi == 0 { z_clip - 3.0 } else { z_clip + 56.0 };
-                wps.push([-94.5, 42.0, z_pwm_mid]);
-                wps.push([-94.5, 44.0, z_target]);
+            if let Some((x_clip_max, z_clip)) = spec.nafc1_clip_mount {
+                if spec.bays.len() >= 2 {
+                    // Route cleanly outboard of Left Spine into NA-FC1 Rear Clip bottom (z_clip - 3) or top (z_clip + 56)!
+                    let x_ctr = x_clip_max - 10.2;
+                    let z_target = if pbi == 0 { z_clip - 3.0 } else { z_clip + 56.0 };
+                    wps.push([x_ctr, 42.0, z_pwm_mid]);
+                    wps.push([x_ctr, 44.0, z_target]);
+                }
             }
             routed_cables.push(check_routed_cable_spline(
                 &format!(
@@ -1993,6 +2485,9 @@ fn audit_desktop_module(
         rear_plenum_leak_rays: leak_rays,
         rear_plenum_sealed_pass,
         optional_nafc1_clip_pass: optional_clip_pass,
+        pocket_min_wall_mm: Some(round2(pocket_min_wall)),
+        pocket_walls_pass: Some(pocket_walls_ok),
+        pocket_wall_audits,
         stacking_interlock_collisions: Some(stack_seated_hits),
         stacking_interlock_lock_hits: Some(stack_lock_hits),
         stacking_interlock_pass: Some(stacking_pass),
@@ -2498,6 +2993,9 @@ fn audit_tower_shroud(
         rear_plenum_leak_rays: leak_rays,
         rear_plenum_sealed_pass,
         optional_nafc1_clip_pass: None,
+        pocket_min_wall_mm: None,
+        pocket_walls_pass: None,
+        pocket_wall_audits: Vec::new(),
         stacking_interlock_collisions: None,
         stacking_interlock_lock_hits: None,
         stacking_interlock_pass: None,
@@ -2658,6 +3156,9 @@ fn audit_tower_router_sg108(repo: &Path) -> Result<ModuleMechanicsReport, String
         rear_plenum_leak_rays: leak_rays,
         rear_plenum_sealed_pass: leak_rays == 0,
         optional_nafc1_clip_pass: None,
+        pocket_min_wall_mm: None,
+        pocket_walls_pass: None,
+        pocket_wall_audits: Vec::new(),
         stacking_interlock_collisions: None,
         stacking_interlock_lock_hits: None,
         stacking_interlock_pass: None,
@@ -2869,6 +3370,9 @@ fn audit_tower_nafc1_1u(repo: &Path) -> Result<ModuleMechanicsReport, String> {
         rear_plenum_leak_rays: leak_rays,
         rear_plenum_sealed_pass: leak_rays == 0,
         optional_nafc1_clip_pass: None,
+        pocket_min_wall_mm: None,
+        pocket_walls_pass: None,
+        pocket_wall_audits: Vec::new(),
         stacking_interlock_collisions: None,
         stacking_interlock_lock_hits: None,
         stacking_interlock_pass: None,
@@ -2968,4 +3472,83 @@ pub fn run_mechanics_audit(repo: &Path) -> Result<MechanicsCiReport, String> {
         all_pass: passed == total,
         modules,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::stl::make_box_triangles;
+
+    /// Build a synthetic rear block (`X = [-8..+8]`, `Y = [0..30]`, `Z = [0..40]`) with a simplified
+    /// rectangular keyhole pocket (`X = [x0..x1]`, `Y = [14.6..30.0]`, `Z = [z0-4.55..z0+11.45]`).
+    /// When `outer_px_limit < 8.0`, trims the outer `+X` wall to `outer_px_limit` so we can test
+    /// exact solid wall thickness (`>= 1.60 mm` PASS vs `1.10 mm` sliver FAIL vs breach FAIL).
+    fn make_synthetic_pocket_block(x0: f64, x1: f64, z0: f64, outer_px_limit: f64) -> StlMesh {
+        let pz0 = z0 - 4.55;
+        let pz1 = z0 + 11.45;
+        let mut tris = Vec::new();
+        // Front solid block ahead of pocket (Y = 0..14.6)
+        tris.extend(make_box_triangles(-8.0, outer_px_limit, 0.0, 14.6, 0.0, 40.0));
+        // Below pocket (Y = 14.6..30.0, Z = 0..pz0)
+        tris.extend(make_box_triangles(-8.0, outer_px_limit, 14.6, 30.0, 0.0, pz0));
+        // Above pocket (Y = 14.6..30.0, Z = pz1..40.0)
+        tris.extend(make_box_triangles(-8.0, outer_px_limit, 14.6, 30.0, pz1, 40.0));
+        // Left of pocket (-X wall: X = -8.0..x0)
+        tris.extend(make_box_triangles(-8.0, x0, 14.6, 30.0, pz0, pz1));
+        // Right of pocket (+X wall: X = x1..outer_px_limit), if outer_px_limit > x1
+        if outer_px_limit > x1 {
+            tris.extend(make_box_triangles(x1, outer_px_limit, 14.6, 30.0, pz0, pz1));
+        }
+        StlMesh::from_triangles("synth_pocket.stl".into(), tris)
+    }
+
+    #[test]
+    fn test_pocket_wall_thickness_gate_passes_1p6mm_and_fails_sliver_or_breach() {
+        // 1. Healthy 1.65 mm +X outer wall -> PASS (>= 1.50 mm gate)
+        let good = make_synthetic_pocket_block(-2.0, 1.5, 16.0, 3.15);
+        let rep_good = audit_pocket_wall_thickness(&good, "Good_Pocket", -2.0, 1.5, 16.0, true);
+        assert!(
+            rep_good.pass && (rep_good.min_px_mm - 1.65).abs() < 0.05 && rep_good.breach_rays == 0,
+            "1.65 mm solid pocket wall must PASS >=1.50 mm gate, got {:?}",
+            rep_good
+        );
+
+        // 2. Thin 1.10 mm +X sliver (< 1.50 mm gate) -> FAIL
+        let thin = make_synthetic_pocket_block(-2.0, 1.5, 16.0, 2.60);
+        let rep_thin = audit_pocket_wall_thickness(&thin, "Thin_Pocket", -2.0, 1.5, 16.0, true);
+        assert!(
+            !rep_thin.pass && (rep_thin.overall_min_mm - 1.10).abs() < 0.05,
+            "1.10 mm thin pocket wall MUST FAIL >=1.50 mm gate, got {:?}",
+            rep_thin
+        );
+
+        // 3. Breached +X wall (outer_px_limit <= x1 -> 0.00 mm wall!) -> FAIL with breach_rays > 0
+        let breached = make_synthetic_pocket_block(-2.0, 1.5, 16.0, 1.5);
+        let rep_br = audit_pocket_wall_thickness(&breached, "Breached_Pocket", -2.0, 1.5, 16.0, true);
+        assert!(
+            !rep_br.pass && rep_br.overall_min_mm == 0.0 && rep_br.breach_rays > 0,
+            "Breached 0.00 mm pocket wall MUST FAIL with breach_rays > 0, got {:?}",
+            rep_br
+        );
+    }
+
+    #[test]
+    fn test_fine_1mm_rigid_dropin_catches_narrow_midpath_obstacle() {
+        // Thin 0.6 mm obstacle at Y = 34.7..35.3 that ONLY collides when clip hook (Y = 19.8..20.2)
+        // passes through dy = +15.0 mm (which coarse 4 mm steps [22, 18, 14, ...] jumped right over!).
+        let obstacle = StlMesh::from_triangles(
+            "thin_fin.stl".into(),
+            make_box_triangles(0.0, 4.0, 34.7, 35.3, 14.0, 18.0),
+        );
+        let hook = StlMesh::from_triangles(
+            "thin_hook.stl".into(),
+            make_box_triangles(0.5, 3.5, 19.8, 20.2, 10.0, 15.0),
+        );
+        let (ins_hits, _) =
+            audit_rigid_dropin_path(&obstacle, &hook, 5.0, [-1.0, 18.0, 8.0], [5.0, 46.0, 20.0]);
+        assert!(
+            ins_hits > 0,
+            "Fine 1.0 mm drop-in sweep MUST catch narrow obstacle at dy=+15.0 mm"
+        );
+    }
 }

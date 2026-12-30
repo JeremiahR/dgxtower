@@ -1,6 +1,6 @@
 {
   "engine_version": "1.0.0",
-  "report_sha256": "42c7d543429cd5c98bd4ee75db134e85974c918d93f3049064a24059996b15d4",
+  "report_sha256": "38b390d5a7711516df7e265e4377e46bbf3642f86e3712b4e6da2eec91e167ab",
   "all_pass": true,
   "geometry": {
     "engine_version": "1.0.0",
@@ -13,16 +13,16 @@
     "desktop_stack_total": 18,
     "tower_passed": 13,
     "tower_total": 13,
-    "elapsed_s": 0.26,
+    "elapsed_s": 0.24,
     "all_pass": true,
     "stls": [
       {
         "file": "desktop_stack/stls/duo/DGX_Stack_Duo_Monolith_Body.stl",
         "group": "desktop_stack",
-        "sha256": "5ee6739121a8be2854db6df2f8909b6e854f5910136f3c0def870a00050eaa1c",
+        "sha256": "9a10fd72a9a67ef4f3523ac38865116c5a8dbea8ad846a8d26af9e1163cd2e64",
         "manifold": {
-          "triangles": 86282,
-          "unique_vertices": 43119,
+          "triangles": 86378,
+          "unique_vertices": 43167,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -45,10 +45,10 @@
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 1201.25,
-          "surface_area_cm2": 4701.45,
-          "est_asa_solid_mass_g": 1285.3,
-          "est_asa_fdm_mass_g": 539.8,
+          "volume_cm3": 1200.48,
+          "surface_area_cm2": 4712.19,
+          "est_asa_solid_mass_g": 1284.5,
+          "est_asa_fdm_mass_g": 539.5,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -65,15 +65,15 @@
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 207.43,
-            "deg_0_30_cm2": 4232.18,
-            "deg_30_45_cm2": 228.22,
-            "deg_45_48_cm2": 33.54,
+            "deg_0_30_cm2": 4242.49,
+            "deg_30_45_cm2": 228.07,
+            "deg_45_48_cm2": 34.12,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.09,
             "overhang_gt48_cm2": 0.09,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 1.23,
-            "total_area_cm2": 4701.45
+            "total_area_cm2": 4712.19
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -161,10 +161,10 @@
       {
         "file": "desktop_stack/stls/duo/DGX_Stack_Duo_Rear_Cable_Gate.stl",
         "group": "desktop_stack",
-        "sha256": "a1948ad050d3822c01688bcb8f8d9f8d89184a98fd67e0b68a3a4ce15f11ade1",
+        "sha256": "8157987b97618c1d0b3ccf9d97bffb31a4c278a56da09b622f58c98fb84db719",
         "manifold": {
-          "triangles": 1746,
-          "unique_vertices": 855,
+          "triangles": 930,
+          "unique_vertices": 455,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -187,10 +187,10 @@
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 44.32,
-          "surface_area_cm2": 424.76,
-          "est_asa_solid_mass_g": 47.4,
-          "est_asa_fdm_mass_g": 19.9,
+          "volume_cm3": 46.83,
+          "surface_area_cm2": 423.65,
+          "est_asa_solid_mass_g": 50.1,
+          "est_asa_fdm_mass_g": 21.0,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -207,15 +207,15 @@
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 59.35,
-            "deg_0_30_cm2": 359.27,
-            "deg_30_45_cm2": 2.82,
-            "deg_45_48_cm2": 3.31,
+            "deg_0_30_cm2": 363.62,
+            "deg_30_45_cm2": 0.35,
+            "deg_45_48_cm2": 0.33,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.0,
             "overhang_gt48_cm2": 0.0,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 0.0,
-            "total_area_cm2": 424.76
+            "total_area_cm2": 423.65
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -303,10 +303,10 @@
       {
         "file": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
         "group": "desktop_stack",
-        "sha256": "9692b4ecd79a8ee14bebee1d23963435670aea389a6177e849621cb0ee386355",
+        "sha256": "cad9e58e378132b6501f30ab0926c2e4fd32195a87033cd03cb8f2530202bc4e",
         "manifold": {
-          "triangles": 82748,
-          "unique_vertices": 41350,
+          "triangles": 82852,
+          "unique_vertices": 41402,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -329,10 +329,10 @@
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 993.88,
-          "surface_area_cm2": 4725.75,
-          "est_asa_solid_mass_g": 1063.5,
-          "est_asa_fdm_mass_g": 446.7,
+          "volume_cm3": 993.23,
+          "surface_area_cm2": 4728.25,
+          "est_asa_solid_mass_g": 1062.8,
+          "est_asa_fdm_mass_g": 446.4,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -349,15 +349,15 @@
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 233.66,
-            "deg_0_30_cm2": 4320.34,
-            "deg_30_45_cm2": 134.12,
-            "deg_45_48_cm2": 37.54,
+            "deg_0_30_cm2": 4322.42,
+            "deg_30_45_cm2": 132.35,
+            "deg_45_48_cm2": 39.73,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.09,
             "overhang_gt48_cm2": 0.09,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 1.26,
-            "total_area_cm2": 4725.75
+            "total_area_cm2": 4728.25
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -445,36 +445,36 @@
       {
         "file": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
         "group": "desktop_stack",
-        "sha256": "b4518846a5e548179f937874f642a9aea3fcaa8d57bcf225f86236f0a94cb342",
+        "sha256": "136eb6ab161fa18ed2a1b83145551e8139558b753307abfa30a3ed6e9a231d0c",
         "manifold": {
-          "triangles": 312,
-          "unique_vertices": 152,
+          "triangles": 332,
+          "unique_vertices": 162,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
           "mismatched_winding_edges": 0,
           "connected_shells": 1,
           "bbox_min_mm": [
-            -99.6,
+            -100.2,
             -66.8,
             0.0
           ],
           "bbox_max_mm": [
-            99.6,
+            100.2,
             66.8,
             29.0
           ],
           "extents_mm": [
-            199.2,
+            200.4,
             133.6,
             29.0
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 57.2,
-          "surface_area_cm2": 376.7,
-          "est_asa_solid_mass_g": 61.2,
-          "est_asa_fdm_mass_g": 25.7,
+          "volume_cm3": 61.09,
+          "surface_area_cm2": 391.79,
+          "est_asa_solid_mass_g": 65.4,
+          "est_asa_fdm_mass_g": 27.5,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -490,16 +490,16 @@
           "height_mm": 29.0,
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
-            "bed_contact_cm2": 59.31,
-            "deg_0_30_cm2": 316.83,
-            "deg_30_45_cm2": 0.23,
-            "deg_45_48_cm2": 0.34,
+            "bed_contact_cm2": 66.61,
+            "deg_0_30_cm2": 324.62,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.55,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.0,
             "overhang_gt48_cm2": 0.0,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 0.0,
-            "total_area_cm2": 376.7
+            "total_area_cm2": 391.79
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -658,36 +658,36 @@
       {
         "file": "desktop_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
         "group": "desktop_stack",
-        "sha256": "1df2c7c3db9ebfaf662a60cf134fb43a7c0c2f41630dfa32ebe2009712e52ddc",
+        "sha256": "465e8630a6eee99fc698f24a2ed2747e9a39496e53ffcbb6a62b7e63c1b939bb",
         "manifold": {
           "triangles": 156,
-          "unique_vertices": 78,
+          "unique_vertices": 80,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
           "mismatched_winding_edges": 0,
           "connected_shells": 1,
           "bbox_min_mm": [
-            -11.875,
-            -14.4,
+            -26.0,
+            -21.7,
             0.0
           ],
           "bbox_max_mm": [
-            11.875,
-            14.4,
-            52.0
+            26.0,
+            21.7,
+            21.2
           ],
           "extents_mm": [
-            23.75,
-            28.8,
-            52.0
+            52.0,
+            43.4,
+            21.2
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 10.41,
-          "surface_area_cm2": 82.19,
-          "est_asa_solid_mass_g": 11.1,
-          "est_asa_fdm_mass_g": 4.7,
+          "volume_cm3": 9.98,
+          "surface_area_cm2": 88.5,
+          "est_asa_solid_mass_g": 10.7,
+          "est_asa_fdm_mass_g": 4.5,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -699,20 +699,20 @@
         "slicer": {
           "layer_height_mm": 0.2,
           "xy_res_mm": 0.25,
-          "layers_checked": 260,
-          "height_mm": 52.0,
+          "layers_checked": 106,
+          "height_mm": 21.2,
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
-            "bed_contact_cm2": 4.62,
-            "deg_0_30_cm2": 77.54,
-            "deg_30_45_cm2": 0.0,
-            "deg_45_48_cm2": 0.0,
+            "bed_contact_cm2": 17.26,
+            "deg_0_30_cm2": 67.42,
+            "deg_30_45_cm2": 2.91,
+            "deg_45_48_cm2": 0.91,
             "deg_48_60_cm2": 0.0,
-            "deg_gt_60_cm2": 0.03,
-            "overhang_gt48_cm2": 0.03,
-            "overhang_gt48_pct": 0.03,
+            "deg_gt_60_cm2": 0.0,
+            "overhang_gt48_cm2": 0.0,
+            "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 0.0,
-            "total_area_cm2": 82.19
+            "total_area_cm2": 88.5
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -729,10 +729,10 @@
       {
         "file": "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
         "group": "desktop_stack",
-        "sha256": "fad341ab2f6b63e08722745c18cf6a28795c4f905efd0c67ddca4eacb87a7ef3",
+        "sha256": "8dda2c87ff4eb971043d5037b16887edc65d865f3094e273a9aa13ed854e23b2",
         "manifold": {
-          "triangles": 167984,
-          "unique_vertices": 83948,
+          "triangles": 168140,
+          "unique_vertices": 84026,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -755,9 +755,9 @@
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 2098.15,
-          "surface_area_cm2": 8175.1,
-          "est_asa_solid_mass_g": 2245.0,
+          "volume_cm3": 2098.18,
+          "surface_area_cm2": 8185.17,
+          "est_asa_solid_mass_g": 2245.1,
           "est_asa_fdm_mass_g": 942.9,
           "bed_fit": {
             "fits_250mm_straight": true,
@@ -775,15 +775,15 @@
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 391.1,
-            "deg_0_30_cm2": 7288.41,
-            "deg_30_45_cm2": 440.61,
-            "deg_45_48_cm2": 54.89,
+            "deg_0_30_cm2": 7298.08,
+            "deg_30_45_cm2": 436.14,
+            "deg_45_48_cm2": 59.76,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.1,
             "overhang_gt48_cm2": 0.1,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 2.13,
-            "total_area_cm2": 8175.1
+            "total_area_cm2": 8185.17
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -871,10 +871,10 @@
       {
         "file": "desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
         "group": "desktop_stack",
-        "sha256": "0c868fb9ff9a7e6ab3c0974ab1bac7b5642588b3087fbdb8e11c2c3dc588a4c0",
+        "sha256": "8b303a2a535fc23652be7ae4a3fa185cc9c0a9a4a99391cac2b8f6828ae5f890",
         "manifold": {
-          "triangles": 3262,
-          "unique_vertices": 1593,
+          "triangles": 1646,
+          "unique_vertices": 801,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -897,10 +897,10 @@
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 90.59,
-          "surface_area_cm2": 825.0,
-          "est_asa_solid_mass_g": 96.9,
-          "est_asa_fdm_mass_g": 40.7,
+          "volume_cm3": 96.06,
+          "surface_area_cm2": 821.17,
+          "est_asa_solid_mass_g": 102.8,
+          "est_asa_fdm_mass_g": 43.2,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -917,15 +917,15 @@
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 119.44,
-            "deg_0_30_cm2": 692.48,
-            "deg_30_45_cm2": 5.65,
-            "deg_45_48_cm2": 7.44,
+            "deg_0_30_cm2": 700.37,
+            "deg_30_45_cm2": 0.7,
+            "deg_45_48_cm2": 0.66,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.0,
             "overhang_gt48_cm2": 0.0,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 0.0,
-            "total_area_cm2": 825.0
+            "total_area_cm2": 821.17
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -1013,7 +1013,7 @@
       {
         "file": "desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
         "group": "desktop_stack",
-        "sha256": "86c54419864024f2c038d5f7958928ea13f6c4f3c8578f2e38f04de78a5620ad",
+        "sha256": "b26801c537f5453b97d9f59a24156e2aec895ad4967bb3f3fd9484dd1906b7f0",
         "manifold": {
           "triangles": 45898,
           "unique_vertices": 22929,
@@ -1039,10 +1039,10 @@
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 930.93,
-          "surface_area_cm2": 3242.68,
-          "est_asa_solid_mass_g": 996.1,
-          "est_asa_fdm_mass_g": 418.4,
+          "volume_cm3": 944.98,
+          "surface_area_cm2": 3258.87,
+          "est_asa_solid_mass_g": 1011.1,
+          "est_asa_fdm_mass_g": 424.7,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -1059,15 +1059,15 @@
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 137.76,
-            "deg_0_30_cm2": 2934.28,
-            "deg_30_45_cm2": 149.0,
-            "deg_45_48_cm2": 21.56,
+            "deg_0_30_cm2": 2950.04,
+            "deg_30_45_cm2": 148.73,
+            "deg_45_48_cm2": 22.26,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.08,
             "overhang_gt48_cm2": 0.08,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 1.23,
-            "total_area_cm2": 3242.68
+            "total_area_cm2": 3258.87
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -1155,10 +1155,10 @@
       {
         "file": "desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
         "group": "desktop_stack",
-        "sha256": "1ba71a6122ce6fc63dee42d60bd6ebfdfc5f4164b1069af2ea4de38700ad4c06",
+        "sha256": "4aa55bfd26f098ec6615044701172a3c8e9576e0b23d80ec73cebcacf4c3f53c",
         "manifold": {
-          "triangles": 958,
-          "unique_vertices": 471,
+          "triangles": 558,
+          "unique_vertices": 275,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -1181,10 +1181,10 @@
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 24.75,
-          "surface_area_cm2": 245.51,
-          "est_asa_solid_mass_g": 26.5,
-          "est_asa_fdm_mass_g": 11.1,
+          "volume_cm3": 25.27,
+          "surface_area_cm2": 247.57,
+          "est_asa_solid_mass_g": 27.0,
+          "est_asa_fdm_mass_g": 11.4,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -1201,15 +1201,15 @@
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 40.55,
-            "deg_0_30_cm2": 203.21,
-            "deg_30_45_cm2": 1.41,
-            "deg_45_48_cm2": 0.35,
+            "deg_0_30_cm2": 206.69,
+            "deg_30_45_cm2": 0.0,
+            "deg_45_48_cm2": 0.34,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.0,
             "overhang_gt48_cm2": 0.0,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 0.0,
-            "total_area_cm2": 245.51
+            "total_area_cm2": 247.57
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -1510,10 +1510,10 @@
       {
         "file": "tower/stls/MSA2_Airflow_Case_Body.stl",
         "group": "tower",
-        "sha256": "29cf4c4279fef512587e2d9c1a7069c0c2ffc270ff1e2ecfcbaaf476c492e2d6",
+        "sha256": "702f9577210bbe560ddd02faf89daae9d125c814a4d6c219cf68570d0099bc43",
         "manifold": {
-          "triangles": 11094,
-          "unique_vertices": 5497,
+          "triangles": 11452,
+          "unique_vertices": 5676,
           "watertight": true,
           "boundary_edges": 0,
           "non_manifold_edges": 0,
@@ -1536,10 +1536,10 @@
           ],
           "z_min_mm": 0.0,
           "pre_oriented_z0": true,
-          "volume_cm3": 575.05,
-          "surface_area_cm2": 2723.59,
-          "est_asa_solid_mass_g": 615.3,
-          "est_asa_fdm_mass_g": 258.4,
+          "volume_cm3": 578.28,
+          "surface_area_cm2": 2731.55,
+          "est_asa_solid_mass_g": 618.8,
+          "est_asa_fdm_mass_g": 259.9,
           "bed_fit": {
             "fits_250mm_straight": true,
             "fits_250mm_diag": true,
@@ -1556,15 +1556,15 @@
           "cantilever_dilation_mm": 0.372,
           "face_histogram": {
             "bed_contact_cm2": 37.98,
-            "deg_0_30_cm2": 2459.93,
-            "deg_30_45_cm2": 161.04,
+            "deg_0_30_cm2": 2467.17,
+            "deg_30_45_cm2": 161.75,
             "deg_45_48_cm2": 64.59,
             "deg_48_60_cm2": 0.0,
             "deg_gt_60_cm2": 0.06,
             "overhang_gt48_cm2": 0.06,
             "overhang_gt48_pct": 0.0,
             "micro_bore_bridge_cm2": 1.14,
-            "total_area_cm2": 2723.59
+            "total_area_cm2": 2731.55
           },
           "floating_island_count": 0,
           "floating_islands": [],
@@ -2232,7 +2232,7 @@
     "total_m4_nuts_anti_rotation_occluded": 57,
     "total_m4_bolts_verified": 69,
     "total_routed_cables_verified": 39,
-    "elapsed_s": 1.99,
+    "elapsed_s": 2.14,
     "all_pass": true,
     "modules": [
       {
@@ -2255,9 +2255,105 @@
         "pwm_cable_spec_ok": true,
         "rear_plenum_leak_rays": 0,
         "rear_plenum_sealed_pass": true,
-        "optional_nafc1_clip_pass": null,
+        "optional_nafc1_clip_pass": true,
+        "pocket_min_wall_mm": 1.6,
+        "pocket_walls_pass": true,
+        "pocket_wall_audits": [
+          {
+            "pocket_name": "Gate_Left_B0",
+            "x_range_mm": [
+              -81.8,
+              -78.1
+            ],
+            "z_shank_mm": 22.0,
+            "min_nx_mm": 12.8,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 65.72,
+            "min_nz_mm": 20.5,
+            "min_pz_mm": 6.35,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              -78.1,
+              14.85,
+              17.67
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "Gate_Right_B0",
+            "x_range_mm": [
+              78.1,
+              81.6
+            ],
+            "z_shank_mm": 22.0,
+            "min_nx_mm": 1.6,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 199.8,
+            "min_nz_mm": 17.45,
+            "min_pz_mm": 50.55,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              81.6,
+              15.3,
+              32.52
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "NAFC1_Bot",
+            "x_range_mm": [
+              -98.4,
+              -94.6
+            ],
+            "z_shank_mm": 32.0,
+            "min_nx_mm": 2.79,
+            "min_px_mm": 4.6,
+            "min_ny_mm": 56.12,
+            "min_nz_mm": 27.45,
+            "min_pz_mm": 12.0,
+            "min_load_bearing_mm": 3.33,
+            "overall_min_mm": 2.79,
+            "worst_wall": "-X",
+            "worst_xyz_mm": [
+              -98.4,
+              29.25,
+              38.62
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "NAFC1_Top",
+            "x_range_mm": [
+              -98.4,
+              -94.6
+            ],
+            "z_shank_mm": 60.0,
+            "min_nx_mm": 2.7,
+            "min_px_mm": 18.1,
+            "min_ny_mm": 70.84,
+            "min_nz_mm": 12.0,
+            "min_pz_mm": 12.55,
+            "min_load_bearing_mm": 3.23,
+            "overall_min_mm": 2.7,
+            "worst_wall": "-X",
+            "worst_xyz_mm": [
+              -98.4,
+              29.25,
+              67.07
+            ],
+            "breach_rays": 0,
+            "pass": true
+          }
+        ],
         "stacking_interlock_collisions": 0,
-        "stacking_interlock_lock_hits": 116,
+        "stacking_interlock_lock_hits": 120,
         "stacking_interlock_pass": true,
         "m4_nuts_checked": 6,
         "m4_nut_collisions": 0,
@@ -2308,6 +2404,18 @@
           {
             "name": "40 PPI Filter Top-Drop Orientation (+Z), Gravity (-Z) Stop & Anti-Suck Guard (+X)",
             "direction": "top slide-in, bottom floor gravity stop, +X orange guard",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Keyhole Pocket Minimum Solid Wall-Thickness Gate (min=1.60 mm, limit >=1.50 mm)",
+            "direction": "4 pockets scanned (0 breach rays)",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Universal NA-FC1 Rear Clip @ X=-94.9, Z=24.0..76.0 mm (13.8x25.0x48.0 + Ø17mm Dial ±6mm, DeskClr=27.2mm, GateIndep)",
+            "direction": "direct-to-body 45-deg French-cleat L-hooks (1.0mm steps, independent of Rear Gate)",
             "colliding_triangles": 0,
             "pass": true
           }
@@ -2437,6 +2545,148 @@
         "rear_plenum_leak_rays": 0,
         "rear_plenum_sealed_pass": true,
         "optional_nafc1_clip_pass": true,
+        "pocket_min_wall_mm": 1.6,
+        "pocket_walls_pass": true,
+        "pocket_wall_audits": [
+          {
+            "pocket_name": "Gate_Left_B0",
+            "x_range_mm": [
+              -81.8,
+              -78.1
+            ],
+            "z_shank_mm": 14.5,
+            "min_nx_mm": 13.23,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 47.51,
+            "min_nz_mm": 13.0,
+            "min_pz_mm": 4.95,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              -78.1,
+              14.85,
+              15.57
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "Gate_Right_B0",
+            "x_range_mm": [
+              78.1,
+              81.6
+            ],
+            "z_shank_mm": 14.5,
+            "min_nx_mm": 1.6,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 199.7,
+            "min_nz_mm": 9.95,
+            "min_pz_mm": 45.6,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              81.6,
+              18.9,
+              24.87
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "Gate_Left_B1",
+            "x_range_mm": [
+              -81.8,
+              -78.1
+            ],
+            "z_shank_mm": 76.1,
+            "min_nx_mm": 2.2,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 47.51,
+            "min_nz_mm": 36.45,
+            "min_pz_mm": 37.1,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              -78.1,
+              14.85,
+              82.12
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "Gate_Right_B1",
+            "x_range_mm": [
+              78.1,
+              81.6
+            ],
+            "z_shank_mm": 76.1,
+            "min_nx_mm": 1.6,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 199.5,
+            "min_nz_mm": 45.6,
+            "min_pz_mm": 40.45,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "-X",
+            "worst_xyz_mm": [
+              78.1,
+              14.85,
+              71.77
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "NAFC1_Bot",
+            "x_range_mm": [
+              -87.8,
+              -84.0
+            ],
+            "z_shank_mm": 52.0,
+            "min_nx_mm": 7.12,
+            "min_px_mm": 7.5,
+            "min_ny_mm": 55.35,
+            "min_nz_mm": 11.25,
+            "min_pz_mm": 12.0,
+            "min_load_bearing_mm": 7.12,
+            "overall_min_mm": 7.12,
+            "worst_wall": "-X",
+            "worst_xyz_mm": [
+              -87.8,
+              29.25,
+              60.42
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "NAFC1_Top",
+            "x_range_mm": [
+              -87.8,
+              -84.0
+            ],
+            "z_shank_mm": 80.0,
+            "min_nx_mm": 7.22,
+            "min_px_mm": 2.2,
+            "min_ny_mm": 43.28,
+            "min_nz_mm": 12.0,
+            "min_pz_mm": 34.6,
+            "min_load_bearing_mm": 2.2,
+            "overall_min_mm": 2.2,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              -84.0,
+              14.85,
+              75.67
+            ],
+            "breach_rays": 0,
+            "pass": true
+          }
+        ],
         "stacking_interlock_collisions": 0,
         "stacking_interlock_lock_hits": 116,
         "stacking_interlock_pass": true,
@@ -2493,8 +2743,14 @@
             "pass": true
           },
           {
-            "name": "Optional NA-FC1 Rear Clip @ Z=44.0..96.0 mm (Slide-On, Gravity -Z Stop, 5-DOF Lock, Ø17mm Dial)",
-            "direction": "100% gate engaged, blind -Z gravity stop, top drop-in controller",
+            "name": "Keyhole Pocket Minimum Solid Wall-Thickness Gate (min=1.60 mm, limit >=1.50 mm)",
+            "direction": "6 pockets scanned (0 breach rays)",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Universal NA-FC1 Rear Clip @ X=-84.3, Z=44.0..96.0 mm (13.8x25.0x48.0 + Ø17mm Dial ±6mm, DeskClr=47.2mm, GateIndep)",
+            "direction": "direct-to-body 45-deg French-cleat L-hooks (1.0mm steps, independent of Rear Gate)",
             "colliding_triangles": 0,
             "pass": true
           }
@@ -2654,6 +2910,240 @@
         "rear_plenum_leak_rays": 0,
         "rear_plenum_sealed_pass": true,
         "optional_nafc1_clip_pass": true,
+        "pocket_min_wall_mm": 1.6,
+        "pocket_walls_pass": true,
+        "pocket_wall_audits": [
+          {
+            "pocket_name": "Gate_Left_B0",
+            "x_range_mm": [
+              -81.8,
+              -78.1
+            ],
+            "z_shank_mm": 13.7,
+            "min_nx_mm": 13.17,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 48.21,
+            "min_nz_mm": 12.2,
+            "min_pz_mm": 5.1,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              -78.1,
+              14.85,
+              11.17
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "Gate_Right_B0",
+            "x_range_mm": [
+              78.1,
+              81.6
+            ],
+            "z_shank_mm": 13.7,
+            "min_nx_mm": 1.6,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 199.7,
+            "min_nz_mm": 9.15,
+            "min_pz_mm": 44.5,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              81.6,
+              24.75,
+              24.82
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "Gate_Left_B1",
+            "x_range_mm": [
+              -81.8,
+              -78.1
+            ],
+            "z_shank_mm": 74.2,
+            "min_nx_mm": 13.28,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 48.21,
+            "min_nz_mm": 35.2,
+            "min_pz_mm": 44.5,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              -78.1,
+              14.85,
+              69.87
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "Gate_Right_B1",
+            "x_range_mm": [
+              78.1,
+              81.6
+            ],
+            "z_shank_mm": 74.2,
+            "min_nx_mm": 1.6,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 199.8,
+            "min_nz_mm": 44.5,
+            "min_pz_mm": 44.5,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              81.6,
+              14.85,
+              69.87
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "Gate_Left_B2",
+            "x_range_mm": [
+              -81.8,
+              -78.1
+            ],
+            "z_shank_mm": 134.7,
+            "min_nx_mm": 2.2,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 48.21,
+            "min_nz_mm": 44.5,
+            "min_pz_mm": 5.1,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              -78.1,
+              14.85,
+              130.37
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "Gate_Right_B2",
+            "x_range_mm": [
+              78.1,
+              81.6
+            ],
+            "z_shank_mm": 134.7,
+            "min_nx_mm": 1.6,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 199.7,
+            "min_nz_mm": 44.5,
+            "min_pz_mm": 44.5,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              81.6,
+              14.85,
+              141.62
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "Gate_Left_B3",
+            "x_range_mm": [
+              -81.8,
+              -78.1
+            ],
+            "z_shank_mm": 195.2,
+            "min_nx_mm": 13.32,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 48.21,
+            "min_nz_mm": 35.2,
+            "min_pz_mm": 36.6,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              -78.1,
+              14.85,
+              190.87
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "Gate_Right_B3",
+            "x_range_mm": [
+              78.1,
+              81.6
+            ],
+            "z_shank_mm": 195.2,
+            "min_nx_mm": 1.6,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 199.6,
+            "min_nz_mm": 44.5,
+            "min_pz_mm": 39.95,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "-X",
+            "worst_xyz_mm": [
+              78.1,
+              14.85,
+              191.32
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "NAFC1_Bot",
+            "x_range_mm": [
+              -87.8,
+              -84.0
+            ],
+            "z_shank_mm": 102.0,
+            "min_nx_mm": 7.27,
+            "min_px_mm": 7.5,
+            "min_ny_mm": 44.83,
+            "min_nz_mm": 61.9,
+            "min_pz_mm": 12.0,
+            "min_load_bearing_mm": 7.27,
+            "overall_min_mm": 7.27,
+            "worst_wall": "-X",
+            "worst_xyz_mm": [
+              -87.8,
+              29.25,
+              109.97
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "NAFC1_Top",
+            "x_range_mm": [
+              -87.8,
+              -84.0
+            ],
+            "z_shank_mm": 130.0,
+            "min_nx_mm": 7.28,
+            "min_px_mm": 2.2,
+            "min_ny_mm": 53.51,
+            "min_nz_mm": 12.0,
+            "min_pz_mm": 8.7,
+            "min_load_bearing_mm": 2.2,
+            "overall_min_mm": 2.2,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              -84.0,
+              14.85,
+              130.62
+            ],
+            "breach_rays": 0,
+            "pass": true
+          }
+        ],
         "stacking_interlock_collisions": 0,
         "stacking_interlock_lock_hits": 116,
         "stacking_interlock_pass": true,
@@ -2710,8 +3200,14 @@
             "pass": true
           },
           {
-            "name": "Optional NA-FC1 Rear Clip @ Z=94.0..146.0 mm (Slide-On, Gravity -Z Stop, 5-DOF Lock, Ø17mm Dial)",
-            "direction": "100% gate engaged, blind -Z gravity stop, top drop-in controller",
+            "name": "Keyhole Pocket Minimum Solid Wall-Thickness Gate (min=1.60 mm, limit >=1.50 mm)",
+            "direction": "10 pockets scanned (0 breach rays)",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Universal NA-FC1 Rear Clip @ X=-84.3, Z=94.0..146.0 mm (13.8x25.0x48.0 + Ø17mm Dial ±6mm, DeskClr=97.2mm, GateIndep)",
+            "direction": "direct-to-body 45-deg French-cleat L-hooks (1.0mm steps, independent of Rear Gate)",
             "colliding_triangles": 0,
             "pass": true
           }
@@ -2954,7 +3450,149 @@
         "pwm_cable_spec_ok": true,
         "rear_plenum_leak_rays": 0,
         "rear_plenum_sealed_pass": true,
-        "optional_nafc1_clip_pass": null,
+        "optional_nafc1_clip_pass": true,
+        "pocket_min_wall_mm": 1.6,
+        "pocket_walls_pass": true,
+        "pocket_wall_audits": [
+          {
+            "pocket_name": "Gate_Left_B0",
+            "x_range_mm": [
+              -117.0,
+              -113.6
+            ],
+            "z_shank_mm": 20.5,
+            "min_nx_mm": 8.02,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 38.83,
+            "min_nz_mm": 15.95,
+            "min_pz_mm": 3.65,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              -113.6,
+              14.85,
+              17.52
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "Gate_Right_B0",
+            "x_range_mm": [
+              78.8,
+              81.5
+            ],
+            "z_shank_mm": 20.5,
+            "min_nx_mm": null,
+            "min_px_mm": 1.7,
+            "min_ny_mm": 4.09,
+            "min_nz_mm": 15.95,
+            "min_pz_mm": 58.0,
+            "min_load_bearing_mm": 1.7,
+            "overall_min_mm": 1.7,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              81.5,
+              16.2,
+              31.47
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "Gate_Left_B1",
+            "x_range_mm": [
+              -117.0,
+              -113.6
+            ],
+            "z_shank_mm": 94.5,
+            "min_nx_mm": 1.6,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 39.83,
+            "min_nz_mm": 47.95,
+            "min_pz_mm": 38.05,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "-X",
+            "worst_xyz_mm": [
+              -117.0,
+              14.85,
+              101.42
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "Gate_Right_B1",
+            "x_range_mm": [
+              78.8,
+              81.5
+            ],
+            "z_shank_mm": 94.5,
+            "min_nx_mm": null,
+            "min_px_mm": 1.7,
+            "min_ny_mm": 4.49,
+            "min_nz_mm": 58.0,
+            "min_pz_mm": 38.05,
+            "min_load_bearing_mm": 1.7,
+            "overall_min_mm": 1.7,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              81.5,
+              14.85,
+              91.52
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "NAFC1_Bot",
+            "x_range_mm": [
+              -122.4,
+              -118.6
+            ],
+            "z_shank_mm": 62.0,
+            "min_nx_mm": 2.58,
+            "min_px_mm": 6.6,
+            "min_ny_mm": 53.44,
+            "min_nz_mm": 15.45,
+            "min_pz_mm": 12.0,
+            "min_load_bearing_mm": 2.58,
+            "overall_min_mm": 2.58,
+            "worst_wall": "-X",
+            "worst_xyz_mm": [
+              -122.4,
+              20.25,
+              61.12
+            ],
+            "breach_rays": 0,
+            "pass": true
+          },
+          {
+            "pocket_name": "NAFC1_Top",
+            "x_range_mm": [
+              -122.4,
+              -118.6
+            ],
+            "z_shank_mm": 90.0,
+            "min_nx_mm": 2.52,
+            "min_px_mm": 1.6,
+            "min_ny_mm": 44.71,
+            "min_nz_mm": 12.0,
+            "min_pz_mm": 42.55,
+            "min_load_bearing_mm": 1.6,
+            "overall_min_mm": 1.6,
+            "worst_wall": "+X",
+            "worst_xyz_mm": [
+              -118.6,
+              14.85,
+              90.17
+            ],
+            "breach_rays": 0,
+            "pass": true
+          }
+        ],
         "stacking_interlock_collisions": 0,
         "stacking_interlock_lock_hits": 124,
         "stacking_interlock_pass": true,
@@ -3007,6 +3645,18 @@
           {
             "name": "40 PPI Filter Top-Drop Orientation (+Z), Gravity (-Z) Stop & Anti-Suck Guard (+X)",
             "direction": "top slide-in, bottom floor gravity stop, +X orange guard",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Keyhole Pocket Minimum Solid Wall-Thickness Gate (min=1.60 mm, limit >=1.50 mm)",
+            "direction": "6 pockets scanned (0 breach rays)",
+            "colliding_triangles": 0,
+            "pass": true
+          },
+          {
+            "name": "Universal NA-FC1 Rear Clip @ X=-118.9, Z=54.0..106.0 mm (13.8x25.0x48.0 + Ø17mm Dial ±6mm, DeskClr=57.2mm, GateIndep)",
+            "direction": "direct-to-body 45-deg French-cleat L-hooks (1.0mm steps, independent of Rear Gate)",
             "colliding_triangles": 0,
             "pass": true
           }
@@ -3100,6 +3750,9 @@
         "rear_plenum_leak_rays": 0,
         "rear_plenum_sealed_pass": true,
         "optional_nafc1_clip_pass": null,
+        "pocket_min_wall_mm": null,
+        "pocket_walls_pass": null,
+        "pocket_wall_audits": [],
         "stacking_interlock_collisions": null,
         "stacking_interlock_lock_hits": null,
         "stacking_interlock_pass": null,
@@ -3233,6 +3886,9 @@
         "rear_plenum_leak_rays": 0,
         "rear_plenum_sealed_pass": true,
         "optional_nafc1_clip_pass": null,
+        "pocket_min_wall_mm": null,
+        "pocket_walls_pass": null,
+        "pocket_wall_audits": [],
         "stacking_interlock_collisions": null,
         "stacking_interlock_lock_hits": null,
         "stacking_interlock_pass": null,
@@ -3372,6 +4028,9 @@
         "rear_plenum_leak_rays": 0,
         "rear_plenum_sealed_pass": true,
         "optional_nafc1_clip_pass": null,
+        "pocket_min_wall_mm": null,
+        "pocket_walls_pass": null,
+        "pocket_wall_audits": [],
         "stacking_interlock_collisions": null,
         "stacking_interlock_lock_hits": null,
         "stacking_interlock_pass": null,
@@ -3450,6 +4109,9 @@
         "rear_plenum_leak_rays": 0,
         "rear_plenum_sealed_pass": true,
         "optional_nafc1_clip_pass": null,
+        "pocket_min_wall_mm": null,
+        "pocket_walls_pass": null,
+        "pocket_wall_audits": [],
         "stacking_interlock_collisions": null,
         "stacking_interlock_lock_hits": null,
         "stacking_interlock_pass": null,
@@ -3521,14 +4183,14 @@
     "grid_dx_mm": 2.0,
     "total_enclosures": 6,
     "passed_enclosures": 6,
-    "elapsed_s": 5.12,
+    "elapsed_s": 5.01,
     "all_pass": true,
     "enclosures": [
       {
         "enclosure_id": "1x_solo",
         "label": "Desktop 1x Solo Stackable (140 W, 1x ARCTIC P8)",
         "stl_file": "desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
-        "stl_sha256": "86c54419864024f2c038d5f7958928ea13f6c4f3c8578f2e38f04de78a5620ad",
+        "stl_sha256": "b26801c537f5453b97d9f59a24156e2aec895ad4967bb3f3fd9484dd1906b7f0",
         "grid_dx_mm": 2.0,
         "grid_dims": [
           116,
@@ -3541,9 +4203,9 @@
           "intake_voxels": 3834,
           "exhaust_voxels": 5958,
           "exhaust_reached_voxels": 5934,
-          "total_interior_fluid_voxels": 251376,
+          "total_interior_fluid_voxels": 250448,
           "through_flow_fluid_voxels": 250342,
-          "channel_continuity_pct": 99.59,
+          "channel_continuity_pct": 99.96,
           "hydraulic_diameter_mm": 35.84,
           "wetted_chassis_surface_pct": 98.96,
           "stagnation_dead_zone_pct": 13.2,
@@ -3574,17 +4236,17 @@
           "enclosure_tdp_w": 140.0,
           "cluster_load_w": 140.0,
           "bay_die_temps_c": [
-            68.34
+            68.35
           ],
           "bay_chassis_temps_c": [
             51.81
           ],
-          "peak_die_c": 68.34,
-          "peak_die_40ppi_clean_c": 72.92,
-          "peak_die_40ppi_50dust_c": 75.66,
+          "peak_die_c": 68.35,
+          "peak_die_40ppi_clean_c": 72.93,
+          "peak_die_40ppi_50dust_c": 75.67,
           "bay_to_bay_delta_t_c": 0.0,
-          "peak_exhaust_air_c": 42.89,
-          "margin_below_85c": 16.66,
+          "peak_exhaust_air_c": 42.91,
+          "margin_below_85c": 16.65,
           "throttled": false,
           "cht_solver_iters": 220,
           "pass": true
@@ -3596,7 +4258,7 @@
         "enclosure_id": "2x_duo_stackable",
         "label": "Desktop 2x Duo Compact Stackable (280 W, 1x Phanteks T30 120mm)",
         "stl_file": "desktop_stack/stls/duo/DGX_Stack_Duo_Monolith_Body.stl",
-        "stl_sha256": "5ee6739121a8be2854db6df2f8909b6e854f5910136f3c0def870a00050eaa1c",
+        "stl_sha256": "9a10fd72a9a67ef4f3523ac38865116c5a8dbea8ad846a8d26af9e1163cd2e64",
         "grid_dx_mm": 2.0,
         "grid_dims": [
           116,
@@ -3609,9 +4271,9 @@
           "intake_voxels": 7686,
           "exhaust_voxels": 9172,
           "exhaust_reached_voxels": 9124,
-          "total_interior_fluid_voxels": 348453,
+          "total_interior_fluid_voxels": 346951,
           "through_flow_fluid_voxels": 346735,
-          "channel_continuity_pct": 99.51,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 27.3,
           "wetted_chassis_surface_pct": 99.17,
           "stagnation_dead_zone_pct": 15.37,
@@ -3666,7 +4328,7 @@
         "enclosure_id": "msa2_switch_head",
         "label": "Desktop MS-A2 + Switch/NIC Stackable Head-Unit (175 W, 1x Phanteks T30 120mm)",
         "stl_file": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
-        "stl_sha256": "9692b4ecd79a8ee14bebee1d23963435670aea389a6177e849621cb0ee386355",
+        "stl_sha256": "cad9e58e378132b6501f30ab0926c2e4fd32195a87033cd03cb8f2530202bc4e",
         "grid_dx_mm": 2.0,
         "grid_dims": [
           116,
@@ -3677,14 +4339,14 @@
         "water_test": {
           "unobstructed_path": true,
           "intake_voxels": 8678,
-          "exhaust_voxels": 12858,
-          "exhaust_reached_voxels": 12834,
-          "total_interior_fluid_voxels": 518370,
-          "through_flow_fluid_voxels": 516636,
-          "channel_continuity_pct": 99.67,
-          "hydraulic_diameter_mm": 40.24,
-          "wetted_chassis_surface_pct": 98.65,
-          "stagnation_dead_zone_pct": 14.64,
+          "exhaust_voxels": 12882,
+          "exhaust_reached_voxels": 12882,
+          "total_interior_fluid_voxels": 516856,
+          "through_flow_fluid_voxels": 516856,
+          "channel_continuity_pct": 100.0,
+          "hydraulic_diameter_mm": 40.15,
+          "wetted_chassis_surface_pct": 98.76,
+          "stagnation_dead_zone_pct": 14.65,
           "enclosure_hardware_overlap_voxels": 0,
           "pass": true
         },
@@ -3700,7 +4362,7 @@
           "filter_40ppi_clean_cfm": 50.86,
           "filter_40ppi_50dust_dp_pa": 14.3,
           "filter_40ppi_50dust_cfm": 44.98,
-          "mean_plenum_velocity_mps": 1.975,
+          "mean_plenum_velocity_mps": 1.974,
           "peak_velocity_mps": 8.0,
           "velocity_uniformity_pct": 49.6,
           "pressure_solver_iters": 69,
@@ -3712,19 +4374,19 @@
           "enclosure_tdp_w": 175.0,
           "cluster_load_w": 735.0,
           "bay_die_temps_c": [
-            63.37,
+            63.36,
             32.68
           ],
           "bay_chassis_temps_c": [
-            45.89,
-            29.15
+            45.88,
+            29.14
           ],
-          "peak_die_c": 63.37,
-          "peak_die_40ppi_clean_c": 66.31,
-          "peak_die_40ppi_50dust_c": 68.01,
-          "bay_to_bay_delta_t_c": 30.69,
-          "peak_exhaust_air_c": 44.31,
-          "margin_below_85c": 21.63,
+          "peak_die_c": 63.36,
+          "peak_die_40ppi_clean_c": 66.3,
+          "peak_die_40ppi_50dust_c": 68.0,
+          "bay_to_bay_delta_t_c": 30.68,
+          "peak_exhaust_air_c": 44.3,
+          "margin_below_85c": 21.64,
           "throttled": false,
           "cht_solver_iters": 220,
           "pass": true
@@ -3736,7 +4398,7 @@
         "enclosure_id": "4x_quad",
         "label": "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
         "stl_file": "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
-        "stl_sha256": "fad341ab2f6b63e08722745c18cf6a28795c4f905efd0c67ddca4eacb87a7ef3",
+        "stl_sha256": "8dda2c87ff4eb971043d5037b16887edc65d865f3094e273a9aa13ed854e23b2",
         "grid_dx_mm": 2.0,
         "grid_dims": [
           116,
@@ -3749,9 +4411,9 @@
           "intake_voxels": 15004,
           "exhaust_voxels": 17884,
           "exhaust_reached_voxels": 17792,
-          "total_interior_fluid_voxels": 675690,
+          "total_interior_fluid_voxels": 671145,
           "through_flow_fluid_voxels": 670717,
-          "channel_continuity_pct": 99.26,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 26.44,
           "wetted_chassis_surface_pct": 100.0,
           "stagnation_dead_zone_pct": 15.73,
@@ -3878,7 +4540,7 @@
         "enclosure_id": "tower_msa2",
         "label": "12U Tower MS-A2 Shroud Bay (150 W, 750 W Cluster, 2x ARCTIC P8)",
         "stl_file": "tower/stls/MSA2_Airflow_Case_Body.stl",
-        "stl_sha256": "29cf4c4279fef512587e2d9c1a7069c0c2ffc270ff1e2ecfcbaaf476c492e2d6",
+        "stl_sha256": "702f9577210bbe560ddd02faf89daae9d125c814a4d6c219cf68570d0099bc43",
         "grid_dx_mm": 2.0,
         "grid_dims": [
           103,
@@ -3889,14 +4551,14 @@
         "water_test": {
           "unobstructed_path": true,
           "intake_voxels": 6956,
-          "exhaust_voxels": 7904,
-          "exhaust_reached_voxels": 7904,
-          "total_interior_fluid_voxels": 226877,
-          "through_flow_fluid_voxels": 226877,
+          "exhaust_voxels": 7842,
+          "exhaust_reached_voxels": 7842,
+          "total_interior_fluid_voxels": 226545,
+          "through_flow_fluid_voxels": 226545,
           "channel_continuity_pct": 100.0,
-          "hydraulic_diameter_mm": 26.31,
+          "hydraulic_diameter_mm": 26.22,
           "wetted_chassis_surface_pct": 100.0,
-          "stagnation_dead_zone_pct": 7.57,
+          "stagnation_dead_zone_pct": 7.58,
           "enclosure_hardware_overlap_voxels": 1844,
           "pass": true
         },
@@ -3904,19 +4566,19 @@
           "fan_model": "2x ARCTIC P8 PWM PST 80x25mm",
           "fan_count": 2,
           "pwm_pct": 75.0,
-          "intake_cfm": 31.09,
-          "useful_cooling_cfm": 29.83,
-          "parasitic_leak_pct": 4.06,
-          "operating_dp_pa": 2.32,
+          "intake_cfm": 31.08,
+          "useful_cooling_cfm": 29.84,
+          "parasitic_leak_pct": 3.98,
+          "operating_dp_pa": 2.33,
           "filter_40ppi_clean_dp_pa": 4.5,
           "filter_40ppi_clean_cfm": 23.35,
           "filter_40ppi_50dust_dp_pa": 6.08,
           "filter_40ppi_50dust_cfm": 20.17,
-          "mean_plenum_velocity_mps": 2.238,
-          "peak_velocity_mps": 7.83,
-          "velocity_uniformity_pct": 67.1,
+          "mean_plenum_velocity_mps": 2.241,
+          "peak_velocity_mps": 7.833,
+          "velocity_uniformity_pct": 67.2,
           "pressure_solver_iters": 240,
-          "pressure_residual": 0.000154,
+          "pressure_residual": 0.000166,
           "pass": true
         },
         "thermal_test": {
@@ -3924,17 +4586,17 @@
           "enclosure_tdp_w": 150.0,
           "cluster_load_w": 750.1,
           "bay_die_temps_c": [
-            61.76
+            61.77
           ],
           "bay_chassis_temps_c": [
             44.27
           ],
-          "peak_die_c": 61.76,
-          "peak_die_40ppi_clean_c": 65.85,
-          "peak_die_40ppi_50dust_c": 68.24,
+          "peak_die_c": 61.77,
+          "peak_die_40ppi_clean_c": 65.86,
+          "peak_die_40ppi_50dust_c": 68.25,
           "bay_to_bay_delta_t_c": 0.0,
           "peak_exhaust_air_c": 42.93,
-          "margin_below_85c": 23.24,
+          "margin_below_85c": 23.23,
           "throttled": false,
           "cht_solver_iters": 220,
           "pass": true
@@ -4810,7 +5472,7 @@
         "bpf_2nd_harmonic_hz": 375.0,
         "spl_ref_single_1m_dba": 22.5,
         "rpm5_law_shift_dba": -6.25,
-        "pq_loading_bare_dba": 0.99,
+        "pq_loading_bare_dba": 1.0,
         "grille_inflow_dba": 0.75,
         "duct_insertion_loss_dba": -1.7,
         "multi_fan_incoherent_shift_dba": 3.01,
@@ -4821,8 +5483,8 @@
         "spl_bare_0_5m_dba": 25.33,
         "spl_40ppi_clean_1m_dba": 20.9,
         "spl_40ppi_clean_0_5m_dba": 26.92,
-        "spl_40ppi_50dust_1m_dba": 22.45,
-        "spl_40ppi_50dust_0_5m_dba": 28.47,
+        "spl_40ppi_50dust_1m_dba": 22.46,
+        "spl_40ppi_50dust_0_5m_dba": 28.48,
         "spectrum_bare_1m": {
           "distance_m": 1.0,
           "freqs_hz": [
@@ -4836,26 +5498,26 @@
             8000
           ],
           "spl_unweighted_db": [
-            12.69,
-            16.19,
-            19.79,
-            17.19,
-            13.69,
-            10.69,
-            6.69,
-            1.69
+            12.7,
+            16.2,
+            19.8,
+            17.2,
+            13.7,
+            10.7,
+            6.7,
+            1.7
           ],
           "spl_a_weighted_dba": [
-            -13.51,
-            0.09,
-            11.19,
-            13.99,
-            13.69,
-            11.89,
-            7.69,
-            0.59
+            -13.5,
+            0.1,
+            11.2,
+            14.0,
+            13.7,
+            11.9,
+            7.7,
+            0.6
           ],
-          "overall_dba": 19.3
+          "overall_dba": 19.31
         },
         "spectrum_bare_0_5m": {
           "distance_m": 0.5,
@@ -4870,26 +5532,26 @@
             8000
           ],
           "spl_unweighted_db": [
-            18.71,
-            22.21,
-            25.81,
-            23.21,
-            19.71,
-            16.71,
-            12.71,
-            7.71
+            18.72,
+            22.22,
+            25.82,
+            23.22,
+            19.72,
+            16.72,
+            12.72,
+            7.72
           ],
           "spl_a_weighted_dba": [
-            -7.49,
-            6.11,
-            17.21,
-            20.01,
-            19.71,
-            17.91,
-            13.71,
-            6.61
+            -7.48,
+            6.12,
+            17.22,
+            20.02,
+            19.72,
+            17.92,
+            13.72,
+            6.62
           ],
-          "overall_dba": 25.32
+          "overall_dba": 25.33
         },
         "spectrum_40ppi_clean_1m": {
           "distance_m": 1.0,
@@ -4938,26 +5600,26 @@
             8000
           ],
           "spl_unweighted_db": [
-            21.53,
-            24.93,
-            28.28,
-            25.28,
-            21.18,
-            17.38,
-            12.53,
-            6.83
+            21.54,
+            24.94,
+            28.29,
+            25.29,
+            21.19,
+            17.39,
+            12.54,
+            6.84
           ],
           "spl_a_weighted_dba": [
-            -4.67,
-            8.83,
-            19.68,
-            22.08,
-            21.18,
-            18.58,
-            13.53,
-            5.73
+            -4.66,
+            8.84,
+            19.69,
+            22.09,
+            21.19,
+            18.59,
+            13.54,
+            5.74
           ],
-          "overall_dba": 26.92
+          "overall_dba": 26.93
         },
         "max_bare_1m_limit_dba": 28.0,
         "max_40ppi_1m_limit_dba": 30.0,
@@ -4977,7 +5639,7 @@
     "passed_combinations": 36,
     "failed_combinations": 0,
     "unique_physics_solves": 20,
-    "elapsed_s": 16.21,
+    "elapsed_s": 15.83,
     "all_pass": true,
     "entries": [
       {
@@ -5007,9 +5669,9 @@
           "intake_voxels": 3834,
           "exhaust_voxels": 5958,
           "exhaust_reached_voxels": 5934,
-          "total_interior_fluid_voxels": 251376,
+          "total_interior_fluid_voxels": 250448,
           "through_flow_fluid_voxels": 250342,
-          "channel_continuity_pct": 99.59,
+          "channel_continuity_pct": 99.96,
           "hydraulic_diameter_mm": 35.84,
           "wetted_chassis_surface_pct": 98.96,
           "stagnation_dead_zone_pct": 13.2,
@@ -5040,17 +5702,17 @@
           "enclosure_tdp_w": 140.0,
           "cluster_load_w": 140.0,
           "bay_die_temps_c": [
-            68.34
+            68.35
           ],
           "bay_chassis_temps_c": [
             51.81
           ],
-          "peak_die_c": 68.34,
-          "peak_die_40ppi_clean_c": 72.92,
-          "peak_die_40ppi_50dust_c": 75.66,
+          "peak_die_c": 68.35,
+          "peak_die_40ppi_clean_c": 72.93,
+          "peak_die_40ppi_50dust_c": 75.67,
           "bay_to_bay_delta_t_c": 0.0,
-          "peak_exhaust_air_c": 42.89,
-          "margin_below_85c": 16.66,
+          "peak_exhaust_air_c": 42.91,
+          "margin_below_85c": 16.65,
           "throttled": false,
           "cht_solver_iters": 220,
           "pass": true
@@ -5084,9 +5746,9 @@
           "intake_voxels": 3834,
           "exhaust_voxels": 5958,
           "exhaust_reached_voxels": 5934,
-          "total_interior_fluid_voxels": 251376,
+          "total_interior_fluid_voxels": 250448,
           "through_flow_fluid_voxels": 250342,
-          "channel_continuity_pct": 99.59,
+          "channel_continuity_pct": 99.96,
           "hydraulic_diameter_mm": 35.84,
           "wetted_chassis_surface_pct": 98.96,
           "stagnation_dead_zone_pct": 13.2,
@@ -5126,7 +5788,7 @@
           "peak_die_40ppi_clean_c": 72.93,
           "peak_die_40ppi_50dust_c": 75.67,
           "bay_to_bay_delta_t_c": 0.0,
-          "peak_exhaust_air_c": 42.89,
+          "peak_exhaust_air_c": 42.91,
           "margin_below_85c": 16.65,
           "throttled": false,
           "cht_solver_iters": 220,
@@ -5161,9 +5823,9 @@
           "intake_voxels": 3834,
           "exhaust_voxels": 5958,
           "exhaust_reached_voxels": 5934,
-          "total_interior_fluid_voxels": 251376,
+          "total_interior_fluid_voxels": 250448,
           "through_flow_fluid_voxels": 250342,
-          "channel_continuity_pct": 99.59,
+          "channel_continuity_pct": 99.96,
           "hydraulic_diameter_mm": 35.84,
           "wetted_chassis_surface_pct": 98.96,
           "stagnation_dead_zone_pct": 13.2,
@@ -5203,7 +5865,7 @@
           "peak_die_40ppi_clean_c": 72.93,
           "peak_die_40ppi_50dust_c": 75.67,
           "bay_to_bay_delta_t_c": 0.0,
-          "peak_exhaust_air_c": 42.89,
+          "peak_exhaust_air_c": 42.91,
           "margin_below_85c": 16.65,
           "throttled": false,
           "cht_solver_iters": 220,
@@ -5238,9 +5900,9 @@
           "intake_voxels": 3834,
           "exhaust_voxels": 5958,
           "exhaust_reached_voxels": 5934,
-          "total_interior_fluid_voxels": 251376,
+          "total_interior_fluid_voxels": 250448,
           "through_flow_fluid_voxels": 250342,
-          "channel_continuity_pct": 99.59,
+          "channel_continuity_pct": 99.96,
           "hydraulic_diameter_mm": 35.84,
           "wetted_chassis_surface_pct": 98.96,
           "stagnation_dead_zone_pct": 13.2,
@@ -5280,7 +5942,7 @@
           "peak_die_40ppi_clean_c": 72.92,
           "peak_die_40ppi_50dust_c": 75.67,
           "bay_to_bay_delta_t_c": 0.0,
-          "peak_exhaust_air_c": 42.9,
+          "peak_exhaust_air_c": 42.91,
           "margin_below_85c": 16.65,
           "throttled": false,
           "cht_solver_iters": 220,
@@ -5315,9 +5977,9 @@
           "intake_voxels": 3834,
           "exhaust_voxels": 5958,
           "exhaust_reached_voxels": 5934,
-          "total_interior_fluid_voxels": 251376,
+          "total_interior_fluid_voxels": 250448,
           "through_flow_fluid_voxels": 250342,
-          "channel_continuity_pct": 99.59,
+          "channel_continuity_pct": 99.96,
           "hydraulic_diameter_mm": 35.45,
           "wetted_chassis_surface_pct": 98.98,
           "stagnation_dead_zone_pct": 13.21,
@@ -5357,7 +6019,7 @@
           "peak_die_40ppi_clean_c": 71.88,
           "peak_die_40ppi_50dust_c": 74.57,
           "bay_to_bay_delta_t_c": 0.0,
-          "peak_exhaust_air_c": 42.46,
+          "peak_exhaust_air_c": 42.5,
           "margin_below_85c": 17.59,
           "throttled": false,
           "cht_solver_iters": 220,
@@ -5392,9 +6054,9 @@
           "intake_voxels": 3834,
           "exhaust_voxels": 5958,
           "exhaust_reached_voxels": 5934,
-          "total_interior_fluid_voxels": 251376,
+          "total_interior_fluid_voxels": 250448,
           "through_flow_fluid_voxels": 250342,
-          "channel_continuity_pct": 99.59,
+          "channel_continuity_pct": 99.96,
           "hydraulic_diameter_mm": 35.84,
           "wetted_chassis_surface_pct": 98.96,
           "stagnation_dead_zone_pct": 13.2,
@@ -5425,17 +6087,17 @@
           "enclosure_tdp_w": 140.0,
           "cluster_load_w": 140.0,
           "bay_die_temps_c": [
-            68.34
+            68.35
           ],
           "bay_chassis_temps_c": [
             51.81
           ],
-          "peak_die_c": 68.34,
-          "peak_die_40ppi_clean_c": 72.92,
-          "peak_die_40ppi_50dust_c": 75.66,
+          "peak_die_c": 68.35,
+          "peak_die_40ppi_clean_c": 72.93,
+          "peak_die_40ppi_50dust_c": 75.67,
           "bay_to_bay_delta_t_c": 0.0,
-          "peak_exhaust_air_c": 42.89,
-          "margin_below_85c": 16.66,
+          "peak_exhaust_air_c": 42.91,
+          "margin_below_85c": 16.65,
           "throttled": false,
           "cht_solver_iters": 220,
           "pass": true
@@ -5469,9 +6131,9 @@
           "intake_voxels": 3834,
           "exhaust_voxels": 5958,
           "exhaust_reached_voxels": 5934,
-          "total_interior_fluid_voxels": 251376,
+          "total_interior_fluid_voxels": 250448,
           "through_flow_fluid_voxels": 250342,
-          "channel_continuity_pct": 99.59,
+          "channel_continuity_pct": 99.96,
           "hydraulic_diameter_mm": 35.84,
           "wetted_chassis_surface_pct": 98.96,
           "stagnation_dead_zone_pct": 13.2,
@@ -5502,17 +6164,17 @@
           "enclosure_tdp_w": 140.0,
           "cluster_load_w": 140.0,
           "bay_die_temps_c": [
-            68.34
+            68.35
           ],
           "bay_chassis_temps_c": [
             51.81
           ],
-          "peak_die_c": 68.34,
-          "peak_die_40ppi_clean_c": 72.92,
-          "peak_die_40ppi_50dust_c": 75.66,
+          "peak_die_c": 68.35,
+          "peak_die_40ppi_clean_c": 72.93,
+          "peak_die_40ppi_50dust_c": 75.67,
           "bay_to_bay_delta_t_c": 0.0,
-          "peak_exhaust_air_c": 42.89,
-          "margin_below_85c": 16.66,
+          "peak_exhaust_air_c": 42.91,
+          "margin_below_85c": 16.65,
           "throttled": false,
           "cht_solver_iters": 220,
           "pass": true
@@ -5546,9 +6208,9 @@
           "intake_voxels": 3834,
           "exhaust_voxels": 5958,
           "exhaust_reached_voxels": 5934,
-          "total_interior_fluid_voxels": 249476,
+          "total_interior_fluid_voxels": 248548,
           "through_flow_fluid_voxels": 248442,
-          "channel_continuity_pct": 99.59,
+          "channel_continuity_pct": 99.96,
           "hydraulic_diameter_mm": 35.5,
           "wetted_chassis_surface_pct": 98.97,
           "stagnation_dead_zone_pct": 12.88,
@@ -5588,7 +6250,7 @@
           "peak_die_40ppi_clean_c": 72.59,
           "peak_die_40ppi_50dust_c": 75.32,
           "bay_to_bay_delta_t_c": 0.0,
-          "peak_exhaust_air_c": 43.39,
+          "peak_exhaust_air_c": 43.4,
           "margin_below_85c": 16.95,
           "throttled": false,
           "cht_solver_iters": 220,
@@ -5623,9 +6285,9 @@
           "intake_voxels": 3834,
           "exhaust_voxels": 5958,
           "exhaust_reached_voxels": 5934,
-          "total_interior_fluid_voxels": 251376,
+          "total_interior_fluid_voxels": 250448,
           "through_flow_fluid_voxels": 250342,
-          "channel_continuity_pct": 99.59,
+          "channel_continuity_pct": 99.96,
           "hydraulic_diameter_mm": 35.84,
           "wetted_chassis_surface_pct": 98.96,
           "stagnation_dead_zone_pct": 13.2,
@@ -5656,17 +6318,17 @@
           "enclosure_tdp_w": 140.0,
           "cluster_load_w": 140.0,
           "bay_die_temps_c": [
-            68.34
+            68.35
           ],
           "bay_chassis_temps_c": [
             51.81
           ],
-          "peak_die_c": 68.34,
-          "peak_die_40ppi_clean_c": 72.92,
-          "peak_die_40ppi_50dust_c": 75.66,
+          "peak_die_c": 68.35,
+          "peak_die_40ppi_clean_c": 72.93,
+          "peak_die_40ppi_50dust_c": 75.67,
           "bay_to_bay_delta_t_c": 0.0,
-          "peak_exhaust_air_c": 42.89,
-          "margin_below_85c": 16.66,
+          "peak_exhaust_air_c": 42.91,
+          "margin_below_85c": 16.65,
           "throttled": false,
           "cht_solver_iters": 220,
           "pass": true
@@ -5700,9 +6362,9 @@
           "intake_voxels": 7686,
           "exhaust_voxels": 9172,
           "exhaust_reached_voxels": 9124,
-          "total_interior_fluid_voxels": 348453,
+          "total_interior_fluid_voxels": 346951,
           "through_flow_fluid_voxels": 346735,
-          "channel_continuity_pct": 99.51,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 27.3,
           "wetted_chassis_surface_pct": 99.17,
           "stagnation_dead_zone_pct": 15.37,
@@ -5779,9 +6441,9 @@
           "intake_voxels": 7686,
           "exhaust_voxels": 9172,
           "exhaust_reached_voxels": 9124,
-          "total_interior_fluid_voxels": 348453,
+          "total_interior_fluid_voxels": 346951,
           "through_flow_fluid_voxels": 346735,
-          "channel_continuity_pct": 99.51,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 27.3,
           "wetted_chassis_surface_pct": 99.17,
           "stagnation_dead_zone_pct": 15.37,
@@ -5858,9 +6520,9 @@
           "intake_voxels": 7686,
           "exhaust_voxels": 9172,
           "exhaust_reached_voxels": 9124,
-          "total_interior_fluid_voxels": 348453,
+          "total_interior_fluid_voxels": 346951,
           "through_flow_fluid_voxels": 346735,
-          "channel_continuity_pct": 99.51,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 27.3,
           "wetted_chassis_surface_pct": 99.17,
           "stagnation_dead_zone_pct": 15.37,
@@ -5937,9 +6599,9 @@
           "intake_voxels": 7686,
           "exhaust_voxels": 9172,
           "exhaust_reached_voxels": 9124,
-          "total_interior_fluid_voxels": 348453,
+          "total_interior_fluid_voxels": 346951,
           "through_flow_fluid_voxels": 346735,
-          "channel_continuity_pct": 99.51,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 27.3,
           "wetted_chassis_surface_pct": 99.17,
           "stagnation_dead_zone_pct": 15.37,
@@ -5975,7 +6637,7 @@
           ],
           "bay_chassis_temps_c": [
             45.53,
-            45.89
+            45.9
           ],
           "peak_die_c": 62.42,
           "peak_die_40ppi_clean_c": 64.46,
@@ -6016,9 +6678,9 @@
           "intake_voxels": 7686,
           "exhaust_voxels": 9172,
           "exhaust_reached_voxels": 9124,
-          "total_interior_fluid_voxels": 348453,
+          "total_interior_fluid_voxels": 346951,
           "through_flow_fluid_voxels": 346735,
-          "channel_continuity_pct": 99.51,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 26.95,
           "wetted_chassis_surface_pct": 99.19,
           "stagnation_dead_zone_pct": 14.49,
@@ -6095,9 +6757,9 @@
           "intake_voxels": 7686,
           "exhaust_voxels": 9172,
           "exhaust_reached_voxels": 9124,
-          "total_interior_fluid_voxels": 348453,
+          "total_interior_fluid_voxels": 346951,
           "through_flow_fluid_voxels": 346735,
-          "channel_continuity_pct": 99.51,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 27.3,
           "wetted_chassis_surface_pct": 99.17,
           "stagnation_dead_zone_pct": 15.37,
@@ -6174,9 +6836,9 @@
           "intake_voxels": 7686,
           "exhaust_voxels": 9172,
           "exhaust_reached_voxels": 9124,
-          "total_interior_fluid_voxels": 348453,
+          "total_interior_fluid_voxels": 346951,
           "through_flow_fluid_voxels": 346735,
-          "channel_continuity_pct": 99.51,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 27.3,
           "wetted_chassis_surface_pct": 99.17,
           "stagnation_dead_zone_pct": 15.37,
@@ -6253,9 +6915,9 @@
           "intake_voxels": 7686,
           "exhaust_voxels": 9172,
           "exhaust_reached_voxels": 9124,
-          "total_interior_fluid_voxels": 344653,
+          "total_interior_fluid_voxels": 343151,
           "through_flow_fluid_voxels": 342935,
-          "channel_continuity_pct": 99.5,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 26.76,
           "wetted_chassis_surface_pct": 99.19,
           "stagnation_dead_zone_pct": 15.14,
@@ -6291,7 +6953,7 @@
           ],
           "bay_chassis_temps_c": [
             44.58,
-            46.46
+            46.47
           ],
           "peak_die_c": 63.04,
           "peak_die_40ppi_clean_c": 65.08,
@@ -6332,9 +6994,9 @@
           "intake_voxels": 7686,
           "exhaust_voxels": 9172,
           "exhaust_reached_voxels": 9124,
-          "total_interior_fluid_voxels": 348453,
+          "total_interior_fluid_voxels": 346951,
           "through_flow_fluid_voxels": 346735,
-          "channel_continuity_pct": 99.51,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 27.3,
           "wetted_chassis_surface_pct": 99.17,
           "stagnation_dead_zone_pct": 15.37,
@@ -6411,9 +7073,9 @@
           "intake_voxels": 15004,
           "exhaust_voxels": 17884,
           "exhaust_reached_voxels": 17792,
-          "total_interior_fluid_voxels": 675690,
+          "total_interior_fluid_voxels": 671145,
           "through_flow_fluid_voxels": 670717,
-          "channel_continuity_pct": 99.26,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 26.44,
           "wetted_chassis_surface_pct": 100.0,
           "stagnation_dead_zone_pct": 15.73,
@@ -6494,9 +7156,9 @@
           "intake_voxels": 15004,
           "exhaust_voxels": 17884,
           "exhaust_reached_voxels": 17792,
-          "total_interior_fluid_voxels": 675690,
+          "total_interior_fluid_voxels": 671145,
           "through_flow_fluid_voxels": 670717,
-          "channel_continuity_pct": 99.26,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 26.32,
           "wetted_chassis_surface_pct": 100.0,
           "stagnation_dead_zone_pct": 15.77,
@@ -6577,9 +7239,9 @@
           "intake_voxels": 15004,
           "exhaust_voxels": 17884,
           "exhaust_reached_voxels": 17792,
-          "total_interior_fluid_voxels": 675690,
+          "total_interior_fluid_voxels": 671145,
           "through_flow_fluid_voxels": 670717,
-          "channel_continuity_pct": 99.26,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 26.32,
           "wetted_chassis_surface_pct": 100.0,
           "stagnation_dead_zone_pct": 15.77,
@@ -6660,9 +7322,9 @@
           "intake_voxels": 15004,
           "exhaust_voxels": 17884,
           "exhaust_reached_voxels": 17792,
-          "total_interior_fluid_voxels": 669990,
+          "total_interior_fluid_voxels": 665445,
           "through_flow_fluid_voxels": 665017,
-          "channel_continuity_pct": 99.26,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 26.18,
           "wetted_chassis_surface_pct": 100.0,
           "stagnation_dead_zone_pct": 15.92,
@@ -6743,9 +7405,9 @@
           "intake_voxels": 15004,
           "exhaust_voxels": 17884,
           "exhaust_reached_voxels": 17792,
-          "total_interior_fluid_voxels": 669990,
+          "total_interior_fluid_voxels": 665445,
           "through_flow_fluid_voxels": 665017,
-          "channel_continuity_pct": 99.26,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 25.83,
           "wetted_chassis_surface_pct": 100.0,
           "stagnation_dead_zone_pct": 15.94,
@@ -6826,9 +7488,9 @@
           "intake_voxels": 15004,
           "exhaust_voxels": 17884,
           "exhaust_reached_voxels": 17792,
-          "total_interior_fluid_voxels": 675690,
+          "total_interior_fluid_voxels": 671145,
           "through_flow_fluid_voxels": 670717,
-          "channel_continuity_pct": 99.26,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 26.44,
           "wetted_chassis_surface_pct": 100.0,
           "stagnation_dead_zone_pct": 15.73,
@@ -6909,9 +7571,9 @@
           "intake_voxels": 15004,
           "exhaust_voxels": 17884,
           "exhaust_reached_voxels": 17792,
-          "total_interior_fluid_voxels": 675690,
+          "total_interior_fluid_voxels": 671145,
           "through_flow_fluid_voxels": 670717,
-          "channel_continuity_pct": 99.26,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 26.44,
           "wetted_chassis_surface_pct": 100.0,
           "stagnation_dead_zone_pct": 15.73,
@@ -6992,9 +7654,9 @@
           "intake_voxels": 15004,
           "exhaust_voxels": 17884,
           "exhaust_reached_voxels": 17792,
-          "total_interior_fluid_voxels": 662390,
+          "total_interior_fluid_voxels": 657845,
           "through_flow_fluid_voxels": 657417,
-          "channel_continuity_pct": 99.25,
+          "channel_continuity_pct": 99.93,
           "hydraulic_diameter_mm": 25.64,
           "wetted_chassis_surface_pct": 100.0,
           "stagnation_dead_zone_pct": 15.9,
@@ -7075,9 +7737,9 @@
           "intake_voxels": 15004,
           "exhaust_voxels": 17884,
           "exhaust_reached_voxels": 17792,
-          "total_interior_fluid_voxels": 675690,
+          "total_interior_fluid_voxels": 671145,
           "through_flow_fluid_voxels": 670717,
-          "channel_continuity_pct": 99.26,
+          "channel_continuity_pct": 99.94,
           "hydraulic_diameter_mm": 26.44,
           "wetted_chassis_surface_pct": 100.0,
           "stagnation_dead_zone_pct": 15.73,

@@ -31,11 +31,13 @@ import subprocess
 import sys
 import numpy as np
 
-ROOT = "/home/jeremiah/code/msa2frame"
-REPO = os.path.join(ROOT, "dgxtower_repo")
-TOWER_ASM = os.path.join(ROOT, "video_pipeline", "build", "tower_zero_support_asm")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
+ROOT = os.path.abspath(os.path.join(REPO, ".."))
+SLR_DIR = os.path.join(REPO, "pipeline", "slr")
+TOWER_STL_DIR = os.path.join(REPO, "tower", "stls")
 FONTS_DIR = os.path.join(ROOT, "video_pipeline", "fonts")
-BUILD_DIR = os.path.join(ROOT, "desktop_dual_spark", "build", "tech_videos")
+BUILD_DIR = os.path.join(REPO, "build", "tech_videos")
 
 MM = 0.001
 RES_W, RES_H = 1920, 1080
@@ -61,13 +63,15 @@ def run_render_stage(video: str, f_start: int, f_end: int, samples: int):
     from mathutils import Vector
     import trimesh
 
-    sys.path.insert(0, os.path.join(ROOT, "video_pipeline"))
+    if SLR_DIR not in sys.path:
+        sys.path.insert(0, SLR_DIR)
     import enable_gb10_optix as OPTIX
+    import render_tower_slr as TWR
 
     out_dir = os.path.join(BUILD_DIR, video, "raw_frames")
     os.makedirs(out_dir, exist_ok=True)
 
-    # Helpers for loading pre-oriented Desktop STLs into canonical operating coordinates
+    # Helpers for loading pre-oriented v2.4 Desktop STLs into canonical operating coordinates
     def desk_p(rel):
         return os.path.join(REPO, "desktop_stack", "stls", rel)
 
@@ -76,7 +80,7 @@ def run_render_stage(video: str, f_start: int, f_end: int, samples: int):
         v = tm.vertices
         va = np.column_stack([v[:, 0], v[:, 2], -v[:, 1]])
         va[:, 0] += -148.0 - va[:, 0].min()
-        va[:, 1] += -206.0 - va[:, 1].min()
+        va[:, 1] += -186.0 - va[:, 1].min()
         va[:, 2] += (z_top + z_shift) - va[:, 2].max()
         tm.vertices = va
         return tm
@@ -86,16 +90,16 @@ def run_render_stage(video: str, f_start: int, f_end: int, samples: int):
         v = tm.vertices
         va = np.column_stack([v[:, 2], v[:, 1], -v[:, 0]])
         va[:, 0] += x_min_asm - va[:, 0].min()
-        va[:, 1] += -206.0 - va[:, 1].min()
+        va[:, 1] += -186.0 - va[:, 1].min()
         va[:, 2] += (0.5 * z_top + z_shift) - 0.5 * (va[:, 2].min() + va[:, 2].max())
         tm.vertices = va
         return tm
 
-    def load_desk_gate(rel, cx_asm, y_max_asm, z_min_asm):
+    def load_desk_gate(rel, x_max_asm, y_max_asm, z_min_asm):
         tm = trimesh.load(desk_p(rel), force="mesh").copy()
         v = tm.vertices
         va = np.column_stack([v[:, 0], -v[:, 2], v[:, 1]])
-        va[:, 0] += cx_asm - 0.5 * (va[:, 0].min() + va[:, 0].max())
+        va[:, 0] += x_max_asm - va[:, 0].max()
         va[:, 1] += y_max_asm - va[:, 1].max()
         va[:, 2] += z_min_asm - va[:, 2].min()
         tm.vertices = va
@@ -110,11 +114,11 @@ def run_render_stage(video: str, f_start: int, f_end: int, samples: int):
         tm.vertices = v
         return tm
 
-    def load_tower_asm(fn, z_shift=0.0):
-        tm = trimesh.load(os.path.join(TOWER_ASM, fn), force="mesh").copy()
-        # Center rack X around 0 (RACK_W = 254 -> -127), Y around -105 (depth ~215)
-        tm.apply_translation([-127.0, -108.0, z_shift])
-        return tm
+    def center_tower_mesh(tm: trimesh.Trimesh, z_shift=0.0):
+        m = tm.copy()
+        # Center rack X around 0 (RACK_W = 254 -> -127), Y around -108 (depth ~216)
+        m.apply_translation([-127.0, -108.0, z_shift])
+        return m
 
     def clip_mesh_x_gt(tm: trimesh.Trimesh, x_cut: float):
         """Fast crisp planar face-cull cutaway keeping triangles with centroid X >= x_cut (or Y >= y_cut)."""
@@ -309,27 +313,27 @@ def run_render_stage(video: str, f_start: int, f_end: int, samples: int):
     # VIDEO 1: DESKTOP STACK TECHNICAL FLYAROUND & THERMAL FLOW
     # =========================================================================
     if video == "desktop":
-        # Preload current wrap-around STLs
-        q1_b = load_desk_body("1x_solo/DGX_Stack_1x_Monolith_Body.stl", 84.0)
-        q1_r = load_desk_fascia("1x_solo/DGX_Stack_1x_Side40PPI_Retainer.stl", -150.4, 84.0)
-        q1_f = load_desk_fascia("1x_solo/DGX_Stack_1x_Side40PPI_Bezel.stl", -162.8, 84.0)
-        q1_g = load_desk_gate("1x_solo/DGX_Stack_1x_Rear_Cable_Gate.stl", 0.0, 30.0, 14.5)
+        # Preload current v2.4 wrap-around STLs (Body + Signal-Orange FilterGuard + Bezel + Triangle-Free Rear Gate)
+        q1_b = load_desk_body("solo/DGX_Stack_Solo_Monolith_Body.stl", 84.0)
+        q1_r = load_desk_fascia("solo/DGX_Stack_Solo_Orange_FilterGuard.stl", -151.4, 84.0)
+        q1_f = load_desk_fascia("solo/DGX_Stack_Solo_Side40PPI_Bezel.stl", -158.0, 84.0)
+        q1_g = load_desk_gate("solo/DGX_Stack_Solo_Rear_Cable_Gate.stl", +83.2, 45.0, 0.8)
 
-        q2_b = load_desk_body("2x_duo_stackable/DGX_Stack_2x_Monolith_Body.stl", 144.0)
-        q2_r = load_desk_fascia("2x_duo_stackable/DGX_Stack_2x_Side40PPI_Retainer.stl", -150.4, 144.0)
-        q2_f = load_desk_fascia("2x_duo_stackable/DGX_Stack_2x_Side40PPI_Bezel.stl", -162.8, 144.0)
-        q2_g = load_desk_gate("2x_duo_stackable/DGX_Stack_2x_Rear_Cable_Gate.stl", 0.0, 30.0, 14.5)
+        q2_b = load_desk_body("duo/DGX_Stack_Duo_Monolith_Body.stl", 128.0)
+        q2_r = load_desk_fascia("duo/DGX_Stack_Duo_Orange_FilterGuard.stl", -151.4, 128.0)
+        q2_f = load_desk_fascia("duo/DGX_Stack_Duo_Side40PPI_Bezel.stl", -158.0, 128.0)
+        q2_g = load_desk_gate("duo/DGX_Stack_Duo_Rear_Cable_Gate.stl", +83.2, 45.0, 0.8)
 
-        q4_b = load_desk_body("4x_quad/DGX_Stack_4x_Monolith_Body.stl", 246.6)
-        q4_r = load_desk_fascia("4x_quad/DGX_Stack_4x_Side40PPI_Retainer.stl", -150.4, 246.6)
-        q4_f = load_desk_fascia("4x_quad/DGX_Stack_4x_Side40PPI_Bezel.stl", -162.8, 246.6)
-        q4_g = load_desk_gate("4x_quad/DGX_Stack_4x_Rear_Cable_Gate.stl", 0.0, 30.0, 6.2)
+        q4_b = load_desk_body("quad/DGX_Stack_Quad_Monolith_Body.stl", 246.6)
+        q4_r = load_desk_fascia("quad/DGX_Stack_Quad_Orange_FilterGuard.stl", -151.4, 246.6)
+        q4_f = load_desk_fascia("quad/DGX_Stack_Quad_Side40PPI_Bezel.stl", -158.0, 246.6)
+        q4_g = load_desk_gate("quad/DGX_Stack_Quad_Rear_Cable_Gate.stl", +83.2, 45.0, 0.8)
 
         hd_b = load_desk_body("msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl", 144.0)
-        hd_r = load_desk_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Retainer.stl", -150.4, 144.0)
-        hd_f = load_desk_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -162.8, 144.0)
-        hd_g = load_desk_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", -16.5, 32.5, 14.5)
-        hd_t = load_desk_tray("msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl", -16.5, -70.0, 85.5)
+        hd_r = load_desk_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl", -151.4, 144.0)
+        hd_f = load_desk_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -158.0, 144.0)
+        hd_g = load_desk_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, 6.6)
+        hd_t = load_desk_tray("msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl", -16.5, -68.5, 85.5)
 
         # --- SHOT 0 (0-10s): 360° Flyaround of 4x Quad + MS-A2/Switch Head-Unit ---
         if by_shot[0]:
@@ -337,7 +341,7 @@ def run_render_stage(video: str, f_start: int, f_end: int, samples: int):
             add_studio_floor(-3.3, dark=False)
             m_b = make_mat("ASA_Body", (62, 70, 82), 0.44)
             m_f = make_mat("ASA_Fascia", (40, 46, 56), 0.40)
-            m_r = make_mat("ASA_Ret", (26, 142, 126), 0.38)
+            m_r = make_mat("ASA_Ret", (234, 86, 20), 0.38)
             m_g = make_mat("ASA_Gate", (76, 86, 100), 0.46)
             m_hw = make_mat("HW_Al", (184, 192, 202), 0.24, 0.78)
             m_a2 = make_mat("HW_A2", (36, 40, 48), 0.34, 0.55)
@@ -375,7 +379,7 @@ def run_render_stage(video: str, f_start: int, f_end: int, samples: int):
             add_studio_floor(-3.3, dark=False)
             m_b = make_mat("ASA_Body", (62, 70, 82), 0.44)
             m_f = make_mat("ASA_Fascia", (40, 46, 56), 0.40)
-            m_r = make_mat("ASA_Ret", (26, 142, 126), 0.38)
+            m_r = make_mat("ASA_Ret", (234, 86, 20), 0.38)
             m_g = make_mat("ASA_Gate", (76, 86, 100), 0.46)
 
             # Place 1x (left, X=-370), 2x (center, X=-30), 4x (right, X=+360) with generous clearance for exploded fascia!
@@ -481,7 +485,7 @@ def run_render_stage(video: str, f_start: int, f_end: int, samples: int):
             add_studio_floor(-3.3, dark=True)
             m_shell = make_mat("ShellGlass2", (82, 96, 114), rough=0.36, alpha=0.34)
             m_solid = make_mat("ShellSolid2", (54, 62, 74), rough=0.45)
-            m_teal  = make_mat("TrayTeal", (26, 148, 132), rough=0.40)
+            m_teal  = make_mat("TrayTeal", (234, 86, 20), rough=0.40)
             m_a2    = make_mat("MSA2Therm", (44, 50, 60), rough=0.34, metal=0.55, emit_rgb=(255, 115, 36), emit_str=0.95)
             m_sw    = make_mat("SWTherm", (170, 180, 192), rough=0.28, metal=0.72, emit_rgb=(64, 210, 190), emit_str=0.35)
             m_flow, flow_phase = make_airflow_ribbon_mat("AirHead", strength=3.0)
@@ -523,24 +527,19 @@ def run_render_stage(video: str, f_start: int, f_end: int, samples: int):
     # VIDEO 2: 12U RACK TOWER TECHNICAL FLYAROUND & THERMAL FLOW
     # =========================================================================
     elif video == "tower":
-        t_gb_b  = load_tower_asm("GB10_Airflow_Case_Body_x4.stl")
-        t_gb_l  = load_tower_asm("GB10_Airflow_Case_Rear_LockBar_x4.stl")
-        t_a2_b  = load_tower_asm("MSA2_Airflow_Case_Body_x1.stl")
-        t_a2_l  = load_tower_asm("MSA2_Airflow_Case_Rear_LockBar_x1.stl")
-        t_fp    = load_tower_asm("SHARED_Front_Fan_LockPlate_LinearSlots_x5.stl")
-        t_bf_b  = load_tower_asm("OPTIONAL_Front_Plate_BehindFan_Base_x5.stl")
-        t_bf_c  = load_tower_asm("OPTIONAL_Front_Plate_BehindFan_Collar_x5.stl")
-        t_cage  = trimesh.load(os.path.join(TOWER_ASM, "OPTIONAL_BehindFan_40PPI_Foam_Cage_x10.stl"), force="mesh").copy()
-        t_brk_l = load_tower_asm("OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl")
-        t_brk_r = load_tower_asm("OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl")
-        t_sg    = load_tower_asm("ROUTER_TL-SG108_1U_RackMount_x1.stl")
-        # NA-FC1 STL is pre-oriented flat on Z=0 with ears at Y in [-45.8, -1.9] and loose clip at Y > 0;
-        # crop faceplate (Y <= 0) and rotate +90° around X so it mounts flush on the top 1U front rail!
-        _fc_raw = trimesh.load(os.path.join(TOWER_ASM, "FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount_x1.stl"), force="mesh").copy()
-        _fc_mask = _fc_raw.triangles_center[:, 1] <= 0.0
-        t_fc = trimesh.Trimesh(vertices=_fc_raw.vertices.copy(), faces=_fc_raw.faces[_fc_mask].copy(), process=False)
-        _v = t_fc.vertices
-        t_fc.vertices = np.column_stack([_v[:, 0], _v[:, 2] - 108.0, _v[:, 1] - (-45.8)])
+        tstls   = TWR.load_all_tower_stls()
+        t_gb_b  = center_tower_mesh(tstls["gb10_body"])
+        t_gb_l  = center_tower_mesh(tstls["gb10_lock"])
+        t_a2_b  = center_tower_mesh(tstls["msa2_body"])
+        t_a2_l  = center_tower_mesh(tstls["msa2_lock"])
+        t_fp    = center_tower_mesh(tstls["front_lp"])
+        t_bf_b  = center_tower_mesh(tstls["bf_base"])
+        t_bf_c  = center_tower_mesh(tstls["bf_collar"])
+        t_cage  = tstls["bf_cage"].copy()
+        t_brk_l = center_tower_mesh(tstls["brk_l"])
+        t_brk_r = center_tower_mesh(tstls["brk_r"])
+        t_sg    = center_tower_mesh(tstls["router"])
+        t_fc    = center_tower_mesh(tstls["nafc1_panel"])
 
         def build_full_12u_rack(sc, translucent=False):
             m_body = make_mat("TBody", (60, 68, 80), 0.44, alpha=0.35 if translucent else 1.0)
@@ -775,24 +774,24 @@ def run_encode_stage(video: str):
 
         if video == "desktop":
             titles = [
-                ("DGX STACK DESKTOP — UNIFIED LOUVERED MONOLITH", "4× GB10 Quad (560 W) + MS-A2 & Switch/NIC Head-Unit (175 W) · 232 × 236 × 390.6 mm · Zero-Support FDM"),
-                ("MODULAR INTERLOCK & FULL-LENGTH FASCIA SEAL", "1× / 2× / 4× / MS-A2+Switch · 45° Pyramidal Feet · 236 mm Louvered Fascia Seals 45° V-Arch Airtightly"),
-                ("3D CHT THERMAL SOAK & AIRFLOW — 4× QUAD (560 W)", "2× Phanteks T30 @ 75% PWM · 4× Curved Turning Vanes · 45° Floor Chevrons · 24 °C Ambient (Unvalidated Sim)"),
-                ("MS-A2 + SWITCH/NIC TOP HEAD-UNIT — 3D THERMAL FLOW", "Minisforum MS-A2 w/ PCIe NIC (150 W) + Desktop Switch (25 W) · 1× NF-A14x25 G2 @ 75% PWM (Unvalidated Sim)"),
+                ("DGX STACK DESKTOP — UNIFIED LOUVERED MONOLITH", "4× GB10 Quad (560 W) + MS-A2 & Switch/NIC Head-Unit (175 W) · 231.2 × 216.0 × 390.6 mm · Zero-Support FDM"),
+                ("MODULAR INTERLOCK & FULL-LENGTH FASCIA SEAL", "1× / 2× / 4× / MS-A2+Switch · 45° Pyramidal Feet · 2-Piece Louvered Bezel + Signal-Orange FilterGuard"),
+                ("3D CHT THERMAL SOAK & AIRFLOW — 4× QUAD (560 W)", "2× Phanteks T30 @ 75% PWM · 7× Swept Scimitar Vanes · Organic S-Lattice · 24 °C Ambient (Unvalidated Sim)"),
+                ("MS-A2 + SWITCH/NIC TOP HEAD-UNIT — 3D THERMAL FLOW", "Minisforum MS-A2 w/ PCIe NIC (150 W) + Desktop Switch (25 W) · 1× Phanteks T30 @ 75% PWM (Unvalidated Sim)"),
             ]
             if shot == 0:
                 tele = [
-                    "FOOTPRINT:  232 × 236 mm (fits 250 mm bed)",
+                    "FOOTPRINT:  231.2 × 216.0 mm (fits 250 mm bed)",
                     "STACK:      4× GB10 + MS-A2 + Switch (735 W)",
-                    "STLs CI:    17/17 PASS (0.20 mm, 0 islands)",
+                    "STLs CI:    18/18 PASS (0.20 mm, 0 islands)",
                     "PARTNERS:   9/9 OEM GB10 SKUs (0 SAT hits)",
                 ]
             elif shot == 1:
                 tele = [
                     "INTERLOCK:  4× 45° Pyramidal Feet (0.00 mm³)",
-                    "SIDE SEAL:  236 mm Louvered Bezel + Retainer",
+                    "SIDE SEAL:  2-Piece Bezel + Orange FilterGuard",
                     "WRAP LINES: 7.2 mm 40° V-grooves (L/F/R)",
-                    "OVERHANG:   0.00 cm² Fascia · 0.08 cm² Body",
+                    "OVERHANG:   0.00 cm² Fascia · <=0.10 cm² Body",
                 ]
             elif shot == 2:
                 soak_min = int(round(120.0 * t_shot))
@@ -875,6 +874,7 @@ def run_encode_stage(video: str):
         if video == "desktop"
         else os.path.join(REPO, "tower", "media", "videos", "dgxtower_launch_1080p.mp4")
     )
+    os.makedirs(os.path.dirname(out_mp4), exist_ok=True)
     cmd = [
         "ffmpeg", "-y", "-framerate", str(FPS),
         "-i", os.path.join(hud_dir, "frame_%04d.png"),
@@ -890,16 +890,18 @@ def run_encode_stage(video: str):
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["render", "encode"], required=True)
-    ap.add_argument("--video", choices=["desktop", "tower"], required=True)
+    ap.add_argument("--stage", choices=["render", "encode", "all"], default="all")
+    ap.add_argument("--video", choices=["desktop", "tower", "all"], default="all")
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--end", type=int, default=TOTAL_FRAMES)
     ap.add_argument("--samples", type=int, default=24)
     args = ap.parse_args(argv)
-    if args.stage == "render":
-        run_render_stage(args.video, args.start, args.end, args.samples)
-    else:
-        run_encode_stage(args.video)
+    videos = ["desktop", "tower"] if args.video == "all" else [args.video]
+    for vid in videos:
+        if args.stage in ("render", "all"):
+            run_render_stage(vid, args.start, args.end, args.samples)
+        if args.stage in ("encode", "all"):
+            run_encode_stage(vid)
 
 
 if __name__ == "__main__":

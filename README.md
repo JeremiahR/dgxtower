@@ -1,18 +1,32 @@
-# DGX Tower — Unified Open-Hardware Enclosures & Rust DAG Framework (`v2.3`)
+# DGX Tower — Unified Open-Hardware Enclosures & Rust DAG Framework (`v2.4`)
 
 **Zero-support, 100% M4-fastened, Rust CI-verified 3D-printable forced-airflow enclosures for NVIDIA DGX Spark / GB10 clusters** — pairing a **clean Bauhaus / Dieter Rams exterior** with a **multi-million-solve GPU-evolved 3D aerodynamic interior**, built end-to-end inside a deterministic, content-addressed **Hardware Engineering DAG** (`spec → CAD STLs → 0.20 mm slicer → 8-assembly mechanics/M4/occlusion/wires → 3D CHT thermals → psychoacoustics → 36-case OEM matrix → scientific figures → interior CAD, fit-test & penthouse SLR renders → editorial brochures → video`) with parallel handoff across a 4-node DGX Spark cluster.
 
 Fit-verified (`0` colliding triangles) and 3D thermally simulated across all **9 published OEM partner SKUs** recorded in [`partner_models.json`](partner_models.json) (*NVIDIA DGX Spark FE, ASUS Ascent GX10, Dell Pro Max with GB10, HP ZGX Nano G1n bare & with feet, Lenovo ThinkStation PGX, Acer Veriton GN100, MSI EdgeXpert MS-C931, GIGABYTE AI TOP ATOM*).
 
 Two open-hardware architectures ship in this repository — **consolidated across the entire Desktop + 12U Tower ecosystem to just `2` fan SKUs (`Phanteks T30-120` + `ARCTIC P8`) and `31` zero-support STLs (`18` Desktop + `13` Tower)**:
-1. **[Stackable Desktop Series (`desktop_stack/`)](#1-stackable-desktop-series-desktop_stack)** — **4 interlocking architectural monoliths** (`Solo`, `Duo`, `Quad`, and `MS-A2 + Switch/NIC` Top Head-Unit) sharing one compact **`231.2 × 216.0 mm`** (`241.2 × 216.0 mm` w/ Bezel + Guard) desk footprint, **`38°` Bauhaus diagonal top/bottom deck pinstripes**, continuous wrap-around `45°` horizontal V-grooves sweeping over a sculpted cubic-Bezier S-curve rear-left alcove, **two-piece `6.6 mm` Black PETG-CF `cosh`-bellmouth Bezel + `3.4 mm` Sandwiched Signal-Orange PETG Anti-Suck Filter-Guard (`91.2%` open mesh, `0.0 mm` extra width, zero AMS filament swaps!)**, **pure circular `Ø 4.4 mm` M4 bolt bores** (zero teardrops), **100% captive steel ISO 4032 M4 hex nuts**, **zero-flex rigid `45°` drop-in L-hook rear cable gates**, sleek **`6.2 × 6.4 mm`** PWM wire grooves, and a rigid vertical-slide `Noctua NA-FC1` clip.
+1. **[Stackable Desktop Series (`desktop_stack/`)](#1-stackable-desktop-series-desktop_stack)** — **4 interlocking architectural monoliths** (`Solo`, `Duo`, `Quad`, and `MS-A2 + Switch/NIC` Top Head-Unit) sharing one compact **`231.2 × 216.0 mm`** (`241.2 × 216.0 mm` w/ Bezel + Guard) desk footprint, **`38°` Bauhaus diagonal top/bottom deck pinstripes**, continuous wrap-around `45°` horizontal V-grooves sweeping over a sculpted cubic-Bezier S-curve rear-left alcove, **two-piece `6.6 mm` Black PETG-CF `cosh`-bellmouth Bezel + `3.4 mm` Sandwiched Signal-Orange PETG Anti-Suck Filter-Guard (`91.2%` open mesh, `0.0 mm` extra width, zero AMS filament swaps!)**, **pure circular `Ø 4.4 mm` M4 bolt bores** (zero teardrops), **100% captive steel ISO 4032 M4 hex nuts**, **clean solid triangle-free `45°` drop-in L-hook rear cable gates**, sleek **`6.2 × 6.4 mm`** PWM wire grooves, and a **universal case-mounted rigid `45°` French-cleat `Noctua NA-FC1` rear clip** fitting all 4 enclosures independently of removing any Rear Cable Gate.
 2. **[12U 10-Inch Rack System (`tower/`)](#2-12u-10-inch-rack-system-tower)** — for a DeskPi RackMate T2 (`DP-0048`) housing `4× GB10 + 1× Minisforum MS-A2 (with low-profile PCIe x16 NIC) + 1× TP-Link TL-SG108 + 1× Noctua NA-FC1` (`750.1 W`), clean restrained industrial design with **100% M4 everywhere** (zero M3 screws, zero heat-set inserts, pure circular M4 bores, `M4 × 20 mm` LockBar bolts), revolved `cosh` catenary front bellmouths, mirrored floor + upward-coffered ceiling relief, shared `Z = 78.5 mm` 4-post rear rail brackets, and dual `40 PPI` filter options.
 
 > **Simulation Notice:** All thermal, airflow, and acoustic numbers below are **deterministic 3D finite-volume Conjugate Heat Transfer (CHT) and `RPM⁵` psychoacoustic simulations at `24°C` ambient** — they have not yet been physically thermocouple- or anechoic-chamber-validated. See [`METHODOLOGY.md`](METHODOLOGY.md) for solver equations, calibration anchors, and limitations (community measurements via Issues/PRs are welcome). Licensed under [`MIT`](LICENSE).
 
 ---
 
-## What's New in `v2.3` (Bauhaus Exterior × Sagrada Família Interior)
+## What's New in `v2.4` (Universal French-Cleat `NA-FC1`, Clean Solid Gates, Structural & Gravity-Lock CI Hardening)
+
+- **Universal Case-Mounted Rigid `45°` French-Cleat `Noctua NA-FC1` Rear Clip (`0.00 cm²` Overhang, Fits All 4 Desktop Enclosures):** Replaced the v2.3 rear-gate slide keyway with the exact same zero-flex rigid `45°` drop-in French-cleat L-hook mechanism used on our Rear Cable Gates. The clip prints flat on its right wall + L-hooks (`10.7 g`, `0.00 cm²` overhang, full XY-plane fiber continuity through the hook root -> `60.7 N` bend / `3.04×` SF under `20 N` finger push), fits directly into matching recessed pockets on **all 4 Desktop Monolith Bodies** (`Solo` `Z = 24–76 mm` w/ `27.2 mm` desk plug clearance, `Duo` `Z = 44–96 mm`, `Head` `Z = 54–106 mm`, `Quad` `Z = 94–146 mm`) tucked flush inside the rear-left alcove (`Y = +59.4 mm`), stays **100% independent of removing any Rear Cable Gate**, and widens its Y-cavity to `25.60 mm` (`+0.60 mm` over Noctua's `25.0 mm` spec) with a `20.4 mm` open dial/button/LED window.
+- **Clean Triangle-Free Rear Cable Gates + `>= 1.60 mm` Solid Pocket Walls Everywhere (`26/26` Pockets PASS):** Removed all pointed catenary triangle cutouts from all 4 Desktop Rear Cable Gates (`Solo`, `Duo`, `Quad`, `Head`), squared the rear-right corner flush with the Rear Gate, feathered exterior Right-Wall V-grooves to zero at `Y = +12.5 mm`, and verified all `26/26` Desktop body pockets have `>= 1.60 mm` solid walls (0 breaches).
+- **Hardened `Head` Bay 2 Switch Retention & `12U Tower` Captive M4 Nut Gravity Lock (`57/57` Nuts PASS):** Raised the `Head` Bay 2 rear retention lip to `Z = 91.2 mm` (`3.5 mm` solid lip above the switch tray, blocking switches even with `1.5–2.5 mm` rubber feet while leaving all `Z >= 91.4 mm` ports open), and shifted `MSA2_Airflow_Case_Body.stl`'s lower rear cable chases `9 mm` inboard so both Rear LockBar M4 nut bosses maintain a solid `2.35 mm` `-Z` gravity floor and `2.15 mm` inboard stop wall (`57/57` nuts pass `-Z` gravity + diagonal retention!).
+- **Expanded Rust Structural, Gravity (`-Z`) & Up-and-Out Removal Verification (`14/14` Tests PASS):** Added comprehensive `-Z` gravity support, `+Y` pull-out lock, fine `1.0 mm` lift-and-pull (`+5 mm +Z` then `+Y`) removal sweeps across all 4 Desktop modules, 7 stacking pairs, the 3-tier flagship stack, and all 13 Tower STLs, plus STL-measured VDI 2230 bolt diagnostics, localized Z-layer impact / Euler buckling, and mount/hook strength verification:
+
+| Subsystem | STL-Measured / VDI 2230 Structural Diagnostic (`v2.4`) | Status |
+| :--- | :--- | :---: |
+| **M4 Bolts & Captive Nuts** (`69` bolts / `57` nuts) | ISO 898-1 Class 12.9 (`6,427 N` thread-in-shear) / A2-70 (`3,688 N`); STL 3-sided ASA U-slot (`2.4–4.5 mm`) is governing element: Desktop Fascia **`SF = 43.4–70.8×`** (+20 N push); 12U Tower **`SF = 43.8×` (2-post) / `53.0×` (4-post)** @ 1g (**`14.6–17.7×` @ 3g shock**) | **PASS** |
+| **Mounts, French-Cleat Hooks & Interlock** | `NA-FC1` 2× XY-flat L-hooks: **`60.7 N` bend (`SF = 3.04×` @ `20 N` push, `135×` static)**; Rear Gates (`2×–8×` L-hooks): **`36.5–146.0 N` bend (`SF = 16.2–16.7×` @ `90°` tip)**, pocket tear-out `712–2,847 N`; Pyramidal stack interlock: **`52.2–116.0 N` unbolted 45° cam-out** / **`2,829 N` (`288 kgf`)** 3w+18% shear; 12U Tower ears + 4× rear brackets: **`SF = 6.5×` (2-post) / `28.7×` (4-post)** | **PASS** |
+| **Case Buckling & Impact Honesty** | Euler slender-wall buckling (`K=1.2`, `E=2.1 GPa`): **`SF = 4.0×` (`Head`) to `59.9×` (`Solo`)** under `9 kg` stack load; localized Z-layer bending-hinge impact: **desk-knock safe (`11–15 mm` rigid-floor drop / `24–33 mm` wood-desk impact), NOT hard-drop rated** (honest FDM Z-layer limit) | **PASS** |
+| **Gravity (`-Z`) & Up-and-Out Sweep** | All 4 Desktop enclosures, 7 stacking pairs, flagship `2× Duo + Head`, & 13/13 Tower STLs locked against `-Z` gravity & straight `+Y` pull; Gates & `NA-FC1` require deliberate `+5 mm` lift + `+Y` pull (`0` collisions at `1.0 mm` steps); `57/57` M4 nuts gravity-captive | **PASS** |
+
+## Built on `v2.3` (Bauhaus Exterior × Sagrada Família Interior)
 
 > **v2.3 Designer Notes:** v2.3 is inspired by Antoni Gaudí's Sagrada Família. We ran over **3.75 million evolutionary iterations**, merging as many internal shapes as possible into parameterized curves and replacing abrupt right angles and straight baffles—keeping only what improved airflow while remaining strictly printable without supports on commodity 3D printers. In the **Quad** design, we removed **22% of the ASA mass** (`429 g`, down from `1,944 g` to `1,516 g`), cut filtered peak temperature rise by **6.8%** (`−3.3°C`, to `68.8°C` at `560 W`), and lowered acoustic sound power by **38%** (`−2.1 dBA`, to `27.2 dBA` at `1.0 m`). *It turns out great architecture is also great thermal design.*
 
@@ -23,7 +37,7 @@ Two open-hardware architectures ship in this repository — **consolidated acros
 - **Multi-Million-Solve GPU-Evolved 3D Interior (`3.75M+` CUDA Solves on `spark-1..3`):**
   - **16-Station 3D Swept Scimitar/Crescent Turbine Fins:** Dramatic floor-to-ceiling `(X, Z)` lean (`+9.4 to +10.7 mm`) + parabolic C-bow + alternating bay-to-bay S-wave counter-swirl + curved in-and-out `(Y, Z)` crescent trailing edges (up to `13 mm` scoop) + staggered leading edges — cutting turning pressure loss, breaking blade-pass tones (**`-1.89 to -2.59 dBA`**), and shaving `-44 g` on `Quad` with **`0.00 cm²` overhang** along the `+Y` print axis!
   - **Crease-Free 28-Station 3D Cove-Airfoil Entry Fairings + Organic S-Curved Variable-Height Floor & Counter-Inflected Ceiling Relief:** Unified sweeping `18 mm`-radius cove-airfoils (zero `90°` L-bracket seams) feeding progressive boundary-layer S-curved floor chevrons, counter-inflected upward-coffered `40°` ceiling soffits, and streamlined `2.67×` NACA-teardrop hydrofoil petal islands.
-- **Bauhaus Exterior Craft & Pure Circular `Ø 4.4 mm` M4 Bolt Bores:** `38°` minimal diagonal top/bottom deck pinstripes (framed inside a `16 mm` smooth stacking perimeter), continuous `45°` horizontal V-grooves wrapping cleanly around the exterior S-curve alcove, matching staggered interior horizontal sidewall V-channels (`>= 5.5 mm` wall thickness), sleek continuous 32-segment M4 nut pods, **gravity-stopped blind-bottom `45°` undercut `NA-FC1` rail on `Duo` (`Z = 44–96 mm`) & `Quad` (`Z = 94–146 mm`) with widened `18.6 mm` dial window**, and **zero teardrop bolt holes** (validated by `slicer_ci.rs`'s real two-sided `<= 2.6 mm` micro-bore bridge physics + `12/12` Rust unit & gravity/orientation integration tests PASS!).
+- **Bauhaus Exterior Craft & Pure Circular `Ø 4.4 mm` M4 Bolt Bores:** `38°` minimal diagonal top/bottom deck pinstripes (framed inside a `16 mm` smooth stacking perimeter), continuous `45°` horizontal V-grooves wrapping cleanly around the exterior S-curve alcove, matching staggered interior horizontal sidewall V-channels (`>= 5.5 mm` wall thickness), sleek continuous 32-segment M4 nut pods, **universal case-mounted French-cleat `NA-FC1` pockets on all 4 Desktop enclosures (`Solo`, `Duo`, `Head`, `Quad`)**, and **zero teardrop bolt holes** (validated by `slicer_ci.rs`'s real two-sided `<= 2.6 mm` micro-bore bridge physics + `14/14` Rust unit & gravity/orientation integration tests PASS!).
 
 ---
 
@@ -71,7 +85,7 @@ Ten curated **`12.0 MP` (`3464 × 3464`, `56 × 56 mm` Hasselblad 6×6 medium-fo
 
 ### Per-Product Technical Fit-Test & Exploded Assembly Suite (`slr:fit_tests` DAG Node)
 
-Generated directly from exported `v2.3` STLs by [`pipeline/slr/render_fit_test_suite.py`](pipeline/slr/render_fit_test_suite.py) with **`0` wall-clipping wires** (`71/71` occlusion-checked across Desktop, Fit-Tests & Tower via [`pipeline/slr/cable_occlusion_validator.py`](pipeline/slr/cable_occlusion_validator.py)):
+Generated directly from exported `v2.4` STLs by [`pipeline/slr/render_fit_test_suite.py`](pipeline/slr/render_fit_test_suite.py) with **`0` wall-clipping wires** (`93/93` occlusion-checked across Desktop, Fit-Tests & Tower via [`pipeline/slr/cable_occlusion_validator.py`](pipeline/slr/cable_occlusion_validator.py)):
 
 | Assembled + Hardware + Routed Wires | Exploded Fit (Rigid Drop-In L-Hooks + Captive M4 + Merged Bezel) |
 | :---: | :---: |
@@ -94,19 +108,19 @@ https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_st
   <img src="desktop_stack/media/figures/fig2_ortho_section_dimensions.png" alt="True Orthographic Cross-Sections Sliced from v2.3 Production STLs" width="100%">
 </p>
 
-### Live Rust `dgx-ci` 3D Voxelized CHT & Psychoacoustics Scorecard (`24°C` Ambient, SHA-256 `42c7d543429cd5c9`)
+### Live Rust `dgx-ci` 3D Voxelized CHT & Psychoacoustics Scorecard (`24°C` Ambient, SHA-256 `38b390d5a7711516`)
 
-Measured directly on the exported `v2.3` production STL meshes (`dx = 2.0 mm` 3D CHT + `RPM⁵` psychoacoustics; full evolutionary optimization artifacts in [`desktop_stack/docs/`](desktop_stack/docs/)):
+Measured directly on the exported `v2.4` production STL meshes (`dx = 2.0 mm` 3D CHT + `RPM⁵` psychoacoustics; full evolutionary optimization artifacts in [`desktop_stack/docs/`](desktop_stack/docs/)):
 
 | Configuration | Load | Fan (`2-SKU Ecosystem`) | Bare CFM / Die | `+40 PPI` CFM / Die | `50%` Dust Die | Rust CI Noise (`1.0 m`) | Real FDM Mass |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | Bare `2×` stack (no fans) | `280 W` | None | `85.0°C` *(74.2%)* | — | Throttles | Passive | — |
 | Conventional side-pull duct | `280 W` | `120×25 mm` | `89.7°C` *(est)* | — | `47.7%` leak | `23.2 dBA` | — |
-| **Solo** (`solo/`, `84.0 mm` H) | `140 W` | `1× 80×25` ARCTIC P8 (`85%`) | `18.9` / **`68.34°C`** | `14.9` / **`72.92°C`** (`-4.85`) | **`75.66°C`** (`-6.14`) | **`18.44 dBA`** (`19.34` +F) | **`614.9 g`** (`1×` spool) |
-| **Duo [Primary]** (`duo/`, `128.0 mm` H) | `280 W` | `1× 120×30` Phanteks T30 (`75%`) | `43.2` / **`62.35°C`** | `37.9` / **`64.39°C`** (`-1.73`) | **`65.73°C`** (`-1.96`) | **`23.49 dBA`** (`24.24` +F) | **`870.2 g`** (`1×` spool!) |
-| **`2× Duo` [Recommended 4-Node]** (`256.6 mm` H) | `560 W` | `2× 120×30` Phanteks T30 (`75%`) | `86.4` / **`62.35°C`** | `75.8` / **`64.39°C`** (`-4.4°C vs Q!`) | **`65.73°C`** (`0.35°C` ΔT) | **`26.50 dBA`** (`27.25` +F) | **`2× 870.2 g`** (**0 swaps!**) |
-| **MS-A2 + Switch Head** (`144 mm` H) | `175 W` | `1× 120×30` Phanteks T30 (`75%`) | `64.2` / **`63.37°C`** | `50.9` / **`66.31°C`** (`-3.67`) | **`68.01°C`** (`-4.38`) | **`20.68 dBA`** (`21.60` +F) | **`919.6 g`** (`1×` spool!) |
-| *Quad (Optional Monolith)* (`quad/`, `246.6 mm`) | `560 W` | `2× 120×30` Phanteks T30 (`75%`) | `84.5` / `66.59°C` | `74.4` / `68.78°C` (`-3.26`) | `70.21°C` (`-3.79`) | `26.44 dBA` (`27.16` +F) | `1,534.2 g` (`>1 kg` swap) |
+| **Solo** (`solo/`, `84.0 mm` H) | `140 W` | `1× 80×25` ARCTIC P8 (`85%`) | `18.9` / **`68.35°C`** | `14.9` / **`72.93°C`** (`-4.84`) | **`75.66°C`** (`-6.14`) | **`18.44 dBA`** (`19.34` +F) | **`620.6 g`** (`1×` spool) |
+| **Duo [Primary]** (`duo/`, `128.0 mm` H) | `280 W` | `1× 120×30` Phanteks T30 (`75%`) | `43.3` / **`62.35°C`** | `37.9` / **`64.39°C`** (`-1.73`) | **`65.73°C`** (`-1.96`) | **`23.49 dBA`** (`24.24` +F) | **`874.5 g`** (`1×` spool!) |
+| **`2× Duo` [Recommended 4-Node]** (`256.6 mm` H) | `560 W` | `2× 120×30` Phanteks T30 (`75%`) | `86.5` / **`62.35°C`** | `75.8` / **`64.39°C`** (`-4.4°C vs Q!`) | **`65.73°C`** (`0.35°C` ΔT) | **`26.50 dBA`** (`27.25` +F) | **`2× 874.5 g`** (**0 swaps!**) |
+| **MS-A2 + Switch Head** (`144 mm` H) | `175 W` | `1× 120×30` Phanteks T30 (`75%`) | `64.2` / **`63.36°C`** | `50.9` / **`66.30°C`** (`-3.68`) | **`68.01°C`** (`-4.38`) | **`20.68 dBA`** (`21.60` +F) | **`922.1 g`** (`1×` spool!) |
+| *Quad (Optional Monolith)* (`quad/`, `246.6 mm`) | `560 W` | `2× 120×30` Phanteks T30 (`75%`) | `84.5` / `66.59°C` | `74.4` / `68.78°C` (`-3.26`) | `70.21°C` (`-3.79`) | `26.44 dBA` (`27.16` +F) | `1,542.5 g` (`>1 kg` swap) |
 
 ### Zero-Support Printing (`18 / 18` Desktop STLs Pre-Oriented & Rust CI-Audited)
 
@@ -120,7 +134,7 @@ Every STL in [`desktop_stack/stls/`](desktop_stack/stls/) is **pre-oriented flat
 | [`desktop_stack/stls/duo/`](desktop_stack/stls/duo/) | `4` | Compact `2×` GB10 Body (`128 mm` H, `1× 120mm` T30 — `-16 mm` slimmer & cooler!), `6.6 mm` Bellmouth Bezel, `3.4 mm` Orange Anti-Suck Filter-Guard (`91%` open), Rigid Drop-In Rear Gate (`870.2 g` — **1 spool!**) |
 | [`desktop_stack/stls/quad/`](desktop_stack/stls/quad/) | `4` | `4×` GB10 Monolith Body (`246.6 mm` H, `2× 120mm` T30, 3D Scimitar Fins + Organic S-Lattice + Cove-Airfoils + `38°` Top Deck), `6.6 mm` Bellmouth Bezel, `3.4 mm` Orange Anti-Suck Filter-Guard, Rigid Drop-In Rear Gate (`1,534.2 g`) |
 | [`desktop_stack/stls/msa2_switch_head/`](desktop_stack/stls/msa2_switch_head/) | `5` | Stackable `MS-A2 + Switch/NIC` Head (`144 mm` H, `1× 120mm` T30), `6.6 mm` Bellmouth Bezel, `3.4 mm` Orange Anti-Suck Filter-Guard, Rigid Drop-In Open-Port Rear Gate, Ventilated Switch Tray (`919.6 g` — **1 spool!**) |
-| [`desktop_stack/stls/optional/`](desktop_stack/stls/optional/) | `1` | Optional Zero-Flex Gravity-Stopped Vertical-Slide `Noctua NA-FC1` Rear Clip (`11.1 g`, slides down `3.5 mm`-deep `45°` undercut keyway onto solid blind bottom stop on `Duo` @ `Z=44–96 mm` & `Quad` @ `Z=94–146 mm`, widened `18.6 mm` dial window, `0%` plenum leak) |
+| [`desktop_stack/stls/optional/`](desktop_stack/stls/optional/) | `1` | Optional Universal Zero-Flex Rigid `45°` French-Cleat `Noctua NA-FC1` Rear Clip (`10.7 g`, `0.00 cm²` overhang, mounts directly onto **all 4 Desktop Bodies** `Solo`/`Duo`/`Head`/`Quad` independently of removing any Rear Cable Gate, `25.60 mm` Y-cavity, `20.4 mm` open dial/LED window, `0%` plenum leak) |
 
 <p align="center">
   <img src="desktop_stack/media/figures/fig1_overhang_and_print_proof.png" alt="27-STL FDM Overhang-Angle Distribution and Zero-Support Printability Audit" width="100%">
@@ -238,7 +252,7 @@ Every GB10 enclosure in this repository (`Solo`, `Duo`, `Quad`, and `12U Tower G
 | **MSI EdgeXpert (MS-C931)** | `151.0 × 151.0 × 52.0` | `68.0°C` *(`72.6°C` +F)* | `63.0°C` *(`65.1°C` +F)* | `63.6°C` *(`65.6°C` +F)* | `60.5°C` *(`64.1°C` +F)* | `0` |
 | **GIGABYTE AI TOP ATOM** | `150.0 × 150.0 × 50.5` | `68.3°C` *(`72.9°C` +F)* | `62.4°C` *(`64.4°C` +F)* | `66.6°C` *(`68.8°C` +F)* | `60.3°C` *(`64.0°C` +F)* | `0` |
 
-*Notes: Table reports deterministic Rust `dgx-ci` voxelized CHT (`dx = 2.0 mm`, direct STL meshes, SHA-256 `42c7d543429cd5c9`). `+F` denotes clean expanded `40 PPI × 9.4 mm` reticulated PU foam filter (`dgx-ci` also verifies `50%` dust loading stays `< 85.0°C` on all `36/36` combinations).*
+*Notes: Table reports deterministic Rust `dgx-ci` voxelized CHT (`dx = 2.0 mm`, direct STL meshes, SHA-256 `38b390d5a7711516`). `+F` denotes clean expanded `40 PPI × 9.4 mm` reticulated PU foam filter (`dgx-ci` also verifies `50%` dust loading stays `< 85.0°C` on all `36/36` combinations).*
 
 ---
 
@@ -248,7 +262,7 @@ Every single deliverable in this repository — STLs, zero-support slicer audits
 
 ```mermaid
 flowchart LR
-  spec["spec | hardware_spec.json (v2.3)"]
+  spec["spec | hardware_spec.json (v2.4)"]
   cad_desktop["cad:desktop | 18 STLs"]
   cad_tower["cad:tower | 13 STLs"]
   ci_geometry["ci:geometry | cluster_shard (31 STLs)"]
@@ -276,7 +290,7 @@ flowchart LR
 ### Reproduce Everything Locally or Across a DGX Cluster
 
 ```bash
-# 1. Run all 12 Rust unit & gravity/orientation/stacking integration tests from repo root
+# 1. Run all 14 Rust unit, gravity/orientation/stacking & structural diagnostic integration tests from repo root
 cargo test --release --locked
 
 # 2. Run the complete 31-STL + 8-Assembly Mechanics/Gravity/Orientation + 6-Thermal + 6-Acoustics + 36-OEM CI gate
@@ -296,8 +310,8 @@ cargo run --release --locked -- dag build --repo . --target ci:partners --cluste
 
 ### Repository Architecture
 
-- **Declarative Specs:** [`hardware_spec.json`](hardware_spec.json) (v2.3 Option B dimensions, 2-fan unified ecosystem, 100% M4 policy, standard 26 AWG 4-pin PWM cable spec, zero-flex drop-in policy, acoustic limits), [`partner_models.json`](partner_models.json) (9 GB10 OEM partner SKUs), [`hardware_dag.json`](hardware_dag.json) (16-node content-addressed DAG).
-- **Rust CI & DAG Engine ([`engine/`](engine/)):** `stl.rs`, `slicer_ci.rs` (`0.20 mm` zero-support gate + real two-sided `<= 2.6 mm` circular micro-bore bridge verification), `mechanics_ci.rs` (`8/8` assemblies: `57/57` captive M4 nuts `30°` anti-rotation occluded, `69/69` ISO M4/EIA bolts, `4/4` zero-flex rigid drop-in L-hook sweeps + `-Z` gravity support, `2/2` gravity-stopped `NA-FC1` rail connectors on `Duo` & `Quad` w/ `5-DOF` lock & `Ø 17 mm` dial clearance, `4/4` top-drop `40 PPI` filter orientation/gravity checks, `4/4` narrow `<= 49 mm²` PWM wire grooves, `MS-A2 + PCIe NIC` full slide-out, `39/39` 3D routed cable splines, `0` leak rays), `tests/assembly_gravity_orientation_integration.rs` (cross-module 7-pair stacking gravity/4-way shear + full 3-tier `2× Duo + Head` world integration), `fluid_thermal.rs` (`dx = 2.0 mm` water/air/3D CHT), `acoustics.rs` (`RPM⁵` + 8-band octave SPL), `partners.rs` (`36/36` SAT + CHT), `dag.rs` (SHA-256 cache + multi-host SSH/rsync cluster fan-out). Automated via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+- **Declarative Specs:** [`hardware_spec.json`](hardware_spec.json) (v2.4 Option B dimensions, universal case-mounted French-cleat NA-FC1, 2-fan unified ecosystem, 100% M4 policy, standard 26 AWG 4-pin PWM cable spec, zero-flex drop-in policy, acoustic limits), [`partner_models.json`](partner_models.json) (9 GB10 OEM partner SKUs), [`hardware_dag.json`](hardware_dag.json) (16-node content-addressed DAG).
+- **Rust CI & DAG Engine ([`engine/`](engine/)):** `stl.rs`, `slicer_ci.rs` (`0.20 mm` zero-support gate + real two-sided `<= 2.6 mm` circular micro-bore bridge verification), `mechanics_ci.rs` (`8/8` assemblies: `57/57` captive M4 nuts `30°` anti-rotation & `-Z` gravity occluded, `69/69` ISO M4/EIA bolts, `26/26` body pockets `>= 1.60 mm` solid walls, `4/4` triangle-free rigid drop-in L-hook sweeps at `1.0 mm` steps + `-Z` gravity support, `4/4` universal case-mounted French-cleat `NA-FC1` clip checks on `Solo`/`Duo`/`Head`/`Quad` w/ `25.60 mm` cavity, `Ø 17 mm` dial clearance & independent Gate removal, `Head` Bay 2 switch `+1.5/+2.5 mm` rubber-foot `+Y` lock, `4/4` top-drop `40 PPI` filter gravity checks, `4/4` narrow `<= 45 mm²` PWM wire grooves, `MS-A2 + PCIe NIC` full slide-out, `39/39` 3D routed cable splines, `0` leak rays), `tests/assembly_gravity_orientation_integration.rs` (cross-module 7-pair stacking gravity/4-way shear + full 3-tier `2× Duo + Head` + 13/13 Tower STLs + VDI 2230 bolt, case impact/buckling & mount strength diagnostics), `fluid_thermal.rs` (`dx = 2.0 mm` water/air/3D CHT), `acoustics.rs` (`RPM⁵` + 8-band octave SPL), `partners.rs` (`36/36` SAT + CHT), `dag.rs` (SHA-256 cache + multi-host SSH/rsync cluster fan-out). Automated via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 - **End-to-End Pipeline Scripts ([`pipeline/`](pipeline/)):**
   - [`pipeline/cad/`](pipeline/cad/) — Manifold3D zero-support CAD builders for all `18` Desktop & `13` Tower STLs
   - [`pipeline/thermal/`](pipeline/thermal/) — Multi-million-solve GPU evolutionary aerodynamic optimizers (`500`-gen Pareto, `1,000`-gen Gaudí/Risers/Cascade, `200×1,024` 3D Scimitar Fins, `250×1,024` Organic S-Lattice & Cove-Airfoils)
@@ -305,5 +319,5 @@ cargo run --release --locked -- dag build --repo . --target ci:partners --cluste
   - [`pipeline/slr/`](pipeline/slr/) — Blender Cycles OptiX studio pipelines (`render_interior_cad.py`, `render_quad_hasselblad_30.py`, `render_v22_vs_v23_comparison.py`, `cluster_render_stream.py`, `render_hyperreal_4k.py`, `render_tower_slr.py`, `render_fit_test_suite.py`, `hardware_ports_and_cables.py`, `cable_occlusion_validator.py`, [`SLR_STUDIO_GUIDE.md`](pipeline/slr/SLR_STUDIO_GUIDE.md))
   - [`pipeline/brochure/`](pipeline/brochure/) — 11-page Desktop monograph (with `v2.2 → v2.3` side-by-side evolution), 10-page 12U Tower monograph, and Instagram carousel generators
   - [`pipeline/video/`](pipeline/video/) — 1080p/4K technical flyaround & thermal showcase film pipeline
-- **Verified CI Report & Field Slices:** [`ci_report.json`](ci_report.json) (**`31/31` STLs PASS, `12/12` Rust Unit & Gravity/Orientation Integration Tests PASS, `8/8` Mechanics/0-Flex/M4/Wires PASS, `6/6` Physics PASS, `6/6` Acoustics PASS, `36/36` OEM Partner Matrix PASS — SHA-256 `42c7d543429cd5c9`**) & [`ci_artifacts/fields/`](ci_artifacts/fields/)
+- **Verified CI Report & Field Slices:** [`ci_report.json`](ci_report.json) (**`31/31` STLs PASS, `14/14` Rust Unit, Gravity/Orientation & Structural Diagnostic Integration Tests PASS, `8/8` Mechanics/0-Flex/M4/Wires PASS, `6/6` Physics PASS, `6/6` Acoustics PASS, `36/36` OEM Partner Matrix PASS — SHA-256 `38b390d5a7711516`**) & [`ci_artifacts/fields/`](ci_artifacts/fields/)
 - **Methodology & License:** [`METHODOLOGY.md`](METHODOLOGY.md) · [`LICENSE`](LICENSE) (MIT)

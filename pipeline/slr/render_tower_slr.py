@@ -58,7 +58,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 ROOT = os.path.abspath(os.path.join(REPO, ".."))
 STL_DIR = os.path.join(REPO, "tower", "stls")
-DEFAULT_OUT_DIR = os.path.join(ROOT, "video_pipeline", "renders", "tower_slr")
+DEFAULT_OUT_DIR = os.path.join(REPO, "tower", "media", "renders")
 MM = 0.001
 
 if SCRIPT_DIR not in sys.path:
@@ -90,14 +90,14 @@ REAR_BRACKET_Z = 78.5
 REAR_BRACKET_YS = (166.0, 192.0)
 
 PLATE_FILES = {
-    "T01": "T01_tower_hero_front_34_slr.png",
-    "T02": "T02_tower_front_elevation_slr.png",
-    "T03": "T03_tower_rear_full_cabled_slr.png",
-    "T04": "T04_tower_msa2_nic_slideout_slr.png",
-    "T05": "T05_tower_gb10_exploded_m4_slr.png",
-    "T06": "T06_tower_40ppi_filters_compare_slr.png",
-    "T07": "T07_tower_internal_cutaway_airflow_slr.png",
-    "T08": "T08_tower_print_lines_m4_detail_slr.png",
+    "T01": "T01_tower_hero_front_34_slr.jpg",
+    "T02": "T02_tower_front_elevation_slr.jpg",
+    "T03": "T03_tower_rear_full_cabled_slr.jpg",
+    "T04": "T04_tower_msa2_nic_slideout_slr.jpg",
+    "T05": "T05_tower_gb10_exploded_m4_slr.jpg",
+    "T06": "T06_tower_40ppi_filters_compare_slr.jpg",
+    "T07": "T07_tower_internal_cutaway_airflow_slr.jpg",
+    "T08": "T08_tower_print_lines_m4_detail_slr.jpg",
 }
 
 # Exact inverse print-orientation -> 12U assembly coordinate map for all 13 pre-oriented STLs
@@ -978,6 +978,11 @@ def shoot(sc, cam_o, cam_d, out_dir, fname, loc_m, tgt_m, lens_mm=45.0):
     tgt = Vector(tgt_m)
     cam_o.rotation_euler = (tgt - cam_o.location).to_track_quat("-Z", "Y").to_euler()
     out_p = os.path.join(out_dir, fname)
+    if out_p.lower().endswith((".jpg", ".jpeg")):
+        sc.render.image_settings.file_format = "JPEG"
+        sc.render.image_settings.quality = 93
+    else:
+        sc.render.image_settings.file_format = "PNG"
     sc.render.filepath = out_p
     bpy.ops.render.render(write_still=True)
     print(f"[TOWER SLR DONE] {out_p}", flush=True)

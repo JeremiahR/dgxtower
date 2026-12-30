@@ -235,27 +235,32 @@ def render_variant(pk, samples, res, backend):
 
     bv, bf = load_stl(os.path.join(QUAD_DIR, "DGX_Stack_Quad_Monolith_Body.stl"), "body", -148.0, -186.0, 246.6)
     fv, ff = load_stl(os.path.join(QUAD_DIR, "DGX_Stack_Quad_Side40PPI_Bezel.stl"), "fascia", -158.0, -186.0, 246.6)
+    ov, of = load_stl(os.path.join(QUAD_DIR, "DGX_Stack_Quad_Orange_FilterGuard.stl"), "fascia", -151.4, -186.0, 246.6)
     gv, gf = load_stl(os.path.join(QUAD_DIR, "DGX_Stack_Quad_Rear_Cable_Gate.stl"), "gate", +83.2, 45.0, 0.8)
 
     if pk == "HERO_A":
-        # Mid-Gray ASA Body + full Signal-Orange PETG Bezel (0 filament swaps!)
+        # Mid-Gray ASA Body + full Signal-Orange PETG Bezel & Guard (0 filament swaps!)
         add_mesh(sc, "Body", bv, bf, m_mid_gray_asa)
         add_mesh(sc, "Bezel", fv, ff, m_petg_orange)
+        add_mesh(sc, "Guard", ov, of, m_petg_orange)
         add_mesh(sc, "Gate", gv, gf, m_mid_gray_asa)
     elif pk == "HERO_B":
-        # Mid-Gray ASA Body + Matte Black PETG-CF Bezel + 2mm Signal-Orange PETG Seam (Dieter Rams precision!)
+        # Mid-Gray ASA Body + Matte Black PETG-CF Bezel + 3.4mm Signal-Orange PETG FilterGuard Sandwich!
         add_mesh(sc, "Body", bv, bf, m_mid_gray_asa)
-        add_mesh(sc, "Bezel", fv, ff, m_petg_cf_black, mat_seam=m_petg_orange, x_seam_mm=-149.2)
+        add_mesh(sc, "Bezel", fv, ff, m_petg_cf_black)
+        add_mesh(sc, "Guard", ov, of, m_petg_orange)
         add_mesh(sc, "Gate", gv, gf, m_petg_cf_black)
     elif pk == "HERO_C":
-        # Light Architectural Gray ASA Body + Signal-Orange PETG Bezel + Black PETG-CF Rear Gate
+        # Light Architectural Gray ASA Body + Signal-Orange PETG Bezel & Guard + Black PETG-CF Rear Gate
         add_mesh(sc, "Body", bv, bf, m_light_gray_asa)
         add_mesh(sc, "Bezel", fv, ff, m_petg_orange)
+        add_mesh(sc, "Guard", ov, of, m_petg_orange)
         add_mesh(sc, "Gate", gv, gf, m_petg_cf_black)
     elif pk == "HERO_D":
-        # Dark Graphite-Gray ASA Body + Black PETG-CF Bezel + Signal-Orange PETG Seam (stealth dark gray!)
+        # Dark Graphite-Gray ASA Body + Black PETG-CF Bezel + 3.4mm Signal-Orange PETG FilterGuard Sandwich!
         add_mesh(sc, "Body", bv, bf, m_dark_gray_asa)
-        add_mesh(sc, "Bezel", fv, ff, m_petg_cf_black, mat_seam=m_petg_orange, x_seam_mm=-149.2)
+        add_mesh(sc, "Bezel", fv, ff, m_petg_cf_black)
+        add_mesh(sc, "Guard", ov, of, m_petg_orange)
         add_mesh(sc, "Gate", gv, gf, m_petg_cf_black)
 
     # Crisp 3-point studio product lighting showing BOTH the louver bezel + horizontal ribbed gray ASA flanks + 38° top deck!

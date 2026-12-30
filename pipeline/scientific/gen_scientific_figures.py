@@ -471,13 +471,14 @@ def orient_to_assembly_coords(tm: trimesh.Trimesh, expected_kind: str, z_top: fl
             return best_m
         return tm
 
-    elif expected_kind == "bezel":
+    elif expected_kind in ("bezel", "guard"):
         if ext[2] < 20.0 and ext[1] > 120.0:
             cand = tm.copy()
             v = cand.vertices.copy()
             new_v = np.column_stack([v[:, 2], v[:, 1], -v[:, 0]])
             cand.vertices = new_v
-            dx = -158.0 - cand.bounds[0, 0]
+            x_target = -158.0 if expected_kind == "bezel" else -151.4
+            dx = x_target - cand.bounds[0, 0]
             dy = -186.0 - cand.bounds[0, 1]
             dz = 0.5 * z_top - 0.5 * (cand.bounds[0, 2] + cand.bounds[1, 2])
             cand.apply_translation([dx, dy, dz])
@@ -617,10 +618,12 @@ def draw_dim(ax, p1, p2, label, offset=(0.0, 0.0), text_offset=(0.0, 0.0), color
 def make_fig2() -> dict:
     body_path = REPO / "desktop_stack" / "stls" / "duo" / "DGX_Stack_Duo_Monolith_Body.stl"
     bezel_path = REPO / "desktop_stack" / "stls" / "duo" / "DGX_Stack_Duo_Side40PPI_Bezel.stl"
+    guard_path = REPO / "desktop_stack" / "stls" / "duo" / "DGX_Stack_Duo_Orange_FilterGuard.stl"
     gate_path = REPO / "desktop_stack" / "stls" / "duo" / "DGX_Stack_Duo_Rear_Cable_Gate.stl"
 
     body = orient_to_assembly_coords(trimesh.load(str(body_path), force="mesh"), "body", z_top=128.0)
     bezel = orient_to_assembly_coords(trimesh.load(str(bezel_path), force="mesh"), "bezel", z_top=128.0)
+    guard = orient_to_assembly_coords(trimesh.load(str(guard_path), force="mesh"), "guard", z_top=128.0)
     gate = orient_to_assembly_coords(trimesh.load(str(gate_path), force="mesh"), "gate", z_top=128.0)
 
     fig = plt.figure(figsize=(16.5, 11.4), dpi=240)
@@ -628,12 +631,12 @@ def make_fig2() -> dict:
                            left=0.055, right=0.985, top=0.910, bottom=0.075, wspace=0.17, hspace=0.25)
 
     fig.suptitle(
-        "Orthographic Cross-Sections & Critical Dimensions — DGX Stack Duo v2.3 (128 mm Compact T30)",
+        "Orthographic Cross-Sections & Critical Dimensions — DGX Stack Duo v2.4 (128 mm Compact T30)",
         fontsize=13.4, fontweight="bold", x=0.055, ha="left", y=0.970, color=C_INK
     )
     fig.text(
         0.055, 0.942,
-        "True planar sections sliced directly from v2.3 Duo Body (231.2 × 216.0 × 128.0 mm, 860 g ASA), Single-Piece 176 mm Merged Bezel, & Rear Cable Gate",
+        "True planar sections sliced directly from v2.4 Duo Body (231.2 × 216.0 × 128.0 mm), 2-Piece Bezel + Signal-Orange FilterGuard, & Triangle-Free Rear Gate",
         fontsize=9.1, color=C_MUTED, ha="left"
     )
 
@@ -642,8 +645,10 @@ def make_fig2() -> dict:
     style_ax(ax_xy)
     draw_mesh_slice(ax_xy, body, [0, 0, 34.0], [0, 0, 1], coord_axes=(0, 1),
                     color=C_INK, lw=1.30, fill_color="#CBD5E1", alpha=0.92, zorder=4)
+    draw_mesh_slice(ax_xy, guard, [0, 0, 34.0], [0, 0, 1], coord_axes=(0, 1),
+                    color=C_ORANGE, lw=1.25, fill_color="#FED7AA", alpha=0.94, zorder=4)
     draw_mesh_slice(ax_xy, bezel, [0, 0, 34.0], [0, 0, 1], coord_axes=(0, 1),
-                    color=C_ORANGE, lw=1.25, fill_color="#FED7AA", alpha=0.92, zorder=4)
+                    color=C_INK, lw=1.20, fill_color="#64748B", alpha=0.92, zorder=4)
 
     # Dashed reference envelopes: DGX Spark (150x150mm, X=-75..+75, Y=-148..+2) & 120x30mm T30 Fan (X=-148..-118, Y=-181..-61)
     spark_xy = mpatches.Rectangle((-75.0, -148.0), 150.0, 150.0, facecolor="#EFF6FF", edgecolor=C_BLUE,
@@ -678,10 +683,10 @@ def make_fig2() -> dict:
         zorder=8
     )
 
-    # Callout: Single-piece merged Bezel w/ catenary bellmouth & expanded 40 PPI slot
+    # Callout: Two-piece Bezel + Orange FilterGuard w/ catenary bellmouth & 40 PPI foam slot
     ax_xy.annotate(
-        "Merged 176 mm Bezel\n80% Louvers + cosh\nBellmouth + 40 PPI",
-        xy=(-154.0, -35.0), xytext=(-266.0, -30.0),
+        "2-Piece Bezel + Orange Guard\n80% Louvers + cosh Bellmouth\n+ 40 PPI Labyrinth Seal",
+        xy=(-151.4, -35.0), xytext=(-266.0, -30.0),
         fontsize=6.6, color=C_ORANGE, fontweight="bold", ha="left", va="center",
         arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=1.05),
         bbox=dict(boxstyle="round,pad=0.20", facecolor="#FFF7ED", edgecolor="#FDBA74", lw=0.8),
