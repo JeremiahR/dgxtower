@@ -269,47 +269,32 @@
     {
       "id": "slr:desktop",
       "stage": "slr",
-      "description": "Blender Cycles 4K photorealistic SLR studio renders for the Stackable Desktop Monolith family & 6-unit pixel-locked lineup/wind-tunnel",
+      "description": "Blender Cycles 4K photorealistic SLR studio renders for the Stackable Desktop Monolith family (wired flagships, 6-unit lineup & wind-tunnel, vertical Fan-Up & volumetric sims) writing directly into desktop_stack/media/renders/",
       "deps": ["sci:figures"],
       "inputs": [
         "desktop_stack/stls/**/*.stl",
+        "pipeline/slr/render_desktop_slr_shard.py",
         "pipeline/slr/render_hyperreal_4k.py",
         "pipeline/slr/render_cat04_cat06_6up_v25.py",
+        "pipeline/slr/render_v25_flagship_wired.py",
+        "pipeline/slr/render_v25_suite.py",
         "pipeline/slr/hardware_ports_and_cables.py",
         "pipeline/slr/cable_occlusion_validator.py",
         "pipeline/slr/enable_gb10_optix.py"
       ],
       "outputs": ["desktop_stack/media/renders/*.jpg"],
       "cwd": ".",
-      "command": "blender --background --python pipeline/slr/render_cat04_cat06_6up_v25.py -- --mode lineup && blender --background --python pipeline/slr/render_cat04_cat06_6up_v25.py -- --mode windtunnel",
+      "command": "blender --background --python pipeline/slr/render_desktop_slr_shard.py",
       "execution": {
         "kind": "cluster_shard",
-        "shards": ["lineup", "windtunnel", "front_winner", "rear_winner"],
+        "shards": [
+          "lineup", "windtunnel",
+          "hero_1", "hero_2", "hero_3", "hero_4",
+          "suite_1", "suite_2", "suite_3", "suite_5", "suite_6", "suite_7", "suite_9"
+        ],
         "sync_in": ["desktop_stack/stls", "pipeline/slr"],
         "sync_out": ["desktop_stack/media/renders"],
-        "shard_command": "blender --background --python pipeline/slr/render_cat04_cat06_6up_v25.py -- --mode {shards_csv}"
-      }
-    },
-    {
-      "id": "slr:v25_flagship",
-      "stage": "slr",
-      "description": "Blender Cycles 4K wired flagship hero plates (MS-A2 Bottom + 2x Duo Slim Top vs 2x Duo Classic + MS-A2 Top), Duo Slim Vert & volumetric thermal simulations",
-      "deps": ["sci:figures"],
-      "inputs": [
-        "desktop_stack/stls/**/*.stl",
-        "pipeline/slr/render_v25_flagship_wired.py",
-        "pipeline/slr/render_v25_suite.py",
-        "pipeline/slr/cable_occlusion_validator.py"
-      ],
-      "outputs": ["desktop_stack/media/v25_release/*.jpg"],
-      "cwd": ".",
-      "command": "blender --background --python pipeline/slr/render_v25_flagship_wired.py -- --shots 1,2,3,4 && blender --background --python pipeline/slr/render_v25_suite.py -- --shots 1,2,3,5,6,7,9",
-      "execution": {
-        "kind": "cluster_shard",
-        "shards": ["1", "2", "3", "4"],
-        "sync_in": ["desktop_stack/stls", "pipeline/slr"],
-        "sync_out": ["desktop_stack/media/v25_release"],
-        "shard_command": "blender --background --python pipeline/slr/render_v25_flagship_wired.py -- --shots {shards_csv}"
+        "shard_command": "blender --background --python pipeline/slr/render_desktop_slr_shard.py -- --shards {shards_csv}"
       }
     },
     {
@@ -339,11 +324,10 @@
       "id": "magazine:desktop",
       "stage": "magazine",
       "description": "Assemble 12-page Desktop Stack v2.5 monograph catalog (6-unit matrix, 6-unit wind-tunnel spec, dual wired flagships) & 10-slide Instagram carousel",
-      "deps": ["slr:desktop", "slr:v25_flagship", "slr:interior", "slr:fit_tests"],
+      "deps": ["slr:desktop", "slr:interior", "slr:fit_tests"],
       "inputs": [
         "ci_report.json",
         "desktop_stack/media/renders/*.jpg",
-        "desktop_stack/media/v25_release/*.jpg",
         "desktop_stack/media/interior/*.jpg",
         "desktop_stack/media/figures/*.png",
         "pipeline/slr/render_v22_vs_v23_comparison.py",

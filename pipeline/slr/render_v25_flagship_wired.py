@@ -5,10 +5,10 @@ v2.5 NEW WIRED FLAGSHIP HERO & DUAL-FLAGSHIP STUDIO RENDERER
 
 Renders 4 high-resolution Cycles OptiX plates of the FULLY WIRED v2.5 flagship architectures
 using the EXACT 21/21 occlusion-verified 3D NURBS cable harnesses from `cable_occlusion_validator.py`:
-  1. V25_HERO_01_flagship_desk_wide.jpg         (3840x2160) — Main Cover & README Hero: MS-A2 Base + 2x Duo Slim Top (Wired!)
-  2. V25_HERO_02_flagship_front34_arch.jpg      (3840x2160) — Page 02 Hero Architecture: MS-A2 Base + 2x Duo Slim Top (Wired!)
-  3. V25_HERO_03_flagship_rear_wired.jpg        (2400x1800) — Page 09 Wired Rear Proof: All 21 Cables (QSFP28, Cat6A->Bottom SW, PWM, Power)
-  4. V25_HERO_04_two_flagships_side_by_side.jpg (3840x2160) — Page 05 & 12 Dual-Flagship Comparison:
+  1. 10_hero_wide_penthouse_workspace_slr.jpg (3840x2160) — Main Cover & README Hero: MS-A2 Base + 2x Duo Slim Top (Wired!)
+  2. 02_hero_front_34_desk_slr.jpg            (3840x2160) — Page 02 Hero Architecture: MS-A2 Base + 2x Duo Slim Top (Wired!)
+  3. 11_rear_34_full_cabled_slr.jpg           (2400x1800) — Page 09 Wired Rear Proof: All 21 Cables (QSFP28, Cat6A->Bottom SW, PWM, Power)
+  4. 25_stacking_configurations_desk_slr.jpg  (3840x2160) — Page 05 & 12 Dual-Flagship Comparison:
                                                               LEFT:  MS-A2 Bottom + 2x Duo Slim Top (398.4 mm H, Interlocked, Wired)
                                                               RIGHT: 2x Duo Classic Bottom + MS-A2 Top (401.2 mm H, Interlocked, Wired)
 """
@@ -25,7 +25,7 @@ ROOT = "/home/jeremiah/code/msa2frame"
 REPO = os.path.join(ROOT, "dgxtower_repo")
 SLR_DIR = os.path.join(REPO, "pipeline", "slr")
 FILM_DIR = os.path.join(ROOT, "video_pipeline", "dgx_stack_v24_film")
-OUT_DIR = os.path.join(REPO, "desktop_stack", "media", "v25_release")
+OUT_DIR = os.path.join(REPO, "desktop_stack", "media", "renders")
 MM = 0.001
 
 for d in (SLR_DIR, FILM_DIR):
@@ -218,7 +218,7 @@ def add_walnut_desk(sc, width=4.8, depth=2.8, y_center=0.42):
 
 
 def render_hero_01(samples: int):
-    """V25_HERO_01: Wide 16:9 Penthouse Desk Reveal (NEW CAT_01 Main Cover & README Hero)."""
+    """Hero 01: Wide 16:9 Penthouse Desk Reveal (CAT_01 Main Cover & README Hero)."""
     sc = SP.init_apple_white_studio(samples=samples, res=(3840, 2160))[0]
     mats = SP.make_user_palette()
     add_walnut_desk(sc, width=5.4, depth=3.0, y_center=0.52)
@@ -227,11 +227,11 @@ def render_hero_01(samples: int):
     root.location = (0.040, 0.095, 3.2 * MM)
     root.rotation_euler = (0.0, 0.0, math.radians(33.0))
 
-    V25.shoot(sc, "V25_HERO_01_flagship_desk_wide.jpg", (-0.66, -1.10, 0.54), (0.015, 0.01, 0.195), lens_mm=44.0)
+    V25.shoot(sc, "10_hero_wide_penthouse_workspace_slr.jpg", (-0.66, -1.10, 0.54), (0.015, 0.01, 0.195), lens_mm=44.0)
 
 
 def render_hero_02(samples: int):
-    """V25_HERO_02: 16:9 Front-3/4 Architecture Hero (NEW CAT_02 Hero Architecture & Dimensions)."""
+    """Hero 02: 16:9 Front-3/4 Architecture Hero (CAT_02 Hero Architecture & Dimensions)."""
     sc = SP.init_apple_white_studio(samples=samples, res=(3840, 2160))[0]
     mats = SP.make_user_palette()
     add_walnut_desk(sc, width=4.8, depth=2.8, y_center=0.45)
@@ -240,11 +240,11 @@ def render_hero_02(samples: int):
     root.location = (0.028, 0.080, 3.2 * MM)
     root.rotation_euler = (0.0, 0.0, math.radians(34.0))
 
-    V25.shoot(sc, "V25_HERO_02_flagship_front34_arch.jpg", (-0.60, -0.88, 0.50), (0.01, 0.00, 0.200), lens_mm=48.0)
+    V25.shoot(sc, "02_hero_front_34_desk_slr.jpg", (-0.60, -0.88, 0.50), (0.01, 0.00, 0.200), lens_mm=48.0)
 
 
 def render_hero_03(samples: int):
-    """V25_HERO_03: 4:3 Rear-3/4 Full Wired Harness Macro (ALL 21 Occlusion-Verified Cables!)."""
+    """Hero 03: 4:3 Rear-3/4 Full Wired Harness Macro (ALL 21 Occlusion-Verified Cables!)."""
     sc = SP.init_apple_white_studio(samples=samples, res=(2400, 1800))[0]
     mats = SP.make_user_palette()
     add_walnut_desk(sc, width=4.6, depth=2.8, y_center=0.10)
@@ -253,11 +253,11 @@ def render_hero_03(samples: int):
     root.location = (0.028, 0.040, 3.2 * MM)
     root.rotation_euler = (0.0, 0.0, math.radians(0.0))
 
-    V25.shoot(sc, "V25_HERO_03_flagship_rear_wired.jpg", (-0.34, +0.76, 0.31), (0.01, +0.05, 0.195), lens_mm=48.0)
+    V25.shoot(sc, "11_rear_34_full_cabled_slr.jpg", (-0.34, +0.76, 0.31), (0.01, +0.05, 0.195), lens_mm=48.0)
 
 
 def render_hero_04(samples: int):
-    """V25_HERO_04: 16:9 Side-by-Side Dual-Flagship Comparison (MS-A2 Bottom + 2x Duo Slim vs 2x Duo Classic + MS-A2 Top)."""
+    """Hero 04: 16:9 Side-by-Side Dual-Flagship Comparison (MS-A2 Bottom + 2x Duo Slim vs 2x Duo Classic + MS-A2 Top)."""
     sc = SP.init_apple_white_studio(samples=samples, res=(3840, 2160))[0]
     mats = SP.make_user_palette()
     add_walnut_desk(sc, width=5.6, depth=3.0, y_center=0.50)
@@ -272,7 +272,7 @@ def render_hero_04(samples: int):
     r_right.location = (+0.235, 0.090, 3.2 * MM)
     r_right.rotation_euler = (0.0, 0.0, math.radians(28.0))
 
-    V25.shoot(sc, "V25_HERO_04_two_flagships_side_by_side.jpg", (-0.42, -1.20, 0.56), (0.01, 0.01, 0.200), lens_mm=46.0)
+    V25.shoot(sc, "25_stacking_configurations_desk_slr.jpg", (-0.42, -1.20, 0.56), (0.01, 0.01, 0.200), lens_mm=46.0)
 
 
 HERO_SHOTS = {

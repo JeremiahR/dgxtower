@@ -324,18 +324,20 @@ def save_plate(canvas, ov_sh, ov_fg, dst_name):
 
 def load_slr(name):
     stem = Path(name).stem
+    # Always prefer canonical repo renders first (self-contained Hardware DAG).
+    for ext in (".jpg", ".png"):
+        p = FALLBACK_SLR_DIR / f"{stem}{ext}"
+        if p.exists():
+            return Image.open(p).convert("RGBA")
     existing = []
-    for d in (V23_SLR_DIR, SLR_DIR, FALLBACK_SLR_DIR):
+    for d in (V23_SLR_DIR, SLR_DIR):
         for ext in (".png", ".jpg"):
             p = d / f"{stem}{ext}"
             if p.exists():
                 existing.append(p)
     if not existing:
         raise FileNotFoundError(f"SLR image not found for {name}")
-    # Pick newest mtime; prefer lossless PNG when within 10 min of newest file
-    newest_mt = max(p.stat().st_mtime for p in existing)
-    fresh_pngs = [p for p in existing if p.suffix == ".png" and (newest_mt - p.stat().st_mtime) <= 600.0]
-    best = max(fresh_pngs, key=lambda p: p.stat().st_mtime) if fresh_pngs else max(existing, key=lambda p: p.stat().st_mtime)
+    best = max(existing, key=lambda p: p.stat().st_mtime)
     return Image.open(best).convert("RGBA")
 
 
@@ -343,8 +345,7 @@ def load_slr(name):
 # PAGE 01 — COVER & WIDE DESK REVEAL (SLR 10)
 # =============================================================================
 def page_01_cover():
-    v25_hero = REPO / "desktop_stack" / "media" / "v25_release" / "V25_HERO_01_flagship_desk_wide.jpg"
-    hero_im = Image.open(v25_hero).convert("RGBA") if v25_hero.exists() else load_slr("10_hero_wide_penthouse_workspace_slr.png")
+    hero_im = load_slr("10_hero_wide_penthouse_workspace_slr.jpg")
     if hero_im.size != (W, H):
         hero_im, _ = _fit_crop(hero_im, W, H, fx=0.50, fy=0.48)
     base = add_edge_vignette(hero_im, top_h=340, bot_h=360, top_alpha=185, bot_alpha=225)
@@ -394,8 +395,7 @@ def page_02_architecture():
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
 
     split_x = 2160
-    v25_arch = REPO / "desktop_stack" / "media" / "v25_release" / "V25_HERO_02_flagship_front34_arch.jpg"
-    src_im = Image.open(v25_arch).convert("RGBA") if v25_arch.exists() else load_slr("02_hero_front_34_desk_slr.png")
+    src_im = load_slr("02_hero_front_34_desk_slr.jpg")
     photo, cb = _fit_crop(src_im, split_x, H, fx=0.49, fy=0.50)
     canvas.paste(photo, (0, 0))
 
@@ -516,7 +516,7 @@ def page_04_modular_family():
     )
 
     px0, py0, pw, ph = 72, 92, W - 144, 1020
-    im_raw = Image.open(FALLBACK_SLR_DIR / "30_family_6_modules_v25_lineup_slr.jpg").convert("RGBA")
+    im_raw = Image.open(FALLBACK_SLR_DIR / "30_family_6_modules_lineup_slr.jpg").convert("RGBA")
     im, cb = _fit_crop(im_raw, pw, ph, fx=0.50, fy=0.53)
     canvas.paste(im, (px0, py0))
     dfg.rectangle([px0, py0, px0 + pw, py0 + ph], outline=INK_DARK, width=2)
@@ -579,11 +579,10 @@ def page_05_stacking_and_interlock():
     mx, top_y, gap = 72, 92, 24
     pw = W - 2 * mx
 
-    # Top Full-Width Panoramic Strip: Side-by-Side Wired Dual-Flagship Comparison (V25_HERO_04)!
+    # Top Full-Width Panoramic Strip: Side-by-Side Wired Dual-Flagship Comparison (25)!
     # Fit full height (preserving both stacks top-to-bottom on studio backdrop!) with clean callouts in side margins!
     th = 830
-    v25_dual = REPO / "desktop_stack" / "media" / "v25_release" / "V25_HERO_04_two_flagships_side_by_side.jpg"
-    im_top_src = Image.open(v25_dual).convert("RGBA") if v25_dual.exists() else load_slr("25_stacking_configurations_desk_slr.png")
+    im_top_src = load_slr("25_stacking_configurations_desk_slr.jpg")
     scale_h = th / float(im_top_src.height)
     nw = int(round(im_top_src.width * scale_h))
     im_scaled = im_top_src.resize((nw, th), Image.Resampling.LANCZOS)
@@ -682,7 +681,7 @@ def page_06_airflow_and_thermals():
     )
 
     px0, py0, pw, ph = 72, 92, W - 144, 770
-    wt_path = FALLBACK_SLR_DIR / "31_windtunnel_6_modules_v25_thermal_slr.jpg"
+    wt_path = FALLBACK_SLR_DIR / "31_windtunnel_6_modules_thermal_slr.jpg"
     im_wt = Image.open(wt_path).convert("RGBA")
     im, cb = _fit_crop(im_wt, pw, ph, fx=0.50, fy=0.53)
     canvas.paste(im, (px0, py0))
@@ -1084,10 +1083,9 @@ def page_09_rear_cable_and_io():
     mx, top_y, gap = 72, 92, 24
     pw, ph = W - 2 * mx, H - 48 - 92
 
-    # Left Column (45% width, full height): NEW WIRED FLAGSHIP Rear 3/4 (V25_HERO_03) w/ "1 CORD." Header + 01-07 Pins!
+    # Left Column (45% width, full height): NEW WIRED FLAGSHIP Rear 3/4 (11) w/ "1 CORD." Header + 01-07 Pins!
     lw = int((pw - gap) * 0.45)
-    v25_rear = REPO / "desktop_stack" / "media" / "v25_release" / "V25_HERO_03_flagship_rear_wired.jpg"
-    im_l_src = Image.open(v25_rear).convert("RGBA") if v25_rear.exists() else load_slr("11_rear_34_full_cabled_slr.png")
+    im_l_src = load_slr("11_rear_34_full_cabled_slr.jpg")
     im_l, cb_l = _fit_crop(im_l_src, lw, ph - 245, fx=0.49, fy=0.50)
     canvas.paste(im_l, (mx, top_y))
     dfg.rectangle([mx, top_y, mx + lw, top_y + ph], outline=DARK_RULE, width=1)
@@ -1382,23 +1380,23 @@ def page_12_v25_duo_slim_and_flagship():
         theme="dark",
     )
 
-    v25_dir = REPO / "desktop_stack" / "media" / "v25_release"
+    renders_dir = FALLBACK_SLR_DIR
     mx, top_y, gap = 72, 92, 22
     pw = W - 2 * mx
     th = 815
     w1 = int((pw - gap) * 0.50)
     w2 = pw - gap - w1
 
-    # Top-Left: TWO OFFICIAL WIRED 735 W FLAGSHIP STACKS (V25_HERO_04)
-    im1, _ = _fit_crop(Image.open(v25_dir / "V25_HERO_04_two_flagships_side_by_side.jpg").convert("RGBA"), w1, th, fx=0.50, fy=0.50)
+    # Top-Left: TWO OFFICIAL WIRED 735 W FLAGSHIP STACKS (25)
+    im1, _ = _fit_crop(Image.open(renders_dir / "25_stacking_configurations_desk_slr.jpg").convert("RGBA"), w1, th, fx=0.50, fy=0.50)
     canvas.paste(im1, (mx, top_y))
     dfg.rectangle([mx, top_y, mx + w1, top_y + th], outline=DARK_RULE, width=1)
     dfg.line([(mx, top_y), (mx + w1, top_y)], fill=ORANGE, width=4)
     draw_panel_badge(dfg, mx, top_y + th - 44, w1, 44, "A", "TWO 735 W FLAGSHIPS: MS-A2 BASE + 2× DUO SLIM TOP  vs.  2× DUO CLASSIC + MS-A2 TOP", "Both 45° STACK_PINS_XY interlocked & 21/21 cable-verified!")
 
-    # Top-Right: Standalone Vertical Fan-Up Duo Slim Vert Hero (V25_01 — clean +X desk feet & 38° side pinstripes!)
+    # Top-Right: Standalone Vertical Fan-Up Duo Slim Vert Hero (32 — clean +X desk feet & 38° side pinstripes!)
     rx = mx + w1 + gap
-    im2, _ = _fit_crop(Image.open(v25_dir / "V25_01_duo_slim_fanup_hero_white.jpg").convert("RGBA"), w2, th, fx=0.50, fy=0.48)
+    im2, _ = _fit_crop(Image.open(renders_dir / "32_duo_slim_vert_fanup_hero_slr.jpg").convert("RGBA"), w2, th, fx=0.50, fy=0.48)
     canvas.paste(im2, (rx, top_y))
     dfg.rectangle([rx, top_y, rx + w2, top_y + th], outline=DARK_RULE, width=1)
     dfg.line([(rx, top_y), (rx + w2, top_y)], fill=CYAN, width=4)
@@ -1410,16 +1408,16 @@ def page_12_v25_duo_slim_and_flagship():
     cw = (pw - 2 * gap) // 3
     ph_b = bh - 120
     bot_cards = [
-        ("V25_HERO_03_flagship_rear_wired.jpg", "C", "21 / 21 VERIFIED FLAGSHIP WIRING",
+        ("11_rear_34_full_cabled_slr.jpg", "C", "21 / 21 VERIFIED FLAGSHIP WIRING",
          "4× QSFP28 closed ring, 4× Cat6a -> Bottom Switch, 3× PWM -> NA-FC1, 1 sleeved desk cord!", CYAN),
-        ("V25_05_duo_slim_rear_nafc1_and_feet_macro.jpg", "D", "DUO SLIM VERT — FAN-UP +X LOCKS",
+        ("35_duo_slim_vert_rear_locks_macro_slr.jpg", "D", "DUO SLIM VERT — FAN-UP +X LOCKS",
          "Re-oriented +X-gravity Rear Gate & Vertical NA-FC1 lift UP (-X) & pull OUT; 38° side pinstripes!", ORANGE),
-        ("V25_09_flagship_msa2_bottom_2x_duo_slim_volumetric.jpg", "E", "735 W FLAGSHIP VOLUMETRIC THERMAL SIM",
+        ("38_flagship_735w_volumetric_thermal_slr.jpg", "E", "735 W FLAGSHIP VOLUMETRIC THERMAL SIM",
          "Independent 3× T30 co-flow tiers: MS-A2 Base (63.4°C) + 2× Duo Slim Top (64.8°C bare / 67.0°C +40P).", TEAL),
     ]
     for i, (fn, badge, ttl, desc, col) in enumerate(bot_cards):
         cx = mx + i * (cw + gap)
-        imb, _ = _fit_crop(Image.open(v25_dir / fn).convert("RGBA"), cw, ph_b, fx=0.50, fy=0.50)
+        imb, _ = _fit_crop(Image.open(renders_dir / fn).convert("RGBA"), cw, ph_b, fx=0.50, fy=0.50)
         canvas.paste(imb, (cx, by))
         dfg.rectangle([cx, by + ph_b, cx + cw, by + bh], fill=DARK_CARD)
         dfg.rectangle([cx, by, cx + cw, by + bh], outline=DARK_RULE, width=1)

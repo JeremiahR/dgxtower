@@ -3,18 +3,17 @@
 RELEASE v2.5 FULL 4K HASSELBLAD PHOTOGRAPHY & VOLUMETRIC THERMAL SUITE
 (`/home/jeremiah/code/msa2frame/dgxtower_repo/pipeline/slr/render_v25_suite.py`)
 
-Renders 9 bespoke 4:3 Hasselblad 4K (2400x1800 @ 160 spp Cycles OptiX) plates across spark-1..4:
-  Product Shots (Uniform Apple White Cyclorama Studio + Golden-Hour Desk):
-    1. V25_01_duo_slim_fanup_hero_white.jpg          - Duo Slim standing Fan-Up on +X desk feet
-    2. V25_02_duo_slim_vs_duo_v24_compare_white.jpg  - Duo v2.4 (6.67L) vs Duo Slim v2.5 (5.96L) side-by-side
-    3. V25_03_family_fanup_lineup_white.jpg          - Solo, Duo, Duo Slim, Quad ALL standing Fan-Up!
-    4. V25_04_3duo_stack_840w_penthouse_desk.jpg     - Full 3x Duo (840W) Stack + Duo Top Cap on walnut desk
-    5. V25_05_duo_slim_rear_nafc1_and_feet_macro.jpg - Rear macro: French-cleat Gate, NA-FC1 Clip & +X feet
+Renders 7 canonical 4:3 Hasselblad 4K (2400x1800 @ 160 spp Cycles OptiX) plates directly into
+`desktop_stack/media/renders/` across spark-1..4:
+  Product Shots (Uniform Apple White Cyclorama Studio):
+    1. 32_duo_slim_vert_fanup_hero_slr.jpg          - Duo Slim Vert standing Fan-Up on +X desk feet
+    2. 33_duo_family_size_comparison_slr.jpg        - Duo Classic vs Duo Slim vs Duo Slim Vert side-by-side
+    3. 34_family_fanup_lineup_slr.jpg               - Solo, Duo Classic, Duo Slim Vert, Quad ALL standing Fan-Up
+    5. 35_duo_slim_vert_rear_locks_macro_slr.jpg    - Rear macro: +X-gravity Gate, Vertical NA-FC1 Clip & +X feet
   Interior & Volumetric Gas Thermal Shots:
-    6. V25_06_duo_slim_interior_scimitar_cutaway.jpg - Top-sliced Duo Slim interior (2,500-gen scimitar fins + wispy gas)
-    7. V25_07_duo_slim_fanup_downflow_volumetric.jpg - Translucent Fan-Up Duo Slim downward volumetric airflow
-    8. V25_08_duo_top_thermal_break_and_coanda_cutaway.jpg - Duo #2 -> Duo Top (#3) 7.8mm thermal-break + Coanda hood cutaway
-    9. V25_09_3duo_stack_840w_volumetric_heat_sim.jpg - Full 3x Duo (840W) translucent live volumetric heat simulation!
+    6. 36_duo_slim_interior_scimitar_cutaway_slr.jpg   - Top-sliced Duo Slim interior (2,500-gen scimitar fins + gas)
+    7. 37_duo_slim_fanup_downflow_volumetric_slr.jpg   - Translucent Fan-Up Duo Slim Vert downward volumetric airflow
+    9. 38_flagship_735w_volumetric_thermal_slr.jpg     - Full 735W Flagship (MS-A2 Base + 2x Duo Slim) volumetric sim
 """
 
 import argparse
@@ -33,7 +32,7 @@ REPO = os.path.join(ROOT, "dgxtower_repo")
 SLR_DIR = os.path.join(REPO, "pipeline", "slr")
 FILM_DIR = os.path.join(ROOT, "video_pipeline", "dgx_stack_v24_film")
 STLS = os.path.join(REPO, "desktop_stack", "stls")
-OUT_DIR = os.path.join(REPO, "desktop_stack", "media", "v25_release")
+OUT_DIR = os.path.join(REPO, "desktop_stack", "media", "renders")
 MM = 0.001
 
 for d in (SLR_DIR, FILM_DIR):
@@ -440,17 +439,17 @@ def shoot(sc, fname, loc_m, tgt_m, lens_mm=50.0):
 # =============================================================================
 
 def render_shot_01(samples, res):
-    """V25_01: Duo Slim standing vertically FAN-UP on its 4 integrated +X desk feet (Apple White Studio)."""
+    """32: Duo Slim Vert standing vertically FAN-UP on its 4 integrated +X desk feet (Apple White Studio)."""
     sc = SP.init_apple_white_studio(samples=samples, res=res)[0]
     mats = SP.make_user_palette()
     root, _ = build_module_assembly("SlimHero", "duo_slim", mats)
     orient_fanup(root, x_bottom_mm=87.3, x_desk_mm=-62.7, y_desk_mm=+80.8, rot_z_deg=0.0)
     # Lower architectural 3/4 view so BOTH the top louver bezel/orange stripe AND the 4.5 mm +X desk feet gap read crisply!
-    shoot(sc, "V25_01_duo_slim_fanup_hero_white.jpg", (-0.42, -0.58, 0.23), (0.0, -0.01, 0.115), lens_mm=60.0)
+    shoot(sc, "32_duo_slim_vert_fanup_hero_slr.jpg", (-0.42, -0.58, 0.23), (0.0, -0.01, 0.115), lens_mm=60.0)
 
 
 def render_shot_02(samples, res):
-    """V25_02: Duo v2.4 (6.67 L) vs Duo Slim v2.5 (5.96 L) Horizontal + Fan-Up Comparison (Apple White Studio)."""
+    """33: Duo Classic vs Duo Slim vs Duo Slim Vert Horizontal + Fan-Up Comparison (Apple White Studio)."""
     sc = SP.init_apple_white_studio(samples=samples, res=res)[0]
     mats = SP.make_user_palette()
     # Clean 110 mm spacing between all 3 units (ZERO overlap!):
@@ -465,11 +464,11 @@ def render_shot_02(samples, res):
     # Right: Second Duo Slim standing vertically FAN-UP on its +X feet (centered at +295 mm!)
     r_slv, _ = build_module_assembly("DuoSlimV", "duo_slim", mats)
     orient_fanup(r_slv, x_bottom_mm=87.3, x_desk_mm=+295.0 - 62.7, y_desk_mm=+80.8, rot_z_deg=0.0)
-    shoot(sc, "V25_02_duo_slim_vs_duo_v24_compare_white.jpg", (0.00, -1.32, 0.36), (-0.01, 0.01, 0.105), lens_mm=54.0)
+    shoot(sc, "33_duo_family_size_comparison_slr.jpg", (0.00, -1.32, 0.36), (-0.01, 0.01, 0.105), lens_mm=54.0)
 
 
 def render_shot_03(samples, res):
-    """V25_03: Full Desktop Family Standing Vertically FAN-UP (Solo, Duo v2.4, Duo Slim v2.5, Quad)."""
+    """34: Full Desktop Family Standing Vertically FAN-UP (Solo, Duo Classic, Duo Slim Vert, Quad)."""
     sc = SP.init_apple_white_studio(samples=samples, res=res)[0]
     mats = SP.make_user_palette()
     lineup = [
@@ -481,7 +480,7 @@ def render_shot_03(samples, res):
     for nm, kind, xb, xc, zt in lineup:
         r, _ = build_module_assembly(nm, kind, mats)
         orient_fanup(r, x_bottom_mm=xb, x_desk_mm=xc - 0.5 * zt, y_desk_mm=+80.0, rot_z_deg=0.0)
-    shoot(sc, "V25_03_family_fanup_lineup_white.jpg", (-0.06, -1.32, 0.42), (0.01, -0.01, 0.125), lens_mm=52.0)
+    shoot(sc, "34_family_fanup_lineup_slr.jpg", (-0.06, -1.32, 0.42), (0.01, -0.01, 0.125), lens_mm=52.0)
 
 
 def make_oiled_walnut_mat():
@@ -511,50 +510,17 @@ def make_oiled_walnut_mat():
     return m
 
 
-def render_shot_04(samples, res):
-    """V25_04: NEW FLAGSHIP HERO — MS-A2 + Switch Base on BOTTOM + 2x Duo Slim on TOP (Walnut Desk)!"""
-    import render_cat04_cat06_6up_v25 as C6
-    sc = SP.init_apple_white_studio(samples=samples, res=res)[0]
-    mats = SP.make_user_palette()
-    m_walnut = make_oiled_walnut_mat()
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.45, -0.025))
-    desk = bpy.context.active_object; desk.name = "WalnutDesk"
-    desk.scale = (4.6, 2.8, 0.05); bpy.ops.object.transform_apply(scale=True)
-    desk.data.materials.append(m_walnut)
-
-    stack_root = bpy.data.objects.new("FlagshipMSA2Base2xSlim", None)
-    sc.collection.objects.link(stack_root)
-    stack_root.location = (0.032, 0.076, 3.2 * MM)
-    stack_root.rotation_euler = (0.0, 0.0, math.radians(32.0))
-
-    # Tier 1 (BOTTOM): MS-A2 + Switch Coordination Host (heavy weighted desk base, Z = 0..144.0)
-    r_base, _ = C6.build_head_assembly("BaseMSA2", mats, translucent=False)
-    r_base.parent = stack_root
-    r_base.location = (0.0, 0.0, 0.0)
-
-    # Tier 2 & Tier 3 (TOP): 2x Interlocking Duo Slim seated directly into STACK_PINS_XY 45° sockets!
-    r_s1, _ = build_module_assembly("SlimT2", "duo_slim_horiz", mats, include_nafc1=True)
-    r_s1.parent = stack_root
-    r_s1.location = (0.0, 0.0, 144.0 * MM)
-
-    r_s2, _ = build_module_assembly("SlimT3", "duo_slim_horiz", mats, include_nafc1=False)
-    r_s2.parent = stack_root
-    r_s2.location = (0.0, 0.0, (144.0 + 127.2) * MM)
-
-    shoot(sc, "V25_04_flagship_msa2_bottom_2x_duo_slim_top.jpg", (-0.54, -0.86, 0.35), (0.01, 0.0, 0.205), lens_mm=50.0)
-
-
 def render_shot_05(samples, res):
-    """V25_05: Rear 3/4 Macro of Duo Slim Fan-Up showing Rear Gate, NA-FC1 Clip & +X Bottom Feet."""
+    """35: Rear 3/4 Macro of Duo Slim Vert Fan-Up showing +X-gravity Rear Gate, Vertical NA-FC1 Clip & +X Feet."""
     sc = SP.init_apple_white_studio(samples=samples, res=res)[0]
     mats = SP.make_user_palette()
     root, _ = build_module_assembly("SlimRear", "duo_slim_sidemount", mats, include_nafc1=True)
     orient_fanup(root, x_bottom_mm=87.3, x_desk_mm=-62.7, y_desk_mm=+80.8, rot_z_deg=0.0)
-    shoot(sc, "V25_05_duo_slim_rear_nafc1_and_feet_macro.jpg", (-0.38, +0.58, 0.26), (0.0, +0.02, 0.115), lens_mm=54.0)
+    shoot(sc, "35_duo_slim_vert_rear_locks_macro_slr.jpg", (-0.38, +0.58, 0.26), (0.0, +0.02, 0.115), lens_mm=54.0)
 
 
 def render_shot_06(samples, res):
-    """V25_06: Top-Sliced Interior Hero of Duo Slim showing 2,500-Gen 3D Scimitar Vanes + Organic S-Lattice + T30!"""
+    """36: Top-Sliced Interior Hero of Duo Slim showing 2,500-Gen 3D Scimitar Vanes + Organic S-Lattice + T30."""
     sc = make_dark_studio(samples=samples, res=res, exposure=-0.28, light_scale=0.85)
     mats = SP.make_user_palette()
     root, _ = build_module_assembly(
@@ -567,11 +533,11 @@ def render_shot_06(samples, res):
     add_volumetric_cloud("GasIn", -148, -74, -176, -62, 10, 44, m_in, root)
     add_volumetric_cloud("GasBy", -70, +70, -144, +10, 12, 42, m_by, root)
     add_volumetric_cloud("GasEx", -68, +68, +14, +74, 10, 46, m_ex, root)
-    shoot(sc, "V25_06_duo_slim_interior_scimitar_cutaway.jpg", (-0.26, -0.42, 0.40), (0.01, -0.01, 0.025), lens_mm=50.0)
+    shoot(sc, "36_duo_slim_interior_scimitar_cutaway_slr.jpg", (-0.26, -0.42, 0.40), (0.01, -0.01, 0.025), lens_mm=50.0)
 
 
 def render_shot_07(samples, res):
-    """V25_07: Translucent Vertical FAN-UP Duo Slim Volumetric Downflow Thermal Simulation."""
+    """37: Translucent Vertical FAN-UP Duo Slim Vert Volumetric Downflow Thermal Simulation."""
     sc = make_dark_studio(samples=samples, res=res, exposure=-0.38, light_scale=0.45)
     mats = SP.make_user_palette()
     root, _ = build_module_assembly("SlimFanUpSim", "duo_slim_sidemount", mats, translucent=True, flir_temp=64.5, include_nafc1=True)
@@ -582,50 +548,11 @@ def render_shot_07(samples, res):
     add_volumetric_cloud("FU_In", -235, -142, -172, -62, 8, 118, m_in, root)
     add_volumetric_cloud("FU_By", -138, +74, -175, +16, 8, 118, m_by, root)
     add_volumetric_cloud("FU_Ex", -74, +74, +14, +135, 8, 118, m_ex, root)
-    shoot(sc, "V25_07_duo_slim_fanup_downflow_volumetric.jpg", (-0.54, -0.34, 0.30), (0.0, 0.04, 0.135), lens_mm=50.0)
-
-
-def render_shot_08(samples, res):
-    """V25_08: Twin Side-Mount 2x Duo Slim Fan-Up on MS-A2 Base + Duo Classic Clean Tower Comparison!"""
-    import render_cat04_cat06_6up_v25 as C6
-    sc = SP.init_apple_white_studio(samples=samples, res=res)[0]
-    mats = SP.make_user_palette()
-    m_walnut = make_oiled_walnut_mat()
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.45, -0.025))
-    desk = bpy.context.active_object; desk.name = "WalnutDesk"
-    desk.scale = (5.0, 2.8, 0.05); bpy.ops.object.transform_apply(scale=True)
-    desk.data.materials.append(m_walnut)
-
-    # Left: MS-A2 Base + 2x Duo Slim Side-Mount standing vertically side-by-side on top!
-    l_root = bpy.data.objects.new("MSA2_TwinSideMount", None)
-    sc.collection.objects.link(l_root)
-    l_root.location = (-0.24, 0.076, 3.2 * MM)
-    l_root.rotation_euler = (0.0, 0.0, math.radians(24.0))
-    rb, _ = C6.build_head_assembly("L_MSA2", mats, translucent=False)
-    rb.parent = l_root
-    # Two Duo Slim Side-Mount standing vertically side-by-side on top of MS-A2 roof (Z = 144.0)!
-    # Under orient_fanup: local Z (0..125.4) maps to X! Place left at X=-155..-29.6, right at X=-27.6..+97.8 -> centered on MS-A2 (-158..+83)!
-    for si, x_sh in enumerate((-156.0, -28.0)):
-        rs, _ = build_module_assembly(f"L_SlimSM{si}", "duo_slim_sidemount", mats, include_nafc1=False)
-        rs.parent = l_root
-        rs.rotation_euler = (0.0, math.radians(90.0), 0.0)
-        rs.location = (x_sh * MM, -4.0 * MM, (144.0 + 87.3) * MM)
-
-    # Right: Clean 3x Duo Classic Vertical Tower (840 W, flush interlocking monolith!)
-    r_root = bpy.data.objects.new("DuoClassic3Tower", None)
-    sc.collection.objects.link(r_root)
-    r_root.location = (+0.26, 0.076, 3.2 * MM)
-    r_root.rotation_euler = (0.0, 0.0, math.radians(24.0))
-    for ti in range(3):
-        rd, _ = build_module_assembly(f"R_DuoC{ti}", "duo", mats, include_nafc1=(ti == 0))
-        rd.parent = r_root
-        rd.location = (0.0, 0.0, ti * 128.4 * MM)
-
-    shoot(sc, "V25_08_msa2_twin_sidemount_vs_duo_classic_tower.jpg", (0.00, -1.24, 0.40), (0.01, 0.0, 0.20), lens_mm=50.0)
+    shoot(sc, "37_duo_slim_fanup_downflow_volumetric_slr.jpg", (-0.54, -0.34, 0.30), (0.0, 0.04, 0.135), lens_mm=50.0)
 
 
 def render_shot_09(samples, res):
-    """V25_09: NEW FLAGSHIP 735 W LIVE VOLUMETRIC THERMAL SIM — MS-A2 Base + 2x Duo Slim Top!"""
+    """38: FLAGSHIP 735 W LIVE VOLUMETRIC THERMAL SIM — MS-A2 Base + 2x Duo Slim Top."""
     import render_cat04_cat06_6up_v25 as C6
     sc = make_dark_studio(samples=samples, res=res, exposure=-0.42, light_scale=0.42)
     mats = SP.make_user_palette()
@@ -656,18 +583,16 @@ def render_shot_09(samples, res):
         add_volumetric_cloud(f"{nm}_By", -140, +74, -176, +18, z0, z1, m_by, r)
         add_volumetric_cloud(f"{nm}_Ex", -74,  +74, +22, +148, z0, z1, m_ex, r)
 
-    shoot(sc, "V25_09_flagship_msa2_bottom_2x_duo_slim_volumetric.jpg", (-0.68, -0.78, 0.38), (0.01, 0.02, 0.205), lens_mm=48.0)
+    shoot(sc, "38_flagship_735w_volumetric_thermal_slr.jpg", (-0.68, -0.78, 0.38), (0.01, 0.02, 0.205), lens_mm=48.0)
 
 
 SHOTS = {
     1: render_shot_01,
     2: render_shot_02,
     3: render_shot_03,
-    4: render_shot_04,
     5: render_shot_05,
     6: render_shot_06,
     7: render_shot_07,
-    8: render_shot_08,
     9: render_shot_09,
 }
 

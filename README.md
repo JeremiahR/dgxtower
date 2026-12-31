@@ -27,21 +27,21 @@ Evolved across **`2,500 generations × 1,024 candidates = 5,120,000` physics sol
   - New Rust integration test `test_flagship_msa2_bottom_plus_2x_duo_slim_top_wired_integration` proves `0` seated collisions, 4-way `±X / ±Y` pyramidal shear locks at BOTH seams (`Z = 144.0` & `271.2`), in-situ `1.0 mm` stepped lift-up-and-out removal of all 3 Rear Gates + mid-tier `NA-FC1` Clip, and open corridors for all `21/21` occlusion-verified NURBS cables (`4×` 200GbE QSFP28 closed ring + `5×` Cat6A into Bottom Switch + Uplink + `6×` Power + `4×` PWM + `1×` sleeved desk cord)!
   - **Fan-Up Dead-Fan Chimney Bonus (`-6.1°C` to `-6.9°C` cooler wall temps under `0 CFM` fan failure!):** With the `80–84%` louvered fan bezel facing straight UP, buoyant hot air vents passively out the top during a stalled-fan fault (`70.0°C → 63.6°C` on `Duo Classic`/`Duo Slim`), widening the ASA `95°C` HDT safety margin even further!
 
-### Release `v2.5` 4K Wired Flagship Photography, Dual-Stack Comparison & Volumetric Simulations (`desktop_stack/media/v25_release/`)
+### 4K Wired Flagship Photography, Dual-Stack Comparison & Volumetric Simulations (`desktop_stack/media/renders/`)
 
 <p align="center">
-  <a href="desktop_stack/media/v25_release/V25_HERO_01_flagship_desk_wide.jpg"><img src="desktop_stack/media/v25_release/V25_HERO_01_flagship_desk_wide.jpg" alt="DGX Stack v2.5 New Main Hero — Wired MS-A2 + Switch Base on Bottom with 2x Interlocking Duo Slim on Top" width="100%"></a>
+  <a href="desktop_stack/media/renders/10_hero_wide_penthouse_workspace_slr.jpg"><img src="desktop_stack/media/renders/10_hero_wide_penthouse_workspace_slr.jpg" alt="DGX Stack v2.5 New Main Hero — Wired MS-A2 + Switch Base on Bottom with 2x Interlocking Duo Slim on Top" width="100%"></a>
 </p>
 
 | Two Official Wired `735 W` Flagships (`MS-A2 Bottom + 2× Duo Slim` vs. `2× Duo Classic + MS-A2 Top`) | Full Wired Rear Harness (`21/21` Occlusion-Verified Cables -> `1` Desk Cord) |
 | :---: | :---: |
-| <a href="desktop_stack/media/v25_release/V25_HERO_04_two_flagships_side_by_side.jpg"><img src="desktop_stack/media/v25_release/V25_HERO_04_two_flagships_side_by_side.jpg" alt="Side-by-side wired comparison: MS-A2 Bottom + 2x Duo Slim Top vs 2x Duo Classic Bottom + MS-A2 Top" width="100%"></a> | <a href="desktop_stack/media/v25_release/V25_HERO_03_flagship_rear_wired.jpg"><img src="desktop_stack/media/v25_release/V25_HERO_03_flagship_rear_wired.jpg" alt="Full 21-cable wired rear proof of MS-A2 Base + 2x Duo Slim Top" width="100%"></a> |
+| <a href="desktop_stack/media/renders/25_stacking_configurations_desk_slr.jpg"><img src="desktop_stack/media/renders/25_stacking_configurations_desk_slr.jpg" alt="Side-by-side wired comparison: MS-A2 Bottom + 2x Duo Slim Top vs 2x Duo Classic Bottom + MS-A2 Top" width="100%"></a> | <a href="desktop_stack/media/renders/11_rear_34_full_cabled_slr.jpg"><img src="desktop_stack/media/renders/11_rear_34_full_cabled_slr.jpg" alt="Full 21-cable wired rear proof of MS-A2 Base + 2x Duo Slim Top" width="100%"></a> |
 | **`Duo Slim Vert` Side-Mount Fan-Up Hero (`+X` Feet & `38°` Pinstripes)** | **`Duo Slim Vert` Re-Oriented `+X`-Gravity Gate & Vertical `NA-FC1` Macro** |
-| <a href="desktop_stack/media/v25_release/V25_01_duo_slim_fanup_hero_white.jpg"><img src="desktop_stack/media/v25_release/V25_01_duo_slim_fanup_hero_white.jpg" alt="Duo Slim Vert v2.5 standing vertically Fan-Up on integrated +X desk feet with 38deg diagonal pinstripes" width="100%"></a> | <a href="desktop_stack/media/v25_release/V25_05_duo_slim_rear_nafc1_and_feet_macro.jpg"><img src="desktop_stack/media/v25_release/V25_05_duo_slim_rear_nafc1_and_feet_macro.jpg" alt="Duo Slim Vert Re-Oriented +X-Gravity Rear Cable Gate, Vertical NA-FC1 Clip and +X Feet Macro" width="100%"></a> |
+| <a href="desktop_stack/media/renders/32_duo_slim_vert_fanup_hero_slr.jpg"><img src="desktop_stack/media/renders/32_duo_slim_vert_fanup_hero_slr.jpg" alt="Duo Slim Vert standing vertically Fan-Up on integrated +X desk feet with 38deg diagonal pinstripes" width="100%"></a> | <a href="desktop_stack/media/renders/35_duo_slim_vert_rear_locks_macro_slr.jpg"><img src="desktop_stack/media/renders/35_duo_slim_vert_rear_locks_macro_slr.jpg" alt="Duo Slim Vert Re-Oriented +X-Gravity Rear Cable Gate, Vertical NA-FC1 Clip and +X Feet Macro" width="100%"></a> |
 | **`Duo Slim` Interior Cutaway (2,500-Gen Scimitar Fins + S-Lattice)** | **`Duo Classic` vs. `Duo Slim` vs. `Duo Slim Vert` Size Comparison** |
-| <a href="desktop_stack/media/v25_release/V25_06_duo_slim_interior_scimitar_cutaway.jpg"><img src="desktop_stack/media/v25_release/V25_06_duo_slim_interior_scimitar_cutaway.jpg" alt="Duo Slim top-sliced interior showing 2,500-gen 3D scimitar fins and S-lattice" width="100%"></a> | <a href="desktop_stack/media/v25_release/V25_02_duo_slim_vs_duo_v24_compare_white.jpg"><img src="desktop_stack/media/v25_release/V25_02_duo_slim_vs_duo_v24_compare_white.jpg" alt="Duo Classic vs Duo Slim vs Duo Slim Vert size comparison" width="100%"></a> |
+| <a href="desktop_stack/media/renders/36_duo_slim_interior_scimitar_cutaway_slr.jpg"><img src="desktop_stack/media/renders/36_duo_slim_interior_scimitar_cutaway_slr.jpg" alt="Duo Slim top-sliced interior showing 2,500-gen 3D scimitar fins and S-lattice" width="100%"></a> | <a href="desktop_stack/media/renders/33_duo_family_size_comparison_slr.jpg"><img src="desktop_stack/media/renders/33_duo_family_size_comparison_slr.jpg" alt="Duo Classic vs Duo Slim vs Duo Slim Vert size comparison" width="100%"></a> |
 | **`Duo Slim Vert` Vertical Fan-Up Downflow Volumetric Sim** | **Flagship `MS-A2 Bottom + 2× Duo Slim Top` `735 W` Volumetric Sim** |
-| <a href="desktop_stack/media/v25_release/V25_07_duo_slim_fanup_downflow_volumetric.jpg"><img src="desktop_stack/media/v25_release/V25_07_duo_slim_fanup_downflow_volumetric.jpg" alt="Duo Slim Vert Fan-Up downward volumetric thermal airflow simulation" width="100%"></a> | <a href="desktop_stack/media/v25_release/V25_09_flagship_msa2_bottom_2x_duo_slim_volumetric.jpg"><img src="desktop_stack/media/v25_release/V25_09_flagship_msa2_bottom_2x_duo_slim_volumetric.jpg" alt="Marketed Flagship MS-A2 Bottom plus 2x Duo Slim Top 735W Volumetric Thermal Simulation" width="100%"></a> |
+| <a href="desktop_stack/media/renders/37_duo_slim_fanup_downflow_volumetric_slr.jpg"><img src="desktop_stack/media/renders/37_duo_slim_fanup_downflow_volumetric_slr.jpg" alt="Duo Slim Vert Fan-Up downward volumetric thermal airflow simulation" width="100%"></a> | <a href="desktop_stack/media/renders/38_flagship_735w_volumetric_thermal_slr.jpg"><img src="desktop_stack/media/renders/38_flagship_735w_volumetric_thermal_slr.jpg" alt="Marketed Flagship MS-A2 Bottom plus 2x Duo Slim Top 735W Volumetric Thermal Simulation" width="100%"></a> |
 
 <p align="center">
   <a href="desktop_stack/media/figures/fig8_v25_duo_slim_2500gen_and_fanup.png"><img src="desktop_stack/media/figures/fig8_v25_duo_slim_2500gen_and_fanup.png" alt="Figure 8 — 2,500-Gen GB10 Evolution Convergence, Volume/Mass Shrinkage, Dual-Orientation Fan-Up Chimney & 3x Duo 840W Thermal Leakage" width="100%"></a>
@@ -338,8 +338,7 @@ flowchart LR
   sci_figures["sci:figures | 240/300 DPI Plots"]
   slr_interior["slr:interior | cluster_shard (10× 12MP Sq)"]
   slr_fit_tests["slr:fit_tests | cluster_shard (20 Plates: FIT_01..22)"]
-  slr_desktop["slr:desktop | cluster_shard (6-Up & SLR)"]
-  slr_v25["slr:v25_flagship | cluster_shard (Wired Heroes)"]
+  slr_desktop["slr:desktop | cluster_shard (13 Shards -> media/renders/)"]
   slr_tower["slr:tower | cluster_shard (T01..T08 SLR)"]
   magazine_desktop["magazine:desktop | 12-Page + IG"]
   magazine_tower["magazine:tower | 10-Page Monograph"]
@@ -351,8 +350,8 @@ flowchart LR
   ci_thermals --> ci_acoustics --> ci_partners
   ci_cables --> ci_partners
   ci_partners --> sci_figures & slr_interior & slr_fit_tests
-  sci_figures --> slr_desktop & slr_v25 & slr_tower
-  slr_desktop & slr_v25 & slr_interior & slr_fit_tests --> magazine_desktop --> video_launch
+  sci_figures --> slr_desktop & slr_tower
+  slr_desktop & slr_interior & slr_fit_tests --> magazine_desktop --> video_launch
   slr_tower --> magazine_tower --> video_launch
 ```
 
@@ -379,7 +378,7 @@ cargo run --release --locked -- dag build --repo . --target ci:partners --cluste
 
 ### Repository Architecture
 
-- **Declarative Specs:** [`hardware_spec.json`](hardware_spec.json) (v2.4 Option B dimensions, universal case-mounted French-cleat NA-FC1, 2-fan unified ecosystem, 100% M4 policy, standard 26 AWG 4-pin PWM cable spec, zero-flex drop-in policy, acoustic limits), [`partner_models.json`](partner_models.json) (9 GB10 OEM partner SKUs), [`hardware_dag.json`](hardware_dag.json) (16-node content-addressed DAG).
+- **Declarative Specs:** [`hardware_spec.json`](hardware_spec.json) (v2.4 Option B dimensions, universal case-mounted French-cleat NA-FC1, 2-fan unified ecosystem, 100% M4 policy, standard 26 AWG 4-pin PWM cable spec, zero-flex drop-in policy, acoustic limits), [`partner_models.json`](partner_models.json) (9 GB10 OEM partner SKUs), [`hardware_dag.json`](hardware_dag.json) (17-node content-addressed DAG).
 - **Rust CI & DAG Engine ([`engine/`](engine/)):** `stl.rs`, `slicer_ci.rs` (`0.20 mm` zero-support gate + real two-sided `<= 2.6 mm` circular micro-bore bridge verification), `mechanics_ci.rs` (`8/8` assemblies: `57/57` captive M4 nuts `30°` anti-rotation & `-Z` gravity occluded, `69/69` ISO M4/EIA bolts, `26/26` body pockets `>= 1.60 mm` solid walls, `4/4` triangle-free rigid drop-in L-hook sweeps at `1.0 mm` steps + `-Z` gravity support, `4/4` universal case-mounted French-cleat `NA-FC1` clip checks on `Solo`/`Duo`/`Head`/`Quad` w/ `25.60 mm` cavity, `Ø 17 mm` dial clearance & independent Gate removal, `Head` Bay 2 switch `+1.5/+2.5 mm` rubber-foot `+Y` lock, `4/4` top-drop `40 PPI` filter gravity checks, `4/4` narrow `<= 45 mm²` PWM wire grooves, `MS-A2 + PCIe NIC` full slide-out, `39/39` 3D routed cable splines, `0` leak rays), `tests/assembly_gravity_orientation_integration.rs` (cross-module 7-pair stacking gravity/4-way shear + full 3-tier `2× Duo + Head` + 13/13 Tower STLs + VDI 2230 bolt, case impact/buckling & mount strength diagnostics), `fluid_thermal.rs` (`dx = 2.0 mm` water/air/3D CHT), `acoustics.rs` (`RPM⁵` + 8-band octave SPL), `partners.rs` (`36/36` SAT + CHT), `dag.rs` (SHA-256 cache + multi-host SSH/rsync cluster fan-out). Automated via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 - **End-to-End Pipeline Scripts ([`pipeline/`](pipeline/)):**
   - [`pipeline/cad/`](pipeline/cad/) — Manifold3D zero-support CAD builders for all `32` Desktop (`solo/`, `duo_classic/`, `duo_slim/`, `duo_slim_vert/`, `quad/`, `msa2_switch_head/`, `optional/`) & `13` Tower STLs

@@ -80,17 +80,19 @@ def mono(bold: bool, size: int):
 
 def load_slr(fn: str):
     stem = Path(fn).stem
+    for ext in (".jpg", ".png"):
+        p = FALLBACK_SLR_DIR / f"{stem}{ext}"
+        if p.exists():
+            return Image.open(p).convert("RGBA")
     existing = []
-    for d in (V23_SLR_DIR, SLR_DIR, FALLBACK_SLR_DIR):
+    for d in (V23_SLR_DIR, SLR_DIR):
         for ext in (".png", ".jpg"):
             p = d / f"{stem}{ext}"
             if p.exists():
                 existing.append(p)
     if not existing:
         raise FileNotFoundError(f"SLR image not found for {fn}")
-    newest_mt = max(p.stat().st_mtime for p in existing)
-    fresh_pngs = [p for p in existing if p.suffix == ".png" and (newest_mt - p.stat().st_mtime) <= 600.0]
-    best = max(fresh_pngs, key=lambda p: p.stat().st_mtime) if fresh_pngs else max(existing, key=lambda p: p.stat().st_mtime)
+    best = max(existing, key=lambda p: p.stat().st_mtime)
     return Image.open(best).convert("RGBA")
 
 def fit_crop(img: Image.Image, tw: int, th: int, fx: float = 0.5, fy: float = 0.5):
@@ -298,7 +300,7 @@ def ig_04_modular_family():
     dfg.text((64, 212), "Unified 241 × 216 mm base · Fits 9/9 GB10 OEMs", font=sans("Medium", 35), fill=INK_MUTED)
 
     py, ph = 286, 770
-    im, _ = fit_crop(load_slr("30_family_6_modules_v25_lineup_slr.jpg"), S, ph, fx=0.50, fy=0.50)
+    im, _ = fit_crop(load_slr("30_family_6_modules_lineup_slr.jpg"), S, ph, fx=0.50, fy=0.50)
     canvas.paste(im, (0, py))
     dfg.line([(0, py), (S, py)], fill=INK_DARK, width=4)
     dfg.line([(0, py + ph), (S, py + ph)], fill=INK_DARK, width=4)
