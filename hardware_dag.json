@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "dgx-tower-hardware-dag",
-  "description": "End-to-end deterministic, content-addressed (SHA-256) Hardware Engineering DAG (v2.5): spec -> 45 zero-support STLs (32 Desktop + 13 Tower) -> 0.20mm geometry, mechanics/gravity/M4, 21/21 NURBS cable occlusion, 8-enclosure 3D CHT thermals & wall-heat/dead-fan, psychoacoustics, 54/54 OEM partner matrix -> scientific figures -> cluster-sharded 20-plate fit tests, 12MP interior studies, 4K SLR & wired v2.5 flagship renders -> 12-page Desktop & 10-page Tower monographs -> launch videos.",
+  "description": "End-to-end deterministic, content-addressed (SHA-256) Hardware Engineering DAG (v2.5): spec -> 45 zero-support STLs (32 Desktop + 13 Tower) -> 0.20mm geometry, mechanics/gravity/M4, 21/21 NURBS cable occlusion, 8-enclosure 3D CHT thermals & wall-heat/dead-fan, psychoacoustics, 54/54 OEM partner matrix -> scientific figures -> cluster-sharded 20-plate fit tests, 12MP interior studies, 4K SLR renders -> unified repo-root 16-page catalog (Desktop + 12U Tower) & 12-slide IG carousel -> v2.5 90s release & launch videos.",
   "cluster": {
     "default_hosts": ["spark-1", "spark-2", "spark-3", "spark-4"],
     "remote_dir": "/tmp/dgxtower_dag_cluster"
@@ -321,58 +321,88 @@
       }
     },
     {
-      "id": "magazine:desktop",
+      "id": "magazine:catalog",
       "stage": "magazine",
-      "description": "Assemble 12-page Desktop Stack v2.5 monograph catalog (6-unit matrix, 6-unit wind-tunnel spec, dual wired flagships) & 10-slide Instagram carousel",
-      "deps": ["slr:desktop", "slr:interior", "slr:fit_tests"],
+      "description": "Assemble unified 16-page repo-root monograph catalog (Desktop Stack 6-unit matrix, wind-tunnel spec, dual flagships + full 12U DGX Tower & 9-row master spec with unified Liters & Temps)",
+      "deps": ["slr:desktop", "slr:tower", "slr:interior", "slr:fit_tests"],
       "inputs": [
         "ci_report.json",
         "desktop_stack/media/renders/*.jpg",
         "desktop_stack/media/interior/*.jpg",
         "desktop_stack/media/figures/*.png",
-        "pipeline/slr/render_v22_vs_v23_comparison.py",
-        "pipeline/brochure/apply_catalog_callouts.py",
-        "pipeline/brochure/build_instagram_carousel.py"
+        "tower/media/renders/*.jpg",
+        "tower/media/figures/*.png",
+        "pipeline/brochure/unified_specs.py",
+        "pipeline/brochure/apply_catalog_callouts.py"
       ],
-      "outputs": [
-        "desktop_stack/media/catalog/*.jpg",
-        "desktop_stack/media/instagram/*.jpg"
-      ],
+      "outputs": ["catalog/*.jpg"],
       "cwd": ".",
-      "command": "python3 pipeline/brochure/apply_catalog_callouts.py && python3 pipeline/brochure/build_instagram_carousel.py",
+      "command": "uv run --with pillow --with numpy --with trimesh python3 pipeline/brochure/apply_catalog_callouts.py",
       "execution": {
         "kind": "local"
       }
     },
     {
-      "id": "magazine:tower",
+      "id": "magazine:instagram",
       "stage": "magazine",
-      "description": "Assemble 12U Tower editorial engineering magazine brochure & technical spec plates",
-      "deps": ["slr:tower"],
+      "description": "Assemble unified 12-slide v2.5 repo-root Instagram square carousel (Solo, Duo Slim & Vert, wired 19.98 L Flagship, 6-unit wind tunnel, 40.40 L 12U Tower & Stack-vs-Tower showdown)",
+      "deps": ["slr:desktop", "slr:tower", "slr:interior"],
       "inputs": [
         "ci_report.json",
+        "desktop_stack/media/renders/*.jpg",
+        "desktop_stack/media/interior/*.jpg",
         "tower/media/renders/*.jpg",
-        "tower/media/figures/*.png",
-        "pipeline/brochure/build_tower_brochure.py"
+        "pipeline/brochure/unified_specs.py",
+        "pipeline/brochure/build_instagram_carousel.py"
       ],
-      "outputs": ["tower/media/brochure/*.jpg"],
+      "outputs": ["instagram/*.jpg"],
       "cwd": ".",
-      "command": "python3 pipeline/brochure/build_tower_brochure.py",
+      "command": "uv run --with pillow --with numpy python3 pipeline/brochure/build_instagram_carousel.py",
       "execution": {
         "kind": "local"
+      }
+    },
+    {
+      "id": "video:v25_release",
+      "stage": "video",
+      "description": "Render & master the 90-second v2.5 Keynote Release Film (Bella+Nova VO, 18s Tower/Stack/Thermals recap, Duo Slim & Vert, new MS-A2+2x Duo Slim stack, Solo & 7-product full-family pan-out) across spark-1..4",
+      "deps": ["magazine:catalog", "magazine:instagram"],
+      "inputs": [
+        "ci_report.json",
+        "desktop_stack/stls/**/*.stl",
+        "tower/stls/*.stl",
+        "pipeline/video/config_v25_release.json",
+        "pipeline/video/render_v25_release_clips.py",
+        "pipeline/video/run_v25_release_farm.py"
+      ],
+      "outputs": ["desktop_stack/media/videos/dgx_v25_release_1080p.mp4"],
+      "cwd": ".",
+      "command": "python3 pipeline/video/run_v25_release_farm.py --samples 20",
+      "execution": {
+        "kind": "cluster_shard",
+        "shards": [
+          "v25_04_duo_slim_reveal",
+          "v25_05_duo_slim_vert",
+          "v25_06_new_flagship_stack",
+          "v25_07_solo_spotlight",
+          "v25_08_whole_family_panout"
+        ],
+        "sync_in": ["desktop_stack/stls", "tower/stls", "pipeline/slr", "pipeline/video"],
+        "sync_out": ["desktop_stack/media/videos/dgx_v25_release_1080p.mp4"],
+        "shard_command": "python3 pipeline/video/run_v25_release_farm.py --only {shards_csv} --samples 20"
       }
     },
     {
       "id": "video:launch",
       "stage": "video",
-      "description": "Master end-to-end 1080p technical launch & thermal flow videos directly from verified v2.5 STLs and ci_report.json",
-      "deps": ["magazine:desktop", "magazine:tower"],
+      "description": "Master end-to-end 1080p technical launch & thermal flow videos for Desktop Stack & 12U Tower directly from verified v2.5 STLs and ci_report.json",
+      "deps": ["magazine:catalog", "magazine:instagram"],
       "inputs": [
         "ci_report.json",
         "desktop_stack/stls/**/*.stl",
         "tower/stls/*.stl",
-        "desktop_stack/media/catalog/*.jpg",
-        "tower/media/brochure/*.jpg",
+        "catalog/*.jpg",
+        "instagram/*.jpg",
         "pipeline/slr/render_tower_slr.py",
         "pipeline/slr/enable_gb10_optix.py",
         "pipeline/video/render_technical_videos.py"
@@ -385,7 +415,7 @@
       "command": "blender --background --python pipeline/video/render_technical_videos.py -- --stage render --video desktop && python3 pipeline/video/render_technical_videos.py --stage encode --video desktop && blender --background --python pipeline/video/render_technical_videos.py -- --stage render --video tower && python3 pipeline/video/render_technical_videos.py --stage encode --video tower",
       "execution": {
         "kind": "cluster_gpu",
-        "sync_in": ["ci_report.json", "desktop_stack/stls", "tower/stls", "desktop_stack/media", "tower/media", "pipeline/slr", "pipeline/video"],
+        "sync_in": ["ci_report.json", "desktop_stack/stls", "tower/stls", "catalog", "instagram", "desktop_stack/media", "tower/media", "pipeline/slr", "pipeline/video"],
         "sync_out": ["desktop_stack/media/videos", "tower/media/videos"]
       }
     }

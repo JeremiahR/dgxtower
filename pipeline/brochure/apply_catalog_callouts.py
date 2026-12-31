@@ -22,8 +22,12 @@ diagrams, live 3D CHT thermal bar charts, and 100% pixel-verified labels:
 import glob
 import json
 import os
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from unified_specs import load_unified_specs
 
 REPO = Path(__file__).resolve().parents[2]
 if not (REPO / "ci_report.json").exists():
@@ -33,14 +37,17 @@ V23_SLR_DIR = Path("/home/jeremiah/code/msa2frame/video_pipeline/renders/desktop
 CMP_SLR_DIR = Path("/home/jeremiah/code/msa2frame/video_pipeline/renders/v22_vs_v23_compare")
 SLR_DIR = Path("/home/jeremiah/code/msa2frame/desktop_dual_spark/renders/gallery_20_slr")
 FALLBACK_SLR_DIR = REPO / "desktop_stack" / "media" / "renders"
+TOWER_SLR_DIR = REPO / "tower" / "media" / "renders"
+TOWER_FIG_DIR = REPO / "tower" / "media" / "figures"
 CAT_DIR = SLR_DIR / "catalog"
-OUT_JPG_DIR = REPO / "desktop_stack" / "media" / "catalog"
+OUT_JPG_DIR = REPO / "catalog"
 os.makedirs(CAT_DIR, exist_ok=True)
 os.makedirs(OUT_JPG_DIR, exist_ok=True)
 
 W, H = 3200, 1800
 OUT_W, OUT_H = 2400, 1350
 _CI = {}
+_US = {}
 
 def _ci_phys(eid: str) -> dict:
     for e in _CI.get("physics", {}).get("enclosures", []):
@@ -164,7 +171,7 @@ def add_edge_vignette(img: Image.Image, top_h=240, bot_h=300, top_alpha=175, bot
     return Image.alpha_composite(img, grad)
 
 
-def draw_folio_bar(dfg, dsh, page_num: str, section: str, title: str, theme: str = "dark", right_text: str = "DGX STACK v2.5 · 12-PAGE MONOGRAPH"):
+def draw_folio_bar(dfg, dsh, page_num: str, section: str, title: str, theme: str = "dark", right_text: str = "DGX STACK & TOWER v2.5 · 16-PAGE MONOGRAPH"):
     mx, my = 72, 34
     if theme == "paper":
         fg_main, fg_sub, rule_col, use_sh = INK_DARK, INK_MUTED, INK_RULE, False
@@ -178,9 +185,9 @@ def draw_folio_bar(dfg, dsh, page_num: str, section: str, title: str, theme: str
 
     tx = mx + pw + 20
     if use_sh:
-        dsh.text((tx + 2, my + 3), f"{page_num} / 12  —  ", font=f_num, fill=SHADOW)
-    dfg.text((tx, my + 1), f"{page_num} / 12  —  ", font=f_num, fill=ORANGE if theme == "paper" else WHITE)
-    tx2 = tx + int(dfg.textlength(f"{page_num} / 12  —  ", font=f_num))
+        dsh.text((tx + 2, my + 3), f"{page_num} / 16  —  ", font=f_num, fill=SHADOW)
+    dfg.text((tx, my + 1), f"{page_num} / 16  —  ", font=f_num, fill=ORANGE if theme == "paper" else WHITE)
+    tx2 = tx + int(dfg.textlength(f"{page_num} / 16  —  ", font=f_num))
     if use_sh:
         dsh.text((tx2 + 2, my + 3), title, font=f_ttl, fill=SHADOW)
     dfg.text((tx2, my + 1), title, font=f_ttl, fill=fg_main)
@@ -361,27 +368,31 @@ def page_01_cover():
     dsh.text((92, 108), "DGX STACK", font=sans("Black", 172), fill=(0, 0, 0, 175))
     dfg.text((88, 104), "DGX STACK", font=sans("Black", 172), fill=WHITE)
 
-    dfg.rectangle([W - 445, 124, W - 92, 236], fill=(14, 16, 22, 192), outline=(255, 255, 255, 145), width=1)
-    dfg.text((W - 422, 136), "v2.5 · PAGES 01–12", font=mono(True, 18), fill=ORANGE)
-    dfg.text((W - 422, 168), "MS-A2 BASE + 2× DUO SLIM", font=mono(True, 15), fill=WHITE)
-    dfg.text((W - 422, 196), "OR 2× DUO CLASSIC + MS-A2 TOP", font=mono(False, 14), fill=WHITE_SOFT)
+    dfg.rectangle([W - 475, 124, W - 92, 236], fill=(14, 16, 22, 192), outline=(255, 255, 255, 145), width=1)
+    dfg.text((W - 452, 136), "v2.5 · PAGES 01–16", font=mono(True, 18), fill=ORANGE)
+    dfg.text((W - 452, 168), "DESKTOP STACK (19.98 L)", font=mono(True, 15), fill=WHITE)
+    dfg.text((W - 452, 196), "+ 12U DGX TOWER (40.40 L)", font=mono(False, 14), fill=WHITE_SOFT)
 
-    slim_dba = _ci_ac("2x_duo_slim_horiz").get("spl_bare_1m_dba", 23.3)
-    stack_dba = 27.5
+    fa = _US["flagship_a"]
+    tw = _US["tower_12u"]
     dfg.line([(92, H - 246), (W - 92, H - 246)], fill=(255, 255, 255, 115), width=1)
     dfg.line([(92, H - 246), (480, H - 246)], fill=ORANGE, width=4)
-    dsh.text((94, H - 220), f"735 W ON A DESK. {slim_dba:.1f}–{stack_dba:.1f} DBA.", font=sans("ExtraBold", 54), fill=SHADOW)
-    dfg.text((92, H - 222), f"735 W ON A DESK. {slim_dba:.1f}–{stack_dba:.1f} DBA.", font=sans("ExtraBold", 54), fill=WHITE)
-    dfg.text((92, H - 148), "MS-A2 + 8-Port Switch on the bottom with 2× interlocking Duo Slims on top (4× DGX Spark GB10) —", font=serif(True, 29), fill=WHITE_SOFT)
-    dfg.text((92, H - 106), "or flip it for a flush 2× Duo Classic + MS-A2 Top tower. 21/21 verified cables, 1 cord off the desk.", font=serif(True, 29), fill=WHITE_SOFT)
+    dsh.text((94, H - 220), f"735 W IN {fa['liters_str']}. {fa['dba_bare']:.1f}–{fa['dba_40p']:.1f} DBA.", font=sans("ExtraBold", 54), fill=SHADOW)
+    dfg.text((92, H - 222), f"735 W IN {fa['liters_str']}. {fa['dba_bare']:.1f}–{fa['dba_40p']:.1f} DBA.", font=sans("ExtraBold", 54), fill=WHITE)
+    dfg.text((92, H - 148), f"MS-A2 + Switch Base + 2× Duo Slim Top ({fa['liters_str']}, {fa['die_bare']:.1f}°C bare / {fa['die_40p']:.1f}°C +40P) —", font=serif(True, 29), fill=WHITE_SOFT)
+    dfg.text((92, H - 106), f"plus Duo Slim Vert (5.96 L), Duo Classic (6.67 L), Solo (4.38 L), Quad (12.85 L) & 12U Tower ({tw['liters_str']}).", font=serif(True, 29), fill=WHITE_SOFT)
 
-    stats = [("21 / 21", "WIRED CABLES (0 CLIPS)"), ("64.8°C", "DUO SLIM BARE (67° +40P)"), ("0 SWAPS", "EVERY BODY <= 751 G")]
-    sx = W - 1100
+    stats = [
+        (f"{fa['liters_str']}", "FLAGSHIP (½ OF 12U)"),
+        (f"{fa['die_bare']:.1f}°C", f"BARE ({fa['die_40p']:.1f}° +40P)"),
+        (f"{_US['meta']['passed_stls']} / {_US['meta']['total_stls']}", "ZERO-SUPPORT STLS"),
+    ]
+    sx = W - 1120
     for val, lbl in stats:
         dsh.text((sx + 2, H - 208), val, font=sans("Black", 58), fill=SHADOW)
-        dfg.text((sx, H - 210), val, font=sans("Black", 58), fill=ORANGE if val.startswith("21") else WHITE)
+        dfg.text((sx, H - 210), val, font=sans("Black", 58), fill=ORANGE if "L" in val else WHITE)
         dfg.text((sx + 4, H - 134), lbl, font=mono(True, 16), fill=WHITE_SOFT)
-        sx += 355
+        sx += 360
 
     save_plate(base, ov_sh, ov_fg, "CAT_01_cover_desk_reveal.png")
 
@@ -415,7 +426,7 @@ def page_02_architecture():
     sx, sw = split_x + 76, W - (split_x + 76) - 76
     dfg.line([(split_x, 0), (split_x, H)], fill=ORANGE, width=5)
     dfg.text((sx, 54), "01  ·  FLAGSHIP MS-A2 BASE + 2× DUO SLIM TOP", font=mono(True, 17), fill=ORANGE)
-    dfg.text((W - 190, 54), "PAGE 02 / 12", font=mono(True, 17), fill=INK_MUTED)
+    dfg.text((W - 190, 54), "PAGE 02 / 16", font=mono(True, 17), fill=INK_MUTED)
     dfg.line([(sx, 92), (W - 76, 92)], fill=INK_RULE, width=1)
 
     dfg.text((sx - 6, 110), "01", font=sans("Thin", 144), fill=INK_RULE)
@@ -440,7 +451,14 @@ def page_02_architecture():
     by = H - 235
     dfg.rectangle([sx, by, W - 76, H - 64], fill=PAPER_CARD)
     dfg.line([(sx, by), (W - 76, by)], fill=INK_DARK, width=3)
-    specs = [("BASE / SLIM TOP", "241×216 / 236×208 mm"), ("FLAGSHIP HEIGHT", "398.4 mm (15.7 in)"), ("WIRED HARNESS", "21/21 Cables · 0 Clips"), ("TOTAL FASTENERS", "12× M4×45 · 6× M4×20")]
+    fa = _US["flagship_a"]
+    tw = _US["tower_12u"]
+    specs = [
+        ("TOTAL VOLUME",     f"{fa['liters_str']} (½ of {tw['liters_str']} 12U)"),
+        ("FLAGSHIP DIMS",    "241×216×398.4 mm (735 W)"),
+        ("PEAK SILICON",     f"{fa['die_bare']:.1f}°C bare / {fa['die_40p']:.1f}°C +40P"),
+        ("NOISE & WIRING",   f"{fa['dba_bare']:.1f}–{fa['dba_40p']:.1f} dBA · 21/21 Wired"),
+    ]
     for idx, (k, v) in enumerate(specs):
         cx = sx + 24 + (idx % 2) * (sw // 2)
         cy = by + 22 + (idx // 2) * 74
@@ -531,38 +549,53 @@ def page_04_modular_family():
         ("06", 0.822, 0.460),
     ], radius=20)
 
+    s, sv, sh, dc, q, m, tw = (
+        _US["solo"], _US["duo_slim_vert"], _US["duo_slim"], _US["duo_classic"],
+        _US["quad"], _US["msa2_base"], _US["tower_12u"],
+    )
     cols = [
-        ("01", "SOLO",             "1× GB10 · 84 mm H",        "1× 80mm P8",   "615 g (1 sp)",   "72.9°C +40P", "19.3 dBA", "Horiz + Fan-Up · solo/"),
-        ("02", "DUO SLIM VERT",    "Side-Mount · 5.96 L",      "1× 120mm T30", "777 g (+Clip)",  "65.6°C +40P", "24.0 dBA", "+X Feet & Locks · duo_slim_vert/"),
-        ("03", "DUO SLIM",         "Interlocking · 6.24 L",    "1× 120mm T30", "798 g (1 sp!)",  "67.0°C +40P", "24.0 dBA", "Locks on MS-A2 · duo_slim/"),
-        ("04", "DUO CLASSIC",      "Stackable Tower · 6.67 L", "1× 120mm T30", "875 g (1 sp!)",  "64.4°C +40P", "24.2 dBA", "2×/3× Clean Tower · duo_classic/"),
-        ("05", "QUAD MONOLITH",    "4× GB10 · 560 W · 247 mm", "2× 120mm T30", "1,534 g (2 sp)", "68.8°C +40P", "27.2 dBA", "Horiz + Fan-Up · quad/"),
-        ("06", "MS-A2 + SW BASE",  "Host + 8P Switch · 144 mm","1× 120mm T30", "922 g (1 sp!)",  "66.3°C +40P", "21.6 dBA", "Flagship Base · msa2_switch_head/"),
+        ("01", "SOLO",            f"1× GB10 · {s['liters_str']} · 140 W",   s["fan"], f"{s['mass_g']} g (½ sp)",   f"{s['die_bare']:.1f}° / {s['die_40p']:.1f}°C", f"{s['dba_bare']:.1f} / {s['dba_40p']:.1f} dBA", "Horiz + Fan-Up · solo/"),
+        ("02", "DUO SLIM VERT",   f"Fan-Up · {sv['liters_str']} · 280 W",   sv["fan"], f"{sv['mass_g']} g (1 sp)",  f"{sv['die_bare']:.1f}° / {sv['die_40p']:.1f}°C", f"{sv['dba_bare']:.1f} / {sv['dba_40p']:.1f} dBA", "+X Feet & Locks · duo_slim_vert/"),
+        ("03", "DUO SLIM",        f"Top-Stand · {sh['liters_str']} · 280 W", sh["fan"], f"{sh['mass_g']} g (1 sp)",  f"{sh['die_bare']:.1f}° / {sh['die_40p']:.1f}°C", f"{sh['dba_bare']:.1f} / {sh['dba_40p']:.1f} dBA", "Locks on MS-A2 · duo_slim/"),
+        ("04", "DUO CLASSIC",     f"Tower · {dc['liters_str']} · 280 W",    dc["fan"], f"{dc['mass_g']} g (1 sp)",  f"{dc['die_bare']:.1f}° / {dc['die_40p']:.1f}°C", f"{dc['dba_bare']:.1f} / {dc['dba_40p']:.1f} dBA", "2×/3× Clean Tower · duo_classic/"),
+        ("05", "QUAD MONOLITH",   f"4× GB10 · {q['liters_str']} · 560 W",   q["fan"], f"{q['mass_g']:,} g (2 sp)", f"{q['die_bare']:.1f}° / {q['die_40p']:.1f}°C", f"{q['dba_bare']:.1f} / {q['dba_40p']:.1f} dBA", "Horiz + Fan-Up · quad/"),
+        ("06", "MS-A2 + SW BASE", f"Host+8P · {m['liters_str']} · 175 W",   m["fan"], f"{m['mass_g']} g (1 sp)",   f"{m['die_bare']:.1f}° / {m['die_40p']:.1f}°C", f"{m['dba_bare']:.1f} / {m['dba_40p']:.1f} dBA", "Flagship Base · msa2_switch_head/"),
     ]
-    cy0, cy1, gap = py0 + ph + 24, H - 44, 16
+    cy0, cy1, gap = py0 + ph + 20, H - 76, 16
     cw = (pw - 5 * gap) // 6
     for i, (num, title, dev, fan_s, asa_v, temp_v, noise_v, foot_s) in enumerate(cols):
         cx = px0 + i * (cw + gap)
-        hi = i in (1, 2, 5)  # Highlight flagship Duo Slim + MS-A2 Base!
+        hi = i in (1, 2, 5)
         dfg.rectangle([cx, cy0, cx + cw, cy1], fill=DARK_CARD if hi else PAPER_CARD)
         dfg.line([(cx, cy0), (cx + cw, cy0)], fill=ORANGE if hi else INK_DARK, width=5)
         t_main = WHITE if hi else INK_DARK
         t_sub  = WHITE_SOFT if hi else INK_MUTED
         r_col  = DARK_RULE if hi else INK_RULE
 
-        dfg.rectangle([cx + 16, cy0 + 18, cx + 52, cy0 + 48], fill=ORANGE)
-        dfg.text((cx + 23, cy0 + 23), num, font=mono(True, 15), fill=WHITE)
-        dfg.text((cx + 64, cy0 + 16), title, font=sans("Black", 21), fill=t_main)
-        dfg.text((cx + 64, cy0 + 46), dev, font=serif(True, 16), fill=t_sub)
+        dfg.rectangle([cx + 16, cy0 + 16, cx + 52, cy0 + 46], fill=ORANGE)
+        dfg.text((cx + 23, cy0 + 21), num, font=mono(True, 15), fill=WHITE)
+        dfg.text((cx + 64, cy0 + 14), title, font=sans("Black", 21), fill=t_main)
+        dfg.text((cx + 64, cy0 + 44), dev, font=mono(True, 14), fill=ORANGE if hi else INK_MUTED)
 
-        ry = cy0 + 96
-        for rk, rv in [("BLOWER", fan_s), ("FILAMENT", asa_v), ("TEMP +40P", temp_v), ("NOISE 1M", noise_v)]:
+        ry = cy0 + 88
+        for rk, rv in [("BLOWER", fan_s), ("FILAMENT", asa_v), ("BARE / +40P", temp_v), ("NOISE 1M", noise_v)]:
             dfg.line([(cx + 16, ry), (cx + cw - 16, ry)], fill=r_col, width=1)
-            dfg.text((cx + 16, ry + 14), rk, font=mono(True, 13), fill=ORANGE)
-            dfg.text((cx + 132, ry + 11), rv, font=sans("SemiBold", 17), fill=t_main)
-            ry += 62
-        dfg.line([(cx + 16, cy1 - 54), (cx + cw - 16, cy1 - 54)], fill=r_col, width=1)
-        dfg.text((cx + 16, cy1 - 38), foot_s, font=mono(False, 12), fill=ORANGE if hi else INK_MUTED)
+            dfg.text((cx + 16, ry + 13), rk, font=mono(True, 13), fill=ORANGE)
+            dfg.text((cx + 136, ry + 10), rv, font=sans("SemiBold", 17), fill=t_main)
+            ry += 58
+        dfg.line([(cx + 16, cy1 - 46), (cx + cw - 16, cy1 - 46)], fill=r_col, width=1)
+        dfg.text((cx + 16, cy1 - 33), foot_s, font=mono(False, 12), fill=ORANGE if hi else INK_MUTED)
+
+    # Bottom Ecosystem Reference Strip linking directly to 12U DGX Tower (Pages 13-16)!
+    ty0, ty1 = cy1 + 12, H - 22
+    dfg.rectangle([px0, ty0, px0 + pw, ty1], fill=DARK_CARD, outline=ORANGE, width=2)
+    dfg.rectangle([px0 + 10, ty0 + 7, px0 + 355, ty1 - 7], fill=ORANGE)
+    dfg.text((px0 + 22, ty0 + 11), "07 · 12U DGX TOWER (PAGES 13–16)", font=mono(True, 14), fill=WHITE)
+    dfg.text(
+        (px0 + 375, ty0 + 11),
+        f"RackMate T2 10\" EIA Chassis · {tw['liters_str']} ({tw['dims_mm']}) · 750 W · 10× ARCTIC P8 · {tw['die_bare']:.1f}°C bare / {tw['die_40p']:.1f}°C +40P (MS-A2 {tw['msa2_die_bare']:.1f}°/{tw['msa2_die_40p']:.1f}°C) · {tw['dba_bare']:.1f} / {tw['dba_40p']:.1f} dBA · ~2.53 kg ASA",
+        font=sans("SemiBold", 15), fill=WHITE_SOFT,
+    )
 
     save_plate(canvas, ov_sh, ov_fg, "CAT_04_modular_family_matrix.png")
 
@@ -592,11 +625,12 @@ def page_05_stacking_and_interlock():
     canvas.paste(panel_a, (mx, top_y))
     dfg.rectangle([mx, top_y, mx + pw, top_y + th], outline=DARK_RULE, width=1)
     # Place 4 crisp callouts in the wide dark architectural side margins pointing directly into both wired stacks!
+    fa, fb, tw = _US["flagship_a"], _US["flagship_b"], _US["tower_12u"]
     draw_callouts(dfg, dsh, mx, top_y, pw, th, [
-        (0.365, 0.255, 0.030, 0.220, "left", "OPTION A · NEW HERO (398 MM)",     "MS-A2 + Switch BASE + 2× Duo Slim TOP"),
-        (0.355, 0.720, 0.030, 0.640, "left", "WEIGHTED MS-A2 + SWITCH BASE",     "45° STACK_PINS_XY lock · 21/21 wired!"),
-        (0.655, 0.255, 0.745, 0.220, "left", "OPTION B · CLEAN TOWER (401 MM)",  "2× Duo Classic BASE + MS-A2 + Switch TOP"),
-        (0.665, 0.720, 0.745, 0.640, "left", "FLUSH 241×216 VERTICAL MONOLITH",  "Same MS-A2 STL · same 45° pyramidal lock"),
+        (0.365, 0.255, 0.030, 0.220, "left", f"OPTION A · HERO ({fa['liters_str']})", f"MS-A2 Base + 2× Duo Slim · {fa['die_bare']:.1f}°/{fa['die_40p']:.1f}°C"),
+        (0.355, 0.720, 0.030, 0.640, "left", "WEIGHTED MS-A2 + SWITCH BASE",     f"241×216×398 mm · {fa['dba_bare']:.1f} dBA · 21/21 wired"),
+        (0.655, 0.255, 0.745, 0.220, "left", f"OPTION B · TOWER ({fb['liters_str']})", f"2× Duo Classic + MS-A2 Top · {fb['die_bare']:.1f}°/{fb['die_40p']:.1f}°C"),
+        (0.665, 0.720, 0.745, 0.640, "left", f"HALF OF 12U RACK ({tw['liters_str']})", f"Flush 241×216×401 mm · {fb['dba_bare']:.1f} dBA · 45° lock"),
     ], crop_box=(0.0, 0.0, 1.0, 1.0), scale=0.84, pill_bg=True)
     draw_panel_badge(dfg, mx, top_y + th - 44, pw, 44, "A", "TWO OFFICIAL 735 W FLAGSHIP STACKS — SAME MS-A2 MODULE, SAME 45° PYRAMIDAL INTERLOCK", "Option A (Hero): MS-A2 Bottom + 2× Duo Slim Top   ·   Option B (Clean Tower): 2× Duo Classic Bottom + MS-A2 Top")
 
@@ -749,49 +783,49 @@ def page_06_airflow_and_thermals():
     GREEN_OK = (52, 211, 153, 255)
     cols = [
         {
-            "num": "01", "title": "SOLO", "sub": "1× GB10 · 140 W · 84 mm", "accent": CYAN,
+            "num": "01", "title": "SOLO", "sub": f"1× GB10 · 140 W · {_US['solo']['liters_str']}", "accent": CYAN,
             "rows": [
                 ("FAN/RPM",   f"1× P8 · 85% ({a_s.get('rpm_operating',2550):.0f})", WHITE),
                 ("AIRFLOW",   f"{_a(p_s,'intake_cfm',18.9):.1f} / {_a(p_s,'filter_40ppi_clean_cfm',14.9):.1f} CFM", CYAN),
-                ("PEAK DIE",  f"{_t(p_s,'peak_die_c',68.4):.1f}° / {_t(p_s,'peak_die_40ppi_clean_c',72.9):.1f}° +40P", AMBER),
+                ("PEAK DIE",  f"{_t(p_s,'peak_die_c',68.3):.1f}° / {_t(p_s,'peak_die_40ppi_clean_c',72.9):.1f}° +40P", AMBER),
                 ("NOISE 1M",  f"{a_s.get('spl_bare_1m_dba',18.4):.1f} / {a_s.get('spl_40ppi_clean_1m_dba',19.3):.1f} dBA", WHITE),
                 ("ASA WALL",  f"{_t(p_s,'peak_printed_wall_c',50.4):.1f}° pk ({_t(p_s,'mean_printed_wall_c',28.8):.1f}° avg)", WHITE_SOFT),
                 ("DEAD-FAN",  f"85° @ {_t(p_s,'fan_fail_time_to_throttle_min',4.2):.1f}m · {_t(p_s,'fan_fail_sustained_power_pct',59.8):.0f}% P", AMBER),
                 ("DF WALL",   f"{_t(p_s,'fan_fail_peak_wall_throttled_c',68.0):.1f}° / {_t(p_s,'fan_fail_peak_wall_shutdown_c',75.2):.1f}° (95°)", WHITE),
                 ("SAFETY",    f"ASA +{_t(p_s,'asa_hdt_margin_fan_fail_c',19.8):.1f}° · NO PLA", GREEN_OK),
-                ("PICK",      "615 g · Quietest 1-Node", WHITE_SOFT),
+                ("PICK",      "615 g · 4.38 L · Quietest", WHITE_SOFT),
             ],
         },
         {
-            "num": "02", "title": "DUO SLIM VERT", "sub": "Side-Mount · 280 W · 5.96 L", "accent": ORANGE,
+            "num": "02", "title": "DUO SLIM VERT", "sub": f"Fan-Up · 280 W · {_US['duo_slim_vert']['liters_str']}", "accent": ORANGE,
             "rows": [
                 ("FAN/RPM",   f"1× T30 · 75% ({a_sv.get('rpm_operating',1500):.0f})", WHITE),
                 ("AIRFLOW",   f"{_a(p_sv,'intake_cfm',42.9):.1f} / {_a(p_sv,'filter_40ppi_clean_cfm',37.7):.1f} CFM", CYAN),
-                ("PEAK DIE",  f"{_t(p_sv,'peak_die_c',63.6):.1f}° / {_t(p_sv,'peak_die_40ppi_clean_c',65.6):.1f}° +40P", TEAL),
+                ("PEAK DIE",  f"{_t(p_sv,'peak_die_c',63.5):.1f}° / {_t(p_sv,'peak_die_40ppi_clean_c',65.6):.1f}° +40P", TEAL),
                 ("NOISE 1M",  f"{a_sv.get('spl_bare_1m_dba',23.3):.1f} / {a_sv.get('spl_40ppi_clean_1m_dba',24.0):.1f} dBA", WHITE),
                 ("ASA WALL",  f"{_t(p_sv,'peak_printed_wall_c',44.8):.1f}° pk ({_t(p_sv,'mean_printed_wall_c',28.4):.1f}° avg)", WHITE_SOFT),
                 ("DEAD-FAN",  f"85° @ {_t(p_sv,'fan_fail_time_to_throttle_min',4.8):.1f}m · Chimney!", AMBER),
                 ("DF WALL",   "63.6° Fan-Up (-6.7° bonus!)", GREEN_OK),
                 ("SAFETY",    f"ASA +{_t(p_sv,'asa_hdt_margin_fan_fail_c',17.5):.1f}° · +X Locks", GREEN_OK),
-                ("PICK",      "777 g · ★ VERTICAL FAN-UP", ORANGE),
+                ("PICK",      "777 g · 5.96 L · FAN-UP", ORANGE),
             ],
         },
         {
-            "num": "03", "title": "DUO SLIM", "sub": "Top-Stand · 280 W · 5.96 L", "accent": ORANGE,
+            "num": "03", "title": "DUO SLIM", "sub": f"Top-Stand · 280 W · {_US['duo_slim']['liters_str']}", "accent": ORANGE,
             "rows": [
                 ("FAN/RPM",   f"1× T30 · 75% ({a_sh.get('rpm_operating',1500):.0f})", WHITE),
                 ("AIRFLOW",   f"{_a(p_sh,'intake_cfm',43.0):.1f} / {_a(p_sh,'filter_40ppi_clean_cfm',37.8):.1f} CFM", CYAN),
-                ("PEAK DIE",  f"{_t(p_sh,'peak_die_c',65.0):.1f}° / {_t(p_sh,'peak_die_40ppi_clean_c',67.1):.1f}° +40P", TEAL),
+                ("PEAK DIE",  f"{_t(p_sh,'peak_die_c',64.8):.1f}° / {_t(p_sh,'peak_die_40ppi_clean_c',67.0):.1f}° +40P", TEAL),
                 ("NOISE 1M",  f"{a_sh.get('spl_bare_1m_dba',23.3):.1f} / {a_sh.get('spl_40ppi_clean_1m_dba',24.0):.1f} dBA", WHITE),
-                ("ASA WALL",  f"{_t(p_sh,'peak_printed_wall_c',44.9):.1f}° pk ({_t(p_sh,'mean_printed_wall_c',28.6):.1f}° avg)", WHITE_SOFT),
-                ("DEAD-FAN",  f"85° @ {_t(p_sh,'fan_fail_time_to_throttle_min',4.7):.1f}m · {_t(p_sh,'fan_fail_sustained_power_pct',53.9):.0f}% P", AMBER),
+                ("ASA WALL",  f"{_t(p_sh,'peak_printed_wall_c',46.5):.1f}° pk ({_t(p_sh,'mean_printed_wall_c',28.6):.1f}° avg)", WHITE_SOFT),
+                ("DEAD-FAN",  f"85° @ {_t(p_sh,'fan_fail_time_to_throttle_min',4.6):.1f}m · {_t(p_sh,'fan_fail_sustained_power_pct',53.9):.0f}% P", AMBER),
                 ("DF WALL",   f"{_t(p_sh,'fan_fail_peak_wall_throttled_c',70.0):.1f}° / {_t(p_sh,'fan_fail_peak_wall_shutdown_c',77.5):.1f}° (95°)", WHITE),
                 ("SAFETY",    f"ASA +{_t(p_sh,'asa_hdt_margin_fan_fail_c',17.5):.1f}° · NO PETG", GREEN_OK),
-                ("PICK",      "798 g · ★ LOCKS ON MS-A2", ORANGE),
+                ("PICK",      "798 g · 6.24 L · LOCKS", ORANGE),
             ],
         },
         {
-            "num": "04", "title": "DUO CLASSIC", "sub": "Stackable · 280 W · 6.67 L", "accent": CYAN,
+            "num": "04", "title": "DUO CLASSIC", "sub": f"Tower · 280 W · {_US['duo_classic']['liters_str']}", "accent": CYAN,
             "rows": [
                 ("FAN/RPM",   f"1× T30 · 75% ({a_d.get('rpm_operating',1500):.0f})", WHITE),
                 ("AIRFLOW",   f"{_a(p_d,'intake_cfm',43.2):.1f} / {_a(p_d,'filter_40ppi_clean_cfm',37.9):.1f} CFM", CYAN),
@@ -801,11 +835,11 @@ def page_06_airflow_and_thermals():
                 ("DEAD-FAN",  f"85° @ {_t(p_d,'fan_fail_time_to_throttle_min',5.0):.1f}m · {_t(p_d,'fan_fail_sustained_power_pct',53.9):.0f}% P", AMBER),
                 ("DF WALL",   f"{_t(p_d,'fan_fail_peak_wall_throttled_c',70.0):.1f}° / {_t(p_d,'fan_fail_peak_wall_shutdown_c',77.5):.1f}° (95°)", WHITE),
                 ("SAFETY",    f"ASA +{_t(p_d,'asa_hdt_margin_fan_fail_c',17.5):.1f}° · NO PETG", GREEN_OK),
-                ("PICK",      "875 g · ★ CLEAN TOWER", CYAN),
+                ("PICK",      "875 g · 6.67 L · FLUSH", CYAN),
             ],
         },
         {
-            "num": "05", "title": "QUAD MONOLITH", "sub": "4× GB10 · 560 W · 247 mm", "accent": AMBER,
+            "num": "05", "title": "QUAD MONOLITH", "sub": f"4× GB10 · 560 W · {_US['quad']['liters_str']}", "accent": AMBER,
             "rows": [
                 ("FAN/RPM",   f"2× T30 · 75% ({a_q.get('rpm_operating',1500):.0f})", WHITE),
                 ("AIRFLOW",   f"{_a(p_q,'intake_cfm',84.5):.1f} / {_a(p_q,'filter_40ppi_clean_cfm',74.4):.1f} CFM", CYAN),
@@ -815,11 +849,11 @@ def page_06_airflow_and_thermals():
                 ("DEAD-FAN",  f"85° @ {_t(p_q,'fan_fail_time_to_throttle_min',4.0):.1f}m · {_t(p_q,'fan_fail_sustained_power_pct',45.1):.0f}% P", AMBER),
                 ("DF WALL",   f"{_t(p_q,'fan_fail_peak_wall_throttled_c',73.8):.1f}° / {_t(p_q,'fan_fail_peak_wall_shutdown_c',82.0):.1f}° (95°)", WHITE),
                 ("SAFETY",    f"ASA +{_t(p_q,'asa_hdt_margin_fan_fail_c',13.0):.1f}° · NO PETG", GREEN_OK),
-                ("PICK",      "1,534 g · 1-Piece 4× Box", WHITE_SOFT),
+                ("PICK",      "1,534 g · 12.85 L · 1-Pc", WHITE_SOFT),
             ],
         },
         {
-            "num": "06", "title": "MS-A2 BASE", "sub": "Host + 8P Sw · 175 W", "accent": ORANGE,
+            "num": "06", "title": "MS-A2 BASE", "sub": f"Host+8P · 175 W · {_US['msa2_base']['liters_str']}", "accent": ORANGE,
             "rows": [
                 ("FAN/RPM",   f"1× T30 · 75% ({a_h.get('rpm_operating',1500):.0f})", WHITE),
                 ("AIRFLOW",   f"{_a(p_h,'intake_cfm',64.2):.1f} / {_a(p_h,'filter_40ppi_clean_cfm',50.9):.1f} CFM", CYAN),
@@ -829,7 +863,7 @@ def page_06_airflow_and_thermals():
                 ("DEAD-FAN",  f"85° @ {_t(p_h,'fan_fail_time_to_throttle_min',9.3):.1f}m · {_t(p_h,'fan_fail_sustained_power_pct',86.3):.0f}% P", AMBER),
                 ("DF WALL",   f"{_t(p_h,'fan_fail_peak_wall_throttled_c',70.0):.1f}° / {_t(p_h,'fan_fail_peak_wall_shutdown_c',77.6):.1f}° (95°)", WHITE),
                 ("SAFETY",    f"ASA +{_t(p_h,'asa_hdt_margin_fan_fail_c',17.4):.1f}° · NO PETG", GREEN_OK),
-                ("PICK",      "922 g · ★ BOTTOM BASE", ORANGE),
+                ("PICK",      "922 g · 7.50 L · BASE", ORANGE),
             ],
         },
     ]
@@ -853,13 +887,14 @@ def page_06_airflow_and_thermals():
             dfg.text((cx + 116, ry + 11), rv, font=sans("SemiBold", 15), fill=vcol)
             ry += row_h
 
+    tw = _US["tower_12u"]
     sy0, sy1 = cy1 + 14, H - 24
     dfg.rectangle([px0, sy0, px0 + pw, sy1], fill=(24, 20, 18, 255), outline=ORANGE, width=2)
     dfg.rectangle([px0 + 12, sy0 + 10, px0 + 340, sy1 - 10], fill=ORANGE)
-    dfg.text((px0 + 26, sy0 + 17), "MANDATORY: PRINT BODIES IN ASA", font=mono(True, 15), fill=WHITE)
+    dfg.text((px0 + 26, sy0 + 17), "ASA MANDATORY · +12U TOWER", font=mono(True, 15), fill=WHITE)
     dfg.text(
-        (px0 + 360, sy0 + 17),
-        "ASA (95°C HDT) keeps +13°C to +20°C structural margin even under 0 CFM dead-fan 95°C trip (plus -6.7°C Fan-Up chimney bonus!). NEVER print bodies in PLA (55°C warps) — PETG-CF is safe for bezels, orange guards & gates.  ·  Rust dgx-ci 2.0 mm 3D CHT.",
+        (px0 + 358, sy0 + 17),
+        f"ASA (95°C HDT) keeps +13°C–+20°C dead-fan margin (NEVER PLA).  |  12U DGX TOWER ({tw['liters_str']} · 750 W · 10× P8): {tw['die_bare']:.1f}°/{tw['die_40p']:.1f}°C GB10, {tw['msa2_die_bare']:.1f}°/{tw['msa2_die_40p']:.1f}°C MS-A2, {tw['dba_bare']:.1f}/{tw['dba_40p']:.1f} dBA, {tw['dead_wall_85']:.1f}°C dead-fan (Pages 13–16).",
         font=sans("SemiBold", 15), fill=WHITE_SOFT,
     )
 
@@ -1430,12 +1465,320 @@ def page_12_v25_duo_slim_and_flagship():
     save_plate(canvas, ov_sh, ov_fg, "CAT_12_v25_duo_slim_and_flagship.png")
 
 
+# =============================================================================
+# PAGE 13 — 12U DGX TOWER ARCHITECTURE & DIMENSIONS (40.40 L · T01 + T02)
+# =============================================================================
+def page_13_tower_architecture():
+    canvas = Image.new("RGBA", (W, H), PAPER_BG)
+    ov_fg, ov_sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
+    tw = _US["tower_12u"]
+    fa = _US["flagship_a"]
+    draw_folio_bar(
+        dfg, dsh, "13", "12U DGX TOWER · RACK SYSTEM",
+        f"DESKPI RACKMATE T2 (10\" EIA) — {tw['liters_str']} EXTERNAL CHASSIS · 750 W · 4× GB10 + MS-A2 + SWITCH",
+        theme="paper",
+    )
+
+    mx, top_y, gap = 72, 92, 26
+    pw, ph = W - 2 * mx, H - 48 - top_y
+    lw = int((pw - gap) * 0.56)
+    rw = pw - gap - lw
+
+    # Left: 12U Tower Hero 3/4 (T01)
+    im1, _ = _fit_crop(Image.open(TOWER_SLR_DIR / "T01_tower_hero_front_34_slr.jpg").convert("RGBA"), lw, ph, fx=0.50, fy=0.50)
+    canvas.paste(im1, (mx, top_y))
+    dfg.rectangle([mx, top_y, mx + lw, top_y + ph], outline=INK_DARK, width=2)
+    draw_panel_badge(
+        dfg, mx, top_y + ph - 48, lw, 48, "A",
+        f"12U DGX TOWER — {tw['liters_str']} ({tw['dims_mm']}) · 750 W CONTINUOUS",
+        f"4× GB10 ({tw['die_bare']:.1f}°C bare / {tw['die_40p']:.1f}°C +40P) + MS-A2 ({tw['msa2_die_bare']:.1f}°/{tw['msa2_die_40p']:.1f}°C) · {tw['dba_bare']:.1f}/{tw['dba_40p']:.1f} dBA",
+    )
+
+    # Right Top: Front Elevation (T02) + Right Bottom: Unified Spec & 12U Bay Map
+    rx = mx + lw + gap
+    th_r = int(ph * 0.54)
+    im2, _ = _fit_crop(Image.open(TOWER_SLR_DIR / "T02_tower_front_elevation_slr.jpg").convert("RGBA"), rw, th_r, fx=0.50, fy=0.49)
+    canvas.paste(im2, (rx, top_y))
+    dfg.rectangle([rx, top_y, rx + rw, top_y + th_r], outline=INK_DARK, width=2)
+    draw_panel_badge(dfg, rx, top_y + th_r - 44, rw, 44, "B", "10\" EIA FRONT ELEVATION · 5× ISOLATED 2U TUNNELS", "U1–U2 MS-A2 · U3 Switch · U4–U11 4× GB10 · U12 NA-FC1")
+
+    by = top_y + th_r + 22
+    bh = (top_y + ph) - by
+    dfg.rectangle([rx, by, rx + rw, by + bh], fill=DARK_CARD, outline=DARK_RULE, width=1)
+    dfg.line([(rx, by), (rx + rw, by)], fill=ORANGE, width=5)
+    dfg.text((rx + 28, by + 22), "12U TOWER UNIFIED ENGINEERING SPEC", font=sans("Black", 28), fill=WHITE)
+    dfg.text((rx + 28, by + 60), f"Same verified physics & acoustic engine as Desktop Stack ({fa['liters_str']} vs {tw['liters_str']}).", font=serif(True, 20), fill=WHITE_SOFT)
+
+    specs = [
+        ("CHASSIS VOLUME",    f"{tw['liters_str']} ({tw['dims_mm']})"),
+        ("vs. FLAGSHIP STACK", f"2.02× Desktop ({fa['liters_str']}) · -4.5°C cooler"),
+        ("GB10 BAYS (4×)",    f"{tw['die_bare']:.1f}°C bare / {tw['die_40p']:.1f}°C +40P / {tw['die_dust']:.1f}°C dust"),
+        ("MS-A2 BAY (1×)",    f"{tw['msa2_die_bare']:.1f}°C bare / {tw['msa2_die_40p']:.1f}°C +40P (+PCIe NIC)"),
+        ("ACOUSTICS (10× P8)", f"{tw['dba_bare']:.1f} dBA bare / {tw['dba_40p']:.1f} dBA +40P @ 1 m"),
+        ("AIRFLOW TOTAL",     f"{tw['cfm_bare']:.0f} CFM bare / {tw['cfm_40p']:.0f} CFM +40P (75% · {tw['rpm']:.0f} RPM)"),
+        ("ASA WALL & DEAD-FAN", f"{tw['wall_bare']:.1f}°C norm · {tw['dead_wall_85']:.1f}°C dead-fan (+{tw['asa_margin']:.1f}° ASA)"),
+        ("PRINT & FASTENERS", f"13/13 zero-support STLs · ~2.53 kg ASA · 100% M4"),
+    ]
+    sy = by + 114
+    col_w = (rw - 56) // 2
+    for idx, (k, v) in enumerate(specs):
+        cx = rx + 28 + (idx % 2) * (col_w + 16)
+        cy = sy + (idx // 2) * 108
+        dfg.line([(cx, cy), (cx + col_w - 8, cy)], fill=DARK_RULE, width=1)
+        dfg.text((cx, cy + 12), k, font=mono(True, 14), fill=ORANGE)
+        draw_wrapped(dfg, cx, cy + 36, v, sans("SemiBold", 19), WHITE, col_w - 10, line_gap=4)
+
+    save_plate(canvas, ov_sh, ov_fg, "CAT_13_tower_12u_architecture.png")
+
+
+# =============================================================================
+# PAGE 14 — 12U TOWER THERMALS & HEAD-TO-HEAD VS. DESKTOP FLAGSHIPS (T07 + Fig 1)
+# =============================================================================
+def page_14_tower_thermals_vs_stack():
+    canvas = Image.new("RGBA", (W, H), DARK_BG)
+    ov_fg, ov_sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
+    tw, fa, fb = _US["tower_12u"], _US["flagship_a"], _US["flagship_b"]
+    draw_folio_bar(
+        dfg, dsh, "14", "TOWER vs. DESKTOP · THERMALS",
+        f"ISOLATED 2U RACK TUNNELS ({tw['liters_str']}) vs. DESKTOP FLAGSHIPS ({fa['liters_str']} & {fb['liters_str']})",
+        theme="dark",
+    )
+
+    mx, top_y, gap = 72, 92, 24
+    pw = W - 2 * mx
+    th = 900
+    w1 = int((pw - gap) * 0.52)
+    w2 = pw - gap - w1
+
+    # Top-Left: Internal Cutaway Airflow (T07)
+    im1, _ = _fit_crop(Image.open(TOWER_SLR_DIR / "T07_tower_internal_cutaway_airflow_slr.jpg").convert("RGBA"), w1, th, fx=0.50, fy=0.50)
+    canvas.paste(im1, (mx, top_y))
+    dfg.rectangle([mx, top_y, mx + w1, top_y + th], outline=DARK_RULE, width=1)
+    dfg.line([(mx, top_y), (mx + w1, top_y)], fill=CYAN, width=4)
+    draw_panel_badge(dfg, mx, top_y + th - 44, w1, 44, "A", "12U TOWER ISOLATED 2U PRESSURIZED TUNNELS", "Each GB10 gets 2× ARCTIC P8 dedicated front-to-back flow · 0% thermal crosstalk")
+
+    # Top-Right: Tower Saturation & Filter P-Q Scientific Figure (contained cleanly on white card — zero axis clipping!)
+    rx = mx + w1 + gap
+    fig_src = Image.open(TOWER_FIG_DIR / "fig1_tower_saturation_and_filter_pq.png").convert("RGBA")
+    pad_f = 18
+    avail_w, avail_h = w2 - 2 * pad_f, th - 48 - 2 * pad_f
+    sc_f = min(avail_w / float(fig_src.width), avail_h / float(fig_src.height))
+    fw_f, fh_f = int(round(fig_src.width * sc_f)), int(round(fig_src.height * sc_f))
+    fig_res = fig_src.resize((fw_f, fh_f), Image.Resampling.LANCZOS)
+    canvas.paste((252, 252, 254, 255), [rx, top_y, rx + w2, top_y + th])
+    canvas.paste(fig_res, (rx + (w2 - fw_f) // 2, top_y + (th - 44 - fh_f) // 2))
+    dfg.rectangle([rx, top_y, rx + w2, top_y + th], outline=DARK_RULE, width=1)
+    dfg.line([(rx, top_y), (rx + w2, top_y)], fill=ORANGE, width=4)
+    draw_panel_badge(dfg, rx, top_y + th - 44, w2, 44, "B", "12U TOWER 3D CHT SATURATION & 40 PPI P-Q CURVES", "Rust dgx-ci 2.0 mm solver · 60.3°C bare / 64.0°C +40P / 66.1°C 50% dust")
+
+    # Bottom: 3 Head-to-Head Full-Cluster Comparison Cards (Flagship A vs Flagship B vs 12U Tower!)
+    by = top_y + th + gap
+    bh = H - 44 - by
+    cw = (pw - 2 * gap) // 3
+    cards = [
+        ("FLAGSHIP A · MS-A2 BASE + 2× DUO SLIM", ORANGE, fa,
+         "HALF THE VOLUME OF A 12U RACK — 21/21 wired into 1 sleeved desk cord · 3× T30 · best desk ergonomics!"),
+        ("FLAGSHIP B · 2× DUO CLASSIC + MS-A2 TOP", CYAN, fb,
+         "CLEAN FLUSH VERTICAL MONOLITH — coolest Desktop 4× GB10 silicon (62.4°C bare) · seamless 241×216 tower!"),
+        ("12U DGX TOWER · DESKPI RACKMATE T2", TEAL, tw,
+         "MAXIMUM THERMAL HEADROOM & RACK SERVICEABILITY — isolated 2U slide-out bays · 60.3°C bare · 10× P8!"),
+    ]
+    for i, (ttl, col, d, blurb) in enumerate(cards):
+        cx = mx + i * (cw + gap)
+        dfg.rectangle([cx, by, cx + cw, by + bh], fill=DARK_CARD, outline=DARK_RULE, width=1)
+        dfg.line([(cx, by), (cx + cw, by)], fill=col, width=5)
+        dfg.text((cx + 24, by + 20), ttl, font=sans("Black", 23), fill=WHITE)
+        dfg.text((cx + 24, by + 56), f"{d['liters_str']}  ·  {d['dims_mm']}  ·  {d['tdp_w']:.0f} W", font=mono(True, 18), fill=col)
+
+        metrics = [
+            ("VOLUME",      d["liters_str"]),
+            ("GB10 BARE",   f"{d['die_bare']:.1f}°C"),
+            ("GB10 +40P",   f"{d['die_40p']:.1f}°C"),
+            ("MS-A2 BARE",  f"{d['msa2_die_bare']:.1f}°C"),
+            ("NOISE 1M",    f"{d['dba_bare']:.1f} / {d['dba_40p']:.1f} dBA"),
+            ("DEAD-FAN",    f"{d['dead_wall_85']:.1f}°C wall (ASA OK)"),
+        ]
+        my0 = by + 106
+        mw = (cw - 48) // 2
+        for mi, (mk, mv) in enumerate(metrics):
+            mcx = cx + 24 + (mi % 2) * (mw + 12)
+            mcy = my0 + (mi // 2) * 86
+            dfg.line([(mcx, mcy), (mcx + mw - 8, mcy)], fill=DARK_RULE, width=1)
+            dfg.text((mcx, mcy + 10), mk, font=mono(True, 13), fill=WHITE_DIM)
+            dfg.text((mcx, mcy + 32), mv, font=sans("Bold", 24), fill=WHITE if mi > 0 else col)
+
+        dfg.line([(cx + 24, by + bh - 82), (cx + cw - 24, by + bh - 82)], fill=DARK_RULE, width=1)
+        draw_wrapped(dfg, cx + 24, by + bh - 68, blurb, sans("Regular", 17), WHITE_SOFT, cw - 48, line_gap=4)
+
+    save_plate(canvas, ov_sh, ov_fg, "CAT_14_tower_12u_thermals_vs_stack.png")
+
+
+# =============================================================================
+# PAGE 15 — 12U TOWER 100% M4 FASTENING, MS-A2 NIC DOCK & DUAL 40 PPI FILTERS
+# =============================================================================
+def page_15_tower_m4_msa2_filters():
+    canvas = Image.new("RGBA", (W, H), PAPER_BG)
+    ov_fg, ov_sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
+    draw_folio_bar(
+        dfg, dsh, "15", "12U TOWER · HARDWARE",
+        "100% CAPTIVE STEEL M4 EVERYWHERE · MS-A2 + PCIE NIC DOCK · DUAL 40 PPI FILTRATION",
+        theme="paper",
+    )
+
+    mx, top_y, gap = 72, 92, 24
+    pw, ph = W - 2 * mx, H - 48 - top_y
+    cw = (pw - 2 * gap) // 3
+    img_h = int(ph * 0.64)
+
+    panels = [
+        ("T05_tower_gb10_exploded_m4_slr.jpg", "A", "100% M4 EVERYWHERE (0 INSERTS)", ORANGE,
+         "Every fastener across all 13 Tower STLs uses ISO M4 bolts & captive gravity-locked M4 steel hex nuts (57/57 nuts pass -Z gravity & 30° anti-rotation CI).",
+         [("BOLT COUNT", "69× ISO M4 (SF 43.8×–53.0×)"), ("ZERO SUPPORTS", "42° gable slots · 0.00 cm²"), ("BELLMOUTH", "80% louvers · cosh intake")]),
+        ("T04_tower_msa2_nic_slideout_slr.jpg", "B", "U1–U2 MS-A2 + PCIE NIC DOCK", CYAN,
+         "Minisforum MS-A2 with low-profile PCIe x16 NIC slides straight into U1–U2 with an open 184×49 mm rear LockBar window and identical shared Z=78.5 mm rear brackets.",
+         [("THERMALS", f"{_US['tower_msa2']['die_bare']:.1f}°C bare / {_US['tower_msa2']['die_40p']:.1f}°C +40P"), ("AIRFLOW", f"{_US['tower_msa2']['cfm_bare']:.1f} / {_US['tower_msa2']['cfm_40p']:.1f} CFM (2× P8)"), ("NOISE", f"{_US['tower_msa2']['dba_bare']:.1f} / {_US['tower_msa2']['dba_40p']:.1f} dBA @ 1 m")]),
+        ("T06_tower_40ppi_filters_compare_slr.jpg", "C", "DUAL 40 PPI FILTER OPTIONS", TEAL,
+         "Choose flush Behind-Fan 40 PPI foam frames OR zero-tool Front-Slide washable filter cassettes — both fit straight onto the standard M4 intake plates.",
+         [("GB10 +40 PPI", f"{_US['tower_gb10']['die_40p']:.1f}°C (+3.7°C vs bare)"), ("50% DUST", f"{_US['tower_gb10']['die_dust']:.1f}°C (18.9°C under 85°C)"), ("DEAD-FAN", f"{_US['tower_gb10']['dead_wall_85']:.1f}°C ASA wall (+20.5° margin)")]),
+    ]
+    for i, (fn, badge, ttl, col, desc, rows) in enumerate(panels):
+        cx = mx + i * (cw + gap)
+        im, _ = _fit_crop(Image.open(TOWER_SLR_DIR / fn).convert("RGBA"), cw, img_h, fx=0.50, fy=0.50)
+        canvas.paste(im, (cx, top_y))
+        dfg.rectangle([cx, top_y, cx + cw, top_y + ph], outline=INK_DARK, width=2)
+        dfg.rectangle([cx, top_y + img_h, cx + cw, top_y + ph], fill=DARK_CARD)
+        dfg.line([(cx, top_y + img_h), (cx + cw, top_y + img_h)], fill=col, width=5)
+
+        by = top_y + img_h + 18
+        dfg.rectangle([cx + 22, by, cx + 56, by + 30], fill=ORANGE)
+        dfg.text((cx + 32, by + 4), badge, font=mono(True, 16), fill=WHITE)
+        dfg.text((cx + 70, by), ttl, font=sans("Black", 23), fill=WHITE)
+        y2 = draw_wrapped(dfg, cx + 22, by + 46, desc, sans("Regular", 18), WHITE_SOFT, cw - 44, line_gap=5) + 18
+
+        for rk, rv in rows:
+            dfg.line([(cx + 22, y2), (cx + cw - 22, y2)], fill=DARK_RULE, width=1)
+            dfg.text((cx + 22, y2 + 12), rk, font=mono(True, 14), fill=col)
+            dfg.text((cx + 215, y2 + 10), rv, font=sans("SemiBold", 18), fill=WHITE)
+            y2 += 56
+
+    save_plate(canvas, ov_sh, ov_fg, "CAT_15_tower_12u_m4_msa2_filters.png")
+
+
+# =============================================================================
+# PAGE 16 — 12U TOWER REAR CABLING + COMPLETE 9-ROW MASTER ECOSYSTEM SPEC TABLE
+# =============================================================================
+def page_16_full_ecosystem_master_spec():
+    canvas = Image.new("RGBA", (W, H), DARK_BG)
+    ov_fg, ov_sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
+    m_meta = _US["meta"]
+    draw_folio_bar(
+        dfg, dsh, "16", "MASTER SPEC · FULL FAMILY",
+        f"COMPLETE v2.5 ECOSYSTEM — ALL 7 MODULES & 2 FLAGSHIPS · LITERS, TEMPS, NOISE & ASA SAFETY",
+        theme="dark",
+    )
+
+    mx, top_y, gap = 72, 92, 26
+    pw, ph = W - 2 * mx, H - 44 - top_y
+    lw = 840
+    rw = pw - gap - lw
+
+    # Left Column: 12U Tower Rear Full Cabled Proof (T03)
+    im_r, _ = _fit_crop(Image.open(TOWER_SLR_DIR / "T03_tower_rear_full_cabled_slr.jpg").convert("RGBA"), lw, ph - 210, fx=0.50, fy=0.50)
+    canvas.paste(im_r, (mx, top_y))
+    dfg.rectangle([mx, top_y, mx + lw, top_y + ph], outline=DARK_RULE, width=1)
+    dfg.rectangle([mx, top_y + ph - 210, mx + lw, top_y + ph], fill=DARK_CARD)
+    dfg.line([(mx, top_y + ph - 210), (mx + lw, top_y + ph - 210)], fill=ORANGE, width=4)
+    dfg.text((mx + 22, top_y + ph - 190), "12U TOWER REAR 4-POST CABLING", font=sans("Black", 24), fill=WHITE)
+    draw_wrapped(
+        dfg, mx + 22, top_y + ph - 150,
+        "4× 200GbE QSFP28 closed ring + Cat6a to U3 TL-SG108 + shared Z=78.5 mm 4-post rear rail brackets (SF 28.7×) + clean bottom PSU/PDU routing.",
+        sans("Regular", 18), WHITE_SOFT, lw - 44, line_gap=5,
+    )
+    dfg.text((mx + 22, top_y + ph - 46), f"CI SHA-256: {m_meta['ci_sha']} · {m_meta['passed_stls']}/{m_meta['total_stls']} STLs · {m_meta['passed_oem']}/{m_meta['total_oem']} OEM", font=mono(True, 14), fill=ORANGE)
+
+    # Right Column: Complete 9-Row Master Comparison Table (Same Single-Source-of-Truth Stats Everywhere!)
+    rx = mx + lw + gap
+    dfg.rectangle([rx, top_y, rx + rw, top_y + ph], fill=DARK_CARD, outline=DARK_RULE, width=1)
+    dfg.line([(rx, top_y), (rx + rw, top_y)], fill=ORANGE, width=5)
+    dfg.text((rx + 28, top_y + 22), "COMPLETE v2.5 HARDWARE SPECIFICATION MATRIX", font=sans("Black", 34), fill=WHITE)
+    dfg.text((rx + 28, top_y + 68), "Unified CAD External Volume (Liters) · 24°C Ambient Rust 3D CHT · 1.0 m Psychoacoustics · 0 CFM Dead-Fan ASA Wall Audit", font=mono(False, 16), fill=CYAN)
+
+    # Table Headers
+    cols_x = [rx + 28, rx + 355, rx + 510, rx + 735, rx + 870, rx + 1095, rx + 1350, rx + 1575, rx + 1785, rx + 1995]
+    headers = ["MODEL / CONFIG", "VOLUME", "DIMENSIONS (MM)", "TDP", "FANS (RPM)", "SILICON BARE / +40P", "NOISE (1 M)", "ASA WALL", "DEAD-FAN", "MASS (G)"]
+    hy = top_y + 122
+    dfg.rectangle([rx + 18, hy, rx + rw - 18, hy + 48], fill=(34, 38, 48, 255))
+    for cx, htxt in zip(cols_x, headers):
+        dfg.text((cx, hy + 14), htxt, font=mono(True, 14), fill=ORANGE)
+
+    order = [
+        ("solo",          False),
+        ("duo_slim_vert", True),
+        ("duo_slim",      True),
+        ("duo_classic",   False),
+        ("msa2_base",     False),
+        ("quad",          False),
+        ("flagship_a",    True),
+        ("flagship_b",    False),
+        ("tower_12u",     True),
+    ]
+    ry = hy + 56
+    row_h = 132
+    for key, hi in order:
+        d = _US[key]
+        bg = (30, 34, 44, 255) if hi else DARK_CARD
+        dfg.rectangle([rx + 18, ry, rx + rw - 18, ry + row_h - 6], fill=bg)
+        if hi:
+            dfg.line([(rx + 18, ry), (rx + 18, ry + row_h - 6)], fill=ORANGE if key != "tower_12u" else TEAL, width=5)
+        dfg.line([(rx + 18, ry + row_h - 6), (rx + rw - 18, ry + row_h - 6)], fill=DARK_RULE, width=1)
+
+        dfg.text((cols_x[0], ry + 26), d["name"], font=sans("Black", 21), fill=WHITE)
+        dfg.text((cols_x[0], ry + 58), d["subtitle"], font=sans("Regular", 15), fill=WHITE_DIM)
+
+        dfg.text((cols_x[1], ry + 34), d["liters_str"], font=mono(True, 22), fill=ORANGE if hi else CYAN)
+        dfg.text((cols_x[2], ry + 38), d["dims_mm"], font=mono(False, 16), fill=WHITE_SOFT)
+        dfg.text((cols_x[3], ry + 36), f"{d['tdp_w']:.0f} W", font=mono(True, 18), fill=WHITE)
+        dfg.text((cols_x[4], ry + 28), d["fan"], font=sans("SemiBold", 17), fill=WHITE)
+        dfg.text((cols_x[4], ry + 56), f"{d['rpm']:.0f} RPM", font=mono(False, 15), fill=WHITE_DIM)
+
+        dfg.text((cols_x[5], ry + 28), f"{d['die_bare']:.1f}°C / {d['die_40p']:.1f}°C", font=mono(True, 19), fill=TEAL if d["die_bare"] <= 65.0 else AMBER)
+        sub_t = f"MS-A2: {d['msa2_die_bare']:.1f}°/{d['msa2_die_40p']:.1f}°" if "msa2_die_bare" in d else f"50% dust: {d['die_dust']:.1f}°C"
+        dfg.text((cols_x[5], ry + 58), sub_t, font=mono(False, 14), fill=WHITE_DIM)
+
+        dfg.text((cols_x[6], ry + 34), f"{d['dba_bare']:.1f} / {d['dba_40p']:.1f}", font=mono(True, 18), fill=WHITE)
+        dfg.text((cols_x[6], ry + 62), "dBA (bare/+40P)", font=mono(False, 13), fill=WHITE_DIM)
+
+        dfg.text((cols_x[7], ry + 34), f"{d['wall_bare']:.1f}° / {d['wall_dust']:.1f}°", font=mono(True, 17), fill=WHITE_SOFT)
+        dfg.text((cols_x[7], ry + 62), "norm / 50% dust", font=mono(False, 13), fill=WHITE_DIM)
+
+        df_str = f"{d.get('dead_wall_fanup', d['dead_wall_85']):.1f}°C"
+        dfg.text((cols_x[8], ry + 34), df_str, font=mono(True, 18), fill=(52, 211, 153, 255))
+        dfg.text((cols_x[8], ry + 62), f"t85: {d['dead_t85_min']:.1f}m", font=mono(False, 13), fill=WHITE_DIM)
+
+        dfg.text((cols_x[9], ry + 36), f"{d['mass_g']:,} g", font=mono(True, 18), fill=WHITE)
+        ry += row_h
+
+    # Clean footer bar at bottom of Page 16
+    fy = top_y + ph - 62
+    dfg.rectangle([rx + 18, fy, rx + rw - 18, fy + 48], fill=(22, 26, 34, 255), outline=ORANGE, width=1)
+    dfg.text((rx + 36, fy + 13), "OPEN-SOURCE MIT LICENSE  ·  dgxtower.com  ·  github.com/JeremiahR/dgxtower  ·  2 FAN SKUs (T30 + P8) · 45 ZERO-SUPPORT STLs · 9/9 OEM GB10", font=mono(True, 16), fill=WHITE)
+
+    save_plate(canvas, ov_sh, ov_fg, "CAT_16_full_ecosystem_master_spec.png")
+
+
 def main():
-    global _CI
+    global _CI, _US
     ci_path = REPO / "ci_report.json"
     if ci_path.exists():
         _CI = json.loads(ci_path.read_text())
+    _US = load_unified_specs(REPO)
     for old in glob.glob(str(CAT_DIR / "CAT_*.png")):
+        os.remove(old)
+    for old in glob.glob(str(OUT_JPG_DIR / "CAT_*.jpg")):
         os.remove(old)
     page_01_cover()
     page_02_architecture()
@@ -1449,6 +1792,10 @@ def main():
     page_10_craft_and_colophon()
     page_11_v22_vs_v23_evolution()
     page_12_v25_duo_slim_and_flagship()
+    page_13_tower_architecture()
+    page_14_tower_thermals_vs_stack()
+    page_15_tower_m4_msa2_filters()
+    page_16_full_ecosystem_master_spec()
 
 
 if __name__ == "__main__":

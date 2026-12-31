@@ -82,27 +82,35 @@ Evolved across **`2,500 generations × 1,024 candidates = 5,120,000` physics sol
 
 **Architectural compute for the desk — led by the flagship `2× Duo + MS-A2/Switch Head` stack.** Interlocking building blocks (`Solo`, `Duo` [primary], and `MS-A2 + Switch/NIC` Head-Unit — plus an optional monolithic `Quad` STL) scale from a single `140 W` node to a **`750 W` `4× DGX Spark + MS-A2 + 8-Port Switch` flagship stack (`2× Duo + Head`, `401.2 mm` H)** in one compact `241.2 × 216.0 mm` desk footprint. Stacking **`2× Duo`** instead of a single 4-bay chamber physically breaks vertical heat-stacking (**`62.4°C` bare / `64.4°C` +40 PPI, `-4.4°C` cooler than Quad!**), keeps **every body under `800 g` and `147 mm` tall** (1 spool per print, zero mid-print filament swaps, dramatically lower ASA warp risk), uses the exact same **1× `Phanteks T30-120` 3-pack**, and routes **one sleeved cord off the back of the desk** (`21/21` occlusion-verified zero-clip cables) — with zero supports, zero heat-set inserts, zero bendable clips, and honest `0.20 mm` perpendicular FDM layer craft.
 
-### 12-Page Curated Monograph Catalog (`desktop_stack/media/catalog/`)
+### 16-Page Unified Monograph Catalog (`catalog/` — Desktop Stack + 12U DGX Tower)
 
 <p align="center">
-  <img src="desktop_stack/media/catalog/CAT_01_cover_desk_reveal.jpg" alt="DGX Stack v2.5 — 12-Page Monograph Cover & Wide Desk Reveal" width="100%">
+  <img src="catalog/CAT_01_cover_desk_reveal.jpg" alt="DGX Stack & Tower v2.5 — 16-Page Unified Monograph Cover & Wide Desk Reveal" width="100%">
 </p>
 
-| Architecture & Compact `241×216 mm` Dimensions | Material & Filament Colorways |
+| Architecture & Compact `19.98 L` Flagship Dimensions | Material & Filament Colorways |
 | :---: | :---: |
-| <a href="desktop_stack/media/catalog/CAT_02_hero_architecture_dims.jpg"><img src="desktop_stack/media/catalog/CAT_02_hero_architecture_dims.jpg" alt="Page 02 — Hero Architecture & Compact Dimensions" width="100%"></a> | <a href="desktop_stack/media/catalog/CAT_03_colorways_swatch_spread.jpg"><img src="desktop_stack/media/catalog/CAT_03_colorways_swatch_spread.jpg" alt="Page 03 — Four Print-Ready Colorways" width="100%"></a> |
-| **Complete 6-Module / 2-Fan Family Matrix (`Solo` → `MS-A2 Base`)** | **Stackability & `45°` Pyramidal Interlock** |
-| <a href="desktop_stack/media/catalog/CAT_04_modular_family_matrix.jpg"><img src="desktop_stack/media/catalog/CAT_04_modular_family_matrix.jpg" alt="Page 04 — All 6 Real Modules & 2-Fan Ecosystem" width="100%"></a> | <a href="desktop_stack/media/catalog/CAT_05_stacking_and_interlock.jpg"><img src="desktop_stack/media/catalog/CAT_05_stacking_and_interlock.jpg" alt="Page 05 — Stacking Configurations & 45-Degree Interlock" width="100%"></a> |
-| **6-Unit Wind-Tunnel Buyer's Spec — Thermals, Acoustics & Dead-Fan ASA Safety** | **Internal Airflow II & III + Open `3×120` Fan Plenum** |
-| <a href="desktop_stack/media/catalog/CAT_06_airflow_and_thermals.jpg"><img src="desktop_stack/media/catalog/CAT_06_airflow_and_thermals.jpg" alt="Page 06 — Pixel-Locked 6-Unit Wind-Tunnel Thermal Signatures, Fan Speed, Noise, ASA Wall Heat & Dead-Fan Safety" width="100%"></a> | <a href="desktop_stack/media/catalog/CAT_07_airflow_deep_dive_bento.jpg"><img src="desktop_stack/media/catalog/CAT_07_airflow_deep_dive_bento.jpg" alt="Page 07 — Rear Exhaust Plumes, Horizontal Section A-A & Open Plenum" width="100%"></a> |
-| **Tool-Free Filter Cleaning, M4 Fastening & Teardown** | **Rear I/O, Rigid Drop-In L-Hook Gate & S-Curve Alcove** |
-| <a href="desktop_stack/media/catalog/CAT_08_maintenance_fastening_teardown.jpg"><img src="desktop_stack/media/catalog/CAT_08_maintenance_fastening_teardown.jpg" alt="Page 08 — Filter Cleaning, Captive M4 Fastening & Teardown" width="100%"></a> | <a href="desktop_stack/media/catalog/CAT_09_rear_cable_and_io.jpg"><img src="desktop_stack/media/catalog/CAT_09_rear_cable_and_io.jpg" alt="Page 09 — Rear Cable Management, Zero-Flex Drop-In Gate & Slide-On NA-FC1" width="100%"></a> |
+| <a href="catalog/CAT_02_hero_architecture_dims.jpg"><img src="catalog/CAT_02_hero_architecture_dims.jpg" alt="Page 02 — Hero Architecture & Compact Dimensions" width="100%"></a> | <a href="catalog/CAT_03_colorways_swatch_spread.jpg"><img src="catalog/CAT_03_colorways_swatch_spread.jpg" alt="Page 03 — Four Print-Ready Colorways" width="100%"></a> |
+| **Complete 6-Module / 2-Fan Family Matrix (`4.38 L` – `12.85 L` + `40.40 L` Tower)** | **Stackability & `45°` Pyramidal Interlock (`19.98 L` vs `20.84 L`)** |
+| <a href="catalog/CAT_04_modular_family_matrix.jpg"><img src="catalog/CAT_04_modular_family_matrix.jpg" alt="Page 04 — All 6 Real Modules & 2-Fan Ecosystem" width="100%"></a> | <a href="catalog/CAT_05_stacking_and_interlock.jpg"><img src="catalog/CAT_05_stacking_and_interlock.jpg" alt="Page 05 — Stacking Configurations & 45-Degree Interlock" width="100%"></a> |
+| **6-Unit Wind-Tunnel Buyer's Spec — Liters, Temps, Noise & Dead-Fan ASA Safety** | **Internal Airflow II & III + Open `3×120` Fan Plenum** |
+| <a href="catalog/CAT_06_airflow_and_thermals.jpg"><img src="catalog/CAT_06_airflow_and_thermals.jpg" alt="Page 06 — Pixel-Locked 6-Unit Wind-Tunnel Thermal Signatures, Fan Speed, Noise, ASA Wall Heat & Dead-Fan Safety" width="100%"></a> | <a href="catalog/CAT_07_airflow_deep_dive_bento.jpg"><img src="catalog/CAT_07_airflow_deep_dive_bento.jpg" alt="Page 07 — Rear Exhaust Plumes, Horizontal Section A-A & Open Plenum" width="100%"></a> |
+| **Tool-Free Filter Cleaning, M4 Fastening & Teardown** | **Rear I/O, Rigid Drop-In L-Hook Gate & `21/21` Wired Harness** |
+| <a href="catalog/CAT_08_maintenance_fastening_teardown.jpg"><img src="catalog/CAT_08_maintenance_fastening_teardown.jpg" alt="Page 08 — Filter Cleaning, Captive M4 Fastening & Teardown" width="100%"></a> | <a href="catalog/CAT_09_rear_cable_and_io.jpg"><img src="catalog/CAT_09_rear_cable_and_io.jpg" alt="Page 09 — Rear Cable Management, Zero-Flex Drop-In Gate & Slide-On NA-FC1" width="100%"></a> |
 | **0.20 mm FDM Layer Craft & Rust `v2.5` CI Verification Colophon** | **Before (`v2.2`) vs After (`v2.3`) Evolution, Trim & Internal Fairings** |
-| <a href="desktop_stack/media/catalog/CAT_10_craft_and_colophon.jpg"><img src="desktop_stack/media/catalog/CAT_10_craft_and_colophon.jpg" alt="Page 10 — 0.20 mm FDM Layer Craft & Rust CI Verification Colophon" width="100%"></a> | <a href="desktop_stack/media/catalog/CAT_11_v22_vs_v23_evolution.jpg"><img src="desktop_stack/media/catalog/CAT_11_v22_vs_v23_evolution.jpg" alt="Page 11 — Before (v2.2) vs After (v2.3) Evolution, External Trim & Internal Fairings" width="100%"></a> |
+| <a href="catalog/CAT_10_craft_and_colophon.jpg"><img src="catalog/CAT_10_craft_and_colophon.jpg" alt="Page 10 — 0.20 mm FDM Layer Craft & Rust CI Verification Colophon" width="100%"></a> | <a href="catalog/CAT_11_v22_vs_v23_evolution.jpg"><img src="catalog/CAT_11_v22_vs_v23_evolution.jpg" alt="Page 11 — Before (v2.2) vs After (v2.3) Evolution, External Trim & Internal Fairings" width="100%"></a> |
+| **`v2.5` Dual Flagships, `Duo Slim Vert` (`+X` Locks) & `735 W` Volumetric Sim** | **12U DGX Tower Architecture (`40.40 L` RackMate T2 · `750 W`)** |
+| <a href="catalog/CAT_12_v25_duo_slim_and_flagship.jpg"><img src="catalog/CAT_12_v25_duo_slim_and_flagship.jpg" alt="Page 12 — v2.5 Duo Slim Top-Stand, Duo Slim Vert (+X Locks) & Marketed Flagship MS-A2 Bottom + 2x Duo Slim Top" width="100%"></a> | <a href="catalog/CAT_13_tower_12u_architecture.jpg"><img src="catalog/CAT_13_tower_12u_architecture.jpg" alt="Page 13 — 12U DGX Tower Architecture, 40.40 L Volume & Unified Engineering Spec" width="100%"></a> |
+| **12U Tower (`40.40 L`) vs. Desktop Flagships (`19.98 L` / `20.84 L`) Thermals** | **12U Tower 100% M4 Everywhere, MS-A2 NIC Dock & Dual `40 PPI` Filters** |
+| <a href="catalog/CAT_14_tower_12u_thermals_vs_stack.jpg"><img src="catalog/CAT_14_tower_12u_thermals_vs_stack.jpg" alt="Page 14 — 12U Tower Isolated 2U Tunnels & Head-to-Head vs Desktop Flagships" width="100%"></a> | <a href="catalog/CAT_15_tower_12u_m4_msa2_filters.jpg"><img src="catalog/CAT_15_tower_12u_m4_msa2_filters.jpg" alt="Page 15 — 12U Tower 100% M4 Fastening, MS-A2 PCIe NIC Dock & Dual 40 PPI Filters" width="100%"></a> |
 
 <p align="center">
-  <a href="desktop_stack/media/catalog/CAT_12_v25_duo_slim_and_flagship.jpg"><img src="desktop_stack/media/catalog/CAT_12_v25_duo_slim_and_flagship.jpg" alt="Page 12 — v2.5 Duo Slim Top-Stand, Duo Slim Vert (+X Locks) & Marketed Flagship MS-A2 Bottom + 2x Duo Slim Top" width="100%"></a>
+  <a href="catalog/CAT_16_full_ecosystem_master_spec.jpg"><img src="catalog/CAT_16_full_ecosystem_master_spec.jpg" alt="Page 16 — 12U Tower Rear 4-Post Cabling & Complete 9-Row Master Ecosystem Specification Matrix (Liters, Temps, Noise & ASA Dead-Fan Safety)" width="100%"></a>
 </p>
+
+### 12-Slide Unified Instagram Square Carousel (`instagram/` — `v2.5` Complete Family)
+
+- Browse all 12 Retina `1440×1440` slides in [`instagram/`](instagram/): [`IG_01_cover.jpg`](instagram/IG_01_cover.jpg) (`19.98 L` Hero) · [`IG_03_duo_slim_and_vert.jpg`](instagram/IG_03_duo_slim_and_vert.jpg) (`6.24 L` & `5.96 L`) · [`IG_04_modular_family.jpg`](instagram/IG_04_modular_family.jpg) (All 6 Desktop Monoliths) · [`IG_06_wind_tunnel_thermals.jpg`](instagram/IG_06_wind_tunnel_thermals.jpg) (All 7 Models incl. `40.40 L` Tower) · [`IG_10_tower_12u_rack.jpg`](instagram/IG_10_tower_12u_rack.jpg) (`12U Tower`) · [`IG_11_stack_vs_tower.jpg`](instagram/IG_11_stack_vs_tower.jpg) (`19.98 L` vs `40.40 L` Showdown) · [`IG_12_v25_open_source_cta.jpg`](instagram/IG_12_v25_open_source_cta.jpg) (`45/45` STLs).
 
 ### 12-MP Hasselblad 6×6 Architectural Study (`desktop_stack/media/interior/`, `10`-Frame Curated Edit)
 
@@ -137,13 +145,15 @@ Generated directly from exported `v2.5` STLs by [`pipeline/slr/render_fit_test_s
 | <a href="desktop_stack/media/fit_tests/FIT_21_stack_solo_and_duo_combos_fit.jpg"><img src="desktop_stack/media/fit_tests/FIT_21_stack_solo_and_duo_combos_fit.jpg" alt="Entry and Mid Stacking Combos Fit" width="100%"></a><br>**Entry/Mid Stacks (`2×Solo / Duo+Solo / Duo+MS-A2 / MS-A2+Slim`)** | <a href="desktop_stack/media/fit_tests/FIT_22_stack_quad_plus_msa2_top_fit.jpg"><img src="desktop_stack/media/fit_tests/FIT_22_stack_quad_plus_msa2_top_fit.jpg" alt="Quad + MS-A2 Top Wired Fit" width="100%"></a><br>**`Quad + MS-A2 Top` (`735 W`, `21` Wired)** |
 | <a href="desktop_stack/media/fit_tests/FIT_11_stack_configs_fit_comparison.jpg"><img src="desktop_stack/media/fit_tests/FIT_11_stack_configs_fit_comparison.jpg" alt="Desktop Multi-Stack Fit Comparison" width="100%"></a><br>**All 4 Primary Stacks (`Solo+MS-A2 / Flagship A / Flagship B / Quad+MS-A2`)** | <a href="tower/media/fit_tests/FIT_12_tower_gb10_msa2_exploded_fit.jpg"><img src="tower/media/fit_tests/FIT_12_tower_gb10_msa2_exploded_fit.jpg" alt="12U Tower GB10 + MS-A2 Exploded Fit" width="100%"></a><br>**12U Tower `GB10` & `MS-A2 + PCIe NIC` Exploded Fit** |
 
-### Product Launch Film & 3D Thermal Simulation Videos (`1080p @ 24fps`)
+### Release `v2.5` Keynote Film & 3D Thermal Simulation Videos (`1080p @ 24fps`)
 
-https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_stack_launch_1080p.mp4
+https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_v25_release_1080p.mp4
 
-- [DGX Stack `v2.4` launch film — fast-paced volumetric thermal-gas cut: heat problem, rear-pull comparison, side-push aerodynamics & 750 W stacked simulation (`desktop_stack/media/videos/dgx_stack_launch_1080p.mp4`, `1m 59s`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_stack_launch_1080p.mp4)
+- [**Release `v2.5` 90-second Keynote Film** — ecosystem recap (Tower, Stack, Thermals), Duo Slim (`6.24 L`), Duo Slim Vert (`5.96 L`), new wired `MS-A2 Base + 2× Duo Slim` stack (`19.98 L`), Solo (`4.38 L`) & full 7-product family pan-out (`desktop_stack/media/videos/dgx_v25_release_1080p.mp4`, `1m 31s`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_v25_release_1080p.mp4)
+- [DGX Stack `v2.4` deep-dive thermal film — heat problem, rear-pull comparison, side-push aerodynamics & 750 W stacked simulation (`desktop_stack/media/videos/dgx_stack_launch_1080p.mp4`, `1m 59s`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_stack_launch_1080p.mp4)
 - [3-column 280 W simulated thermal soak (`desktop_stack/media/videos/dgx_duo_280w_thermal_soak_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_duo_280w_thermal_soak_1080p.mp4)
-- [10-Slide Square Instagram Shareable Carousel (`desktop_stack/media/instagram/IG_01_cover.jpg` – `IG_10_zero_supports_cta.jpg`)](desktop_stack/media/instagram/IG_01_cover.jpg)
+- [16-Page Unified Hardware Monograph Catalog (`catalog/CAT_01_cover_desk_reveal.jpg` – `CAT_16_full_ecosystem_master_spec.jpg`)](catalog/CAT_01_cover_desk_reveal.jpg)
+- [12-Slide Unified Instagram Square Carousel (`instagram/IG_01_cover.jpg` – `IG_12_v25_open_source_cta.jpg`)](instagram/IG_01_cover.jpg)
 - [Full Desktop Parts List, M4 Bolt Schedule & Real ASA BOM (`desktop_stack/docs/PARTS_LIST_BOM.md`)](desktop_stack/docs/PARTS_LIST_BOM.md)
 
 <p align="center">
@@ -197,27 +207,14 @@ Every STL in [`desktop_stack/stls/`](desktop_stack/stls/) is **pre-oriented flat
 
 ---
 
-## 2. 12U 10-Inch Rack System (`tower/`)
+## 2. 12U 10-Inch Rack System (`tower/`, `40.40 L` · `750 W`)
 
-### 10-Page 12U Tower Editorial Monograph (`tower/media/brochure/`)
+Full 12U RackMate T2 architectural spreads (`CAT_13`–`CAT_16`) are unified directly inside the repo-root **[16-Page Monograph Catalog (`catalog/`)](catalog/CAT_13_tower_12u_architecture.jpg)** and **[12-Slide Instagram Carousel (`instagram/`)](instagram/IG_10_tower_12u_rack.jpg)** with identical verified Liters (`40.40 L` vs `19.98 L` Desktop Flagship), thermal (`60.3°C` bare / `64.0°C` +40 PPI GB10; `61.8°C` / `65.9°C` MS-A2), acoustic (`26.5` / `28.1 dBA`), and ASA dead-fan (`67.5°C` wall) telemetry.
 
-<p align="center">
-  <img src="tower/media/brochure/TOWER_01_cover_12u_reveal.jpg" alt="DGX Tower v2.3 — 10-Page 12U Rack Monograph Cover" width="100%">
-</p>
-
-| 12U Rack Architecture & Dimensions | 100% M4 Everywhere (Zero M3 · Zero Inserts) |
+| 12U Architecture (`40.40 L`) & Thermals (`CAT_13`–`CAT_14`) | 100% M4, MS-A2 NIC Dock & Master Spec (`CAT_15`–`CAT_16`) |
 | :---: | :---: |
-| <a href="tower/media/brochure/TOWER_02_rack_architecture_dims.jpg"><img src="tower/media/brochure/TOWER_02_rack_architecture_dims.jpg" alt="Page 02 — 12U RackMate T2 Architecture & Dimensions" width="100%"></a> | <a href="tower/media/brochure/TOWER_03_m4_everywhere_fastening.jpg"><img src="tower/media/brochure/TOWER_03_m4_everywhere_fastening.jpg" alt="Page 03 — 100% M4 Captive Hex-Nut Stack-Up" width="100%"></a> |
-| **MS-A2 + Low-Profile PCIe x16 NIC Slide-Out Dock** | **750.1 W Internal Cutaway & Thermal Soak** |
-| <a href="tower/media/brochure/TOWER_04_msa2_nic_slideout_dock.jpg"><img src="tower/media/brochure/TOWER_04_msa2_nic_slideout_dock.jpg" alt="Page 04 — MS-A2 + PCIe NIC Slide-Out & Shared Z=78.5mm Rear Brackets" width="100%"></a> | <a href="tower/media/brochure/TOWER_05_airflow_750w_thermals.jpg"><img src="tower/media/brochure/TOWER_05_airflow_750w_thermals.jpg" alt="Page 05 — 12U Internal Cutaway & 750.1 W Thermal Soak" width="100%"></a> |
-| **Live Rust CI Acoustics & Octave-Band Spectra** | **Dual Zero-Support `40 PPI` Filtration Options** |
-| <a href="tower/media/brochure/TOWER_06_acoustics_and_psychoacoustics.jpg"><img src="tower/media/brochure/TOWER_06_acoustics_and_psychoacoustics.jpg" alt="Page 06 — Psychoacoustics & RPM^5 Sweep" width="100%"></a> | <a href="tower/media/brochure/TOWER_07_dual_40ppi_filtration.jpg"><img src="tower/media/brochure/TOWER_07_dual_40ppi_filtration.jpg" alt="Page 07 — Front Cassette vs Behind-Fan 40 PPI Filters" width="100%"></a> |
-| **Full-Cabled Zero-Occlusion Rear Architecture** | **0.20 mm FDM Craft & `45°` Gabled M4 Nut Slots** |
-| <a href="tower/media/brochure/TOWER_08_rear_cabling_and_brackets.jpg"><img src="tower/media/brochure/TOWER_08_rear_cabling_and_brackets.jpg" alt="Page 08 — Zero-Occlusion Rear Cabling & 4-Post Brackets" width="100%"></a> | <a href="tower/media/brochure/TOWER_09_print_craft_and_m4_slots.jpg"><img src="tower/media/brochure/TOWER_09_print_craft_and_m4_slots.jpg" alt="Page 09 — 0.20 mm Layer Craft & Drop-In M4 Nut Macro" width="100%"></a> |
-
-<p align="center">
-  <a href="tower/media/brochure/TOWER_10_colophon_and_rust_ci.jpg"><img src="tower/media/brochure/TOWER_10_colophon_and_rust_ci.jpg" alt="Page 10 — Colophon & Live Rust Hardware DAG CI Scorecard" width="100%"></a>
-</p>
+| <a href="catalog/CAT_13_tower_12u_architecture.jpg"><img src="catalog/CAT_13_tower_12u_architecture.jpg" alt="12U DGX Tower Architecture & 40.40 L Engineering Spec" width="100%"></a> | <a href="catalog/CAT_14_tower_12u_thermals_vs_stack.jpg"><img src="catalog/CAT_14_tower_12u_thermals_vs_stack.jpg" alt="12U Tower Thermals vs Desktop Flagships" width="100%"></a> |
+| <a href="catalog/CAT_15_tower_12u_m4_msa2_filters.jpg"><img src="catalog/CAT_15_tower_12u_m4_msa2_filters.jpg" alt="12U Tower 100% M4, MS-A2 NIC Dock & Dual 40 PPI Filters" width="100%"></a> | <a href="catalog/CAT_16_full_ecosystem_master_spec.jpg"><img src="catalog/CAT_16_full_ecosystem_master_spec.jpg" alt="12U Tower Rear Cabling & Complete 9-Row Master Ecosystem Spec" width="100%"></a> |
 
 ### Technical Flyaround & 3D Thermal Video (`1080p @ 24fps`, `40s`)
 
@@ -340,9 +337,10 @@ flowchart LR
   slr_fit_tests["slr:fit_tests | cluster_shard (20 Plates: FIT_01..22)"]
   slr_desktop["slr:desktop | cluster_shard (13 Shards -> media/renders/)"]
   slr_tower["slr:tower | cluster_shard (T01..T08 SLR)"]
-  magazine_desktop["magazine:desktop | 12-Page + IG"]
-  magazine_tower["magazine:tower | 10-Page Monograph"]
-  video_launch["video:launch | cluster_gpu (1080p/4K)"]
+  magazine_catalog["magazine:catalog | 16-Page Root catalog/ (Desktop + 12U Tower)"]
+  magazine_instagram["magazine:instagram | 12-Slide Root instagram/"]
+  video_v25["video:v25_release | cluster_shard (90s v2.5 Release Film)"]
+  video_launch["video:launch | cluster_gpu (1080p Technical Films)"]
 
   spec --> cad_desktop & cad_tower
   cad_desktop & cad_tower --> ci_geometry --> ci_mechanics
@@ -351,8 +349,9 @@ flowchart LR
   ci_cables --> ci_partners
   ci_partners --> sci_figures & slr_interior & slr_fit_tests
   sci_figures --> slr_desktop & slr_tower
-  slr_desktop & slr_interior & slr_fit_tests --> magazine_desktop --> video_launch
-  slr_tower --> magazine_tower --> video_launch
+  slr_desktop & slr_tower & slr_interior & slr_fit_tests --> magazine_catalog
+  slr_desktop & slr_tower & slr_interior --> magazine_instagram
+  magazine_catalog & magazine_instagram --> video_v25 & video_launch
 ```
 
 ### Reproduce Everything Locally or Across a DGX Cluster
@@ -378,7 +377,7 @@ cargo run --release --locked -- dag build --repo . --target ci:partners --cluste
 
 ### Repository Architecture
 
-- **Declarative Specs:** [`hardware_spec.json`](hardware_spec.json) (v2.4 Option B dimensions, universal case-mounted French-cleat NA-FC1, 2-fan unified ecosystem, 100% M4 policy, standard 26 AWG 4-pin PWM cable spec, zero-flex drop-in policy, acoustic limits), [`partner_models.json`](partner_models.json) (9 GB10 OEM partner SKUs), [`hardware_dag.json`](hardware_dag.json) (17-node content-addressed DAG).
+- **Declarative Specs:** [`hardware_spec.json`](hardware_spec.json) (v2.4 Option B dimensions, universal case-mounted French-cleat NA-FC1, 2-fan unified ecosystem, 100% M4 policy, standard 26 AWG 4-pin PWM cable spec, zero-flex drop-in policy, acoustic limits), [`partner_models.json`](partner_models.json) (9 GB10 OEM partner SKUs), [`hardware_dag.json`](hardware_dag.json) (18-node content-addressed DAG).
 - **Rust CI & DAG Engine ([`engine/`](engine/)):** `stl.rs`, `slicer_ci.rs` (`0.20 mm` zero-support gate + real two-sided `<= 2.6 mm` circular micro-bore bridge verification), `mechanics_ci.rs` (`8/8` assemblies: `57/57` captive M4 nuts `30°` anti-rotation & `-Z` gravity occluded, `69/69` ISO M4/EIA bolts, `26/26` body pockets `>= 1.60 mm` solid walls, `4/4` triangle-free rigid drop-in L-hook sweeps at `1.0 mm` steps + `-Z` gravity support, `4/4` universal case-mounted French-cleat `NA-FC1` clip checks on `Solo`/`Duo`/`Head`/`Quad` w/ `25.60 mm` cavity, `Ø 17 mm` dial clearance & independent Gate removal, `Head` Bay 2 switch `+1.5/+2.5 mm` rubber-foot `+Y` lock, `4/4` top-drop `40 PPI` filter gravity checks, `4/4` narrow `<= 45 mm²` PWM wire grooves, `MS-A2 + PCIe NIC` full slide-out, `39/39` 3D routed cable splines, `0` leak rays), `tests/assembly_gravity_orientation_integration.rs` (cross-module 7-pair stacking gravity/4-way shear + full 3-tier `2× Duo + Head` + 13/13 Tower STLs + VDI 2230 bolt, case impact/buckling & mount strength diagnostics), `fluid_thermal.rs` (`dx = 2.0 mm` water/air/3D CHT), `acoustics.rs` (`RPM⁵` + 8-band octave SPL), `partners.rs` (`36/36` SAT + CHT), `dag.rs` (SHA-256 cache + multi-host SSH/rsync cluster fan-out). Automated via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 - **End-to-End Pipeline Scripts ([`pipeline/`](pipeline/)):**
   - [`pipeline/cad/`](pipeline/cad/) — Manifold3D zero-support CAD builders for all `32` Desktop (`solo/`, `duo_classic/`, `duo_slim/`, `duo_slim_vert/`, `quad/`, `msa2_switch_head/`, `optional/`) & `13` Tower STLs

@@ -1,0 +1,171 @@
+{
+  "project": "DGX Stack & Tower v2.5 — Release Film (90s Keynote Cut, Bella+Nova)",
+  "build_dir": "v25_release_film/build",
+  "resolution": [1920, 1080],
+  "fps": 24,
+  "voice_engine": "kokoro",
+  "voice": "af_bella:0.55+af_nova:0.45",
+  "voice_lang": "en-us",
+  "voice_speed": 1.20,
+  "sentence_pause_s": 0.23,
+  "beat_pause_s": 0.36,
+  "crossfade_s": 0.28,
+  "music_volume_db": -23.0,
+  "hud_tag": "DGX STACK & TOWER v2.5  •  OPEN-SOURCE HARDWARE",
+  "output_video": "/home/jeremiah/code/msa2frame/dgxtower_repo/desktop_stack/media/videos/dgx_v25_release_1080p.mp4",
+  "output_poster": "/home/jeremiah/code/msa2frame/video_pipeline/v25_release_film/DGX_v2.5_Poster_1080p.jpg",
+  "chapters": [
+    {
+      "id": "ch01_recap",
+      "title": "THE ECOSYSTEM SO FAR",
+      "subtitle": "12U DGX Tower (40.4 L) • Stackable Desktop Monoliths • Side-Push Volumetric Thermals",
+      "accent": [56, 189, 248],
+      "shots": [
+        {
+          "id": "v25_01_recap_tower",
+          "type": "video",
+          "path": "video_pipeline/build/clips_3d/clip_desk_omarchy_finale_1080p_24fps.mp4",
+          "badge": "DGX TOWER — 12U 10-INCH RACK • 40.4 L • 750 W",
+          "raw_fullscreen": false,
+          "lead_in_s": 0.20,
+          "pad_after_s": 0.24,
+          "min_dur_s": 5.4,
+          "vo": "We've already shown you our flagship hardware... D G X Tower, a forty-liter, twelve-U rack packing seven hundred and fifty watts.",
+          "callouts": [
+            {"label": "12U DGX TOWER (40.4 L)", "sub": "4× GB10 + MS-A2 + Switch • 60.3°C / 64.0°C +40P", "dot": [0.50, 0.44], "box": [0.03, 0.12], "col": [56, 189, 248], "t_win": [0.22, 0.96]}
+          ]
+        },
+        {
+          "id": "v25_02_recap_stack",
+          "type": "video",
+          "path": "video_pipeline/dgx_stack_v24_film/clips/clip10_penthouse_finale.mp4",
+          "badge": "DGX STACK — ZERO-SUPPORT BAUHAUS MONOLITHS",
+          "raw_fullscreen": false,
+          "lead_in_s": 0.14,
+          "pad_after_s": 0.24,
+          "min_dur_s": 4.8,
+          "vo": "D G X Stack, our zero-support, Bauhaus desktop monoliths built for quiet desks.",
+          "callouts": [
+            {"label": "DGX STACK DESKTOP SERIES", "sub": "100% Captive M4 • Zero Supports • 27 dBA", "dot": [0.50, 0.50], "box": [0.60, 0.12], "col": [238, 92, 24], "t_win": [0.16, 0.96]}
+          ]
+        },
+        {
+          "id": "v25_03_recap_thermals",
+          "type": "video",
+          "path": "video_pipeline/dgx_stack_v24_film/clips_v2/clip06_scimitar_mote_flythrough.mp4",
+          "badge": "ADVANCED SIDE-PUSH THERMALS — 20°C COOLER AT A WHISPER",
+          "raw_fullscreen": false,
+          "lead_in_s": 0.14,
+          "pad_after_s": 0.28,
+          "min_dur_s": 5.8,
+          "vo": "And our G P U-evolved side-push thermals, keeping full-load clusters twenty degrees cooler at a whisper.",
+          "callouts": [
+            {"label": "7× 3D SCIMITAR VANES + S-LATTICE", "sub": "62.4–64.8°C Bare • Zero Throttling • ASA Safe", "dot": [0.48, 0.48], "box": [0.03, 0.12], "col": [52, 211, 153], "t_win": [0.16, 0.96]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch02_duo_slim_and_vert",
+      "title": "INTRODUCING v2.5: DUO SLIM & DUO SLIM VERT",
+      "subtitle": "5.12M CUDA Solves • 6.24 L Interlocking Top-Stand • 5.96 L Vertical Fan-Up w/ +X Gravity Locks",
+      "accent": [238, 92, 24],
+      "shots": [
+        {
+          "id": "v25_04_duo_slim_reveal",
+          "type": "video",
+          "path": "video_pipeline/v25_release_film/clips/v25_04_duo_slim_reveal.mp4",
+          "badge": "DUO SLIM v2.5 — 6.24 L • 280 W • 64.8°C • 23.3 dBA",
+          "raw_fullscreen": false,
+          "lead_in_s": 0.16,
+          "pad_after_s": 0.26,
+          "min_dur_s": 11.5,
+          "vo": "Today, we're introducing version two point five... Meet Duo Slim. Five million physics solves shrunk it to six point two liters, printing on one spool with thirty-eight-degree pinstripes top and bottom.",
+          "callouts": [
+            {"label": "DUO SLIM — 6.24 L (280 W)", "sub": "64.8°C Bare / 67.0°C +40P • 23.3 dBA • 798 g Total", "dot": [0.54, 0.50], "box": [0.03, 0.12], "col": [238, 92, 24], "t_win": [0.20, 0.96]},
+            {"label": "38° PINSTRIPES & 45° INTERLOCK", "sub": "Top & Bottom Decks • Locks Straight Onto Stack", "dot": [0.50, 0.34], "box": [0.58, 0.12], "col": [56, 189, 248], "t_win": [0.54, 0.96]}
+          ]
+        },
+        {
+          "id": "v25_05_duo_slim_vert",
+          "type": "video",
+          "path": "video_pipeline/v25_release_film/clips/v25_05_duo_slim_vert.mp4",
+          "badge": "DUO SLIM VERT — 5.96 L VERTICAL FAN-UP • +X GRAVITY LOCKS",
+          "raw_fullscreen": false,
+          "lead_in_s": 0.16,
+          "pad_after_s": 0.26,
+          "min_dur_s": 13.5,
+          "vo": "Want an even smaller footprint? Meet Duo Slim Vert... Under six liters, standing fan-up on integrated feet, with re-oriented gravity locks for the rear gate and Noctua fan controller... Plus passive chimney venting that cuts stalled-fan heat by nearly seven degrees.",
+          "callouts": [
+            {"label": "DUO SLIM VERT — 5.96 L FAN-UP", "sub": "125 × 202 mm Desk Footprint • 63.5°C Bare • 23.3 dBA", "dot": [0.48, 0.50], "box": [0.03, 0.12], "col": [56, 189, 248], "t_win": [0.12, 0.58]},
+            {"label": "RE-ORIENTED +X GRAVITY LOCKS", "sub": "Vertical Cable Gate & Vertical NA-FC1 • Lift Up & Out", "dot": [0.54, 0.54], "box": [0.56, 0.12], "col": [238, 92, 24], "t_win": [0.40, 0.80]},
+            {"label": "-6.7°C PASSIVE CHIMNEY BONUS", "sub": "Dead-Fan Wall Drops 70.0°C -> 63.6°C (ASA Safe)", "dot": [0.48, 0.34], "box": [0.03, 0.72], "col": [52, 211, 153], "t_win": [0.68, 0.98]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch03_new_stack_and_solo",
+      "title": "THE NEW FLAGSHIP STACK & THE SOLO",
+      "subtitle": "MS-A2 Base + 2× Duo Slim Top (20.0 L · 735 W · 21/21 Wired) • Plus 4.38 L Solo Starter",
+      "accent": [52, 211, 153],
+      "shots": [
+        {
+          "id": "v25_06_new_flagship_stack",
+          "type": "video",
+          "path": "video_pipeline/v25_release_film/clips/v25_06_new_flagship_stack.mp4",
+          "badge": "NEW FLAGSHIP STACK — 20.0 L • 735 W • HALF THE VOLUME OF A 12U RACK",
+          "raw_fullscreen": false,
+          "lead_in_s": 0.16,
+          "pad_after_s": 0.28,
+          "min_dur_s": 14.5,
+          "vo": "Version two point five also reimagines how you stack... Anchor your desk with the M-S A-two and switch on the bottom, then drop two interlocking Duo Slims on top. Seven hundred and thirty-five watts in twenty liters, twenty-one cables into one cord... Or flip it with Duo Classic for a flush tower.",
+          "callouts": [
+            {"label": "MS-A2 BASE + 2× DUO SLIM TOP", "sub": "20.0 L • 735 W • 64.8°C Bare • 27.3 dBA • 21/21 Cables", "dot": [0.36, 0.48], "box": [0.03, 0.12], "col": [238, 92, 24], "t_win": [0.16, 0.96]},
+            {"label": "OR 2× DUO CLASSIC + MS-A2 TOP", "sub": "20.8 L Flush Vertical Tower • Same 45° Pyramidal Lock", "dot": [0.66, 0.48], "box": [0.58, 0.12], "col": [56, 189, 248], "t_win": [0.66, 0.98]}
+          ]
+        },
+        {
+          "id": "v25_07_solo_spotlight",
+          "type": "video",
+          "path": "video_pipeline/v25_release_film/clips/v25_07_solo_spotlight.mp4",
+          "badge": "SOLO — 4.38 L • 140 W • 18.4 dBA • HALF-SPOOL STARTER",
+          "raw_fullscreen": false,
+          "lead_in_s": 0.16,
+          "pad_after_s": 0.26,
+          "min_dur_s": 9.5,
+          "vo": "Starting with one Spark? Meet Solo... Four point four liters, eighty-four millimeters tall, cooled by one P-eight fan at eighteen decibels, ready to stack as you grow.",
+          "callouts": [
+            {"label": "SOLO — 4.38 L (84 MM TALL)", "sub": "140 W • 68.3°C Bare • 18.4 dBA (1× ARCTIC P8)", "dot": [0.50, 0.52], "box": [0.03, 0.12], "col": [52, 211, 153], "t_win": [0.16, 0.96]},
+            {"label": "HALF-SPOOL PRINT & STACKABLE", "sub": "615 g Total • Same 45° Interlock & NA-FC1 Clip", "dot": [0.56, 0.40], "box": [0.58, 0.12], "col": [238, 92, 24], "t_win": [0.50, 0.96]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch04_whole_family_finale",
+      "title": "THE COMPLETE v2.5 FAMILY",
+      "subtitle": "Solo • Duo Slim • Duo Slim Vert • Duo Classic • Quad • MS-A2 • 12U DGX Tower",
+      "accent": [238, 92, 24],
+      "shots": [
+        {
+          "id": "v25_08_whole_family_panout",
+          "type": "video",
+          "path": "video_pipeline/v25_release_film/clips/v25_08_whole_family_panout.mp4",
+          "badge": "DGX STACK & TOWER v2.5 — COMPLETE OPEN-SOURCE FAMILY",
+          "raw_fullscreen": true,
+          "lead_in_s": 0.16,
+          "pad_after_s": 1.35,
+          "min_dur_s": 16.5,
+          "vo": "Solo, Duo Slim, Duo Slim Vert, Duo Classic, Quad, M-S A-two, and the twelve-U D G X Tower... Forty-five zero-support S T L files. Two fan models. Verified across all nine G B ten partners... Welcome to version two point five... Download the whole family at D G X tower dot com.",
+          "cta": {
+            "url": "dgxtower.com",
+            "sub": "DGX STACK & TOWER v2.5  •  45 ZERO-SUPPORT STLs  •  MIT OPEN SOURCE",
+            "col": [238, 92, 24],
+            "t_win": [0.66, 1.00]
+          }
+        }
+      ]
+    }
+  ]
+}
