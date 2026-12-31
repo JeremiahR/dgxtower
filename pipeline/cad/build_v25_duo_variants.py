@@ -595,32 +595,31 @@ def make_evolved_vanes(
     return vanes
 
 
-def build_duo_slim_and_vert(evo: dict) -> dict:
-    print("\n=== BUILDING v2.5 `duo_slim/` (HORIZONTAL) & `duo_slim_vert/` (VERTICAL +X-GRAVITY LOCKS!) ===")
+def _build_duo_slim_variant(
+    evo: dict,
+    *,
+    is_vert: bool,
+    x_out_l: float, x_out_r: float,
+    y_front: float, y_rear: float,
+    z_top: float,
+) -> dict:
     g = evo["duo_slim_2500gen"]["winner_genes"]
-    dir_h = os.path.join(REPO_STLS, "duo_slim")
-    dir_v = os.path.join(REPO_STLS, "duo_slim_vert")
-
-    x_out_l, x_out_r = -143.0, +82.8
     x_bez_out = x_out_l - 10.0  # -153.0
     x_cav_l, x_cav_r = FAM.X_CAV_L, FAM.X_CAV_R
     x_alcove = -96.0
     y_spk_f, y_spk_r = FAM.Y_SPK_F, FAM.Y_SPK_R
-    y_front, y_rear = -181.6, +20.0
-    dy_rear = y_rear - 30.0     # -10.0 mm
+    dy_rear = y_rear - 30.0
 
-    z_top = 125.4
     bays = [(2.6, 6.2, 61.5), (63.9, 67.5, 122.8)]
     fan_cy, fan_cz = -117.5, 62.7
     fan_win = (-178.0, -57.0, 2.2, 123.2)
     centers = [(fan_cy, fan_cz, 57.0)]
     fan_size_mm, fan_depth_mm, fan_bolt_len_mm = 120.0, 30.0, 45.0
-    y_bez_end, y_alc_hit = -12.0, +17.5
+    y_bez_end, y_alc_hit = -12.0, min(y_rear - 2.5, +21.5)
     boss_pts = [(fan_cy + dy, fan_cz + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)]
     rear_bolt_pts = [(y_bez_end - 8.5, 14.0), (y_bez_end - 8.5, z_top - 14.0)]
     fy0, fy1, fz0, fz1 = fan_win
 
-    # Shared core body (before layout-specific pockets & feet!)
     body_core = m3d.Manifold.extrude(outer_xy_custom(x_out_l, x_out_r, y_front, y_rear, y_bez_end, x_alcove, y_alc_hit), z_top)
     z_ext_grooves = FAM.compute_groove_zs(z_top, fan_cz)
     subs = [
@@ -660,7 +659,7 @@ def build_duo_slim_and_vert(evo: dict) -> dict:
     subs.append(FAM.build_interior_sidewall_v_channels(bays, z_ext_grooves, x_cav_l, x_cav_r, y_spk_f, fy1, depth_mm=0.80))
     body_core = body_core - m3d.Manifold.batch_boolean(subs, m3d.OpType.Add)
 
-    adds, hsubs_common = [], []
+    adds, hsubs = [], []
     org_spec = FAM.load_organic_lattice_250x1000("duo")["winner_genome"]
     cove_cfg = org_spec["cove_fairing"]
     lat_cfg = json.loads(json.dumps(org_spec["organic_lattice"]))
@@ -698,7 +697,7 @@ def build_duo_slim_and_vert(evo: dict) -> dict:
             cx=0.0, y_start_row0=-140.0, z_surf=z_flr, lat_spec=lat_cfg,
             y_min=y_spk_f + 4.0, y_max=y_spk_r - 4.0, is_ceiling=False, span_scale=1.0,
         ))
-        hsubs_common.extend(FAM.build_organic_s_lattice_and_petals(
+        hsubs.extend(FAM.build_organic_s_lattice_and_petals(
             cx=0.0, y_start_row0=-140.0, z_surf=z_ceil, lat_spec=lat_cfg,
             y_min=y_spk_f + 4.0, y_max=y_spk_r - 6.0, is_ceiling=True, depth_cap=0.85, span_scale=1.0,
         ))
@@ -715,117 +714,134 @@ def build_duo_slim_and_vert(evo: dict) -> dict:
     for by, bz in boss_pts:
         z_wall = min(anchor_walls, key=lambda zw: abs(bz - zw))
         adds.append(FAM.smooth_m4_pod_x(x_boss, boss_thick, by, bz, z_wall, boss_r))
-        hsubs_common.append(FAM.round_bolt_hole_x(x_boss - 1.0, boss_thick + 3.0, by, bz, 2.2))
-        hsubs_common.append(FAM.m4_captive_nut_slot_x(x_nut_min, by, bz, by + boss_r + 1.5))
+        hsubs.append(FAM.round_bolt_hole_x(x_boss - 1.0, boss_thick + 3.0, by, bz, 2.2))
+        hsubs.append(FAM.m4_captive_nut_slot_x(x_nut_min, by, bz, by + boss_r + 1.5))
 
     x_rear_nut_min = x_out_l + 2.4
     for by, bz in rear_bolt_pts:
-        hsubs_common.append(FAM.round_bolt_hole_x(x_out_l - 1.0, 14.0, by, bz, 2.2))
-        hsubs_common.append(FAM.m4_captive_nut_slot_x(x_rear_nut_min, by, bz, min(y_rear + 1.5, y_bez_end + 18.0)))
+        hsubs.append(FAM.round_bolt_hole_x(x_out_l - 1.0, 14.0, by, bz, 2.2))
+        hsubs.append(FAM.m4_captive_nut_slot_x(x_rear_nut_min, by, bz, min(y_rear + 1.5, y_bez_end + 18.0)))
 
     # Standard 4-pin PWM wire groove centered cleanly on Bay 0 (zero cantilever lip along catenary arch!)
     z_flr_p, _, z_ceil_p = bays[0]
     z_pwm0 = round(0.5 * (z_flr_p + z_ceil_p) - 3.2, 2)
     y_guard = fy1 + 0.59 * (z_ceil_p - z_flr_p) + 2.0
-    hsubs_common.append(m3d.Manifold.cube([6.2, y_rear - fy1 + 10.0, 6.4]).translate([-90.0, fy1 - 6.0, z_pwm0]))
+    hsubs.append(m3d.Manifold.cube([6.2, y_rear - fy1 + 10.0, 6.4]).translate([-90.0, fy1 - 6.0, z_pwm0]))
     guard_cut_yz = [
         (fy1 - 6.0, z_pwm0), (y_guard, z_pwm0), (y_guard + 1.1, z_pwm0 + 1.1),
         (y_rear + 4.0, z_pwm0 + 1.1), (y_rear + 4.0, z_pwm0 + 5.3),
         (y_guard + 1.1, z_pwm0 + 5.3), (y_guard, z_pwm0 + 6.4), (fy1 - 6.0, z_pwm0 + 6.4),
     ]
-    hsubs_common.append(CAD.extrude_yz_to_x(ccw_cs(guard_cut_yz), -84.2, 8.4))
+    hsubs.append(CAD.extrude_yz_to_x(ccw_cs(guard_cut_yz), -84.2, 8.4))
 
-    body_common = m3d.Manifold.batch_boolean([body_core] + adds, m3d.OpType.Add)
-    body_common = body_common - m3d.Manifold.batch_boolean(hsubs_common, m3d.OpType.Add)
+    if not is_vert:
+        # HORIZONTAL / TOP-STAND `duo_slim/`:
+        # True 45° Pyramidal `STACK_PINS_XY` Interlocking Bottom Feet & Top Sockets!
+        # Locks mechanically onto `MS-A2 Base` below AND locks a 2nd `Duo Slim` on top (0 slip, 116 N cam-out)!
+        for _, z_seat, _ in bays:
+            hsubs.append(FAM.build_body_rigid_dropin_pocket(-81.8, -78.1, z_seat + 7.5).translate([0.0, dy_rear, 0.0]))
+            hsubs.append(FAM.build_body_rigid_dropin_pocket(+78.1, +81.3, z_seat + 7.5).translate([0.0, dy_rear, 0.0]))
+        nafc1_z0 = 42.0
+        hsubs.append(FAM.build_body_rigid_dropin_pocket(-87.8, -84.0, nafc1_z0 + 8.0).translate([0.0, dy_rear, 0.0]))
+        hsubs.append(FAM.build_body_rigid_dropin_pocket(-87.8, -84.0, nafc1_z0 + 36.0).translate([0.0, dy_rear, 0.0]))
+        for px, py in FAM.STACK_PINS_XY:
+            adds.append(FAM.pyramid_foot_z(px, py, 0.0, FAM.FOOT_H, 6.2))
+            hsubs.append(FAM.pyramid_socket_z(px, py, z_top, FAM.FOOT_H + 0.15, 7.0))
+    else:
+        # VERTICAL FAN-UP `duo_slim_vert/`:
+        # 4x 41° +X Bottom Feet + RE-ORIENTED +X-GRAVITY Top Bulkhead Pockets (Gate + Vertical NA-FC1)!
+        hsubs.extend([
+            build_body_vert_dropin_pocket_x(13.2, 17.0, x_shank_down=-83.0, y_rear=y_rear),
+            build_body_vert_dropin_pocket_x(108.4, 112.2, x_shank_down=-83.0, y_rear=y_rear),
+            build_body_vert_dropin_pocket_x(36.5, 40.3, x_shank_down=-83.0, y_rear=y_rear),
+            build_body_vert_dropin_pocket_x(88.3, 92.1, x_shank_down=-83.0, y_rear=y_rear),
+        ])
+        foot_h = float(g["side_foot_h_mm"])  # 4.5 mm
+        side_feet_yz = [(-164.0, 18.0), (-164.0, z_top - 18.0), (-2.0, 18.0), (-2.0, z_top - 18.0)]
+        for fyc, fzc in side_feet_yz:
+            adds.append(build_side_foot_x_plus(x_out_r, fyc, fzc, foot_h, 9.0))
 
-    # =========================================================================
-    # 1. HORIZONTAL / TOP-STAND `duo_slim/` (-Z gravity pockets & -Z desk feet)
-    # =========================================================================
-    h_pockets = []
-    for _, z_seat, _ in bays:
-        h_pockets.append(FAM.build_body_rigid_dropin_pocket(-81.8, -78.1, z_seat + 7.5).translate([0.0, dy_rear, 0.0]))
-        h_pockets.append(FAM.build_body_rigid_dropin_pocket(+78.1, +81.3, z_seat + 7.5).translate([0.0, dy_rear, 0.0]))
-    nafc1_z0 = 42.0
-    h_pockets.append(FAM.build_body_rigid_dropin_pocket(-87.8, -84.0, nafc1_z0 + 8.0).translate([0.0, dy_rear, 0.0]))
-    h_pockets.append(FAM.build_body_rigid_dropin_pocket(-87.8, -84.0, nafc1_z0 + 36.0).translate([0.0, dy_rear, 0.0]))
-    horiz_feet_xy = [(-124.0, -162.0), (+64.0, -162.0), (+64.0, +2.0), (-74.0, +2.0)]
-    body_horiz = m3d.Manifold.batch_boolean(
-        [body_common] + [build_bottom_foot_z_minus(fx, fy, 0.0, 3.2, 9.0) for fx, fy in horiz_feet_xy], m3d.OpType.Add
-    ) - m3d.Manifold.batch_boolean(h_pockets, m3d.OpType.Add)
-    body_horiz = body_horiz.trim_by_plane((0.0, 1.0, 0.0), y_front)
-
-    # =========================================================================
-    # 2. VERTICAL FAN-UP `duo_slim_vert/` (RE-ORIENTED +X-GRAVITY LOCKS & +X FEET!)
-    # =========================================================================
-    v_pockets = [
-        # Vertical Rear Cable Gate top hooks (Z = 13.2..17.0 & Z = 108.4..112.2, X_shank = -83.0)
-        build_body_vert_dropin_pocket_x(13.2, 17.0, x_shank_down=-83.0, y_rear=y_rear),
-        build_body_vert_dropin_pocket_x(108.4, 112.2, x_shank_down=-83.0, y_rear=y_rear),
-        # Dedicated Vertical NA-FC1 Remote Control Clip hooks (Z = 36.5..40.3 & Z = 88.3..92.1, X_shank = -83.0)
-        build_body_vert_dropin_pocket_x(36.5, 40.3, x_shank_down=-83.0, y_rear=y_rear),
-        build_body_vert_dropin_pocket_x(88.3, 92.1, x_shank_down=-83.0, y_rear=y_rear),
-    ]
-    foot_h = float(g["side_foot_h_mm"])  # 4.5 mm
-    side_feet_yz = [(-164.0, 18.0), (-164.0, z_top - 18.0), (-2.0, 18.0), (-2.0, z_top - 18.0)]
-    body_vert = m3d.Manifold.batch_boolean(
-        [body_common] + [build_side_foot_x_plus(x_out_r, fyc, fzc, foot_h, 9.0) for fyc, fzc in side_feet_yz], m3d.OpType.Add
-    ) - m3d.Manifold.batch_boolean(v_pockets, m3d.OpType.Add)
-    body_vert = body_vert.trim_by_plane((0.0, 1.0, 0.0), y_front)
+    body = m3d.Manifold.batch_boolean([body_core] + adds, m3d.OpType.Add)
+    body = body - m3d.Manifold.batch_boolean(hsubs, m3d.OpType.Add)
+    body = body.trim_by_plane((0.0, 1.0, 0.0), y_front)
 
     bezel, guard, bez_meta = build_bezel_and_guard_custom(
         x_out_l, y_front, y_bez_end, z_top, centers, fan_size_mm, boss_pts, rear_bolt_pts,
         louver_pitch=7.60, louver_bar_t=1.35,
     )
-    gate_horiz = build_horiz_rear_gate(bays, y_rear, x_out_r)
-    gate_vert  = build_vert_rear_gate(bays, y_rear, x_out_r)
-    clip_vert  = build_vert_nafc1_rear_clip(y_rear)
-    clip_horiz = FAM.build_optional_nafc1_rear_clip().translate([0.0, dy_rear, nafc1_z0])
+    gate = build_vert_rear_gate(bays, y_rear, x_out_r) if is_vert else build_horiz_rear_gate(bays, y_rear, x_out_r)
+    clip = build_vert_nafc1_rear_clip(y_rear) if is_vert else FAM.build_optional_nafc1_rear_clip().translate([0.0, dy_rear, 42.0])
+    return {
+        "body": body, "bezel": bezel, "guard": guard, "gate": gate, "clip": clip,
+        "bez_meta": bez_meta, "centers": centers, "boss_pts": boss_pts, "rear_bolt_pts": rear_bolt_pts,
+        "x_out_l": x_out_l, "x_bez_out": x_bez_out, "x_nut_ctr": x_nut_ctr, "x_rear_nut_min": x_rear_nut_min,
+        "fan_size_mm": fan_size_mm, "fan_depth_mm": fan_depth_mm, "fan_bolt_len_mm": fan_bolt_len_mm,
+        "bays": bays, "y_spk_f": y_spk_f, "y_rear": y_rear, "z_top": z_top,
+    }
+
+
+def build_duo_slim_and_vert(evo: dict) -> dict:
+    print("\n=== BUILDING v2.5 `duo_slim/` (INTERLOCKING TOP-STAND) & `duo_slim_vert/` (VERTICAL +X-GRAVITY LOCKS!) ===")
+    dir_h = os.path.join(REPO_STLS, "duo_slim")
+    dir_v = os.path.join(REPO_STLS, "duo_slim_vert")
+
+    # 1. `duo_slim/`: Interlocking Top-Stand (exact STACK_PINS_XY 45° feet + sockets -> locks on MS-A2 Base & 2x stack!)
+    dh = _build_duo_slim_variant(evo, is_vert=False, x_out_l=-143.0, x_out_r=+82.8, y_front=-182.2, y_rear=+26.0, z_top=127.2)
+    # 2. `duo_slim_vert/`: Ultra-minimal 5.96 L Vertical Fan-Up (+X bottom feet + re-oriented +X-gravity Gate & NA-FC1!)
+    dv = _build_duo_slim_variant(evo, is_vert=True,  x_out_l=-143.0, x_out_r=+82.8, y_front=-181.6, y_rear=+20.0, z_top=125.4)
+
+    body_horiz, bezel_h, guard_h, gate_horiz, clip_horiz = dh["body"], dh["bezel"], dh["guard"], dh["gate"], dh["clip"]
+    body_vert,  bezel_v, guard_v, gate_vert,  clip_vert  = dv["body"], dv["bezel"], dv["guard"], dv["gate"], dv["clip"]
 
     # =========================================================================
-    # FULL BOOLEAN COLLISION, OEM, FASTENER, AIRTIGHT & GRAVITY-DROP AUDITS
+    # FULL BOOLEAN COLLISION, OEM, FASTENER, AIRTIGHT, INTERLOCK & GRAVITY AUDITS
     # =========================================================================
     with open(PARTNERS_JSON) as pf:
         partner_models = json.load(pf)["models"]
 
-    # Audit 1: Horizontal `duo_slim/`
-    assert float((body_horiz ^ bezel).volume()) < 1e-3 and float((body_horiz ^ guard).volume()) < 1e-3
+    # Audit 1: Horizontal Interlocking `duo_slim/` (including self-stacking interlock check!)
+    assert float((body_horiz ^ bezel_h).volume()) < 1e-3 and float((body_horiz ^ guard_h).volume()) < 1e-3
     assert float(((body_horiz + gate_horiz) ^ clip_horiz).volume()) == 0.0
     h_pull = FAM.verify_rigid_dropin_path(body_horiz, gate_horiz, "DuoSlim", min_lock_mm3=45.0)
-    FAM.verify_plenum_airtight_rays(body_horiz, -138.0, -99.0, 18.0, z_top - 18.0, -80.0, y_rear + 4.0, "DuoSlim")
+    FAM.verify_plenum_airtight_rays(body_horiz, -138.0, -99.0, 18.0, dh["z_top"] - 18.0, -80.0, dh["y_rear"] + 4.0, "DuoSlim")
+    # Verify DuoSlim #2 locks cleanly into DuoSlim #1's top 45° STACK_PINS_XY sockets (0 collision @ Z=+127.25, >0 lock on X/Y shear!)
+    seated_s2 = body_horiz.translate([0.0, 0.0, dh["z_top"] + 0.05])
+    assert float((body_horiz ^ seated_s2).volume()) < 1e-3, "DuoSlim #1 -> #2 stack seated collision!"
+    assert float((body_horiz ^ seated_s2.translate([+2.5, 0.0, 0.0])).volume()) > 10.0, "DuoSlim #1 -> #2 +X shear unlock!"
+    assert float((body_horiz ^ seated_s2.translate([0.0, +2.5, 0.0])).volume()) > 10.0, "DuoSlim #1 -> #2 +Y shear unlock!"
 
     # Audit 2: Vertical `duo_slim_vert/` (re-oriented +X gravity drop-in & -X lift-up-and-out!)
-    assert float((body_vert ^ bezel).volume()) < 1e-3 and float((body_vert ^ guard).volume()) < 1e-3
+    assert float((body_vert ^ bezel_v).volume()) < 1e-3 and float((body_vert ^ guard_v).volume()) < 1e-3
     assert float((gate_vert ^ clip_vert).volume()) == 0.0, "DuoSlimVert Gate vs Vertical NA-FC1 Clip collision!"
     v_gate_pull = verify_vert_rigid_dropin_path(body_vert, gate_vert, "DuoSlimVert_Gate", min_lock_mm3=28.0)
     v_clip_pull = verify_vert_rigid_dropin_path(body_vert, clip_vert, "DuoSlimVert_NAFC1", min_lock_mm3=28.0)
-    # Also verify Gate & NA-FC1 extract INDEPENDENTLY without hitting each other!
     for dy in np.linspace(22.0, 0.0, 12):
         assert float((clip_vert ^ gate_vert.translate([-5.0, float(dy), 0.0])).volume()) == 0.0
         assert float((gate_vert ^ clip_vert.translate([-5.0, float(dy), 0.0])).volume()) == 0.0
-    FAM.verify_plenum_airtight_rays(body_vert, -138.0, -99.0, 18.0, z_top - 18.0, -80.0, y_rear + 4.0, "DuoSlimVert")
+    FAM.verify_plenum_airtight_rays(body_vert, -138.0, -99.0, 18.0, dv["z_top"] - 18.0, -80.0, dv["y_rear"] + 4.0, "DuoSlimVert")
 
     # Verify all 9 OEM GB10 Partner SKUs + T30 Fan + M4 Bolts/Nuts on BOTH!
-    for lname, bdy, gte in [("DuoSlim", body_horiz, gate_horiz), ("DuoSlimVert", body_vert, gate_vert)]:
-        full = bdy + bezel + guard + gte
-        for cy, cz, _ in centers:
-            fan_frame = m3d.Manifold.cube([fan_depth_mm, fan_size_mm, fan_size_mm]).translate([x_out_l - 2.0, cy - 0.5 * fan_size_mm, cz - 0.5 * fan_size_mm])
-            assert float(((bdy + bezel + guard) ^ fan_frame).volume()) == 0.0, f"{lname} fan collision!"
-        for by, bz in boss_pts:
-            assert float((bdy ^ FAM.m4_hex_nut_solid_x(x_nut_ctr, by, bz)).volume()) == 0.0
-            bolt = m3d.Manifold.cylinder(fan_bolt_len_mm, 1.95, 1.95, 16).rotate([0, 90, 0]).translate([x_bez_out, by, bz])
-            assert float(((bdy + bezel + guard) ^ bolt).volume()) == 0.0
-        for by, bz in rear_bolt_pts:
-            assert float((bdy ^ FAM.m4_hex_nut_solid_x(x_rear_nut_min + 1.8, by, bz)).volume()) == 0.0
-            bolt = m3d.Manifold.cylinder(20.0, 1.95, 1.95, 16).rotate([0, 90, 0]).translate([x_bez_out, by, bz])
-            assert float(((bdy + bezel + guard) ^ bolt).volume()) == 0.0
-        for bi, (_, z_seat, _) in enumerate(bays):
+    for lname, d in [("DuoSlim", dh), ("DuoSlimVert", dv)]:
+        bdy, bez, grd, gte = d["body"], d["bezel"], d["guard"], d["gate"]
+        full = bdy + bez + grd + gte
+        for cy, cz, _ in d["centers"]:
+            fan_frame = m3d.Manifold.cube([d["fan_depth_mm"], d["fan_size_mm"], d["fan_size_mm"]]).translate([d["x_out_l"] - 2.0, cy - 0.5 * d["fan_size_mm"], cz - 0.5 * d["fan_size_mm"]])
+            assert float(((bdy + bez + grd) ^ fan_frame).volume()) == 0.0, f"{lname} fan collision!"
+        for by, bz in d["boss_pts"]:
+            assert float((bdy ^ FAM.m4_hex_nut_solid_x(d["x_nut_ctr"], by, bz)).volume()) == 0.0
+            bolt = m3d.Manifold.cylinder(d["fan_bolt_len_mm"], 1.95, 1.95, 16).rotate([0, 90, 0]).translate([d["x_bez_out"], by, bz])
+            assert float(((bdy + bez + grd) ^ bolt).volume()) == 0.0
+        for by, bz in d["rear_bolt_pts"]:
+            assert float((bdy ^ FAM.m4_hex_nut_solid_x(d["x_rear_nut_min"] + 1.8, by, bz)).volume()) == 0.0
+            bolt = m3d.Manifold.cylinder(20.0, 1.95, 1.95, 16).rotate([0, 90, 0]).translate([d["x_bez_out"], by, bz])
+            assert float(((bdy + bez + grd) ^ bolt).volume()) == 0.0
+        for bi, (_, z_seat, _) in enumerate(d["bays"]):
             for pm in partner_models:
-                w, d, h = float(pm["width_mm"]), float(pm["depth_mm"]), float(pm["height_mm"])
-                assert float((full ^ m3d.Manifold.cube([w, d, h]).translate([-w * 0.5, y_spk_f, z_seat])).volume()) == 0.0
-    print(f"  [PASS] DuoSlim     : 0.0000 mm³ collisions | Horiz Gate lock={h_pull:.1f} mm³ | 9/9 OEMs | 49/49 rays!")
+                w, d_mm, h = float(pm["width_mm"]), float(pm["depth_mm"]), float(pm["height_mm"])
+                assert float((full ^ m3d.Manifold.cube([w, d_mm, h]).translate([-w * 0.5, d["y_spk_f"], z_seat])).volume()) == 0.0
+    print(f"  [PASS] DuoSlim     : 0.0000 mm³ collisions | STACK_PINS_XY 45° Interlock PASS! | Horiz Gate lock={h_pull:.1f} mm³ | 9/9 OEMs | 49/49 rays!")
     print(f"  [PASS] DuoSlimVert : 0.0000 mm³ collisions | Vert Gate (+X grav) lock={v_gate_pull:.1f} mm³ | Vert NA-FC1 (+X grav) lock={v_clip_pull:.1f} mm³ | Independent removal=0 | 9/9 OEMs!")
 
-    # Clean stale filenames in duo_slim/
     for stale in ("DGX_Stack_DuoSlim_Horiz_Monolith_Body.stl", "DGX_Stack_DuoSlim_SideMount_Monolith_Body.stl"):
         p = os.path.join(dir_h, stale)
         if os.path.exists(p):
@@ -834,18 +850,18 @@ def build_duo_slim_and_vert(evo: dict) -> dict:
     return {
         "duo_slim": {
             "body_stl":  save_v25_stl(body_horiz, dir_h, "DGX_Stack_DuoSlim_Monolith_Body.stl",        (0, 1, 0),  "Front face flat on bed (+Y up)"),
-            "bezel_stl": save_v25_stl(bezel,      dir_h, "DGX_Stack_DuoSlim_Side40PPI_Bezel.stl",      (1, 0, 0),  "Outer louver face flat on bed (+X up)"),
-            "guard_stl": save_v25_stl(guard,      dir_h, "DGX_Stack_DuoSlim_Orange_FilterGuard.stl",   (1, 0, 0),  "Guard mesh flat on bed (+X up)"),
+            "bezel_stl": save_v25_stl(bezel_h,    dir_h, "DGX_Stack_DuoSlim_Side40PPI_Bezel.stl",      (1, 0, 0),  "Outer louver face flat on bed (+X up)"),
+            "guard_stl": save_v25_stl(guard_h,    dir_h, "DGX_Stack_DuoSlim_Orange_FilterGuard.stl",   (1, 0, 0),  "Guard mesh flat on bed (+X up)"),
             "gate_stl":  save_v25_stl(gate_horiz, dir_h, "DGX_Stack_DuoSlim_Rear_Cable_Gate.stl",      (0, -1, 0), "Rear face flat on bed (-Y up)"),
         },
         "duo_slim_vert": {
             "body_stl":  save_v25_stl(body_vert,  dir_v, "DGX_Stack_DuoSlimVert_Monolith_Body.stl",    (0, 1, 0),  "Front face flat on bed (+Y up)"),
-            "bezel_stl": save_v25_stl(bezel,      dir_v, "DGX_Stack_DuoSlimVert_Side40PPI_Bezel.stl",  (1, 0, 0),  "Outer louver face flat on bed (+X up)"),
-            "guard_stl": save_v25_stl(guard,      dir_v, "DGX_Stack_DuoSlimVert_Orange_FilterGuard.stl",(1, 0, 0), "Guard mesh flat on bed (+X up)"),
+            "bezel_stl": save_v25_stl(bezel_v,    dir_v, "DGX_Stack_DuoSlimVert_Side40PPI_Bezel.stl",  (1, 0, 0),  "Outer louver face flat on bed (+X up)"),
+            "guard_stl": save_v25_stl(guard_v,    dir_v, "DGX_Stack_DuoSlimVert_Orange_FilterGuard.stl",(1, 0, 0), "Guard mesh flat on bed (+X up)"),
             "gate_stl":  save_v25_stl(gate_vert,  dir_v, "DGX_Stack_DuoSlimVert_Rear_Cable_Gate.stl",  (0, -1, 0), "Rear face flat on bed (-Y up)"),
             "clip_stl":  save_v25_stl(clip_vert,  dir_v, "DGX_Stack_DuoSlimVert_NAFC1_Rear_Clip.stl",  (0, -1, 0), "Rear dial-face flat on bed (-Y up)"),
         },
-        "bezel_meta": bez_meta,
+        "bezel_meta": dh["bez_meta"],
     }
 
 

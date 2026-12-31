@@ -2,7 +2,7 @@
   "enclosure_id": "2x_duo_slim_sidemount",
   "label": "Desktop 2x Duo Slim Side-Mount Fan-Up v2.5 (280 W, 1x Phanteks T30, 5.96 L, +X Feet)",
   "stl_file": "desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Monolith_Body.stl",
-  "stl_sha256": "8ddfc226543da7b7bf83a91395b238fafd2e6fe602a1724189443040edf0b03a",
+  "stl_sha256": "669a13beb0b3a65fda8ff3664f85105ffd1e02974b8d7307bd550334558d1f07",
   "grid_dx_mm": 2.0,
   "grid_dims": [
     116,

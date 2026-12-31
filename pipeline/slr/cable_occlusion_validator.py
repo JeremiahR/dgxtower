@@ -1025,14 +1025,298 @@ def _validate_fit_test_modules(repo_root: str, step_mm: float = 2.0, clearance_m
         validate_cables(cables, meshes, hardware_aabbs=hw, step_mm=step_mm, clearance_mm=clearance_mm, raise_on_fail=True, verbose=True)
 
 
+def get_flagship_msa2_bottom_2x_duo_slim_cable_specs(z_gap_mm: float = 0.0) -> list[dict]:
+    """
+    Single source of truth for EVERY `MS-A2 + Switch Base (Bottom) + 2x Duo Slim (Top)` flagship rear cable spline (mm).
+    Modules (all mechanically interlocked via exact STACK_PINS_XY 45° pyramids!):
+      - Tier 1 (Bottom): MS-A2 + Switch Base : Z = 0.0 .. 144.0          (MS-A2 @ 14.5, Switch @ 87.7, PWM @ 38.80, Gate Y=+30.2..+45.0)
+      - Tier 2 (Mid)   : Duo Slim #1         : Z = z_s1 .. z_s1 + 127.2  (GB0 @ +6.2, GB1 @ +67.5, PWM @ +32.05, Gate Y=+26.2..+41.0, NA-FC1 @ +42.0)
+      - Tier 3 (Top)   : Duo Slim #2         : Z = z_s2 .. z_s2 + 127.2  (GB2 @ +6.2, GB3 @ +67.5, PWM @ +32.05, Gate Y=+26.2..+41.0)
+    Total: 21 real 3D NURBS cables (4x PWM + 4x 200GbE QSFP28 Ring + 6x Cat6A Ethernet/Uplink + 6x Power + 1x Sleeved Trunk).
+    """
+    z_s1 = 144.0 + z_gap_mm
+    z_s2 = 144.0 + 127.2 + 2.0 * z_gap_mm
+    gb_zs = [z_s1 + 6.2, z_s1 + 67.5, z_s2 + 6.2, z_s2 + 67.5]
+    z_a2 = 14.5
+    zc_a2 = z_a2 + 15.0   # 29.5
+    z_sw = 87.7
+    zc_sw = z_sw + 12.5   # 100.2
+    z_clip = z_s1 + 42.0  # NA-FC1 holster on Duo Slim #1 (Z = 186.0 .. 238.0, Y = +26.2 .. +55.4)
+
+    specs = []
+
+    # 1. Three PWM Fan Leads -> routed dead-center through the real 6.2 x 6.4 mm PWM grooves into NA-FC1 on Duo Slim #1!
+    specs.append({
+        "name": "PWM_MSA2Base",
+        "pts": [
+            (-119.3, -40.0, 38.80), (-119.3, +20.0, 38.80), (-119.3, +32.0, 38.80), (-119.3, +42.0, 38.80),
+            (-121.0, +48.5, 92.0), (-121.0, +48.5, 148.0), (-106.0, +47.0, 174.0), (-94.5, +40.0, z_clip + 1.5),
+        ],
+        "radius": 1.55, "mat_key": "pwm", "boot_key": "boot_blk", "pull_tab_key": None,
+        "hw_trim_start_mm": 0.0, "hw_trim_end_mm": 6.0,
+    })
+    specs.append({
+        "name": "PWM_Slim1",
+        "pts": [
+            (-86.9, -30.0, z_s1 + 32.05), (-86.9, +18.0, z_s1 + 32.05), (-86.9, +29.0, z_s1 + 32.05), (-86.9, +35.0, z_s1 + 32.05),
+            (-92.0, +39.0, z_s1 + 37.5), (-94.5, +40.0, z_clip + 1.5),
+        ],
+        "radius": 1.55, "mat_key": "pwm", "boot_key": "boot_blk", "pull_tab_key": None,
+        "hw_trim_start_mm": 0.0, "hw_trim_end_mm": 6.0,
+    })
+    specs.append({
+        "name": "PWM_Slim2",
+        "pts": [
+            (-86.9, -30.0, z_s2 + 32.05), (-86.9, +18.0, z_s2 + 32.05), (-86.9, +29.0, z_s2 + 32.05), (-86.9, +35.0, z_s2 + 32.05),
+            (-94.5, +40.0, z_s2 + 8.0), (-96.5, +40.0, z_clip + 51.0),
+        ],
+        "radius": 1.55, "mat_key": "pwm", "boot_key": "boot_blk", "pull_tab_key": None,
+        "hw_trim_start_mm": 0.0, "hw_trim_end_mm": 6.0,
+    })
+    # NA-FC1 12V power lead: stays strictly clear of MSA2_Gate (X <= -121, Y >= +48.5) down to bottom exit!
+    specs.append({
+        "name": "PWM_12V",
+        "pts": [
+            (-95.0, +40.0, z_clip + 1.5), (-112.0, +49.0, 162.0), (-121.5, +49.0, 148.0),
+            (-121.5, +49.0, 20.0), (-118.0, +50.0, 6.8), (-40.0, +51.0, 6.8),
+            (+52.0, +51.0, 6.8), (+70.0, +54.0, 6.8), (+72.0, +62.0, 6.8),
+        ],
+        "radius": 1.50, "mat_key": "pwm", "boot_key": "boot_blk", "pull_tab_key": None,
+        "hw_trim_start_mm": 6.0, "hw_trim_end_mm": 0.0,
+    })
+
+    # 2. Closed 4-Node 200GbE ConnectX-7 QSFP28 Twinax Ring across Duo Slim #1 & #2!
+    for i in range(3):
+        z_lo = gb_zs[i] + 17.5
+        z_hi = gb_zs[i + 1] + 17.5
+        arc_y = +56.0 + (i % 2) * 4.0
+        specs.append({
+            "name": f"QSFP_{i}to{i+1}",
+            "pts": [
+                (-32.0, +4.0, z_lo), (-32.0, +22.0, z_lo), (-32.0, +40.0, z_lo), (-32.0, +50.0, z_lo),
+                (-43.5, arc_y, 0.5 * (z_lo + z_hi)),
+                (-55.0, +50.0, z_hi), (-55.0, +40.0, z_hi), (-55.0, +22.0, z_hi), (-55.0, +4.0, z_hi),
+            ],
+            "radius": 2.9, "mat_key": "cbl_ring", "boot_key": "boot_cop", "pull_tab_key": "pull_tab",
+        })
+    specs.append({
+        "name": "QSFP_Closer",
+        "pts": [
+            (-32.0, +4.0, gb_zs[3] + 17.5), (-32.0, +20.0, gb_zs[3] + 17.5),
+            (-43.0, +32.0, gb_zs[3] + 17.5), (-43.0, +32.0, z_s2 + 24.0),
+            (-43.0, +32.0, z_s1 + 76.0), (-43.0, +32.0, gb_zs[0] + 17.5),
+            (-55.0, +20.0, gb_zs[0] + 17.5), (-55.0, +4.0, gb_zs[0] + 17.5),
+        ],
+        "radius": 2.8, "mat_key": "cbl_ring", "boot_key": "boot_cop", "pull_tab_key": "pull_tab",
+    })
+
+    # 3. Cobalt-Blue Cat6A Ethernet: 4x Sparks (TOP) exit cleanly above Slim1_Gate's bottom bar (Z >= 158 mm)
+    #    and drop cleanly down Y=+51.5 into Bottom 8-Port Switch Ports 1..4 (Z = 100.2 mm)!
+    for gi, zs in enumerate(gb_zs):
+        zp = zs + 17.5
+        px = -78.5 + gi * 16.0  # Switch Ports 1..4 (-78.5, -62.5, -46.5, -30.5)
+        lane_x = -5.4 + gi * 3.6
+        if gi == 0:
+            pts = [
+                (-8.0, +4.0, zp), (-8.0, +22.0, zp),
+                (lane_x, +34.0, zp), (lane_x, +51.5, zp - 2.0),
+                (lane_x, +51.5, 134.0),
+                (px, +51.5, zc_sw + 6.0), (px, +51.5, zc_sw),
+                (px, +36.0, zc_sw), (px, +28.5, zc_sw),
+            ]
+        else:
+            pts = [
+                (-8.0, +4.0, zp), (-8.0, +20.0, zp),
+                (lane_x, +32.2, zp),
+                (lane_x, +32.2, z_s1 + 38.0),
+                (lane_x, +32.2, z_s1 + 20.0),
+                (lane_x, +51.5, z_s1 + 16.0),
+                (lane_x, +51.5, 134.0),
+                (px, +51.5, zc_sw + 6.0), (px, +51.5, zc_sw),
+                (px, +36.0, zc_sw), (px, +28.5, zc_sw),
+            ]
+        specs.append({
+            "name": f"Cat6_GB{gi}",
+            "pts": pts,
+            "radius": 1.45, "mat_key": "cbl_25g", "boot_key": "boot_blk", "pull_tab_key": None,
+        })
+    specs.append({
+        "name": "Cat6_MSA2",
+        "pts": [
+            (-4.0, +30.5, zc_a2), (-4.0, +50.0, zc_a2),
+            (-14.5, +50.0, zc_sw - 4.0), (-14.5, +50.0, zc_sw),
+            (-14.5, +36.0, zc_sw), (-14.5, +28.5, zc_sw),
+        ],
+        "radius": 1.50, "mat_key": "cbl_25g", "boot_key": "boot_blk", "pull_tab_key": None,
+    })
+    # Switch Port-8 Uplink drops down Right Channel & exits cleanly through open Bay 0 window (Z=20 mm > bottom bar Z=11.5)!
+    specs.append({
+        "name": "Cat6_Uplink",
+        "pts": [
+            (+33.5, +28.5, zc_sw), (+52.0, +36.0, zc_sw),
+            (+67.5, +36.0, zc_sw), (+67.5, +36.0, 48.0),
+            (+67.5, +36.0, 22.0), (+69.5, +52.0, 18.0), (+72.0, +58.0, 8.5), (+72.0, +62.0, 6.8),
+        ],
+        "radius": 1.65, "mat_key": "uplink", "boot_key": "boot_blk", "pull_tab_key": None,
+    })
+
+    # 4. Unified Right-Side Power Trunk (4x Spark USB-C PD + Switch DC + MS-A2 19V DC -> open Bay 0 exit Z=20 -> desk trunk!)
+    for gi, zs in enumerate(gb_zs):
+        zp = zs + 17.5
+        z_notch = zs + 10.0
+        tx = +67.5 + (gi % 2) * 3.5   # +67.5 / +71.0
+        ty = +31.8 + (gi // 2) * 2.4  # +31.8 / +34.2
+        specs.append({
+            "name": f"Pwr_GB{gi}",
+            "pts": [
+                (+51.0, +4.0, zp), (+51.0, +20.0, zp - 2.0),
+                (+55.0, +32.0, z_notch), (tx, ty, z_notch),
+                (tx, ty, z_s1 + 10.0), (tx, ty + 2.5, 118.0),
+                (tx, ty + 2.5, 28.0), (tx, +52.0, 20.0),
+                (+71.0, +56.0, 9.0), (+72.0, +62.0, 6.8),
+            ],
+            "radius": 1.85, "mat_key": "cbl_pwr", "boot_key": "boot_blk", "pull_tab_key": None,
+        })
+    specs.append({
+        "name": "Pwr_Switch",
+        "pts": [
+            (+36.0, +18.0, 81.2), (+36.0, +38.0, 81.2), (+36.0, +50.0, 81.2),
+            (+48.0, +51.0, 74.0), (+73.5, +50.0, 48.0), (+73.5, +52.0, 18.0),
+            (+72.5, +56.0, 8.5), (+72.0, +62.0, 6.8),
+        ],
+        "radius": 1.45, "mat_key": "cbl_pwr", "boot_key": "boot_blk", "pull_tab_key": None,
+    })
+    specs.append({
+        "name": "Pwr_MSA2",
+        "pts": [
+            (+60.0, +30.5, zc_a2), (+60.0, +35.0, zc_a2),
+            (+72.5, +36.2, zc_a2), (+72.5, +52.0, 21.0),
+            (+72.0, +56.0, 9.0), (+72.0, +62.0, 6.8),
+        ],
+        "radius": 2.15, "mat_key": "cbl_pwr", "boot_key": "boot_blk", "pull_tab_key": None,
+    })
+
+    # 5. Single Unified Sleeved Desk Umbilical exiting the bottom-rear collar off the desk!
+    specs.append({
+        "name": "UnifiedTrunk",
+        "pts": [
+            (+72.0, +52.0, 6.8), (+72.0, +115.0, 6.8), (+72.0, +158.0, 3.0),
+            (+72.0, +176.0, -32.0), (+72.0, +168.0, -180.0),
+            (+72.0, +148.0, -450.0), (+72.0, +135.0, -612.0),
+        ],
+        "radius": 6.4, "mat_key": "pwm", "boot_key": None, "pull_tab_key": None,
+        "hw_trim_start_mm": 0.0, "hw_trim_end_mm": 8.0,
+    })
+    return specs
+
+
+def _load_flagship_msa2_bottom_2x_duo_slim_meshes(repo_root: str, z_gap_mm: float = 0.0):
+    def desk_p(rel):
+        return os.path.join(repo_root, "desktop_stack", "stls", rel)
+
+    def load_body(rel, x_min, y_front, z_top, z_off=0.0):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices
+        va = np.column_stack([v[:, 0], v[:, 2], -v[:, 1]])
+        va[:, 0] += x_min - va[:, 0].min()
+        va[:, 1] += y_front - va[:, 1].min()
+        va[:, 2] += (z_top + z_off) - va[:, 2].max()
+        tm.vertices = va
+        return tm
+
+    def load_fascia(rel, x_min, y_front, z_top, z_off=0.0):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices
+        va = np.column_stack([v[:, 2], v[:, 1], -v[:, 0]])
+        va[:, 0] += x_min - va[:, 0].min()
+        va[:, 1] += y_front - va[:, 1].min()
+        va[:, 2] += (z_off + 0.5 * z_top) - 0.5 * (va[:, 2].min() + va[:, 2].max())
+        tm.vertices = va
+        return tm
+
+    def load_gate(rel, x_max, y_max, z_min):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices
+        va = np.column_stack([v[:, 0], -v[:, 2], v[:, 1]])
+        va[:, 0] += x_max - va[:, 0].max()
+        va[:, 1] += y_max - va[:, 1].max()
+        va[:, 2] += z_min - va[:, 2].min()
+        tm.vertices = va
+        return tm
+
+    def load_tray(rel, cx_asm, y_mid_asm, z_min_asm):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices.copy()
+        v[:, 0] += cx_asm - 0.5 * (v[:, 0].min() + v[:, 0].max())
+        v[:, 1] += y_mid_asm - 0.5 * (v[:, 1].min() + v[:, 1].max())
+        v[:, 2] += z_min_asm - v[:, 2].min()
+        tm.vertices = v
+        return tm
+
+    def load_clip(rel, x_max_asm, y_max_asm, z_min_asm):
+        tm = trimesh.load(desk_p(rel), force="mesh").copy()
+        v = tm.vertices
+        va = np.column_stack([-v[:, 2], v[:, 1], v[:, 0]])
+        va[:, 0] += x_max_asm - va[:, 0].max()
+        va[:, 1] += y_max_asm - va[:, 1].max()
+        va[:, 2] += z_min_asm - va[:, 2].min()
+        tm.vertices = va
+        return tm
+
+    z_s1 = 144.0 + z_gap_mm
+    z_s2 = 144.0 + 127.2 + 2.0 * z_gap_mm
+    z_clip = z_s1 + 42.0
+
+    meshes = {
+        "MSA2_Body":  load_body("msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl", -148.0, -186.0, 144.0, 0.0),
+        "MSA2_Bezel": load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl", -158.0, -186.0, 144.0, 0.0),
+        "MSA2_Guard": load_fascia("msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl", -151.4, -186.0, 144.0, 0.0),
+        "MSA2_Gate":  load_gate("msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl", +83.2, 45.0, 6.6),
+        "MSA2_Tray":  load_tray("msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl", -16.5, -68.5, 85.5),
+        "Slim1_Body": load_body("duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl", -143.0, -182.2, 127.2, z_s1),
+        "Slim1_Bez":  load_fascia("duo_slim/DGX_Stack_DuoSlim_Side40PPI_Bezel.stl", -153.0, -182.2, 127.2, z_s1),
+        "Slim1_Grd":  load_fascia("duo_slim/DGX_Stack_DuoSlim_Orange_FilterGuard.stl", -146.4, -182.2, 127.2, z_s1),
+        "Slim1_Gate": load_gate("duo_slim/DGX_Stack_DuoSlim_Rear_Cable_Gate.stl", +82.8, 41.0, z_s1 + 0.8),
+        "NAFC1_Clip": load_clip("duo_slim/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -84.3, 55.4, z_clip),
+        "Slim2_Body": load_body("duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl", -143.0, -182.2, 127.2, z_s2),
+        "Slim2_Bez":  load_fascia("duo_slim/DGX_Stack_DuoSlim_Side40PPI_Bezel.stl", -153.0, -182.2, 127.2, z_s2),
+        "Slim2_Grd":  load_fascia("duo_slim/DGX_Stack_DuoSlim_Orange_FilterGuard.stl", -146.4, -182.2, 127.2, z_s2),
+        "Slim2_Gate": load_gate("duo_slim/DGX_Stack_DuoSlim_Rear_Cable_Gate.stl", +82.8, 41.0, z_s2 + 0.8),
+    }
+    hw_aabbs = {
+        "MSA2":  ((-111.0, -166.5, 14.5), (+78.0, +29.5, 62.5)),
+        "SW":    ((-95.5, -73.5, 87.7),   (+62.5, +27.5, 112.7)),
+        "GB0":   ((-75.0, -148.0, z_s1 + 6.2),  (+75.0, +2.0, z_s1 + 56.7)),
+        "GB1":   ((-75.0, -148.0, z_s1 + 67.5), (+75.0, +2.0, z_s1 + 118.0)),
+        "GB2":   ((-75.0, -148.0, z_s2 + 6.2),  (+75.0, +2.0, z_s2 + 56.7)),
+        "GB3":   ((-75.0, -148.0, z_s2 + 67.5), (+75.0, +2.0, z_s2 + 118.0)),
+        "NAFC1": ((-101.7, +28.3, z_clip + 2.6), (-87.9, +53.3, z_clip + 50.6)),
+    }
+    return meshes, hw_aabbs
+
+
 def main():
     ap = argparse.ArgumentParser(description="Strict 3D Cable-Spline Occlusion & Zero Wall-Clipping Validator")
-    ap.add_argument("--mode", choices=["desktop", "duo2", "fit", "tower", "all"], default="desktop")
+    ap.add_argument("--mode", choices=["desktop", "duo2", "flagship_msa2_slim", "fit", "tower", "all"], default="desktop")
     ap.add_argument("--repo", default=REPO_ROOT)
     ap.add_argument("--z-gap", type=float, default=0.6, help="Stacking gap in mm (default 0.6 matches gallery renders)")
     ap.add_argument("--step", type=float, default=2.0, help="Arc-length sample step in mm")
     ap.add_argument("--clearance", type=float, default=0.0, help="Extra required surface clearance in mm")
     args = ap.parse_args()
+
+    if args.mode in ("flagship_msa2_slim", "all"):
+        print(f"=== NEW FLAGSHIP MS-A2 BASE + 2x DUO SLIM TOP v2.5 CABLE OCCLUSION AUDIT (z_gap={args.z_gap}mm, step={args.step}mm) ===", flush=True)
+        meshes, hw_aabbs = _load_flagship_msa2_bottom_2x_duo_slim_meshes(args.repo, z_gap_mm=args.z_gap)
+        cables = get_flagship_msa2_bottom_2x_duo_slim_cable_specs(z_gap_mm=args.z_gap)
+        validate_cables(
+            cables,
+            meshes,
+            hardware_aabbs=hw_aabbs,
+            step_mm=args.step,
+            clearance_mm=args.clearance,
+            raise_on_fail=True,
+            verbose=True,
+        )
 
     if args.mode in ("duo2", "all"):
         print(f"=== FLAGSHIP 2x DUO + HEAD v2.3 CABLE OCCLUSION AUDIT (z_gap={args.z_gap}mm, step={args.step}mm) ===", flush=True)

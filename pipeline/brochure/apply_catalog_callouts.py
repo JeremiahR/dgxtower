@@ -343,11 +343,15 @@ def load_slr(name):
 # PAGE 01 — COVER & WIDE DESK REVEAL (SLR 10)
 # =============================================================================
 def page_01_cover():
-    base = add_edge_vignette(load_slr("10_hero_wide_penthouse_workspace_slr.png"), top_h=340, bot_h=360, top_alpha=185, bot_alpha=225)
+    v25_hero = REPO / "desktop_stack" / "media" / "v25_release" / "V25_HERO_01_flagship_desk_wide.jpg"
+    hero_im = Image.open(v25_hero).convert("RGBA") if v25_hero.exists() else load_slr("10_hero_wide_penthouse_workspace_slr.png")
+    if hero_im.size != (W, H):
+        hero_im, _ = _fit_crop(hero_im, W, H, fx=0.50, fy=0.48)
+    base = add_edge_vignette(hero_im, top_h=340, bot_h=360, top_alpha=185, bot_alpha=225)
     ov_fg, ov_sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
 
-    draw_tracked(dfg, 92, 54, "EDITION 04  ·  v2.4 OPTION B UNIFIED COMPACT MONOGRAPH", mono(True, 19), ORANGE, tracking=2)
+    draw_tracked(dfg, 92, 54, "EDITION 05  ·  v2.5 UNIFIED COMPACT MONOGRAPH", mono(True, 19), ORANGE, tracking=2)
     rt = "ZERO-SUPPORT 3D PRINTED ARCHITECTURE  ·  2026"
     rw = int(dfg.textlength(rt, font=mono(False, 18)))
     dfg.text((W - 92 - rw, 56), rt, font=mono(False, 18), fill=WHITE_SOFT)
@@ -356,25 +360,25 @@ def page_01_cover():
     dsh.text((92, 108), "DGX STACK", font=sans("Black", 172), fill=(0, 0, 0, 175))
     dfg.text((88, 104), "DGX STACK", font=sans("Black", 172), fill=WHITE)
 
-    dfg.rectangle([W - 375, 128, W - 92, 232], fill=(14, 16, 22, 182), outline=(255, 255, 255, 145), width=1)
-    dfg.text((W - 352, 142), "v2.4 · PAGES 01–11", font=mono(True, 18), fill=ORANGE)
-    dfg.text((W - 352, 172), "2× DUO + HEAD STACK", font=mono(False, 16), fill=WHITE)
-    dfg.text((W - 352, 198), "SOLO · DUO · MS-A2", font=mono(False, 16), fill=WHITE_SOFT)
+    dfg.rectangle([W - 445, 124, W - 92, 236], fill=(14, 16, 22, 192), outline=(255, 255, 255, 145), width=1)
+    dfg.text((W - 422, 136), "v2.5 · PAGES 01–12", font=mono(True, 18), fill=ORANGE)
+    dfg.text((W - 422, 168), "MS-A2 BASE + 2× DUO SLIM", font=mono(True, 15), fill=WHITE)
+    dfg.text((W - 422, 196), "OR 2× DUO CLASSIC + MS-A2 TOP", font=mono(False, 14), fill=WHITE_SOFT)
 
-    duo_dba = _ci_ac("2x_duo_stackable").get("spl_bare_1m_dba", 23.5)
-    duo2_dba = duo_dba + 3.01
+    slim_dba = _ci_ac("2x_duo_slim_horiz").get("spl_bare_1m_dba", 23.3)
+    stack_dba = 27.5
     dfg.line([(92, H - 246), (W - 92, H - 246)], fill=(255, 255, 255, 115), width=1)
-    dfg.line([(92, H - 246), (420, H - 246)], fill=ORANGE, width=4)
-    dsh.text((94, H - 220), f"750 W ON A DESK. {duo_dba:.1f}–{duo2_dba:.1f} DBA.", font=sans("ExtraBold", 54), fill=SHADOW)
-    dfg.text((92, H - 222), f"750 W ON A DESK. {duo_dba:.1f}–{duo2_dba:.1f} DBA.", font=sans("ExtraBold", 54), fill=WHITE)
-    dfg.text((92, H - 148), "Two interlocking Duos (4× DGX Spark GB10), a Ryzen 9 coordinator, and an 8-port switch —", font=serif(True, 30), fill=WHITE_SOFT)
-    dfg.text((92, H - 106), "cooled by one Phanteks T30 3-pack inside a compact 241.2 × 216.0 mm single-spool-per-module stack.", font=serif(True, 30), fill=WHITE_SOFT)
+    dfg.line([(92, H - 246), (480, H - 246)], fill=ORANGE, width=4)
+    dsh.text((94, H - 220), f"735 W ON A DESK. {slim_dba:.1f}–{stack_dba:.1f} DBA.", font=sans("ExtraBold", 54), fill=SHADOW)
+    dfg.text((92, H - 222), f"735 W ON A DESK. {slim_dba:.1f}–{stack_dba:.1f} DBA.", font=sans("ExtraBold", 54), fill=WHITE)
+    dfg.text((92, H - 148), "MS-A2 + 8-Port Switch on the bottom with 2× interlocking Duo Slims on top (4× DGX Spark GB10) —", font=serif(True, 29), fill=WHITE_SOFT)
+    dfg.text((92, H - 106), "or flip it for a flush 2× Duo Classic + MS-A2 Top tower. 21/21 verified cables, 1 cord off the desk.", font=serif(True, 29), fill=WHITE_SOFT)
 
-    stats = [("-27.6%", "DUO FDM MASS (1 SPOOL)"), ("64.4°C", "2× DUO +40P (-4.4°C)"), ("0 SWAPS", "EVERY BODY < 800 G")]
+    stats = [("21 / 21", "WIRED CABLES (0 CLIPS)"), ("64.8°C", "DUO SLIM BARE (67° +40P)"), ("0 SWAPS", "EVERY BODY <= 751 G")]
     sx = W - 1100
     for val, lbl in stats:
         dsh.text((sx + 2, H - 208), val, font=sans("Black", 58), fill=SHADOW)
-        dfg.text((sx, H - 210), val, font=sans("Black", 58), fill=ORANGE if val.startswith("-") else WHITE)
+        dfg.text((sx, H - 210), val, font=sans("Black", 58), fill=ORANGE if val.startswith("21") else WHITE)
         dfg.text((sx + 4, H - 134), lbl, font=mono(True, 16), fill=WHITE_SOFT)
         sx += 355
 
@@ -382,7 +386,7 @@ def page_01_cover():
 
 
 # =============================================================================
-# PAGE 02 — HERO ARCHITECTURE & DIMENSIONS (SLR 02, Warm Paper 70/30)
+# PAGE 02 — HERO ARCHITECTURE & DIMENSIONS (WIRED MS-A2 BASE + 2x DUO SLIM TOP)
 # =============================================================================
 def page_02_architecture():
     canvas = Image.new("RGBA", (W, H), PAPER_BG)
@@ -390,51 +394,53 @@ def page_02_architecture():
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
 
     split_x = 2160
-    photo, cb = _fit_crop(load_slr("02_hero_front_34_desk_slr.png"), split_x, H, fx=0.50, fy=0.52)
+    v25_arch = REPO / "desktop_stack" / "media" / "v25_release" / "V25_HERO_02_flagship_front34_arch.jpg"
+    src_im = Image.open(v25_arch).convert("RGBA") if v25_arch.exists() else load_slr("02_hero_front_34_desk_slr.png")
+    photo, cb = _fit_crop(src_im, split_x, H, fx=0.49, fy=0.50)
     canvas.paste(photo, (0, 0))
 
     draw_dims(dfg, dsh, 0, 0, split_x, H, [
-        (0.371, 0.875, 0.525, 0.892, "216.0 mm D (-20)", (0, 28)),
-        (0.530, 0.892, 0.646, 0.835, "241.2 mm W", (34, 24)),
-        (0.668, 0.222, 0.668, 0.808, "401 mm H",   (70, 0)),
+        (0.365, 0.905, 0.560, 0.945, "216.0 mm Base D", (0, 26)),
+        (0.565, 0.945, 0.695, 0.870, "241.2 mm Base W", (36, 22)),
+        (0.735, 0.085, 0.735, 0.855, "398.4 mm H",      (68, 0)),
     ], crop_box=cb, font_size=21)
     draw_numbered_pins(dfg, dsh, 0, 0, split_x, H, cb, [
-        ("01", 0.468, 0.330),
-        ("02", 0.529, 0.295),
-        ("03", 0.568, 0.440),
-        ("04", 0.568, 0.630),
-        ("05", 0.595, 0.720),
+        ("01", 0.515, 0.215),
+        ("02", 0.515, 0.455),
+        ("03", 0.375, 0.470),
+        ("04", 0.515, 0.765),
+        ("05", 0.640, 0.620),
     ], radius=21)
 
     sx, sw = split_x + 76, W - (split_x + 76) - 76
     dfg.line([(split_x, 0), (split_x, H)], fill=ORANGE, width=5)
-    dfg.text((sx, 54), "01  ·  FLAGSHIP 2× DUO + HEAD ARCHITECTURE", font=mono(True, 17), fill=ORANGE)
+    dfg.text((sx, 54), "01  ·  FLAGSHIP MS-A2 BASE + 2× DUO SLIM TOP", font=mono(True, 17), fill=ORANGE)
     dfg.text((W - 190, 54), "PAGE 02 / 12", font=mono(True, 17), fill=INK_MUTED)
     dfg.line([(sx, 92), (W - 76, 92)], fill=INK_RULE, width=1)
 
     dfg.text((sx - 6, 110), "01", font=sans("Thin", 144), fill=INK_RULE)
-    y = draw_wrapped(dfg, sx, 272, "BUILT FOR THE DESK, NOT THE RACK.", sans("Black", 56), INK_DARK, sw, line_gap=4)
-    y = draw_wrapped(dfg, sx, y + 22, "Six compute devices across three 1-spool modules (2× Duo + MS-A2/Switch Head) in matte-gray ASA, 3.4 mm Orange PETG anti-suck guards & PETG-CF bezels.", serif(True, 25), INK_MUTED, sw, line_gap=10)
-    dfg.line([(sx, y + 24), (W - 76, y + 24)], fill=INK_RULE, width=1)
-    y += 50
+    y = draw_wrapped(dfg, sx, 272, "MS-A2 ON THE BASE. 2× DUO SLIM ON TOP.", sans("Black", 52), INK_DARK, sw, line_gap=4)
+    y = draw_wrapped(dfg, sx, y + 18, "Two flagship 735 W stacks share the same 45° pyramidal interlock: MS-A2 + Switch on the bottom with 2× Duo Slim on top — OR flip it with 2× Duo Classic below + MS-A2 on top.", serif(True, 24), INK_MUTED, sw, line_gap=9)
+    dfg.line([(sx, y + 20), (W - 76, y + 20)], fill=INK_RULE, width=1)
+    y += 44
 
     legend = [
-        ("01", "ONE T30 3-PACK COOLS ALL 6 DEVICES", "Matched 120×30 mm T30 bays across Duo #1, Duo #2 & Head-Unit."),
-        ("02", "PETG-CF BEZEL + ORANGE GUARD (10 MM)","6.6 mm Bezel + 3.4 mm Orange PETG anti-suck guard (91% open) · 0 AMS swaps."),
-        ("03", "TWIN 0.6 MM INTERLOCKING SEAMS",      "45° pyramidal gravity lock · double floor breaks vertical heat-stacking (-4.4°C!)."),
-        ("04", "EVERY MODULE PRINTS ON 1 SPOOL",     "Duo body 751 g (131 mm Z) · Head body 714 g (147 mm Z) — low ASA warp risk!"),
-        ("05", "WRAP-AROUND 45° V-GROOVES",          "Continuous ribs wrap the S-curve · identical 4× M4×45 + 2× M4×20 per module."),
+        ("01", "2× INTERLOCKING DUO SLIMS (TOP)",     "6.24 L each · 702 g body · 45° STACK_PINS_XY lock + 38° top/bot pinstripes."),
+        ("02", "ONE T30 3-PACK COOLS ALL 6 DEVICES",  "Matched 120×30 mm T30 bays + 3.4 mm Orange PETG anti-suck guards (91% open)."),
+        ("03", "MID-TIER FRENCH-CLEAT NA-FC1",        "All 3 PWM grooves route into one fingertip copper dial · 0% plenum leak."),
+        ("04", "WEIGHTED MS-A2 + 8P SWITCH BASE",     "Heavy Ryzen 9 + 8-port switch anchors the desk · 4× Sparks drop straight in!"),
+        ("05", "OR FLIP: 2× DUO CLASSIC + MS-A2 TOP", "Prefer a flush 241×216 vertical tower? Stack MS-A2 on top of 2× Duo Classic!"),
     ]
     for num, ttl, desc in legend:
         dfg.rectangle([sx, y + 4, sx + 40, y + 36], fill=ORANGE)
         dfg.text((sx + 9, y + 9), num, font=mono(True, 17), fill=WHITE)
         dfg.text((sx + 56, y + 2), ttl, font=sans("Bold", 21), fill=INK_DARK)
-        y = draw_wrapped(dfg, sx + 56, y + 32, desc, sans("Regular", 18), INK_MUTED, sw - 56, line_gap=5) + 22
+        y = draw_wrapped(dfg, sx + 56, y + 32, desc, sans("Regular", 18), INK_MUTED, sw - 56, line_gap=5) + 20
 
     by = H - 235
     dfg.rectangle([sx, by, W - 76, H - 64], fill=PAPER_CARD)
     dfg.line([(sx, by), (W - 76, by)], fill=INK_DARK, width=3)
-    specs = [("COMPACT BASE", "241.2 × 216.0 mm"), ("2× DUO + HEAD H", "401.2 mm (15.8 in)"), ("FILAMENT / BODY", "751 g Duo · 714 g Head"), ("TOTAL FASTENERS", "12× M4×45 · 6× M4×20")]
+    specs = [("BASE / SLIM TOP", "241×216 / 236×208 mm"), ("FLAGSHIP HEIGHT", "398.4 mm (15.7 in)"), ("WIRED HARNESS", "21/21 Cables · 0 Clips"), ("TOTAL FASTENERS", "12× M4×45 · 6× M4×20")]
     for idx, (k, v) in enumerate(specs):
         cx = sx + 24 + (idx % 2) * (sw // 2)
         cy = by + 22 + (idx // 2) * 74
@@ -528,7 +534,7 @@ def page_04_modular_family():
     cols = [
         ("01", "SOLO",             "1× GB10 · 84 mm H",        "1× 80mm P8",   "615 g (1 sp)",   "72.9°C +40P", "19.3 dBA", "Horiz + Fan-Up · solo/"),
         ("02", "DUO SLIM VERT",    "Side-Mount · 5.96 L",      "1× 120mm T30", "777 g (+Clip)",  "65.6°C +40P", "24.0 dBA", "+X Feet & Locks · duo_slim_vert/"),
-        ("03", "DUO SLIM",         "Top-Stand · 5.96 L",       "1× 120mm T30", "758 g (-13%)",   "67.1°C +40P", "24.0 dBA", "Pairs on MS-A2 · duo_slim/"),
+        ("03", "DUO SLIM",         "Interlocking · 6.24 L",    "1× 120mm T30", "798 g (1 sp!)",  "67.0°C +40P", "24.0 dBA", "Locks on MS-A2 · duo_slim/"),
         ("04", "DUO CLASSIC",      "Stackable Tower · 6.67 L", "1× 120mm T30", "875 g (1 sp!)",  "64.4°C +40P", "24.2 dBA", "2×/3× Clean Tower · duo_classic/"),
         ("05", "QUAD MONOLITH",    "4× GB10 · 560 W · 247 mm", "2× 120mm T30", "1,534 g (2 sp)", "68.8°C +40P", "27.2 dBA", "Horiz + Fan-Up · quad/"),
         ("06", "MS-A2 + SW BASE",  "Host + 8P Switch · 144 mm","1× 120mm T30", "922 g (1 sp!)",  "66.3°C +40P", "21.6 dBA", "Flagship Base · msa2_switch_head/"),
@@ -573,23 +579,27 @@ def page_05_stacking_and_interlock():
     mx, top_y, gap = 72, 92, 24
     pw = W - 2 * mx
 
-    # Top Full-Width Panoramic Strip: 5 Stacking Configurations (SLR 25)
+    # Top Full-Width Panoramic Strip: Side-by-Side Wired Dual-Flagship Comparison (V25_HERO_04)!
+    # Fit full height (preserving both stacks top-to-bottom on studio backdrop!) with clean callouts in side margins!
     th = 830
-    im_top, cb_top = _fit_crop(load_slr("25_stacking_configurations_desk_slr.png"), pw, th, fx=0.50, fy=0.49)
-    canvas.paste(im_top, (mx, top_y))
+    v25_dual = REPO / "desktop_stack" / "media" / "v25_release" / "V25_HERO_04_two_flagships_side_by_side.jpg"
+    im_top_src = Image.open(v25_dual).convert("RGBA") if v25_dual.exists() else load_slr("25_stacking_configurations_desk_slr.png")
+    scale_h = th / float(im_top_src.height)
+    nw = int(round(im_top_src.width * scale_h))
+    im_scaled = im_top_src.resize((nw, th), Image.Resampling.LANCZOS)
+    panel_a = Image.new("RGBA", (pw, th), (22, 26, 34, 255))
+    ox_a = (pw - nw) // 2
+    panel_a.paste(im_scaled, (ox_a, 0))
+    canvas.paste(panel_a, (mx, top_y))
     dfg.rectangle([mx, top_y, mx + pw, top_y + th], outline=DARK_RULE, width=1)
+    # Place 4 crisp callouts in the wide dark architectural side margins pointing directly into both wired stacks!
     draw_callouts(dfg, dsh, mx, top_y, pw, th, [
-        (0.205, 0.525, 0.145, 0.365, "left", "01 · SOLO + SOLO",       "169 mm · 280 W"),
-        (0.350, 0.480, 0.305, 0.325, "left", "02 · DUO + SOLO",        "213 mm · 420 W"),
-        (0.495, 0.440, 0.460, 0.310, "left", "03 · 2× DUO STACK",      "257 mm · 560 W · 62.4°C!"),
-        (0.645, 0.440, 0.630, 0.350, "left", "04 · DUO + HEAD-UNIT",   "273 mm · 455 W · 2× T30"),
-        (0.795, 0.360, 0.700, 0.295, "left", "05 · 2× DUO + HEAD",     "401 mm · 750 W · FLAGSHIP"),
-    ], crop_box=cb_top, scale=0.84, pill_bg=True)
-    draw_dims(dfg, dsh, mx, top_y, pw, th, [
-        (0.145, 0.525, 0.145, 0.668, "169 mm", (-46, 0)),
-        (0.875, 0.355, 0.875, 0.668, "401 mm H", (60, 0)),
-    ], crop_box=cb_top, font_size=18)
-    draw_panel_badge(dfg, mx, top_y + th - 44, pw, 44, "A", "FIVE REAL-WORLD INTERLOCKING STACKS", "Start with 1 Duo (1 spool!), stack a 2nd Duo + Head-Unit for a 750 W flagship cluster")
+        (0.365, 0.255, 0.030, 0.220, "left", "OPTION A · NEW HERO (398 MM)",     "MS-A2 + Switch BASE + 2× Duo Slim TOP"),
+        (0.355, 0.720, 0.030, 0.640, "left", "WEIGHTED MS-A2 + SWITCH BASE",     "45° STACK_PINS_XY lock · 21/21 wired!"),
+        (0.655, 0.255, 0.745, 0.220, "left", "OPTION B · CLEAN TOWER (401 MM)",  "2× Duo Classic BASE + MS-A2 + Switch TOP"),
+        (0.665, 0.720, 0.745, 0.640, "left", "FLUSH 241×216 VERTICAL MONOLITH",  "Same MS-A2 STL · same 45° pyramidal lock"),
+    ], crop_box=(0.0, 0.0, 1.0, 1.0), scale=0.84, pill_bg=True)
+    draw_panel_badge(dfg, mx, top_y + th - 44, pw, 44, "A", "TWO OFFICIAL 735 W FLAGSHIP STACKS — SAME MS-A2 MODULE, SAME 45° PYRAMIDAL INTERLOCK", "Option A (Hero): MS-A2 Bottom + 2× Duo Slim Top   ·   Option B (Clean Tower): 2× Duo Classic Bottom + MS-A2 Top")
 
     # Bottom Row: Left 58% Backlit Interlock Photo (18) + Right 42% 0.0 MM Vector Interlock Engineering Panel!
     by = top_y + th + gap
@@ -778,7 +788,7 @@ def page_06_airflow_and_thermals():
                 ("DEAD-FAN",  f"85° @ {_t(p_sh,'fan_fail_time_to_throttle_min',4.7):.1f}m · {_t(p_sh,'fan_fail_sustained_power_pct',53.9):.0f}% P", AMBER),
                 ("DF WALL",   f"{_t(p_sh,'fan_fail_peak_wall_throttled_c',70.0):.1f}° / {_t(p_sh,'fan_fail_peak_wall_shutdown_c',77.5):.1f}° (95°)", WHITE),
                 ("SAFETY",    f"ASA +{_t(p_sh,'asa_hdt_margin_fan_fail_c',17.5):.1f}° · NO PETG", GREEN_OK),
-                ("PICK",      "758 g · ★ ON MS-A2 BASE", ORANGE),
+                ("PICK",      "798 g · ★ LOCKS ON MS-A2", ORANGE),
             ],
         },
         {
@@ -1069,24 +1079,26 @@ def page_09_rear_cable_and_io():
     canvas = Image.new("RGBA", (W, H), DARK_BG)
     ov_fg, ov_sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
-    draw_folio_bar(dfg, dsh, "09", "REAR I/O & ALCOVE · v2.4", "1 CORD OFF THE DESK — FRENCH-CLEAT NA-FC1 & TRIANGLE-FREE DROP-IN 3-LANE GATE", theme="dark")
+    draw_folio_bar(dfg, dsh, "09", "REAR I/O & WIRING · v2.5", "21 / 21 VERIFIED CABLES — MS-A2 BASE + 2× DUO SLIM TOP WIRED TO 1 SLEEVED DESK CORD", theme="dark")
 
     mx, top_y, gap = 72, 92, 24
     pw, ph = W - 2 * mx, H - 48 - 92
 
-    # Left Column (45% width, full height): Hero Rear 3/4 Integrated Cable Management (11) w/ "1 CORD." Header + 01-07 Pins!
+    # Left Column (45% width, full height): NEW WIRED FLAGSHIP Rear 3/4 (V25_HERO_03) w/ "1 CORD." Header + 01-07 Pins!
     lw = int((pw - gap) * 0.45)
-    im_l, cb_l = _fit_crop(load_slr("11_rear_34_full_cabled_slr.png"), lw, ph - 245, fx=0.52, fy=0.50)
+    v25_rear = REPO / "desktop_stack" / "media" / "v25_release" / "V25_HERO_03_flagship_rear_wired.jpg"
+    im_l_src = Image.open(v25_rear).convert("RGBA") if v25_rear.exists() else load_slr("11_rear_34_full_cabled_slr.png")
+    im_l, cb_l = _fit_crop(im_l_src, lw, ph - 245, fx=0.49, fy=0.50)
     canvas.paste(im_l, (mx, top_y))
     dfg.rectangle([mx, top_y, mx + lw, top_y + ph], outline=DARK_RULE, width=1)
     draw_numbered_pins(dfg, dsh, mx, top_y, lw, ph - 245, cb_l, [
-        ("01", 0.518, 0.200),
-        ("02", 0.595, 0.195),
-        ("03", 0.595, 0.312),
-        ("04", 0.574, 0.455),
-        ("05", 0.648, 0.725),
-        ("06", 0.494, 0.780),
-        ("07", 0.610, 0.720),
+        ("01", 0.540, 0.140),
+        ("02", 0.445, 0.340),
+        ("03", 0.615, 0.470),
+        ("04", 0.545, 0.720),
+        ("05", 0.470, 0.850),
+        ("06", 0.355, 0.540),
+        ("07", 0.340, 0.890),
     ], radius=19)
 
     # Compact "1 CORD." Legend Box right under Panel A
@@ -1094,14 +1106,14 @@ def page_09_rear_cable_and_io():
     dfg.rectangle([mx, ly0, mx + lw, top_y + ph], fill=DARK_CARD)
     dfg.line([(mx, ly0), (mx + lw, ly0)], fill=ORANGE, width=3)
     dfg.text((mx + 24, ly0 + 14), "1 CORD.", font=sans("Black", 52), fill=WHITE)
-    dfg.text((mx + 265, ly0 + 26), "7 POWER LEADS + UPLINK -> ONE SLEEVED UMBILICAL", font=mono(True, 14), fill=ORANGE)
-    dfg.text((mx + 265, ly0 + 50), "Rigid drop-in L-hook 3-lane gate (zero flex, 0.00 cm² overhang) + neat 6.2×6.4 mm PWM notch.", font=sans("Regular", 16), fill=WHITE_SOFT)
+    dfg.text((mx + 265, ly0 + 26), "21/21 VERIFIED CABLES -> ONE SLEEVED DESK UMBILICAL", font=mono(True, 14), fill=ORANGE)
+    dfg.text((mx + 265, ly0 + 50), "4× Sparks (top) drop cleanly into Bottom 8-Port Switch · 0 wall clips across 14 real STLs!", font=sans("Regular", 16), fill=WHITE_SOFT)
     # Two-column numbered key (01..07)
     keys = [
-        ("01", "Port-8 Cat6a Uplink"), ("02", "8-Port Switch (Bay 2)"),
-        ("03", "MS-A2 + PCIe NIC (Bay 1)"), ("04", "Center Cat6a Channel"),
-        ("05", "French-Cleat NA-FC1 (4 Bodies)"), ("06", "Right Power Trunk + Exit"),
-        ("07", "200GbE QSFP28 Raceway"),
+        ("01", "200GbE QSFP28 Closed Ring"), ("02", "4× Cat6a -> Bottom Switch"),
+        ("03", "Mid-Tier NA-FC1 (3× PWM)"),  ("04", "8-Port Switch (Base Bay 2)"),
+        ("05", "MS-A2 + PCIe NIC (Base)"),   ("06", "Right 3-Tier Power Trunk"),
+        ("07", "Single Sleeved Desk Exit"),
     ]
     for i, (n, lbl) in enumerate(keys):
         kx = mx + 24 + (i % 2) * (lw // 2 - 12)
@@ -1377,12 +1389,12 @@ def page_12_v25_duo_slim_and_flagship():
     w1 = int((pw - gap) * 0.50)
     w2 = pw - gap - w1
 
-    # Top-Left: NEW MARKETED FLAGSHIP — MS-A2 Base + 2× Duo Slim on Top (V25_04)
-    im1, _ = _fit_crop(Image.open(v25_dir / "V25_04_flagship_msa2_bottom_2x_duo_slim_top.jpg").convert("RGBA"), w1, th, fx=0.50, fy=0.50)
+    # Top-Left: TWO OFFICIAL WIRED 735 W FLAGSHIP STACKS (V25_HERO_04)
+    im1, _ = _fit_crop(Image.open(v25_dir / "V25_HERO_04_two_flagships_side_by_side.jpg").convert("RGBA"), w1, th, fx=0.50, fy=0.50)
     canvas.paste(im1, (mx, top_y))
     dfg.rectangle([mx, top_y, mx + w1, top_y + th], outline=DARK_RULE, width=1)
     dfg.line([(mx, top_y), (mx + w1, top_y)], fill=ORANGE, width=4)
-    draw_panel_badge(dfg, mx, top_y + th - 44, w1, 44, "A", "FLAGSHIP 735 W BUILD: MS-A2 + SWITCH BASE + 2× DUO SLIM ON TOP", "Weighted host base + minimal 5.96 L top-stand Duos (-14% ASA!)")
+    draw_panel_badge(dfg, mx, top_y + th - 44, w1, 44, "A", "TWO 735 W FLAGSHIPS: MS-A2 BASE + 2× DUO SLIM TOP  vs.  2× DUO CLASSIC + MS-A2 TOP", "Both 45° STACK_PINS_XY interlocked & 21/21 cable-verified!")
 
     # Top-Right: Twin Side-Mount 2× Duo Slim Vert on MS-A2 Base vs. Clean 3× Duo Classic Tower (V25_08)
     rx = mx + w1 + gap
@@ -1390,20 +1402,20 @@ def page_12_v25_duo_slim_and_flagship():
     canvas.paste(im2, (rx, top_y))
     dfg.rectangle([rx, top_y, rx + w2, top_y + th], outline=DARK_RULE, width=1)
     dfg.line([(rx, top_y), (rx + w2, top_y)], fill=CYAN, width=4)
-    draw_panel_badge(dfg, rx, top_y + th - 44, w2, 44, "B", "TWIN VERTICAL DUO SLIM ON MS-A2 BASE  vs.  CLEAN 3× DUO CLASSIC TOWER", "Side-mount Fan-Up (+X feet & locks) or flush interlocking tower")
+    draw_panel_badge(dfg, rx, top_y + th - 44, w2, 44, "B", "TWIN VERTICAL DUO SLIM ON MS-A2 BASE  vs.  CLEAN 3× DUO CLASSIC TOWER", "Side-mount Fan-Up (+X feet & locks) or flush 840 W 3-tier tower")
 
-    # Bottom Row: 3 Technical Feature Cards (Interior Scimitar Cutaway + 735 W Volumetric Sim + Vertical Fan-Up Volumetric)
+    # Bottom Row: 3 Technical Feature Cards (Wired Rear Harness + Vertical Fan-Up +X Locks + 735 W Volumetric Sim)
     by = top_y + th + gap
     bh = H - 44 - by
     cw = (pw - 2 * gap) // 3
     ph_b = bh - 120
     bot_cards = [
-        ("V25_06_duo_slim_interior_scimitar_cutaway.jpg", "C", "2,500-GEN INTERIOR (5.12M SOLVES)",
-         "7× evolved 3D swept scimitar blades, cove-airfoils & organic S-lattice in 5.96 L (-10.6% vol).", CYAN),
-        ("V25_07_duo_slim_fanup_downflow_volumetric.jpg", "D", "DUO SLIM VERT — FAN-UP +X LOCKS",
-         "Re-oriented +X-gravity Rear Gate & NA-FC1 Clip lift UP (-X) & pull OUT; -6.7°C chimney bonus!", ORANGE),
+        ("V25_HERO_03_flagship_rear_wired.jpg", "C", "21 / 21 VERIFIED FLAGSHIP WIRING",
+         "4× QSFP28 closed ring, 4× Cat6a -> Bottom Switch, 3× PWM -> NA-FC1, 1 sleeved desk cord!", CYAN),
+        ("V25_05_duo_slim_rear_nafc1_and_feet_macro.jpg", "D", "DUO SLIM VERT — FAN-UP +X LOCKS",
+         "Re-oriented +X-gravity Rear Gate & Vertical NA-FC1 lift UP (-X) & pull OUT; 38° side pinstripes!", ORANGE),
         ("V25_09_flagship_msa2_bottom_2x_duo_slim_volumetric.jpg", "E", "735 W FLAGSHIP VOLUMETRIC THERMAL SIM",
-         "Independent 3× T30 co-flow tiers: MS-A2 Base (63.4°C) + 2× Duo Slim Top (65.0°C bare / 67.1°C +40P).", TEAL),
+         "Independent 3× T30 co-flow tiers: MS-A2 Base (63.4°C) + 2× Duo Slim Top (64.8°C bare / 67.0°C +40P).", TEAL),
     ]
     for i, (fn, badge, ttl, desc, col) in enumerate(bot_cards):
         cx = mx + i * (cw + gap)

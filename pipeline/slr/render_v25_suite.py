@@ -276,10 +276,10 @@ def build_module_assembly(
             bez="duo_slim/DGX_Stack_DuoSlim_Side40PPI_Bezel.stl",
             grd="duo_slim/DGX_Stack_DuoSlim_Orange_FilterGuard.stl",
             gate="duo_slim/DGX_Stack_DuoSlim_Rear_Cable_Gate.stl",
-            x_min=-143.0, x_max=+82.8, y_front=-181.6, y_rear=+20.0, y_bez=-12.0, z_min=-3.2, z_top=125.4, z_gmin=0.8,
+            x_min=-143.0, x_max=+82.8, y_front=-182.2, y_rear=+26.0, y_bez=-12.0, z_min=-3.2, z_top=127.2, z_gmin=0.8,
             bays=[6.2, 67.5], fan_c=[(-117.5, 62.7)], fan_sz=120.0, fan_x=-130.0,
-            boss=[(-117.5+dy, 62.7+dz) for dy in (-52.5,52.5) for dz in (-52.5,52.5)] + [(-20.5,14.0),(-20.5,111.4)],
-            clip_x=-84.3, clip_y=49.4, clip_z=42.0,
+            boss=[(-117.5+dy, 62.7+dz) for dy in (-52.5,52.5) for dz in (-52.5,52.5)] + [(-20.5,14.0),(-20.5,113.2)],
+            clip_x=-84.3, clip_y=55.4, clip_z=42.0,
         ),
         "duo_slim_sidemount": dict(
             body="duo_slim_vert/DGX_Stack_DuoSlimVert_Monolith_Body.stl",
@@ -532,15 +532,14 @@ def render_shot_04(samples, res):
     r_base.parent = stack_root
     r_base.location = (0.0, 0.0, 0.0)
 
-    # Tier 2 & Tier 3 (TOP): 2x Duo Slim Horizontal (Top-Stand) stacked cleanly on top of MS-A2 Base!
-    # Centered subtly inside MS-A2's 241x216 deck (X shift -2.5 mm so left bezels step in cleanly, Y shift +0.0 mm)
+    # Tier 2 & Tier 3 (TOP): 2x Interlocking Duo Slim seated directly into STACK_PINS_XY 45° sockets!
     r_s1, _ = build_module_assembly("SlimT2", "duo_slim_horiz", mats, include_nafc1=True)
     r_s1.parent = stack_root
-    r_s1.location = (-2.0 * MM, -2.0 * MM, (144.0 + 3.2) * MM)
+    r_s1.location = (0.0, 0.0, 144.0 * MM)
 
     r_s2, _ = build_module_assembly("SlimT3", "duo_slim_horiz", mats, include_nafc1=False)
     r_s2.parent = stack_root
-    r_s2.location = (-2.0 * MM, -2.0 * MM, (144.0 + 3.2 + 125.4 + 3.2) * MM)
+    r_s2.location = (0.0, 0.0, (144.0 + 127.2) * MM)
 
     shoot(sc, "V25_04_flagship_msa2_bottom_2x_duo_slim_top.jpg", (-0.54, -0.86, 0.35), (0.01, 0.0, 0.205), lens_mm=50.0)
 
@@ -640,10 +639,10 @@ def render_shot_09(samples, res):
     r1, cfg1 = C6.build_head_assembly("T1_MSA2", mats, translucent=True, flir_temp=63.4)
     r1.parent = stack_root; r1.location = (0.0, 0.0, 0.0)
     # Tier 2 & 3: 2x Duo Slim Horizontal on Top!
-    r2, cfg2 = build_module_assembly("T2_Slim", "duo_slim_horiz", mats, translucent=True, flir_temp=64.3, include_nafc1=True)
-    r2.parent = stack_root; r2.location = (-2.0 * MM, -2.0 * MM, (144.0 + 3.2) * MM)
-    r3, cfg3 = build_module_assembly("T3_Slim", "duo_slim_horiz", mats, translucent=True, flir_temp=64.5, include_nafc1=False)
-    r3.parent = stack_root; r3.location = (-2.0 * MM, -2.0 * MM, (144.0 + 3.2 + 125.4 + 3.2) * MM)
+    r2, cfg2 = build_module_assembly("T2_Slim", "duo_slim_horiz", mats, translucent=True, flir_temp=65.0, include_nafc1=True)
+    r2.parent = stack_root; r2.location = (0.0, 0.0, 144.0 * MM)
+    r3, cfg3 = build_module_assembly("T3_Slim", "duo_slim_horiz", mats, translucent=True, flir_temp=65.5, include_nafc1=False)
+    r3.parent = stack_root; r3.location = (0.0, 0.0, (144.0 + 127.2) * MM)
 
     for nm, r, cfg, t_pk, is_slim in [
         ("T1", r1, cfg1, 63.4, False),

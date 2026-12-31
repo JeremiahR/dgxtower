@@ -330,7 +330,7 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
         },
         EnclosureSpec {
             id: "2x_duo_slim_horiz",
-            label: "Desktop 2x Duo Slim Horizontal v2.5 (280 W, 1x Phanteks T30, 5.96 L, -Z Feet)",
+            label: "Desktop 2x Duo Slim Interlocking Top-Stand v2.5 (280 W, 1x Phanteks T30, 6.24 L, STACK_PINS_XY)",
             stl_rel_path: "desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl",
             rear_gate_rel_path: Some("desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Rear_Cable_Gate.stl"),
             supports_gb10_partners: true,
@@ -340,8 +340,8 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             cluster_total_w: 280.0,
             nu_boost: 1.77, // v2.5 2,500-gen GB10 evolved 3D scimitar fins + S-curved lattice
             k_turn: 0.115,  // v2.5 83.5% open louver + cosh bellmouth + minimal-volume plenum
-            y_intake_hi_mm: 124.6,
-            y_seal_start_mm: 169.6,
+            y_intake_hi_mm: 125.2,
+            y_seal_start_mm: 170.2,
             bays: vec![
                 HardwareBaySpec {
                     label: "Spark Bay 1 (Bottom)".to_string(),
@@ -349,10 +349,10 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                     size_mm: [150.0, 150.0, 50.5],
                     foot_height_mm: 0.0,
                     center_rel_x: 143.0,
-                    y_start_mm: 33.6,
-                    z_start_mm: 9.4,     // z_seat = 6.2 + 3.2 -Z bottom foot offset
+                    y_start_mm: 34.2,
+                    z_start_mm: 9.4,     // z_seat = 6.2 + 3.2 -Z pyramidal foot offset
                     bay_ceil_z_mm: 64.7, // 61.5 + 3.2 (55.3 mm clear -> all 9 OEMs!)
-                    bay_rear_y_mm: 187.6,
+                    bay_rear_y_mm: 188.2,
                     bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
@@ -362,10 +362,10 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                     size_mm: [150.0, 150.0, 50.5],
                     foot_height_mm: 0.0,
                     center_rel_x: 143.0,
-                    y_start_mm: 33.6,
+                    y_start_mm: 34.2,
                     z_start_mm: 70.7,     // 67.5 + 3.2
                     bay_ceil_z_mm: 126.0, // 122.8 + 3.2
-                    bay_rear_y_mm: 187.6,
+                    bay_rear_y_mm: 188.2,
                     bay_cav_w_mm: 153.0,
                     desktop_coords: true,
                 },
