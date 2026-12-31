@@ -3,7 +3,7 @@ name = "dgx-ci"
 version = "1.0.0"
 edition = "2021"
 description = "Deterministic Rust CAD zero-support slicer CI and 3D voxelized fluid/thermal physics verifier for DGX Tower & Desktop Stack"
-license = "MIT"
+license = "CC-BY-NC-SA-4.0"
 repository = "https://github.com/jeremiah/dgxtower"
 
 [dependencies]

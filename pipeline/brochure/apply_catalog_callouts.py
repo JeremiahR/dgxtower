@@ -1773,7 +1773,7 @@ def page_16_full_ecosystem_master_spec():
     # Clean footer bar at bottom of Page 16
     fy = top_y + ph - 62
     dfg.rectangle([rx + 18, fy, rx + rw - 18, fy + 48], fill=(22, 26, 34, 255), outline=ORANGE, width=1)
-    dfg.text((rx + 36, fy + 13), "OPEN-SOURCE MIT LICENSE  ·  dgxtower.com  ·  github.com/JeremiahR/dgxtower  ·  2 FAN SKUs (T30 + P8) · 45 ZERO-SUPPORT STLs · 9/9 OEM GB10", font=mono(True, 16), fill=WHITE)
+    dfg.text((rx + 36, fy + 13), "CC BY-NC-SA 4.0 (NON-COMMERCIAL)  ·  dgxtower.com  ·  github.com/JeremiahR/dgxtower  ·  2 FAN SKUs (T30 + P8) · 45 ZERO-SUPPORT STLs · 9/9 OEM GB10", font=mono(True, 16), fill=WHITE)
 
     save_plate(canvas, ov_sh, ov_fg, "CAT_16_full_ecosystem_master_spec.png")
 

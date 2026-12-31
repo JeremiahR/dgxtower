@@ -553,7 +553,7 @@ def ig_12_v25_open_source_cta():
     dfg.text((64, y0), "ZERO SUPPORTS.", font=sans("Black", 122), fill=INK_DARK)
     dfg.text((64, y0 + 148), "v2.5 · Solo -> Duo Slim & Vert -> Quad -> 12U Tower", font=sans("Bold", 36), fill=INK_MUTED)
 
-    badges = [f"{m['passed_stls']} / {m['total_stls']} STLs", f"{m['passed_oem']} / {m['total_oem']} OEM SKUs", "2 FAN SKUs", "MIT OPEN SOURCE"]
+    badges = [f"{m['passed_stls']} / {m['total_stls']} STLs", f"{m['passed_oem']} / {m['total_oem']} OEM SKUs", "2 FAN SKUs", "CC BY-NC-SA 4.0"]
     bx = 64
     for b in badges:
         bw = int(dfg.textlength(b, font=mono(True, 24))) + 38

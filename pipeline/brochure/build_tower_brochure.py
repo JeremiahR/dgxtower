@@ -1459,7 +1459,7 @@ def page_10_colophon_and_rust_ci():
     cy = y + 26
     for k, v in [
         ("REPOSITORY",       "github.com/JeremiahR/dgxtower  ·  dgxtower.com"),
-        ("LICENSE",          "MIT Open-Source Hardware & Software"),
+        ("LICENSE",          "CC BY-NC-SA 4.0 (Personal Print Only; No Commercial Sales)"),
         ("REPRODUCE CI",     "cargo run --release --manifest-path engine/Cargo.toml -- verify-all --repo ."),
         ("HARDWARE DAG",     "dgx-ci dag plan --repo . --hosts spark-1,spark-2,spark-3,spark-4"),
         ("TYPOGRAPHY",       "Inter Variable · iA Writer Mono · Century Schoolbook (C059)"),
