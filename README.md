@@ -99,7 +99,7 @@ Generated directly from exported `v2.4` STLs by [`pipeline/slr/render_fit_test_s
 
 https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_stack_launch_1080p.mp4
 
-- [DGX Stack `v2.4` launch film — fast-paced volumetric thermal-gas cut: heat problem, rear-pull comparison, side-push aerodynamics & 750 W stacked simulation (`desktop_stack/media/videos/dgx_stack_launch_1080p.mp4`, `1m 46s`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_stack_launch_1080p.mp4)
+- [DGX Stack `v2.4` launch film — fast-paced volumetric thermal-gas cut: heat problem, rear-pull comparison, side-push aerodynamics & 750 W stacked simulation (`desktop_stack/media/videos/dgx_stack_launch_1080p.mp4`, `1m 59s`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_stack_launch_1080p.mp4)
 - [3-column 280 W simulated thermal soak (`desktop_stack/media/videos/dgx_duo_280w_thermal_soak_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_duo_280w_thermal_soak_1080p.mp4)
 - [10-Slide Square Instagram Shareable Carousel (`desktop_stack/media/instagram/IG_01_cover.jpg` – `IG_10_zero_supports_cta.jpg`)](desktop_stack/media/instagram/IG_01_cover.jpg)
 - [Full Desktop Parts List, M4 Bolt Schedule & Real ASA BOM (`desktop_stack/docs/PARTS_LIST_BOM.md`)](desktop_stack/docs/PARTS_LIST_BOM.md)
