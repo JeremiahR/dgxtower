@@ -95,11 +95,11 @@ Generated directly from exported `v2.4` STLs by [`pipeline/slr/render_fit_test_s
 | <a href="desktop_stack/media/fit_tests/FIT_09_head_msa2_switch_assembled_wires.jpg"><img src="desktop_stack/media/fit_tests/FIT_09_head_msa2_switch_assembled_wires.jpg" alt="MS-A2 + Switch Head Assembled + Wires" width="100%"></a><br>**MS-A2 + PCIe NIC + Switch Head-Unit (`1× T30`)** | <a href="desktop_stack/media/fit_tests/FIT_10_head_msa2_switch_exploded_dropin.jpg"><img src="desktop_stack/media/fit_tests/FIT_10_head_msa2_switch_exploded_dropin.jpg" alt="MS-A2 + Switch Head Exploded Drop-In" width="100%"></a><br>**Head-Unit Exploded Drop-In + Switch Tray (`902.2 g`)** |
 | <a href="desktop_stack/media/fit_tests/FIT_11_stack_configs_fit_comparison.jpg"><img src="desktop_stack/media/fit_tests/FIT_11_stack_configs_fit_comparison.jpg" alt="Desktop Multi-Stack Fit Comparison" width="100%"></a><br>**Desktop Multi-Stack Interlock (`Solo / Duo 128mm / Quad + Head`)** | <a href="tower/media/fit_tests/FIT_12_tower_gb10_msa2_exploded_fit.jpg"><img src="tower/media/fit_tests/FIT_12_tower_gb10_msa2_exploded_fit.jpg" alt="12U Tower GB10 + MS-A2 Exploded Fit" width="100%"></a><br>**12U Tower `GB10` & `MS-A2 + PCIe NIC` Exploded Fit** |
 
-### Technical Flyaround & 3D Thermal Videos (`1080p @ 24fps`)
+### Product Launch Film & 3D Thermal Simulation Videos (`1080p @ 24fps`)
 
 https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_stack_launch_1080p.mp4
 
-- [Desktop Stack technical flyaround & 3D thermal flow (`desktop_stack/media/videos/dgx_stack_launch_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_stack_launch_1080p.mp4)
+- [DGX Stack `v2.4` launch film — heat problem, rear-pull comparison, side-push aerodynamics & 750 W stacked simulation (`desktop_stack/media/videos/dgx_stack_launch_1080p.mp4`, `3m 10s`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_stack_launch_1080p.mp4)
 - [3-column 280 W simulated thermal soak (`desktop_stack/media/videos/dgx_duo_280w_thermal_soak_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/desktop_stack/media/videos/dgx_duo_280w_thermal_soak_1080p.mp4)
 - [10-Slide Square Instagram Shareable Carousel (`desktop_stack/media/instagram/IG_01_cover.jpg` – `IG_10_zero_supports_cta.jpg`)](desktop_stack/media/instagram/IG_01_cover.jpg)
 - [Full Desktop Parts List, M4 Bolt Schedule & Real ASA BOM (`desktop_stack/docs/PARTS_LIST_BOM.md`)](desktop_stack/docs/PARTS_LIST_BOM.md)
