@@ -1622,10 +1622,10 @@ mod tests {
         assert!(!rloud.pass, "Loud 100% server fan (>28 dBA) MUST fail compliance gate");
         assert!(!rloud.failure_reasons.is_empty());
 
-        // 5. All 6 real enclosures pass acoustic compliance gate!
+        // 5. All 8 real enclosures (incl. v2.5 Duo Slim & Duo Top-Cap) pass acoustic compliance gate!
         let full = run_acoustics_audit(None, None).expect("run_acoustics_audit failed");
-        assert_eq!(full.total_enclosures, 6);
-        assert!(full.all_pass, "All 6 enclosures must pass acoustic gate: {:?}", full);
+        assert_eq!(full.total_enclosures, 8);
+        assert!(full.all_pass, "All 8 enclosures must pass acoustic gate: {:?}", full);
     }
 
     #[test]

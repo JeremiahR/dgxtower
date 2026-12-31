@@ -1,12 +1,12 @@
-# Stackable Desktop Series (`desktop_stack/`) — Bill of Materials (BOM) (`v2.4 Option B — Unified Compact`)
+# Stackable Desktop Series (`desktop_stack/`) — Bill of Materials (BOM) (`v2.5 — Duo Slim Side-Mount, 3× Duo Top-Cap & Dual-Orientation Fan-Up`)
 
-Parts list for building the stackable desktop enclosure modules — led by the **recommended flagship `2× Duo + MS-A2/Switch Head` 4-node workstation stack** (`64.4°C` +40 PPI, `-4.4°C` cooler than a monolithic 4-bay chamber, every body `< 800 g` = single `1 kg` spool with zero mid-print filament swaps and minimal ASA warp risk!), plus compact `Solo` and an optional monolithic `Quad` alternative — for NVIDIA DGX Spark / GB10 systems (*all 9 published OEM configurations in [`../../partner_models.json`](../../partner_models.json)*) and Minisforum MS-A2 + compact desktop switches.
+Parts list for building the stackable desktop enclosure modules — including the new **`v2.5` 2,500-gen GB10-evolved `Duo Slim`** (minimal-volume `5.96 L`, `-10.6%` vol / `-11.9%` body ASA, integrated `+X` desk feet for vertical **Fan-Up** or horizontal use!) and **`Duo Top-Cap`** (evolved `#3` top tier for an **`840 W` `3× Duo` stack** with `7.8 mm` ventilated under-floor thermal-break tunnels + `15.3°` Coanda rear exhaust deflector, slashing Tier `#3` thermal leakage by **`-4.82°C`**!), alongside `Solo`, `Duo`, `MS-A2 + Switch/NIC Head`, and `Quad` — for NVIDIA DGX Spark / GB10 systems (*all 9 published OEM configurations in [`../../partner_models.json`](../../partner_models.json)*) and Minisforum MS-A2 + compact desktop switches.
 
 **Consolidated 2-Fan Ecosystem Across Desktop + 12U Tower:**
-- **`Phanteks T30-120` (`120 × 30 mm`, `M4 × 45 mm` + `M4 × 20 mm`):** Shared identically across **`Duo` (`1×`), `Quad` (`2×`), and `MS-A2 + Switch Head` (`1×`)** — all three share the exact same `Y = -121.0 mm` fan axis, `176.0 mm` single-piece Bezel (`Y = -186..-10`), `48`-seg cubic-Bezier S-curve rear-left alcove, and M4 bolt kit!
-- **`ARCTIC P8 PWM PST` (`80 × 25 mm`, `M4 × 40 mm` / `M4 × 14 mm`):** Shared identically across compact **`Solo` (`1×`, `84.0 mm` H)** and the **12U Tower (`10×`)**! *(Oversized `Solo 92mm` retired in v2.3 — `Solo` on `1× P8` now achieves low-70s°C +40 PPI thermals on its own!)*
+- **`Phanteks T30-120` (`120 × 30 mm`, `M4 × 45 mm` + `M4 × 20 mm`):** Shared identically across **`Duo` (`1×`), `Duo Slim` (`1×`), `Duo Top-Cap` (`1×`), `Quad` (`2×`), and `MS-A2 + Switch Head` (`1×`)**!
+- **`ARCTIC P8 PWM PST` (`80 × 25 mm`, `M4 × 40 mm` / `M4 × 14 mm`):** Shared identically across compact **`Solo` (`1×`, `84.0 mm` H)** and the **12U Tower (`10×`)**!
 
-All **`18` production Desktop STL files** (`6.6 mm` Matte Black PETG-CF `Side40PPI_Bezel.stl` + `3.4 mm` Sandwiched Signal-Orange PETG `Orange_FilterGuard.stl` anti-suck-in mesh = exact `10.0 mm` total!) live in [`../stls/`](../stls/), share the **Unified Compact `231.2 × 216.0 mm` (`241.2 × 216.0 mm` w/ Bezel + Guard, `-20 mm` depth vs v2.2)** architectural footprint, and fit straight within a `250 × 250 × 250 mm` build volume (`max 249.8 mm`).
+All **`26` production Desktop STL files** (`18` core + `4` `Duo Slim` + `4` `Duo Top-Cap`) live in [`../stls/`](../stls/), print **100% zero-support (`0` floating islands, `0` cantilevers)**, fit straight within a `250 × 250 × 250 mm` build volume, and are Rust-verified to stay locked in **BOTH Horizontal (`-Z` gravity) AND Side-Mount Fan-Up (`+X` gravity)** orientations!
 
 ---
 
@@ -16,6 +16,8 @@ All **`18` production Desktop STL files** (`6.6 mm` Matte Black PETG-CF `Side40P
 | :--- | :---: | :--- | :--- | :--- |
 | **Solo** (`solo/`) | `1×` | `80 × 25 mm` ARCTIC P8 PWM PST *(same fan as 12U Tower!)* | 12V 4-pin PWM adapter or optional French-cleat `Noctua NA-FC1` clip | `140 W` compact single-node (`84.0 mm` H · **`620.6 g`** real FDM, **`-23.6%`** vs v2.2; fits universal `NA-FC1` clip @ `Z=24–76 mm`) |
 | **Duo [Recommended Primary]** (`duo/`) | `1×` | `120 × 30 mm` Phanteks T30 *(stack `2× Duo + Head` = 1× T30 3-pack!)* | 12V 4-pin PWM adapter or optional French-cleat `Noctua NA-FC1` clip | `280 W` (`560 W` as `2× Duo` · `64.4°C` +40 PPI · `0.35°C` spread!) · `128.0 mm` H · **`874.5 g`** real FDM — **fits 1× 1 kg spool with 125 g spare!**, **`-27.2%`** |
+| **Duo Slim `v2.5` [Side-Mount / Minimal Vol]** (`duo_slim/`) | `1×` | `120 × 30 mm` Phanteks T30 *(same fan & M4 kit!)* | 12V 4-pin PWM adapter or universal French-cleat `NA-FC1` clip (`Z=42–94 mm`) | `280 W` · **`5.96 L` (`-10.6%` vol)** · **`755.5 g` total (`661.9 g` body, `-11.9%` ASA!)** · Integrated `45°` `+X` bottom feet for vertical **Fan-Up** desk stance + horizontal dual-mode (`63.6°C` bare / `65.6°C` +40 PPI, `24.0 dBA`, `-6.7°C` Fan-Up dead-fan chimney bonus!) |
+| **Duo Top-Cap `v2.5` [`3× Duo` `840 W` Tier `#3`]** (`duo_top/`) | `1×` | `120 × 30 mm` Phanteks T30 *(same fan & M4 kit!)* | 12V 4-pin PWM adapter or universal French-cleat `NA-FC1` clip (`Z=52–104 mm`) | Drops onto `Duo #2` (`STACK_PINS_XY`), zero top sockets, **`7.8 mm` ventilated under-floor thermal-break tunnels + `15.3°` Coanda rear exhaust deflector** (`883.5 g` total) -> cuts `840 W` Tier `#3` thermal leakage by **`-4.82°C`** (`63.4°C` vs `68.2°C` naive, `28.9 dBA` full 3-tier tower!) |
 | **MS-A2 + Switch/NIC Head** (`msa2_switch_head/`) | `1×` | `120 × 30 mm` Phanteks T30 *(or `120 × 25 mm` Noctua NF-A12x25)* | Optional French-cleat [`DGX_Stack_Optional_NAFC1_Rear_Clip.stl`](../stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl) | `175 W` (`150 W` MS-A2 + `25 W` switch · **`922.1 g`** real FDM — **fits 1× 1 kg spool!**, **`-23.2%`**); aligns vertically w/ `2× Duo` `120 mm` fan & `176 mm` Bezel |
 | **Quad *(Optional Monolith)*** (`quad/`) | `2×` | `120 × 30 mm` Phanteks T30 *(or `2× 120 × 25 mm` fans)* | 12V 4-pin PWM adapter + 2-way PWM splitter or French-cleat `NA-FC1` clip | Optional seamless 4-bay alternative (`249.8 mm` · `1,542.5 g`, requires >1 kg spool swap & runs `+4.4°C` warmer than `2× Duo`) |
 
@@ -72,6 +74,22 @@ Recommended slicer baseline: **`0.20 mm` layer height, `3` walls (`1.26 mm`), `1
 | [`DGX_Stack_Duo_Side40PPI_Bezel.stl`](../stls/duo/DGX_Stack_Duo_Side40PPI_Bezel.stl) | `1` | `50.2 g` | Black PETG-CF · Outer louver face flat (`126.8 × 176.0 × 6.6 mm`, `0.00 cm²`); `cosh` catenary bellmouth + top-loading `40 PPI` foam slot |
 | [`DGX_Stack_Duo_Orange_FilterGuard.stl`](../stls/duo/DGX_Stack_Duo_Orange_FilterGuard.stl) | `1` | `22.0 g` | **Signal-Orange PETG** · Guard mesh flat (`126.8 × 176.0 × 3.4 mm`, `0.00 cm²`); `91.2%` open anti-suck-in foam guard + fan collar + `3.4 mm` orange stripe |
 | [`DGX_Stack_Duo_Rear_Cable_Gate.stl`](../stls/duo/DGX_Stack_Duo_Rear_Cable_Gate.stl) | `1` | `46.9 g` | Black PETG-CF · Rear face flat (`0.00 cm²`); `4×` rigid `45°` drop-in L-hooks + 3 top-to-bottom lanes |
+
+### Duo Slim `v2.5` (`desktop_stack/stls/duo_slim/`) — **`755.5 g`** Real FDM (**`1×` 1 kg spool with `244 g` spare!** · **`-10.6%` Volume / `-13.6%` Total Mass vs Duo**)
+| STL File | Qty | Real FDM (`3w+18%`) | Notes |
+| :--- | :---: | :---: | :--- |
+| [`DGX_Stack_DuoSlim_Monolith_Body.stl`](../stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl) | `1` | `661.9 g` | Gray ASA · Front face flat (`230.3 × 125.4 × 201.6 mm`, `0.10 cm² > 48°`, `0` islands); 2,500-gen GB10 evolved `7×` 3D scimitar fins + S-lattice, zero top sockets, **4 integrated `41°` `+X` bottom feet for vertical Fan-Up desk stance**, universal `NA-FC1` pockets |
+| [`DGX_Stack_DuoSlim_Side40PPI_Bezel.stl`](../stls/duo_slim/DGX_Stack_DuoSlim_Side40PPI_Bezel.stl) | `1` | `45.4 g` | Black PETG-CF · Outer louver face flat (`124.2 × 169.6 × 6.6 mm`, `0.00 cm²`); `83.5%` IEC finger-safe louvers + `cosh` bellmouth + `40 PPI` foam slot |
+| [`DGX_Stack_DuoSlim_Orange_FilterGuard.stl`](../stls/duo_slim/DGX_Stack_DuoSlim_Orange_FilterGuard.stl) | `1` | `19.3 g` | **Signal-Orange PETG** · Guard mesh flat (`124.2 × 169.6 × 3.4 mm`, `0.00 cm²`); `91.2%` open anti-suck-in guard (supports foam flat in Fan-Up orientation!) |
+| [`DGX_Stack_DuoSlim_Rear_Cable_Gate.stl`](../stls/duo_slim/DGX_Stack_DuoSlim_Rear_Cable_Gate.stl) | `1` | `28.9 g` | Black PETG-CF · Rear face flat (`0.00 cm²`); `4×` rigid `45°` drop-in L-hooks (locked under BOTH `-Z` Horizontal & `+X` Fan-Up gravity!) |
+
+### Duo Top-Cap `v2.5` (`desktop_stack/stls/duo_top/`, `3× Duo` `840 W` Top-Tier `#3`) — **`883.5 g`** Real FDM (**`1×` 1 kg spool!**)
+| STL File | Qty | Real FDM (`3w+18%`) | Notes |
+| :--- | :---: | :---: | :--- |
+| [`DGX_Stack_DuoTop_Monolith_Body.stl`](../stls/duo_top/DGX_Stack_DuoTop_Monolith_Body.stl) | `1` | `769.8 g` | Gray ASA · Front face flat (`231.2 × 142.3 × 229.8 mm`, `0.06 cm² > 48°`, `0` islands); `STACK_PINS_XY` pyramidal feet + **`7.8 mm` ventilated under-floor thermal-break tunnels + `4.1 mm` insulating floor + `15.3°` rear upward Coanda jet deflector hood** + warm-floor-compensated Bay 0/1 scimitar fins |
+| [`DGX_Stack_DuoTop_Side40PPI_Bezel.stl`](../stls/duo_top/DGX_Stack_DuoTop_Side40PPI_Bezel.stl) | `1` | `58.4 g` | Black PETG-CF · Outer louver face flat (`134.1 × 176.0 × 6.6 mm`, `0.00 cm²`); flush lower `7.8 mm` side air-curtain dam blocking rising Tier `#2` plumes |
+| [`DGX_Stack_DuoTop_Orange_FilterGuard.stl`](../stls/duo_top/DGX_Stack_DuoTop_Orange_FilterGuard.stl) | `1` | `25.4 g` | **Signal-Orange PETG** · Guard mesh flat (`134.1 × 176.0 × 3.4 mm`, `0.00 cm²`); `91.2%` open anti-suck-in foam guard + continuous flush orange stripe |
+| [`DGX_Stack_DuoTop_Rear_Cable_Gate.stl`](../stls/duo_top/DGX_Stack_DuoTop_Rear_Cable_Gate.stl) | `1` | `29.9 g` | Black PETG-CF · Rear face flat (`0.00 cm²`); `4×` rigid `45°` drop-in L-hooks aligned cleanly beneath the `15.3°` Coanda hood |
 
 ### Quad (`desktop_stack/stls/quad/`) — **`1,534.2 g`** Real FDM (`2×` 1 kg spools · **`-409.9 g` / `-21.1%`** vs `1,944.1 g` v2.2)
 | STL File | Qty | Real FDM (`3w+18%`) | Notes |

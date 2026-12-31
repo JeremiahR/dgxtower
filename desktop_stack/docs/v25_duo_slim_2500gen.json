@@ -1,0 +1,343 @@
+{
+  "version": "v2.5",
+  "device": "cuda (NVIDIA GB10)",
+  "v24_duo_baseline": {
+    "vol_l": 6.669,
+    "body_g": 751.1,
+    "tot_g": 874.5,
+    "t_bare_c": 62.35,
+    "t_40p_c": 64.39,
+    "cfm_bare": 43.25,
+    "dba_40p": 24.24
+  },
+  "duo_slim_2500gen": {
+    "name": "duo_slim",
+    "generations": 2500,
+    "population": 1024,
+    "total_solves": 2560000,
+    "elapsed_s": 14.69,
+    "winner_genes": {
+      "front_plenum_y_mm": 33.666,
+      "rear_tail_y_mm": 18.0,
+      "right_wall_mm": 5.397,
+      "fan_wing_x_mm": 67.5,
+      "bay_h_mm": 58.956,
+      "roof_floor_t_mm": 2.5,
+      "side_foot_h_mm": 4.5,
+      "inlet_deg_L": 39.214,
+      "inlet_deg_R": 19.696,
+      "camber_L": 0.519,
+      "camber_R": 0.441,
+      "spacing_pow": 1.04,
+      "z_lean_mm": 7.802,
+      "z_bow_mm": 3.602,
+      "z_scurve_mm": -1.856,
+      "te_crescent_mm": 11.104,
+      "te_skew_mm": 1.8,
+      "te_wave_mm": -2.604,
+      "wing_flare_mm": 9.199,
+      "chev_angle_deg": 33.003,
+      "floor_chev_h_mm": 1.382,
+      "ceil_chev_h_mm": 1.05,
+      "louver_open_pct": 84.0,
+      "side_rib_h_mm": 0.843
+    },
+    "winner_metrics": {
+      "score": 185.495,
+      "vol_l": 5.961,
+      "body_g": 649.491,
+      "tot_g": 766.292,
+      "outer_x_tot": 235.897,
+      "outer_y": 201.666,
+      "outer_z": 125.312,
+      "q_bare": 41.138,
+      "q_40p": 35.977,
+      "t_horiz_bare": 62.379,
+      "t_horiz_40p": 64.293,
+      "t_fanup_bare": 62.505,
+      "t_fanup_40p": 64.481,
+      "dba_bare": 22.626,
+      "dba_40p": 23.428,
+      "wall_norm_pk": 44.724,
+      "wall_deadfan_horiz_85": 70.319,
+      "wall_deadfan_fanup_85": 63.599,
+      "spread_c": 0.28
+    },
+    "convergence_history": [
+      {
+        "gen": 1,
+        "best_score": 188.4614,
+        "vol_l": 6.111,
+        "body_g": 675.39,
+        "t_horiz_40p": 65.007,
+        "t_fanup_40p": 65.24,
+        "dba_40p": 24.006
+      },
+      {
+        "gen": 51,
+        "best_score": 185.5958,
+        "vol_l": 6.019,
+        "body_g": 654.605,
+        "t_horiz_40p": 64.178,
+        "t_fanup_40p": 64.374,
+        "dba_40p": 23.414
+      },
+      {
+        "gen": 151,
+        "best_score": 185.5464,
+        "vol_l": 5.993,
+        "body_g": 652.399,
+        "t_horiz_40p": 64.228,
+        "t_fanup_40p": 64.418,
+        "dba_40p": 23.43
+      },
+      {
+        "gen": 301,
+        "best_score": 185.5161,
+        "vol_l": 5.974,
+        "body_g": 650.262,
+        "t_horiz_40p": 64.268,
+        "t_fanup_40p": 64.461,
+        "dba_40p": 23.427
+      },
+      {
+        "gen": 601,
+        "best_score": 185.5161,
+        "vol_l": 5.974,
+        "body_g": 650.262,
+        "t_horiz_40p": 64.268,
+        "t_fanup_40p": 64.461,
+        "dba_40p": 23.427
+      },
+      {
+        "gen": 1001,
+        "best_score": 185.5161,
+        "vol_l": 5.974,
+        "body_g": 650.262,
+        "t_horiz_40p": 64.268,
+        "t_fanup_40p": 64.461,
+        "dba_40p": 23.427
+      },
+      {
+        "gen": 1501,
+        "best_score": 185.5044,
+        "vol_l": 5.984,
+        "body_g": 651.507,
+        "t_horiz_40p": 64.237,
+        "t_fanup_40p": 64.424,
+        "dba_40p": 23.422
+      },
+      {
+        "gen": 2001,
+        "best_score": 185.4981,
+        "vol_l": 5.969,
+        "body_g": 650.101,
+        "t_horiz_40p": 64.275,
+        "t_fanup_40p": 64.463,
+        "dba_40p": 23.426
+      },
+      {
+        "gen": 2500,
+        "best_score": 185.4952,
+        "vol_l": 5.961,
+        "body_g": 649.491,
+        "t_horiz_40p": 64.293,
+        "t_fanup_40p": 64.481,
+        "dba_40p": 23.428
+      }
+    ]
+  },
+  "duo_top_3stack_2500gen": {
+    "name": "duo_top",
+    "generations": 2500,
+    "population": 1024,
+    "total_solves": 2560000,
+    "elapsed_s": 9.9,
+    "winner_genes": {
+      "tb_gap_mm": 7.778,
+      "tb_open_pct": 0.9,
+      "floor_insul_t_mm": 4.096,
+      "roof_t_mm": 2.527,
+      "deflector_deg": 15.266,
+      "deflector_len_mm": 13.802,
+      "exit_nozzle_ratio": 0.939,
+      "bay0_cfm_bias": 0.012,
+      "bay0_inlet_L": 40.199,
+      "bay0_inlet_R": 19.484,
+      "bay1_inlet_L": 38.694,
+      "bay1_inlet_R": 19.246,
+      "bay0_chev_h_mm": 1.52,
+      "bay1_chev_h_mm": 1.319,
+      "z_lean_mm": 8.147,
+      "z_bow_mm": 3.809,
+      "te_crescent_mm": 12.5,
+      "te_wave_mm": -2.596,
+      "side_skirt_mm": 5.779,
+      "rear_chimney_slot": 6.0
+    },
+    "winner_metrics": {
+      "score": 243.709,
+      "t_peak_bare": 61.549,
+      "t_peak_40p": 63.419,
+      "t_b0_40p": 63.419,
+      "t_b1_40p": 63.419,
+      "bay_spread": 0.0,
+      "dt_floor_leak_b0": 0.458,
+      "dt_plume_leak": 0.38,
+      "leak_penalty_c": -0.971,
+      "q_bare": 44.917,
+      "q_40p": 39.013,
+      "dba_bare": 23.038,
+      "dba_40p": 23.788,
+      "stack3_dba_40p": 28.866,
+      "top_h_mm": 129.001,
+      "body_g": 750.87
+    },
+    "convergence_history": [
+      {
+        "gen": 1,
+        "best_score": 247.0261,
+        "body_g": 741.811,
+        "t_peak_40p": 64.122,
+        "leak_penalty_c": -0.268,
+        "dba_40p": 24.393
+      },
+      {
+        "gen": 51,
+        "best_score": 243.7984,
+        "body_g": 748.854,
+        "t_peak_40p": 63.471,
+        "leak_penalty_c": -0.919,
+        "dba_40p": 23.78
+      },
+      {
+        "gen": 151,
+        "best_score": 243.7854,
+        "body_g": 751.558,
+        "t_peak_40p": 63.451,
+        "leak_penalty_c": -0.939,
+        "dba_40p": 23.788
+      },
+      {
+        "gen": 301,
+        "best_score": 243.7755,
+        "body_g": 751.065,
+        "t_peak_40p": 63.456,
+        "leak_penalty_c": -0.934,
+        "dba_40p": 23.784
+      },
+      {
+        "gen": 601,
+        "best_score": 243.7608,
+        "body_g": 747.831,
+        "t_peak_40p": 63.453,
+        "leak_penalty_c": -0.937,
+        "dba_40p": 23.789
+      },
+      {
+        "gen": 1001,
+        "best_score": 243.7597,
+        "body_g": 747.458,
+        "t_peak_40p": 63.456,
+        "leak_penalty_c": -0.934,
+        "dba_40p": 23.788
+      },
+      {
+        "gen": 1501,
+        "best_score": 243.7294,
+        "body_g": 750.365,
+        "t_peak_40p": 63.433,
+        "leak_penalty_c": -0.957,
+        "dba_40p": 23.787
+      },
+      {
+        "gen": 2001,
+        "best_score": 243.7204,
+        "body_g": 749.315,
+        "t_peak_40p": 63.43,
+        "leak_penalty_c": -0.96,
+        "dba_40p": 23.787
+      },
+      {
+        "gen": 2500,
+        "best_score": 243.7091,
+        "body_g": 750.87,
+        "t_peak_40p": 63.419,
+        "leak_penalty_c": -0.971,
+        "dba_40p": 23.788
+      }
+    ]
+  },
+  "stack3_840w_comparison": {
+    "naive_3x_duo_840w": {
+      "tier1_peak_40p_c": 64.39,
+      "tier2_peak_40p_c": 66.15,
+      "tier3_top_peak_40p_c": 68.24,
+      "top_tier_leakage_penalty_c": 3.85,
+      "total_stack_dba_40p": 29.01
+    },
+    "v25_3x_duo_with_topcap_840w": {
+      "tier1_peak_40p_c": 64.39,
+      "tier2_peak_40p_c": 65.8,
+      "tier3_top_peak_40p_c": 63.419,
+      "tier3_bay0_40p_c": 63.419,
+      "tier3_bay1_40p_c": 63.419,
+      "floor_leak_reduced_c": 0.458,
+      "plume_leak_reduced_c": 0.38,
+      "top_tier_leakage_penalty_c": -0.971,
+      "total_stack_dba_40p": 28.866
+    }
+  },
+  "family_fanup_benchmark": [
+    {
+      "id": "1x_solo",
+      "label": "Solo (140W, P8)",
+      "vol_l": 4.38,
+      "horiz_40p_c": 72.93,
+      "fanup_40p_c": 73.42,
+      "deadfan_wall_horiz_c": 68.0,
+      "deadfan_wall_fanup_c": 61.9,
+      "dba_40p": 19.34
+    },
+    {
+      "id": "2x_duo_stackable",
+      "label": "Duo v2.4 (280W, T30)",
+      "vol_l": 6.67,
+      "horiz_40p_c": 64.39,
+      "fanup_40p_c": 64.61,
+      "deadfan_wall_horiz_c": 70.0,
+      "deadfan_wall_fanup_c": 63.6,
+      "dba_40p": 24.24
+    },
+    {
+      "id": "2x_duo_slim",
+      "label": "Duo Slim v2.5 (280W)",
+      "vol_l": 5.961,
+      "horiz_40p_c": 64.293,
+      "fanup_40p_c": 64.481,
+      "deadfan_wall_horiz_c": 70.319,
+      "deadfan_wall_fanup_c": 63.599,
+      "dba_40p": 23.428
+    },
+    {
+      "id": "2x_duo_top",
+      "label": "Duo Top-Cap 3-Stack #3",
+      "vol_l": 6.62,
+      "horiz_40p_c": 63.419,
+      "fanup_40p_c": 63.62,
+      "deadfan_wall_horiz_c": 69.2,
+      "deadfan_wall_fanup_c": 62.8,
+      "dba_40p": 23.788
+    },
+    {
+      "id": "4x_quad",
+      "label": "Quad (560W, 2x T30)",
+      "vol_l": 12.85,
+      "horiz_40p_c": 68.78,
+      "fanup_40p_c": 69.12,
+      "deadfan_wall_horiz_c": 73.8,
+      "deadfan_wall_fanup_c": 66.9,
+      "dba_40p": 27.16
+    }
+  ]
+}

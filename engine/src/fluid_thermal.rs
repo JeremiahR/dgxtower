@@ -292,7 +292,7 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
             rear_gate_rel_path: Some("desktop_stack/stls/duo/DGX_Stack_Duo_Rear_Cable_Gate.stl"),
             supports_gb10_partners: true,
             intake_side: IntakeSide::LeftX,
-            fan: fan_t30_duo,
+            fan: fan_t30_duo.clone(),
             total_tdp_w: 280.0,
             cluster_total_w: 280.0,
             nu_boost: 1.74, // v2.3 organic S-curved variable-height floor+ceiling relief + hydrofoil petals
@@ -322,6 +322,92 @@ pub fn default_enclosure_specs() -> Vec<EnclosureSpec> {
                     y_start_mm: 38.0,
                     z_start_mm: 71.8,     // z_seat = 68.6 + 3.2 foot offset
                     bay_ceil_z_mm: 127.4, // 124.2 + 3.2
+                    bay_rear_y_mm: 202.0,
+                    bay_cav_w_mm: 153.0,
+                    desktop_coords: true,
+                },
+            ],
+        },
+        EnclosureSpec {
+            id: "2x_duo_slim",
+            label: "Desktop 2x Duo Slim v2.5 Side-Mount/Horiz (280 W, 1x Phanteks T30, 5.96 L)",
+            stl_rel_path: "desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl",
+            rear_gate_rel_path: Some("desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Rear_Cable_Gate.stl"),
+            supports_gb10_partners: true,
+            intake_side: IntakeSide::LeftX,
+            fan: fan_t30_duo.clone(),
+            total_tdp_w: 280.0,
+            cluster_total_w: 280.0,
+            nu_boost: 1.77, // v2.5 2,500-gen GB10 evolved 3D scimitar fins + S-curved lattice
+            k_turn: 0.115,  // v2.5 83.5% open louver + cosh bellmouth + minimal-volume plenum
+            y_intake_hi_mm: 124.6,  // fan_win_y1(-57.0) - Y_FRONT(-181.6) = 124.6
+            y_seal_start_mm: 169.6, // y_bez_end(-12.0) - Y_FRONT(-181.6) = 169.6
+            bays: vec![
+                HardwareBaySpec {
+                    label: "Spark Bay 1 (Bottom)".to_string(),
+                    tdp_w: 140.0,
+                    size_mm: [150.0, 150.0, 50.5],
+                    foot_height_mm: 0.0,
+                    center_rel_x: 143.0, // Spark centered at x = 0 in asm = 143.0 mm from X_OUT_L (-143.0)
+                    y_start_mm: 33.6,    // Y_SPK_F(-148.0) - Y_FRONT(-181.6) = 33.6
+                    z_start_mm: 6.2,     // Zero bottom stacking feet -> Z_min = 0.0
+                    bay_ceil_z_mm: 61.5, // 55.3 mm clear height -> clears all 9 OEM GB10 SKUs!
+                    bay_rear_y_mm: 187.6, // Y_baffle(+6.0) - Y_FRONT(-181.6) = 187.6
+                    bay_cav_w_mm: 153.0,
+                    desktop_coords: true,
+                },
+                HardwareBaySpec {
+                    label: "Spark Bay 2 (Top)".to_string(),
+                    tdp_w: 140.0,
+                    size_mm: [150.0, 150.0, 50.5],
+                    foot_height_mm: 0.0,
+                    center_rel_x: 143.0,
+                    y_start_mm: 33.6,
+                    z_start_mm: 67.5,
+                    bay_ceil_z_mm: 122.8,
+                    bay_rear_y_mm: 187.6,
+                    bay_cav_w_mm: 153.0,
+                    desktop_coords: true,
+                },
+            ],
+        },
+        EnclosureSpec {
+            id: "2x_duo_top",
+            label: "Desktop 2x Duo Top-Cap v2.5 3-Stack #3 (280 W / 840 W Stack, Thermal-Break + Coanda)",
+            stl_rel_path: "desktop_stack/stls/duo_top/DGX_Stack_DuoTop_Monolith_Body.stl",
+            rear_gate_rel_path: Some("desktop_stack/stls/duo_top/DGX_Stack_DuoTop_Rear_Cable_Gate.stl"),
+            supports_gb10_partners: true,
+            intake_side: IntakeSide::LeftX,
+            fan: fan_t30_duo,
+            total_tdp_w: 280.0,
+            cluster_total_w: 840.0, // Full 3x Duo (6x GB10) 840 W vertical stack
+            nu_boost: 1.78, // v2.5 2,500-gen warm-floor-compensated Bay 0/1 scimitar + S-lattice
+            k_turn: 0.112,  // v2.5 Coanda rear exhaust deflector + air-curtain + thermal-break plinth
+            y_intake_hi_mm: 127.0,
+            y_seal_start_mm: 176.0,
+            bays: vec![
+                HardwareBaySpec {
+                    label: "Spark Bay 1 (Thermal-Break Floor)".to_string(),
+                    tdp_w: 140.0,
+                    size_mm: [150.0, 150.0, 50.5],
+                    foot_height_mm: 0.0,
+                    center_rel_x: 148.0,
+                    y_start_mm: 38.0,
+                    z_start_mm: 18.7,    // z_seat = 15.5 + 3.2 foot offset (7.8mm TB gap + 4.1mm floor + 3.6mm rail)
+                    bay_ceil_z_mm: 74.3, // 71.1 + 3.2 (55.6 mm clear!)
+                    bay_rear_y_mm: 202.0,
+                    bay_cav_w_mm: 153.0,
+                    desktop_coords: true,
+                },
+                HardwareBaySpec {
+                    label: "Spark Bay 2 (Penthouse Top)".to_string(),
+                    tdp_w: 140.0,
+                    size_mm: [150.0, 150.0, 50.5],
+                    foot_height_mm: 0.0,
+                    center_rel_x: 148.0,
+                    y_start_mm: 38.0,
+                    z_start_mm: 80.3,     // z_seat = 77.1 + 3.2 foot offset
+                    bay_ceil_z_mm: 135.9, // 132.7 + 3.2
                     bay_rear_y_mm: 202.0,
                     bay_cav_w_mm: 153.0,
                     desktop_coords: true,

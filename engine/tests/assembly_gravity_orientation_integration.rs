@@ -1421,3 +1421,234 @@ fn test_printed_wall_heat_and_fan_failure_safety() {
     }
     let _ = std::fs::remove_dir_all(&tmp);
 }
+
+/// Helper to restore Duo Slim body (`X=[-143.0,+87.3]`, `Y=[-181.6,+20.0]`, `Z=[0.0,125.4]`).
+fn restore_duo_slim_body(mesh: &StlMesh) -> StlMesh {
+    let rot = mesh.transformed(|p| [p[0], p[2], -p[1]]);
+    let dx = -143.0 - rot.bbox_min[0];
+    let dy = -181.6 - rot.bbox_min[1];
+    let dz = 0.0 - rot.bbox_min[2];
+    rot.transformed(|p| [p[0] + dx, p[1] + dy, p[2] + dz])
+}
+
+/// Helper to restore Duo Slim gate (`X_max=+82.8`, `Y_max=+35.0`, `Z_min=0.8`).
+fn restore_duo_slim_gate(mesh: &StlMesh) -> StlMesh {
+    let rot = mesh.transformed(|p| [p[0], -p[2], p[1]]);
+    let dx = 82.8 - rot.bbox_max[0];
+    let dy = 35.0 - rot.bbox_max[1];
+    let dz = 0.8 - rot.bbox_min[2];
+    rot.transformed(|p| [p[0] + dx, p[1] + dy, p[2] + dz])
+}
+
+/// Helper to restore Duo Slim bezel/guard (`X_min`, `Y=[-181.6,-12.0]`, `Z=[0..125.4]`).
+fn restore_duo_slim_bezel(mesh: &StlMesh, x_min_asm: f64) -> StlMesh {
+    let rot = mesh.transformed(|p| [p[2], p[1], -p[0]]);
+    let dx = x_min_asm - rot.bbox_min[0];
+    let y_mid = 0.5 * (-181.6 + -12.0);
+    let dy = y_mid - 0.5 * (rot.bbox_min[1] + rot.bbox_max[1]);
+    let dz = 0.5 * 125.4 - 0.5 * (rot.bbox_min[2] + rot.bbox_max[2]);
+    rot.transformed(|p| [p[0] + dx, p[1] + dy, p[2] + dz])
+}
+
+#[test]
+fn test_dual_orientation_fan_up_and_3stack_v25() {
+    let repo = repo_root();
+    let load = |rel: &str| StlMesh::load(&repo.join(rel)).expect(rel);
+
+    let clip_raw = load("desktop_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl");
+
+    // -------------------------------------------------------------------------
+    // PART 1: FAMILY-WIDE DUAL-ORIENTATION GRAVITY TEST (-Z HORIZONTAL & +X FAN-UP)
+    // Tests Solo, Duo, Duo Slim, Duo Top, and Quad under BOTH desk orientations!
+    // -------------------------------------------------------------------------
+    struct ModCase<'a> {
+        name: &'a str,
+        body: StlMesh,
+        gate: StlMesh,
+        bezel: StlMesh,
+        guard: StlMesh,
+        clip: StlMesh,
+        foam_box: ([f64; 3], [f64; 3]),
+        spark_seats: Vec<f64>,
+        y_spk_f: f64,
+        y_rear: f64,
+    }
+
+    let solo_body = restore_desktop_body(&load("desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl"));
+    let solo_gate = restore_desktop_gate(&load("desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl"), 0.8);
+    let solo_bez  = restore_desktop_bezel(&load("desktop_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Bezel.stl"), -158.0, -30.0, 84.0);
+    let solo_grd  = restore_desktop_bezel(&load("desktop_stack/stls/solo/DGX_Stack_Solo_Orange_FilterGuard.stl"), -151.4, -30.0, 84.0);
+    let solo_clip = restore_clip_assembly(&clip_raw, -94.9, 24.0);
+
+    let duo_body = restore_desktop_body(&load("desktop_stack/stls/duo/DGX_Stack_Duo_Monolith_Body.stl"));
+    let duo_gate = restore_desktop_gate(&load("desktop_stack/stls/duo/DGX_Stack_Duo_Rear_Cable_Gate.stl"), 0.8);
+    let duo_bez  = restore_desktop_bezel(&load("desktop_stack/stls/duo/DGX_Stack_Duo_Side40PPI_Bezel.stl"), -158.0, -10.0, 128.0);
+    let duo_grd  = restore_desktop_bezel(&load("desktop_stack/stls/duo/DGX_Stack_Duo_Orange_FilterGuard.stl"), -151.4, -10.0, 128.0);
+    let duo_clip = restore_clip_assembly(&clip_raw, -84.3, 44.0);
+
+    let slim_body = restore_duo_slim_body(&load("desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl"));
+    let slim_gate = restore_duo_slim_gate(&load("desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Rear_Cable_Gate.stl"));
+    let slim_bez  = restore_duo_slim_bezel(&load("desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Side40PPI_Bezel.stl"), -153.0);
+    let slim_grd  = restore_duo_slim_bezel(&load("desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Orange_FilterGuard.stl"), -146.4);
+    let slim_clip = restore_clip_assembly(&clip_raw, -84.3, 42.0).transformed(|p| [p[0], p[1] - 10.0, p[2]]);
+
+    let top_body = restore_desktop_body(&load("desktop_stack/stls/duo_top/DGX_Stack_DuoTop_Monolith_Body.stl"));
+    let top_gate = restore_desktop_gate(&load("desktop_stack/stls/duo_top/DGX_Stack_DuoTop_Rear_Cable_Gate.stl"), 9.4);
+    let top_bez  = restore_desktop_bezel(&load("desktop_stack/stls/duo_top/DGX_Stack_DuoTop_Side40PPI_Bezel.stl"), -158.0, -10.0, 135.3);
+    let top_grd  = restore_desktop_bezel(&load("desktop_stack/stls/duo_top/DGX_Stack_DuoTop_Orange_FilterGuard.stl"), -151.4, -10.0, 135.3);
+    let top_clip = restore_clip_assembly(&clip_raw, -84.3, 52.0);
+
+    let quad_body = restore_desktop_body(&load("desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl"));
+    let quad_gate = restore_desktop_gate(&load("desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl"), 0.8);
+    let quad_bez  = restore_desktop_bezel(&load("desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl"), -158.0, -10.0, 246.6);
+    let quad_grd  = restore_desktop_bezel(&load("desktop_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl"), -151.4, -10.0, 246.6);
+    let quad_clip = restore_clip_assembly(&clip_raw, -84.3, 94.0);
+
+    let cases = vec![
+        ModCase {
+            name: "1x_solo", body: solo_body, gate: solo_gate, bezel: solo_bez, guard: solo_grd, clip: solo_clip,
+            foam_box: ([-155.3, -132.0 - 29.0, 12.0], [-151.7, -132.0 + 29.0, 72.0]),
+            spark_seats: vec![14.5], y_spk_f: -148.0, y_rear: 30.0,
+        },
+        ModCase {
+            name: "2x_duo", body: duo_body.clone(), gate: duo_gate.clone(), bezel: duo_bez.clone(), guard: duo_grd.clone(), clip: duo_clip.clone(),
+            foam_box: ([-155.3, -121.0 - 45.0, 16.0], [-151.7, -121.0 + 45.0, 112.0]),
+            spark_seats: vec![7.0, 68.6], y_spk_f: -148.0, y_rear: 30.0,
+        },
+        ModCase {
+            name: "2x_duo_slim", body: slim_body.clone(), gate: slim_gate, bezel: slim_bez, guard: slim_grd, clip: slim_clip,
+            foam_box: ([-150.3, -117.5 - 45.0, 16.0], [-146.7, -117.5 + 45.0, 110.0]),
+            spark_seats: vec![6.2, 67.5], y_spk_f: -148.0, y_rear: 20.0,
+        },
+        ModCase {
+            name: "2x_duo_top", body: top_body.clone(), gate: top_gate.clone(), bezel: top_bez.clone(), guard: top_grd.clone(), clip: top_clip.clone(),
+            foam_box: ([-155.3, -121.0 - 45.0, 24.0], [-151.7, -121.0 + 45.0, 120.0]),
+            spark_seats: vec![15.5, 77.1], y_spk_f: -148.0, y_rear: 30.0,
+        },
+        ModCase {
+            name: "4x_quad", body: quad_body, gate: quad_gate, bezel: quad_bez, guard: quad_grd, clip: quad_clip,
+            foam_box: ([-155.3, -121.0 - 45.0, 16.0], [-151.7, -121.0 + 45.0, 230.0]),
+            spark_seats: vec![6.2, 66.7, 127.2, 187.7], y_spk_f: -148.0, y_rear: 30.0,
+        },
+    ];
+
+    println!("\n=== v2.5 DUAL-ORIENTATION (-Z HORIZONTAL & +X FAN-UP) GRAVITY & LOCK AUDIT ===");
+    for c in &cases {
+        let roi_rear_lo = [-110.0, c.y_rear - 22.0, -5.0];
+        let roi_rear_hi = [88.0, c.y_rear + 38.0, c.body.bbox_max[2] + 10.0];
+
+        // 1. Seated 0 collisions (Body vs Gate, Body vs Clip, Gate vs Clip)
+        let seat_bg = count_mesh_intersections_in_roi(&c.body, &c.gate, roi_rear_lo, roi_rear_hi);
+        let seat_bc = count_mesh_intersections_in_roi(&c.body, &c.clip, roi_rear_lo, roi_rear_hi);
+        let seat_gc = count_mesh_intersections_in_roi(&c.gate, &c.clip, roi_rear_lo, roi_rear_hi);
+        assert_eq!(seat_bg + seat_bc + seat_gc, 0, "{}: seated collision (bg={}, bc={}, gc={})!", c.name, seat_bg, seat_bc, seat_gc);
+
+        // 2. Horizontal (-Z gravity) retention: Gate & Clip rest solidly on pocket bottoms; +Y pull-out locked!
+        let gate_grav_z = c.gate.transformed(|p| [p[0], p[1], p[2] - 0.65]);
+        let clip_grav_z = c.clip.transformed(|p| [p[0], p[1], p[2] - 0.65]);
+        let gate_pull_y = c.gate.transformed(|p| [p[0], p[1] + 2.2, p[2]]);
+        let clip_pull_y = c.clip.transformed(|p| [p[0], p[1] + 2.2, p[2]]);
+        let hz_g = count_mesh_intersections_in_roi(&c.body, &gate_grav_z, roi_rear_lo, roi_rear_hi);
+        let hz_c = count_mesh_intersections_in_roi(&c.body, &clip_grav_z, roi_rear_lo, roi_rear_hi);
+        let py_g = count_mesh_intersections_in_roi(&c.body, &gate_pull_y, roi_rear_lo, roi_rear_hi);
+        let py_c = count_mesh_intersections_in_roi(&c.body, &clip_pull_y, roi_rear_lo, roi_rear_hi);
+        assert!(hz_g > 0 && hz_c > 0 && py_g > 0 && py_c > 0, "{}: Horizontal lock failed!", c.name);
+
+        // 3. SIDE-MOUNT FAN-UP (+X GRAVITY!) retention:
+        //    When standing vertically Fan-Up (-X fan facing UP, +X wall on desk):
+        //    - Rear Gate drops +0.65 mm in +X -> stopped solidly by +X pocket walls!
+        //    - Universal NA-FC1 Clip drops +0.65 mm in +X -> stopped solidly by +X pocket wall!
+        //    - 40 PPI Foam drops +0.85 mm in +X -> supported flat on the Orange Filter-Guard!
+        //    - Internal GB10 Spark drops +1.8 mm in +X -> rests solidly on +X interior wall/ribs!
+        let gate_grav_x = c.gate.transformed(|p| [p[0] + 0.65, p[1], p[2]]);
+        let clip_grav_x = c.clip.transformed(|p| [p[0] + 0.65, p[1], p[2]]);
+        let fx_g = count_mesh_intersections_in_roi(&c.body, &gate_grav_x, roi_rear_lo, roi_rear_hi);
+        let fx_c = count_mesh_intersections_in_roi(&c.body, &clip_grav_x, roi_rear_lo, roi_rear_hi);
+        let foam_seated_hits = count_box_hits(&c.guard, c.foam_box.0, c.foam_box.1)
+            + count_box_hits(&c.bezel, c.foam_box.0, c.foam_box.1);
+        let foam_fanup_rest = count_box_hits(
+            &c.guard,
+            [c.foam_box.0[0] + 0.85, c.foam_box.0[1], c.foam_box.0[2]],
+            [c.foam_box.1[0] + 0.85, c.foam_box.1[1], c.foam_box.1[2]],
+        );
+        let spk_z0 = c.spark_seats[0] + 0.10;
+        let spk_seated = count_box_hits(&c.body, [-75.0, c.y_spk_f + 0.10, spk_z0], [75.0, c.y_spk_f + 150.0, spk_z0 + 50.5]);
+        let spk_fanup_rest = count_box_hits(&c.body, [-75.0 + 2.0, c.y_spk_f + 0.10, spk_z0], [75.0 + 2.0, c.y_spk_f + 150.0, spk_z0 + 50.5]);
+        assert!(
+            fx_g > 0 && fx_c > 0 && foam_seated_hits == 0 && foam_fanup_rest > 0 && spk_seated == 0 && spk_fanup_rest > 0,
+            "{}: Fan-Up (+X gravity) check failed (fx_g={}, fx_c={}, foam_s={}, foam_r={}, spk_s={}, spk_r={})!",
+            c.name, fx_g, fx_c, foam_seated_hits, foam_fanup_rest, spk_seated, spk_fanup_rest
+        );
+
+        // 4. Clean 1.0 mm stepped pull-up-and-out removal (works identically in Horizontal AND Fan-Up!)
+        let (g_ins, g_drp) = audit_rigid_dropin_path(&c.body, &c.gate, 5.0, roi_rear_lo, roi_rear_hi);
+        let (c_ins, c_drp) = audit_rigid_dropin_path(&c.body, &c.clip, 5.0, roi_rear_lo, roi_rear_hi);
+        assert_eq!(g_ins + g_drp + c_ins + c_drp, 0, "{}: Stepped removal collided!", c.name);
+
+        println!(
+            "  [PASS] {:12} | Horiz(-Z): Gate={} Clip={} | FanUp(+X): Gate={} Clip={} FoamGuard={} SparkWall={} | PullOut(+Y): Gate={} Clip={} | SteppedOut=0",
+            c.name, hz_g, hz_c, fx_g, fx_c, foam_fanup_rest, spk_fanup_rest, py_g, py_c
+        );
+    }
+
+    // -------------------------------------------------------------------------
+    // PART 2: DUO SLIM DEDICATED +X SIDE-MOUNT FEET COPLANARITY & STANCE AUDIT
+    // -------------------------------------------------------------------------
+    let x_feet_max = slim_body.bbox_max[0];
+    assert!(
+        (x_feet_max - 87.30).abs() < 0.08,
+        "Duo Slim +X feet plane expected +87.30 mm, got {:.2}",
+        x_feet_max
+    );
+    // Verify all 4 corner feet hit the desk plane X >= 87.20 mm!
+    let foot_centers = [(-164.0, 18.0), (-164.0, 107.4), (-2.0, 18.0), (-2.0, 107.4)];
+    for &(fy, fz) in &foot_centers {
+        let fh = count_box_hits(&slim_body, [87.15, fy - 4.0, fz - 4.0], [87.40, fy + 4.0, fz + 4.0]);
+        assert!(fh > 0, "Duo Slim +X foot at ({}, {}) missing desk contact!", fy, fz);
+    }
+    // Verify open 4.5 mm breathing gap strictly between the feet (X = 83.4 .. 87.0, Y = -140..-24)
+    let gap_hits = count_box_hits(&slim_body, [83.4, -140.0, 26.0], [87.0, -24.0, 98.0]);
+    assert_eq!(gap_hits, 0, "Duo Slim +X under-wall breathing gap blocked ({} hits)!", gap_hits);
+    println!(
+        "  [PASS] Duo Slim +X Side-Mount Feet: 4/4 coplanar at X={:.2} mm (4.5 mm breathing gap, 162×89.4 mm stance)",
+        x_feet_max
+    );
+
+    // -------------------------------------------------------------------------
+    // PART 3: FULL 3x DUO (840 W) STACK WITH EVOLVED DUO TOP-CAP (#3) INTEGRATION
+    // -------------------------------------------------------------------------
+    let z_d2 = 128.0;
+    let z_t3 = 256.0;
+    let d2_body = duo_body.transformed(|p| [p[0], p[1], p[2] + z_d2]);
+    let d2_gate = duo_gate.transformed(|p| [p[0], p[1], p[2] + z_d2]);
+    let d2_bez  = duo_bez.transformed(|p| [p[0], p[1], p[2] + z_d2]);
+    let d2_clip = duo_clip.transformed(|p| [p[0], p[1], p[2] + z_d2]);
+
+    let t3_body = top_body.transformed(|p| [p[0], p[1], p[2] + z_t3]);
+    let t3_gate = top_gate.transformed(|p| [p[0], p[1], p[2] + z_t3]);
+    let t3_bez  = top_bez.transformed(|p| [p[0], p[1], p[2] + z_t3]);
+
+    // 1. Zero inter-tier collisions between Duo #2 and Duo Top (#3)
+    assert_eq!(count_mesh_intersections_in_roi(&d2_body, &t3_body, [-149.0, -187.0, z_t3 - 5.0], [85.0, 32.0, z_t3 + 4.0]), 0);
+    assert_eq!(count_mesh_intersections_in_roi(&d2_bez,  &t3_bez,  [-159.0, -187.0, z_t3 - 4.0], [-147.0, -8.0, z_t3 + 4.0]), 0);
+    assert_eq!(count_mesh_intersections_in_roi(&d2_gate, &t3_gate, [-90.0, 12.0, z_t3 - 10.0], [86.0, 48.0, z_t3 + 25.0]), 0);
+
+    // 2. Duo Top locks onto Duo #2 under -Z gravity AND resists lateral shear!
+    let t3_grav = t3_body.transformed(|p| [p[0], p[1], p[2] - 0.65]);
+    let t3_shear = t3_body.transformed(|p| [p[0] + 1.5, p[1], p[2]]);
+    assert!(count_mesh_intersections_in_roi(&d2_body, &t3_grav,  [-149.0, -187.0, z_t3 - 5.0], [85.0, 32.0, z_t3 + 2.0]) > 0);
+    assert!(count_mesh_intersections_in_roi(&d2_body, &t3_shear, [-149.0, -187.0, z_t3 - 5.0], [85.0, 32.0, z_t3 + 2.0]) > 0);
+
+    // 3. Duo Top 7.8 mm ventilated under-floor thermal-break air-gap tunnel is 100% open front-to-back!
+    let tb_tunnel_hits = count_box_hits(&t3_body, [-60.0, -185.0, z_t3 + 1.0], [50.0, 29.0, z_t3 + 6.8]);
+    assert_eq!(tb_tunnel_hits, 0, "Duo Top under-floor thermal-break tunnel obstructed ({} hits)!", tb_tunnel_hits);
+
+    // 4. Duo #2 Rear Gate & NA-FC1 Clip extract cleanly in-situ WITHOUT unstacking Duo Top (#3)!
+    let (g2_i, g2_d) = audit_rigid_dropin_path(&t3_body, &d2_gate, 5.0, [-90.0, 12.0, z_t3 - 35.0], [86.0, 80.0, z_t3 + 15.0]);
+    let (c2_i, c2_d) = audit_rigid_dropin_path(&t3_body, &d2_clip, 5.0, [-108.0, 12.0, z_t3 - 90.0], [-78.0, 80.0, z_t3 + 10.0]);
+    assert_eq!(g2_i + g2_d + c2_i + c2_d, 0, "Duo #2 Gate/Clip collided with Duo Top during in-situ removal!");
+
+    println!(
+        "  [PASS] 3x Duo (840 W) Stack + Duo Top (#3): Inter-tier=0 hits | Pyramidal lock=PASS | 7.8 mm Under-Floor Thermal-Break Tunnel=0 hits (100% open!) | Duo #2 in-situ Gate/NA-FC1 removal=0 hits"
+    );
+}
