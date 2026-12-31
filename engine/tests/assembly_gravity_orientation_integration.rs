@@ -208,7 +208,7 @@ fn measure_stl_fdm_section_properties(
 fn test_gravity_orientation_nothing_falls_out_and_up_and_out_removal() {
     let repo = repo_root();
     let clip_raw = StlMesh::load(
-        &repo.join("desktop_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl"),
+        &repo.join("dgx_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl"),
     )
     .expect("load NA-FC1 Rear Clip STL");
 
@@ -281,10 +281,10 @@ fn test_gravity_orientation_nothing_falls_out_and_up_and_out_removal() {
     let mods = [
         ModCheck {
             id: "1x_solo",
-            body_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
-            gate_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
-            bezel_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Bezel.stl",
-            guard_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Orange_FilterGuard.stl",
+            body_rel: "dgx_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
+            gate_rel: "dgx_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
+            bezel_rel: "dgx_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Bezel.stl",
+            guard_rel: "dgx_stack/stls/solo/DGX_Stack_Solo_Orange_FilterGuard.stl",
             z_top: 84.0,
             z_gate_min: 0.8,
             y_bez_end: -30.0,
@@ -297,10 +297,10 @@ fn test_gravity_orientation_nothing_falls_out_and_up_and_out_removal() {
         },
         ModCheck {
             id: "2x_duo",
-            body_rel: "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl",
-            gate_rel: "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl",
-            bezel_rel: "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Side40PPI_Bezel.stl",
-            guard_rel: "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Orange_FilterGuard.stl",
+            body_rel: "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl",
+            gate_rel: "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl",
+            bezel_rel: "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Side40PPI_Bezel.stl",
+            guard_rel: "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Orange_FilterGuard.stl",
             z_top: 128.0,
             z_gate_min: 0.8,
             y_bez_end: -10.0,
@@ -313,10 +313,10 @@ fn test_gravity_orientation_nothing_falls_out_and_up_and_out_removal() {
         },
         ModCheck {
             id: "4x_quad",
-            body_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
-            gate_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
-            bezel_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
-            guard_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl",
+            body_rel: "dgx_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
+            gate_rel: "dgx_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
+            bezel_rel: "dgx_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
+            guard_rel: "dgx_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl",
             z_top: 246.6,
             z_gate_min: 0.8,
             y_bez_end: -10.0,
@@ -329,10 +329,10 @@ fn test_gravity_orientation_nothing_falls_out_and_up_and_out_removal() {
         },
         ModCheck {
             id: "msa2_switch_head",
-            body_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
-            gate_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
-            bezel_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl",
-            guard_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl",
+            body_rel: "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
+            gate_rel: "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
+            bezel_rel: "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl",
+            guard_rel: "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl",
             z_top: 144.0,
             z_gate_min: 6.6,
             y_bez_end: -10.0,
@@ -495,7 +495,7 @@ fn test_gravity_orientation_nothing_falls_out_and_up_and_out_removal() {
         let eps = 0.05;
         if m.is_head {
             let tray_raw = StlMesh::load(
-                &repo.join("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl"),
+                &repo.join("dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl"),
             )
             .unwrap();
             let dx = -16.5 - 0.5 * (tray_raw.bbox_min[0] + tray_raw.bbox_max[0]);
@@ -647,8 +647,8 @@ fn test_gravity_orientation_nothing_falls_out_and_up_and_out_removal() {
         );
     }
 
-    // 4. Test ALL 13 `12U Tower` STLs (`tower/stls/*.stl`) for Z=0 print orientation, 0 collisions, gravity (-Z) & extraction!
-    println!("\n--- 1C. All 13 12U Tower STLs (tower/stls/*.stl) Gravity (-Z) & Service Matrix ---");
+    // 4. Test ALL 13 `12U Tower` STLs (`dgx_tower/stls/*.stl`) for Z=0 print orientation, 0 collisions, gravity (-Z) & extraction!
+    println!("\n--- 1C. All 13 12U Tower STLs (dgx_tower/stls/*.stl) Gravity (-Z) & Service Matrix ---");
     let load_tower_z0 = |rel: &str| -> StlMesh {
         let m = StlMesh::load(&repo.join(rel)).unwrap_or_else(|e| panic!("load {rel}: {e}"));
         assert!(m.watertight, "{rel} not watertight");
@@ -656,21 +656,21 @@ fn test_gravity_orientation_nothing_falls_out_and_up_and_out_removal() {
         m
     };
 
-    let t_front_lp = restore_tower_front_plate(&load_tower_z0("tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl"));
-    let t_gb_body = restore_tower_body(&load_tower_z0("tower/stls/GB10_Airflow_Case_Body.stl"));
-    let t_gb_lock = restore_tower_lockbar(&load_tower_z0("tower/stls/GB10_Airflow_Case_Rear_LockBar.stl"), 201.0, 13.0);
-    let t_a2_body = restore_tower_body(&load_tower_z0("tower/stls/MSA2_Airflow_Case_Body.stl"));
-    let t_a2_lock = restore_tower_lockbar(&load_tower_z0("tower/stls/MSA2_Airflow_Case_Rear_LockBar.stl"), 222.5, 8.0);
-    let t_brk_l = restore_tower_bracket_left(&load_tower_z0("tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl"));
-    let t_brk_r = restore_tower_bracket_right(&load_tower_z0("tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl"));
-    let t_bf_base = restore_tower_front_plate(&load_tower_z0("tower/stls/OPTIONAL_Front_Plate_BehindFan_Base.stl"));
-    let t_bf_col = restore_tower_collar(&load_tower_z0("tower/stls/OPTIONAL_Front_Plate_BehindFan_Collar.stl"), -10.02);
-    let t_cage_raw = load_tower_z0("tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage.stl");
+    let t_front_lp = restore_tower_front_plate(&load_tower_z0("dgx_tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl"));
+    let t_gb_body = restore_tower_body(&load_tower_z0("dgx_tower/stls/GB10_Airflow_Case_Body.stl"));
+    let t_gb_lock = restore_tower_lockbar(&load_tower_z0("dgx_tower/stls/GB10_Airflow_Case_Rear_LockBar.stl"), 201.0, 13.0);
+    let t_a2_body = restore_tower_body(&load_tower_z0("dgx_tower/stls/MSA2_Airflow_Case_Body.stl"));
+    let t_a2_lock = restore_tower_lockbar(&load_tower_z0("dgx_tower/stls/MSA2_Airflow_Case_Rear_LockBar.stl"), 222.5, 8.0);
+    let t_brk_l = restore_tower_bracket_left(&load_tower_z0("dgx_tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl"));
+    let t_brk_r = restore_tower_bracket_right(&load_tower_z0("dgx_tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl"));
+    let t_bf_base = restore_tower_front_plate(&load_tower_z0("dgx_tower/stls/OPTIONAL_Front_Plate_BehindFan_Base.stl"));
+    let t_bf_col = restore_tower_collar(&load_tower_z0("dgx_tower/stls/OPTIONAL_Front_Plate_BehindFan_Collar.stl"), -10.02);
+    let t_cage_raw = load_tower_z0("dgx_tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage.stl");
     let t_cage_l = restore_tower_foam_cage(&t_cage_raw, 85.5, 21.0, 44.0);
     let t_cage_r = restore_tower_foam_cage(&t_cage_raw, 168.5, 21.0, 44.0);
-    let t_fc_bez = restore_tower_collar(&load_tower_z0("tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter.stl"), -13.52);
-    let t_router = restore_tower_front_plate(&load_tower_z0("tower/stls/ROUTER_TL-SG108_1U_RackMount.stl"));
-    let t_nafc1_raw = load_tower_z0("tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl");
+    let t_fc_bez = restore_tower_collar(&load_tower_z0("dgx_tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter.stl"), -13.52);
+    let t_router = restore_tower_front_plate(&load_tower_z0("dgx_tower/stls/ROUTER_TL-SG108_1U_RackMount.stl"));
+    let t_nafc1_raw = load_tower_z0("dgx_tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl");
     let t_nafc1_parts = split_connected_components(&t_nafc1_raw);
     assert_eq!(t_nafc1_parts.len(), 2, "1U NA-FC1 STL must contain 2 components (Panel + Drop-In Clip)");
     let t_nafc1_panel = restore_tower_front_plate(&t_nafc1_parts[0]);
@@ -802,7 +802,7 @@ fn test_bolts_nuts_and_fastener_strength_diagnostic() {
         "Module", "Pocket", "X Range (mm)", "Zshnk", "-X mm", "+X mm", "-Y mm", "-Z mm", "+Z mm", "HookMin", "AllMin", "Brch", "Status"
     );
     println!("{}", "-".repeat(142));
-    for m in report.modules.iter().filter(|m| m.assembly_group == "desktop_stack") {
+    for m in report.modules.iter().filter(|m| m.assembly_group == "dgx_stack") {
         for pw in &m.pocket_wall_audits {
             let nx_s = match pw.min_nx_mm {
                 Some(v) => format!("{:6.2}", v),
@@ -848,10 +848,10 @@ fn test_bolts_nuts_and_fastener_strength_diagnostic() {
 
     // 3. Measure REAL Captive-Nut Clamping Wall Thicknesses Directly from Exported STLs!
     let duo_body = restore_desktop_body(
-        &StlMesh::load(&repo.join("desktop_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl")).unwrap(),
+        &StlMesh::load(&repo.join("dgx_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl")).unwrap(),
     );
     let gb_tower_body = restore_tower_body(
-        &StlMesh::load(&repo.join("tower/stls/GB10_Airflow_Case_Body.stl")).unwrap(),
+        &StlMesh::load(&repo.join("dgx_tower/stls/GB10_Airflow_Case_Body.stl")).unwrap(),
     );
     let t_clamp_desk_mm = measure_first_wall_mm(&duo_body, [-121.0, -173.5, 14.5], [1.0, 0.0, 0.0]);
     let t_clamp_desk_rear_mm = measure_first_wall_mm(&duo_body, [-150.0, -18.5, 17.0], [1.0, 0.0, 0.0]);
@@ -998,21 +998,21 @@ fn test_case_impact_and_mount_strength_diagnostics() {
     let repo = repo_root();
 
     // Load all 4 Desktop Body STLs, all 4 Rear Gate STLs, NA-FC1 Clip, and 12U Tower STLs!
-    let solo_body = restore_desktop_body(&StlMesh::load(&repo.join("desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl")).unwrap());
-    let duo_body = restore_desktop_body(&StlMesh::load(&repo.join("desktop_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl")).unwrap());
-    let quad_body = restore_desktop_body(&StlMesh::load(&repo.join("desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl")).unwrap());
-    let head_body = restore_desktop_body(&StlMesh::load(&repo.join("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl")).unwrap());
+    let solo_body = restore_desktop_body(&StlMesh::load(&repo.join("dgx_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl")).unwrap());
+    let duo_body = restore_desktop_body(&StlMesh::load(&repo.join("dgx_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl")).unwrap());
+    let quad_body = restore_desktop_body(&StlMesh::load(&repo.join("dgx_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl")).unwrap());
+    let head_body = restore_desktop_body(&StlMesh::load(&repo.join("dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl")).unwrap());
 
-    let solo_gate = restore_desktop_gate(&StlMesh::load(&repo.join("desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl")).unwrap(), 0.8);
-    let duo_gate = restore_desktop_gate(&StlMesh::load(&repo.join("desktop_stack/stls/duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl")).unwrap(), 0.8);
-    let quad_gate = restore_desktop_gate(&StlMesh::load(&repo.join("desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl")).unwrap(), 0.8);
-    let head_gate = restore_desktop_gate(&StlMesh::load(&repo.join("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl")).unwrap(), 6.6);
-    let clip_stl = restore_clip_assembly(&StlMesh::load(&repo.join("desktop_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl")).unwrap(), -84.3, 0.0);
+    let solo_gate = restore_desktop_gate(&StlMesh::load(&repo.join("dgx_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl")).unwrap(), 0.8);
+    let duo_gate = restore_desktop_gate(&StlMesh::load(&repo.join("dgx_stack/stls/duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl")).unwrap(), 0.8);
+    let quad_gate = restore_desktop_gate(&StlMesh::load(&repo.join("dgx_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl")).unwrap(), 0.8);
+    let head_gate = restore_desktop_gate(&StlMesh::load(&repo.join("dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl")).unwrap(), 6.6);
+    let clip_stl = restore_clip_assembly(&StlMesh::load(&repo.join("dgx_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl")).unwrap(), -84.3, 0.0);
 
-    let twr_gb_body = restore_tower_body(&StlMesh::load(&repo.join("tower/stls/GB10_Airflow_Case_Body.stl")).unwrap());
-    let twr_a2_body = restore_tower_body(&StlMesh::load(&repo.join("tower/stls/MSA2_Airflow_Case_Body.stl")).unwrap());
-    let twr_front_lp = restore_tower_front_plate(&StlMesh::load(&repo.join("tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl")).unwrap());
-    let twr_brk_l = restore_tower_bracket_left(&StlMesh::load(&repo.join("tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl")).unwrap());
+    let twr_gb_body = restore_tower_body(&StlMesh::load(&repo.join("dgx_tower/stls/GB10_Airflow_Case_Body.stl")).unwrap());
+    let twr_a2_body = restore_tower_body(&StlMesh::load(&repo.join("dgx_tower/stls/MSA2_Airflow_Case_Body.stl")).unwrap());
+    let twr_front_lp = restore_tower_front_plate(&StlMesh::load(&repo.join("dgx_tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl")).unwrap());
+    let twr_brk_l = restore_tower_bracket_left(&StlMesh::load(&repo.join("dgx_tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl")).unwrap());
 
     let (solo_v_cm3, solo_g) = real_fdm_mass_g(&solo_body, 1.07);
     let (duo_v_cm3, duo_g) = real_fdm_mass_g(&duo_body, 1.07);
@@ -1250,16 +1250,16 @@ fn test_case_impact_and_mount_strength_diagnostics() {
 fn test_flagship_2x_duo_plus_head_full_stack_world_integration() {
     let repo = repo_root();
     let duo_body = restore_desktop_body(
-        &StlMesh::load(&repo.join("desktop_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl"))
+        &StlMesh::load(&repo.join("dgx_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl"))
             .unwrap(),
     );
     let duo_gate = restore_desktop_gate(
-        &StlMesh::load(&repo.join("desktop_stack/stls/duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl"))
+        &StlMesh::load(&repo.join("dgx_stack/stls/duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl"))
             .unwrap(),
         0.8,
     );
     let duo_bezel = restore_desktop_bezel(
-        &StlMesh::load(&repo.join("desktop_stack/stls/duo_classic/DGX_Stack_Duo_Side40PPI_Bezel.stl"))
+        &StlMesh::load(&repo.join("dgx_stack/stls/duo_classic/DGX_Stack_Duo_Side40PPI_Bezel.stl"))
             .unwrap(),
         -158.0,
         -10.0,
@@ -1267,7 +1267,7 @@ fn test_flagship_2x_duo_plus_head_full_stack_world_integration() {
     );
     let duo_guard = restore_desktop_bezel(
         &StlMesh::load(
-            &repo.join("desktop_stack/stls/duo_classic/DGX_Stack_Duo_Orange_FilterGuard.stl"),
+            &repo.join("dgx_stack/stls/duo_classic/DGX_Stack_Duo_Orange_FilterGuard.stl"),
         )
         .unwrap(),
         -151.4,
@@ -1276,13 +1276,13 @@ fn test_flagship_2x_duo_plus_head_full_stack_world_integration() {
     );
     let head_body = restore_desktop_body(
         &StlMesh::load(
-            &repo.join("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl"),
+            &repo.join("dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl"),
         )
         .unwrap(),
     );
     let head_bezel = restore_desktop_bezel(
         &StlMesh::load(
-            &repo.join("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl"),
+            &repo.join("dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl"),
         )
         .unwrap(),
         -158.0,
@@ -1291,14 +1291,14 @@ fn test_flagship_2x_duo_plus_head_full_stack_world_integration() {
     );
     let head_gate = restore_desktop_gate(
         &StlMesh::load(
-            &repo.join("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl"),
+            &repo.join("dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl"),
         )
         .unwrap(),
         6.6,
     );
     let clip = restore_clip_assembly(
         &StlMesh::load(
-            &repo.join("desktop_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl"),
+            &repo.join("dgx_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl"),
         )
         .unwrap(),
         -84.3,
@@ -1455,7 +1455,7 @@ fn test_dual_orientation_fan_up_and_3stack_v25() {
     let repo = repo_root();
     let load = |rel: &str| StlMesh::load(&repo.join(rel)).expect(rel);
 
-    let clip_raw = load("desktop_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl");
+    let clip_raw = load("dgx_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl");
 
     // -------------------------------------------------------------------------
     // PART 1: FAMILY-WIDE DUAL-ORIENTATION GRAVITY TEST (-Z HORIZONTAL & +X FAN-UP)
@@ -1474,28 +1474,28 @@ fn test_dual_orientation_fan_up_and_3stack_v25() {
         y_rear: f64,
     }
 
-    let solo_body = restore_desktop_body(&load("desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl"));
-    let solo_gate = restore_desktop_gate(&load("desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl"), 0.8);
-    let solo_bez  = restore_desktop_bezel(&load("desktop_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Bezel.stl"), -158.0, -30.0, 84.0);
-    let solo_grd  = restore_desktop_bezel(&load("desktop_stack/stls/solo/DGX_Stack_Solo_Orange_FilterGuard.stl"), -151.4, -30.0, 84.0);
+    let solo_body = restore_desktop_body(&load("dgx_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl"));
+    let solo_gate = restore_desktop_gate(&load("dgx_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl"), 0.8);
+    let solo_bez  = restore_desktop_bezel(&load("dgx_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Bezel.stl"), -158.0, -30.0, 84.0);
+    let solo_grd  = restore_desktop_bezel(&load("dgx_stack/stls/solo/DGX_Stack_Solo_Orange_FilterGuard.stl"), -151.4, -30.0, 84.0);
     let solo_clip = restore_clip_assembly(&clip_raw, -94.9, 24.0);
 
-    let duo_body = restore_desktop_body(&load("desktop_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl"));
-    let duo_gate = restore_desktop_gate(&load("desktop_stack/stls/duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl"), 0.8);
-    let duo_bez  = restore_desktop_bezel(&load("desktop_stack/stls/duo_classic/DGX_Stack_Duo_Side40PPI_Bezel.stl"), -158.0, -10.0, 128.0);
-    let duo_grd  = restore_desktop_bezel(&load("desktop_stack/stls/duo_classic/DGX_Stack_Duo_Orange_FilterGuard.stl"), -151.4, -10.0, 128.0);
+    let duo_body = restore_desktop_body(&load("dgx_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl"));
+    let duo_gate = restore_desktop_gate(&load("dgx_stack/stls/duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl"), 0.8);
+    let duo_bez  = restore_desktop_bezel(&load("dgx_stack/stls/duo_classic/DGX_Stack_Duo_Side40PPI_Bezel.stl"), -158.0, -10.0, 128.0);
+    let duo_grd  = restore_desktop_bezel(&load("dgx_stack/stls/duo_classic/DGX_Stack_Duo_Orange_FilterGuard.stl"), -151.4, -10.0, 128.0);
     let duo_clip = restore_clip_assembly(&clip_raw, -84.3, 44.0);
 
-    let slim_h_body = restore_duo_slim_body(&load("desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl"), -182.2, -3.2);
-    let slim_gate   = restore_duo_slim_gate(&load("desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Rear_Cable_Gate.stl"));
-    let slim_bez    = restore_duo_slim_bezel(&load("desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Side40PPI_Bezel.stl"), -153.0, -182.2, 127.2);
-    let slim_grd    = restore_duo_slim_bezel(&load("desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Orange_FilterGuard.stl"), -146.4, -182.2, 127.2);
+    let slim_h_body = restore_duo_slim_body(&load("dgx_stack/stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl"), -182.2, -3.2);
+    let slim_gate   = restore_duo_slim_gate(&load("dgx_stack/stls/duo_slim/DGX_Stack_DuoSlim_Rear_Cable_Gate.stl"));
+    let slim_bez    = restore_duo_slim_bezel(&load("dgx_stack/stls/duo_slim/DGX_Stack_DuoSlim_Side40PPI_Bezel.stl"), -153.0, -182.2, 127.2);
+    let slim_grd    = restore_duo_slim_bezel(&load("dgx_stack/stls/duo_slim/DGX_Stack_DuoSlim_Orange_FilterGuard.stl"), -146.4, -182.2, 127.2);
     let slim_clip   = restore_clip_assembly(&clip_raw, -84.3, 42.0).transformed(|p| [p[0], p[1] - 4.0, p[2]]);
 
     // Dedicated Vertical Fan-Up `duo_slim_vert/` with RE-ORIENTED +X-GRAVITY French-cleat locks!
-    let slim_v_body = restore_duo_slim_body(&load("desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Monolith_Body.stl"), -181.6, 0.0);
+    let slim_v_body = restore_duo_slim_body(&load("dgx_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Monolith_Body.stl"), -181.6, 0.0);
     let slim_v_gate = {
-        let m = load("desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Rear_Cable_Gate.stl");
+        let m = load("dgx_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Rear_Cable_Gate.stl");
         let rot = m.transformed(|p| [p[0], -p[2], p[1]]);
         let dx = 82.8 - rot.bbox_max[0];
         let dy = 35.0 - rot.bbox_max[1];
@@ -1503,20 +1503,20 @@ fn test_dual_orientation_fan_up_and_3stack_v25() {
         rot.transformed(|p| [p[0] + dx, p[1] + dy, p[2] + dz])
     };
     let slim_v_clip = {
-        let m = load("desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_NAFC1_Rear_Clip.stl");
+        let m = load("dgx_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_NAFC1_Rear_Clip.stl");
         let rot = m.transformed(|p| [p[0], -p[2], p[1]]);
         let dx = -77.0 - rot.bbox_max[0];
         let dy = 49.4 - rot.bbox_max[1];
         let dz = 36.8 - rot.bbox_min[2];
         rot.transformed(|p| [p[0] + dx, p[1] + dy, p[2] + dz])
     };
-    let slim_v_bez  = restore_duo_slim_bezel(&load("desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Side40PPI_Bezel.stl"), -153.0, -181.6, 125.4);
-    let slim_v_grd  = restore_duo_slim_bezel(&load("desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Orange_FilterGuard.stl"), -146.4, -181.6, 125.4);
+    let slim_v_bez  = restore_duo_slim_bezel(&load("dgx_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Side40PPI_Bezel.stl"), -153.0, -181.6, 125.4);
+    let slim_v_grd  = restore_duo_slim_bezel(&load("dgx_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Orange_FilterGuard.stl"), -146.4, -181.6, 125.4);
 
-    let quad_body = restore_desktop_body(&load("desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl"));
-    let quad_gate = restore_desktop_gate(&load("desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl"), 0.8);
-    let quad_bez  = restore_desktop_bezel(&load("desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl"), -158.0, -10.0, 246.6);
-    let quad_grd  = restore_desktop_bezel(&load("desktop_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl"), -151.4, -10.0, 246.6);
+    let quad_body = restore_desktop_body(&load("dgx_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl"));
+    let quad_gate = restore_desktop_gate(&load("dgx_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl"), 0.8);
+    let quad_bez  = restore_desktop_bezel(&load("dgx_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl"), -158.0, -10.0, 246.6);
+    let quad_grd  = restore_desktop_bezel(&load("dgx_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl"), -151.4, -10.0, 246.6);
     let quad_clip = restore_clip_assembly(&clip_raw, -84.3, 94.0);
 
     let cases = vec![
@@ -1680,15 +1680,15 @@ fn test_flagship_msa2_bottom_plus_2x_duo_slim_top_wired_integration() {
     let repo = repo_root();
     let load = |rel: &str| StlMesh::load(&repo.join(rel)).expect(rel);
 
-    let clip_raw = load("desktop_stack/stls/duo_slim/DGX_Stack_Optional_NAFC1_Rear_Clip.stl");
+    let clip_raw = load("dgx_stack/stls/duo_slim/DGX_Stack_Optional_NAFC1_Rear_Clip.stl");
 
     // Tier 1 (BOTTOM): MS-A2 + Switch Coordination Base (Z = 0.0 .. 144.0)
-    let base_body = restore_desktop_body(&load("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl"));
-    let base_bez  = restore_desktop_bezel(&load("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl"), -158.0, -10.0, 144.0);
-    let base_grd  = restore_desktop_bezel(&load("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl"), -151.4, -10.0, 144.0);
-    let base_gate = restore_desktop_gate(&load("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl"), 6.6);
+    let base_body = restore_desktop_body(&load("dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl"));
+    let base_bez  = restore_desktop_bezel(&load("dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl"), -158.0, -10.0, 144.0);
+    let base_grd  = restore_desktop_bezel(&load("dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl"), -151.4, -10.0, 144.0);
+    let base_gate = restore_desktop_gate(&load("dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl"), 6.6);
     let base_tray = {
-        let m = load("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl");
+        let m = load("dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl");
         let dx = -16.5 - 0.5 * (m.bbox_min[0] + m.bbox_max[0]);
         let dy = 0.5 * (-166.5 + 29.5) - 0.5 * (m.bbox_min[1] + m.bbox_max[1]);
         let dz = 85.5 - m.bbox_min[2];
@@ -1697,10 +1697,10 @@ fn test_flagship_msa2_bottom_plus_2x_duo_slim_top_wired_integration() {
 
     // Tier 2 (MID): Duo Slim #1 seated directly into MS-A2 Base's STACK_PINS_XY top sockets (Z = 144.0 .. 271.2)
     let z_s1 = 144.0;
-    let s1_body_0 = restore_duo_slim_body(&load("desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl"), -182.2, -3.2);
-    let s1_bez_0  = restore_duo_slim_bezel(&load("desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Side40PPI_Bezel.stl"), -153.0, -182.2, 127.2);
-    let s1_grd_0  = restore_duo_slim_bezel(&load("desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Orange_FilterGuard.stl"), -146.4, -182.2, 127.2);
-    let s1_gate_0 = restore_duo_slim_gate(&load("desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Rear_Cable_Gate.stl"));
+    let s1_body_0 = restore_duo_slim_body(&load("dgx_stack/stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl"), -182.2, -3.2);
+    let s1_bez_0  = restore_duo_slim_bezel(&load("dgx_stack/stls/duo_slim/DGX_Stack_DuoSlim_Side40PPI_Bezel.stl"), -153.0, -182.2, 127.2);
+    let s1_grd_0  = restore_duo_slim_bezel(&load("dgx_stack/stls/duo_slim/DGX_Stack_DuoSlim_Orange_FilterGuard.stl"), -146.4, -182.2, 127.2);
+    let s1_gate_0 = restore_duo_slim_gate(&load("dgx_stack/stls/duo_slim/DGX_Stack_DuoSlim_Rear_Cable_Gate.stl"));
     let s1_clip_0 = restore_clip_assembly(&clip_raw, -84.3, 42.0).transformed(|p| [p[0], p[1] - 4.0, p[2]]);
 
     let s1_body = s1_body_0.transformed(|p| [p[0], p[1], p[2] + z_s1 + 0.05]);

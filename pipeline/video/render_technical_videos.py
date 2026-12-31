@@ -6,13 +6,13 @@ TECHNICAL FLYAROUND & 3D THERMAL FLOW VIDEO PIPELINE (Cycles OPTIX on spark-1..4
 Renders two clean, zero-marketing, engineering-focused 1080p @ 24fps technical videos
 directly from the verified production STLs in `dgxtower_repo/` + Rust `dgx-ci` thermal data:
 
-  1. `--video desktop` -> `dgxtower_repo/desktop_stack/media/videos/dgx_stack_launch_1080p.mp4` (40s, 960f)
+  1. `--video desktop` -> `dgxtower_repo/dgx_stack/media/videos/dgx_stack_launch_1080p.mp4` (40s, 960f)
        Shot 1 (0-10s):   360° flyaround — 4x Quad + MS-A2 & Switch/NIC Head-Unit (wrap-around 7.2mm louvers)
        Shot 2 (10-20s):  Modular family lineup (1x/2x/4x/MS-A2+SW) + animated interlock & full-length fascia seal
        Shot 3 (20-30s):  Cutaway 3D airflow & 120-min thermal soak — 4x Quad (560 W) & 2x Stack (280 W)
        Shot 4 (30-40s):  Cutaway 3D airflow & thermal flow — MS-A2 + Switch/NIC Head-Unit (175 W, 68.4 CFM)
 
-  2. `--video tower`   -> `dgxtower_repo/tower/media/videos/dgxtower_launch_1080p.mp4` (40s, 960f)
+  2. `--video tower`   -> `dgxtower_repo/dgx_tower/media/videos/dgxtower_launch_1080p.mp4` (40s, 960f)
        Shot 1 (0-10s):   360° flyaround — Complete 12U 10-inch rack cluster (4x GB10 + MS-A2 + SG108 + NA-FC1)
        Shot 2 (10-20s):  Animated exploded 2U GB10 shroud + 40 PPI dust filter & Rear LockBar assembly
        Shot 3 (20-30s):  Cutaway 3D airflow & 120-min 750.1 W thermal soak — 2U GB10 shroud (61.0°C vs 85°C bare)
@@ -35,7 +35,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 ROOT = os.path.abspath(os.path.join(REPO, ".."))
 SLR_DIR = os.path.join(REPO, "pipeline", "slr")
-TOWER_STL_DIR = os.path.join(REPO, "tower", "stls")
+TOWER_STL_DIR = os.path.join(REPO, "dgx_tower", "stls")
 FONTS_DIR = os.path.join(ROOT, "video_pipeline", "fonts")
 BUILD_DIR = os.path.join(REPO, "build", "tech_videos")
 
@@ -73,7 +73,7 @@ def run_render_stage(video: str, f_start: int, f_end: int, samples: int):
 
     # Helpers for loading pre-oriented v2.4 Desktop STLs into canonical operating coordinates
     def desk_p(rel):
-        return os.path.join(REPO, "desktop_stack", "stls", rel)
+        return os.path.join(REPO, "dgx_stack", "stls", rel)
 
     def load_desk_body(rel, z_top, z_shift=0.0):
         tm = trimesh.load(desk_p(rel), force="mesh").copy()
@@ -870,9 +870,9 @@ def run_encode_stage(video: str):
         comp.save(os.path.join(hud_dir, f"frame_{f:04d}.png"), "PNG", compress_level=1)
 
     out_mp4 = (
-        os.path.join(REPO, "desktop_stack", "media", "videos", "dgx_stack_launch_1080p.mp4")
+        os.path.join(REPO, "dgx_stack", "media", "videos", "dgx_stack_launch_1080p.mp4")
         if video == "desktop"
-        else os.path.join(REPO, "tower", "media", "videos", "dgxtower_launch_1080p.mp4")
+        else os.path.join(REPO, "dgx_tower", "media", "videos", "dgxtower_launch_1080p.mp4")
     )
     os.makedirs(os.path.dirname(out_mp4), exist_ok=True)
     cmd = [

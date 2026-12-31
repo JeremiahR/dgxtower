@@ -4,13 +4,13 @@ PERMANENT LIVE-STREAMING CLUSTER RENDER ORCHESTRATOR
 (`dgxtower_repo/pipeline/slr/cluster_render_stream.py`)
 
 Runs sharded Blender Cycles OptiX render jobs across `spark-1..4` and streams
-EVERY completed image back into the stable local repo folder (`desktop_stack/media/...`)
+EVERY completed image back into the stable local repo folder (`dgx_stack/media/...`)
 within ~2 seconds of each frame finishing — NEVER waiting for the entire batch!
 
 Usage:
   python3 pipeline/slr/cluster_render_stream.py \
     --script pipeline/slr/render_quad_hasselblad_30.py \
-    --out-rel desktop_stack/media/interior \
+    --out-rel dgx_stack/media/interior \
     --glob 'INT_*.jpg' \
     --hosts spark-1,spark-2,spark-3,spark-4 \
     --shards 'INT_11..18;INT_19..26;INT_27..33;INT_34..40' \

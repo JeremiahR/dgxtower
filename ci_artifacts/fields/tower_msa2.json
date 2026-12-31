@@ -1,7 +1,7 @@
 {
   "enclosure_id": "tower_msa2",
   "label": "12U Tower MS-A2 Shroud Bay (150 W, 750 W Cluster, 2x ARCTIC P8)",
-  "stl_file": "tower/stls/MSA2_Airflow_Case_Body.stl",
+  "stl_file": "dgx_tower/stls/MSA2_Airflow_Case_Body.stl",
   "stl_sha256": "702f9577210bbe560ddd02faf89daae9d125c814a4d6c219cf68570d0099bc43",
   "grid_dx_mm": 2.0,
   "grid_dims": [

@@ -24,7 +24,7 @@ ROOT = "/home/jeremiah/code/msa2frame"
 REPO = os.path.join(ROOT, "dgxtower_repo")
 SLR_DIR = os.path.join(REPO, "pipeline", "slr")
 FILM_DIR = os.path.join(ROOT, "video_pipeline", "dgx_stack_v24_film")
-OUT_PNG = os.path.join(REPO, "desktop_stack", "media", "renders", "29_windtunnel_4_modules_thermal_slr.png")
+OUT_PNG = os.path.join(REPO, "dgx_stack", "media", "renders", "29_windtunnel_4_modules_thermal_slr.png")
 MM = 0.001
 
 for d in (SLR_DIR, FILM_DIR):

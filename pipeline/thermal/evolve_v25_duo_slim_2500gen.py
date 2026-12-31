@@ -17,7 +17,7 @@ aerodynamic, acoustic, volume/mass & multi-tier thermal-leakage evaluations on N
   3. Family-wide Side-Orientation (Fan-Up) thermal & dead-fan chimney benchmark across
      `Solo`, `Duo`, `Duo Slim`, `Duo Top`, and `Quad`!
 
-Outputs: `desktop_stack/docs/v25_duo_slim_2500gen.json` (full convergence history + exact CAD genes!).
+Outputs: `dgx_stack/docs/v25_duo_slim_2500gen.json` (full convergence history + exact CAD genes!).
 """
 import argparse
 import json
@@ -480,7 +480,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gens", type=int, default=2500)
     ap.add_argument("--pop", type=int, default=1024)
-    ap.add_argument("--out", default="/home/jeremiah/code/msa2frame/dgxtower_repo/desktop_stack/docs/v25_duo_slim_2500gen.json")
+    ap.add_argument("--out", default="/home/jeremiah/code/msa2frame/dgxtower_repo/dgx_stack/docs/v25_duo_slim_2500gen.json")
     args = ap.parse_args()
 
     dev_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU"

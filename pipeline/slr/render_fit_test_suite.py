@@ -9,7 +9,7 @@ PWM wire grooves (`6.2 x 6.4 mm`), rigid drop-in 45-deg L-hook Rear Gates (zero 
 ISO 4032 M4 hex nuts, stacking interlocks, and hardware clearance across EVERY product in the repo!
 
 Plates (`--plates FIT_01,FIT_02,...` or `--plate FIT_12`):
-  Desktop Stack (`desktop_stack/media/fit_tests/`):
+  Desktop Stack (`dgx_stack/media/fit_tests/`):
     - `FIT_01`: `FIT_01_solo80_assembled_wires.jpg`
     - `FIT_02`: `FIT_02_solo80_exploded_dropin.jpg`
     - `FIT_03`: `FIT_03_solo92_assembled_wires.jpg`
@@ -21,7 +21,7 @@ Plates (`--plates FIT_01,FIT_02,...` or `--plate FIT_12`):
     - `FIT_09`: `FIT_09_head_msa2_switch_assembled_wires.jpg`
     - `FIT_10`: `FIT_10_head_msa2_switch_exploded_dropin.jpg`
     - `FIT_11`: `FIT_11_stack_configs_fit_comparison.jpg`
-  12U Tower (`tower/media/fit_tests/`):
+  12U Tower (`dgx_tower/media/fit_tests/`):
     - `FIT_12`: `FIT_12_tower_gb10_msa2_exploded_fit.jpg`
 """
 
@@ -45,8 +45,8 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 ROOT = os.path.abspath(os.path.join(REPO, ".."))
 RAW_DIR = os.path.join(ROOT, "video_pipeline", "renders", "fit_tests")
-DESK_OUT = os.path.join(REPO, "desktop_stack", "media", "fit_tests")
-TOWER_OUT = os.path.join(REPO, "tower", "media", "fit_tests")
+DESK_OUT = os.path.join(REPO, "dgx_stack", "media", "fit_tests")
+TOWER_OUT = os.path.join(REPO, "dgx_tower", "media", "fit_tests")
 MM = 0.001
 
 if SCRIPT_DIR not in sys.path:
@@ -307,7 +307,7 @@ def shoot_jpeg(sc, cam_o, cam_d, plate_key, loc_m, tgt_m, lens_mm=68.0):
 # =============================================================================
 
 def _load_stl_tm(rel: str) -> trimesh.Trimesh:
-    return trimesh.load(os.path.join(REPO, "desktop_stack", "stls", rel), force="mesh").copy()
+    return trimesh.load(os.path.join(REPO, "dgx_stack", "stls", rel), force="mesh").copy()
 
 
 def _restore_custom_body(rel: str, x_min: float, y_front: float, z_top: float) -> trimesh.Trimesh:

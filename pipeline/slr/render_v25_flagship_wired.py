@@ -25,10 +25,10 @@ ROOT = "/home/jeremiah/code/msa2frame"
 REPO = os.path.join(ROOT, "dgxtower_repo")
 SLR_DIR = os.path.join(REPO, "pipeline", "slr")
 FILM_DIR = os.path.join(ROOT, "video_pipeline", "dgx_stack_v24_film")
-OUT_DIR = os.path.join(REPO, "desktop_stack", "media", "renders")
+OUT_DIR = os.path.join(REPO, "dgx_stack", "media", "renders")
 MM = 0.001
 
-for d in (SLR_DIR, FILM_DIR):
+for d in (FILM_DIR, SLR_DIR):
     if d not in sys.path:
         sys.path.insert(0, d)
 
@@ -207,6 +207,9 @@ def build_wired_2x_duo_classic_plus_msa2_top(tag: str, mats: dict, clip_trunk_de
 
 
 def add_walnut_desk(sc, width=4.8, depth=2.8, y_center=0.42):
+    flr = bpy.data.objects.get("AppleStudioFloor")
+    if flr is not None:
+        bpy.data.objects.remove(flr, do_unlink=True)
     m_walnut = V25.make_oiled_walnut_mat()
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, y_center, -0.025))
     desk = bpy.context.active_object
@@ -215,6 +218,78 @@ def add_walnut_desk(sc, width=4.8, depth=2.8, y_center=0.42):
     bpy.ops.object.transform_apply(scale=True)
     desk.data.materials.append(m_walnut)
     return desk
+
+
+def render_hero_00(samples: int):
+    """Hero 00: 4K FULL-FAMILY COVER ON OILED WALNUT TABLE (ALL Models + Stacked DGX Stack + Black-Frame 12U DGX Tower!)."""
+    import render_tower_slr as TWR
+    sc = SP.init_apple_white_studio(samples=samples, res=(3840, 2160))[0]
+    for lnm in ("Tent_FL", "Tent_FR", "Tent_RL", "Tent_RR", "Tent_Top"):
+        lo = bpy.data.objects.get(lnm)
+        if lo and lo.data:
+            lo.data.spread = math.radians(125.0)
+            if lnm != "Tent_Top":
+                lo.location.x *= 1.45
+                lo.location.y *= 1.35
+                lo.location.z = 1.45
+                lo.data.energy *= 1.35
+    # Full 12U Tower + 6 Desktop assemblies (~900+ objects): use CUDA GPU for 100% crash-free BVH builds on GB10!
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    prefs.compute_device_type = "CUDA"
+    prefs.get_devices()
+    for d in prefs.devices:
+        d.use = (d.type == "CUDA")
+    mats = SP.make_user_palette()
+    add_walnut_desk(sc, width=6.4, depth=3.2, y_center=0.55)
+
+    # 1. Solo (4.38 L)
+    r_solo, _ = V25.build_module_assembly("Cov_Solo", "solo", mats, include_nafc1=False)
+    r_solo.location = (-0.820, 0.095, 3.2 * MM)
+    r_solo.rotation_euler = (0.0, 0.0, math.radians(32.0))
+
+    # 2. Duo Slim Vert (5.96 L, Fan-Up on +X feet!)
+    r_vert, _ = V25.build_module_assembly("Cov_Vert", "duo_slim_sidemount", mats, include_nafc1=False)
+    V25.orient_fanup(r_vert, x_bottom_mm=87.3, x_desk_mm=-545.0 - 62.7, y_desk_mm=+90.0, rot_z_deg=24.0)
+
+    # 3. Duo Slim (6.24 L, interlocking top-stand)
+    r_slim, _ = V25.build_module_assembly("Cov_Slim", "duo_slim_horiz", mats, include_nafc1=False)
+    r_slim.location = (-0.285, 0.090, 3.2 * MM)
+    r_slim.rotation_euler = (0.0, 0.0, math.radians(32.0))
+
+    # 4. CENTER HERO: Interlocking Flagship MS-A2 Base + 2x Duo Slim Top (19.98 L, 735 W)!
+    r_flag = bpy.data.objects.new("Cov_Flagship", None)
+    sc.collection.objects.link(r_flag)
+    r_flag.location = (+0.035, 0.085, 3.2 * MM)
+    r_flag.rotation_euler = (0.0, 0.0, math.radians(32.0))
+    rb, _ = C6.build_head_assembly("Cov_FBase", mats, translucent=False)
+    rb.parent = r_flag; rb.location = (0.0, 0.0, 0.0)
+    rs1, _ = V25.build_module_assembly("Cov_FS1", "duo_slim_horiz", mats, include_nafc1=True)
+    rs1.parent = r_flag; rs1.location = (0.0, 0.0, 144.0 * MM)
+    rs2, _ = V25.build_module_assembly("Cov_FS2", "duo_slim_horiz", mats, include_nafc1=False)
+    rs2.parent = r_flag; rs2.location = (0.0, 0.0, (144.0 + 127.2) * MM)
+
+    # 5. Duo Classic (6.67 L)
+    r_cls, _ = V25.build_module_assembly("Cov_Classic", "duo", mats, include_nafc1=False)
+    r_cls.location = (+0.365, 0.090, 3.2 * MM)
+    r_cls.rotation_euler = (0.0, 0.0, math.radians(32.0))
+
+    # 6. Quad (12.85 L, 560 W)
+    r_quad, _ = V25.build_module_assembly("Cov_Quad", "quad", mats, include_nafc1=False)
+    r_quad.location = (+0.675, 0.095, 3.2 * MM)
+    r_quad.rotation_euler = (0.0, 0.0, math.radians(32.0))
+
+    # 7. Black-Frame 12U DGX Tower (40.40 L, with Signal-Orange rear hooks visible!)
+    t_stls = TWR.load_all_tower_stls()
+    t_mats = TWR.make_tower_mats()
+    t_pm = HPC.make_port_and_cable_mats()
+    TWR.build_complete_12u_tower(
+        t_stls, t_mats, t_pm,
+        x_desk_mm=+1060.0, y_desk_mm=+45.0, rot_z_deg=26.0,
+        include_acrylic_left=True, include_acrylic_right=True,
+        include_rear_brackets=True, include_cables=False,
+    )
+
+    V25.shoot(sc, "00_cover_full_family_walnut_table_slr.jpg", (+0.06, -2.75, 0.62), (+0.11, 0.04, 0.245), lens_mm=40.0)
 
 
 def render_hero_01(samples: int):
@@ -276,6 +351,7 @@ def render_hero_04(samples: int):
 
 
 HERO_SHOTS = {
+    0: render_hero_00,
     1: render_hero_01,
     2: render_hero_02,
     3: render_hero_03,

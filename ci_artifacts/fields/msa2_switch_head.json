@@ -1,7 +1,7 @@
 {
   "enclosure_id": "msa2_switch_head",
   "label": "Desktop MS-A2 + Switch/NIC Stackable Head-Unit (175 W, 1x Phanteks T30 120mm)",
-  "stl_file": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
+  "stl_file": "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
   "stl_sha256": "cad9e58e378132b6501f30ab0926c2e4fd32195a87033cd03cb8f2530202bc4e",
   "grid_dx_mm": 2.0,
   "grid_dims": [

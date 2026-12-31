@@ -4,10 +4,10 @@ PUBLICATION FIGURE 8: v2.5 2,500-GEN GPU EVOLUTION, DUAL-ORIENTATION FAN-UP & 3x
 (`/home/jeremiah/code/msa2frame/dgxtower_repo/pipeline/scientific/plot_fig8_v25_evolution_and_fanup.py`)
 
 Reads live data from:
-  - `desktop_stack/docs/v25_duo_slim_2500gen.json`
-  - `desktop_stack/docs/v25_cad_manifest.json`
+  - `dgx_stack/docs/v25_duo_slim_2500gen.json`
+  - `dgx_stack/docs/v25_cad_manifest.json`
   - `ci_report.json`
-and outputs `desktop_stack/media/figures/fig8_v25_duo_slim_2500gen_and_fanup.png` (2400x1500 @ 300 DPI).
+and outputs `dgx_stack/media/figures/fig8_v25_duo_slim_2500gen_and_fanup.png` (2400x1500 @ 300 DPI).
 """
 
 import json
@@ -19,10 +19,10 @@ import matplotlib.pyplot as plt
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
-EVO_JSON = os.path.join(REPO, "desktop_stack", "docs", "v25_duo_slim_2500gen.json")
-CAD_JSON = os.path.join(REPO, "desktop_stack", "docs", "v25_cad_manifest.json")
+EVO_JSON = os.path.join(REPO, "dgx_stack", "docs", "v25_duo_slim_2500gen.json")
+CAD_JSON = os.path.join(REPO, "dgx_stack", "docs", "v25_cad_manifest.json")
 CI_JSON  = os.path.join(REPO, "ci_report.json")
-OUT_PNG  = os.path.join(REPO, "desktop_stack", "media", "figures", "fig8_v25_duo_slim_2500gen_and_fanup.png")
+OUT_PNG  = os.path.join(REPO, "dgx_stack", "media", "figures", "fig8_v25_duo_slim_2500gen_and_fanup.png")
 
 
 def main():

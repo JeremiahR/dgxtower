@@ -28,15 +28,15 @@
       "inputs": [
         "hardware_spec.json",
         "partner_models.json",
-        "desktop_stack/docs/v25_duo_slim_2500gen.json",
+        "dgx_stack/docs/v25_duo_slim_2500gen.json",
         "pipeline/cad/build_stackable_family_cad.py",
         "pipeline/cad/build_v25_duo_variants.py",
         "pipeline/cad/build_winner_cad.py"
       ],
       "outputs": [
-        "desktop_stack/stls/**/*.stl",
-        "desktop_stack/docs/STACKABLE_FAMILY_CAD_AUDIT.json",
-        "desktop_stack/docs/v25_cad_manifest.json"
+        "dgx_stack/stls/**/*.stl",
+        "dgx_stack/docs/STACKABLE_FAMILY_CAD_AUDIT.json",
+        "dgx_stack/docs/v25_cad_manifest.json"
       ],
       "cwd": ".",
       "command": "python3 pipeline/cad/build_stackable_family_cad.py && python3 pipeline/cad/build_v25_duo_variants.py",
@@ -54,7 +54,7 @@
         "partner_models.json",
         "pipeline/cad/build_tower_zero_support_ci.py"
       ],
-      "outputs": ["tower/stls/*.stl"],
+      "outputs": ["dgx_tower/stls/*.stl"],
       "cwd": ".",
       "command": "python3 pipeline/cad/build_tower_zero_support_ci.py",
       "execution": {
@@ -67,8 +67,8 @@
       "description": "Rust 0.20 mm zero-support slicer, watertight manifold, bed-fit & cantilever CI across all 45 STLs (32 Desktop + 13 Tower)",
       "deps": ["cad:desktop", "cad:tower"],
       "inputs": [
-        "desktop_stack/stls/**/*.stl",
-        "tower/stls/*.stl",
+        "dgx_stack/stls/**/*.stl",
+        "dgx_tower/stls/*.stl",
         "engine/Cargo.toml",
         "engine/src/stl.rs",
         "engine/src/slicer_ci.rs"
@@ -79,7 +79,7 @@
       "execution": {
         "kind": "cluster_shard",
         "shards": ["shard-0", "shard-1", "shard-2", "shard-3"],
-        "sync_in": ["Cargo.toml", "Cargo.lock", "engine", "desktop_stack/stls", "tower/stls"],
+        "sync_in": ["Cargo.toml", "Cargo.lock", "engine", "dgx_stack/stls", "dgx_tower/stls"],
         "sync_out": ["ci_artifacts/geometry_shard_{shard_index}.json"],
         "shard_command": "cargo build --release --locked --quiet && ./target/release/dgx-ci verify-geometry --repo . --layer-height 0.20 --shard-index {shard_index} --shard-total {shard_total} --out ci_artifacts/geometry_shard_{shard_index}.json"
       }
@@ -90,8 +90,8 @@
       "description": "Rust 8-assembly mechanics/M4/interlock + 17/17 gravity, dual-orientation Fan-Up, wired flagship & structural diagnostic tests",
       "deps": ["ci:geometry"],
       "inputs": [
-        "desktop_stack/stls/**/*.stl",
-        "tower/stls/*.stl",
+        "dgx_stack/stls/**/*.stl",
+        "dgx_tower/stls/*.stl",
         "engine/src/mechanics_ci.rs",
         "engine/tests/assembly_gravity_orientation_integration.rs"
       ],
@@ -108,8 +108,8 @@
       "description": "Strict 3D NURBS cable-spline occlusion audit (<=2.0 mm arc-length sampling) across Flagship MS-A2+2x Duo Slim (21/21), 2x Duo Classic+Head, Quad+Head, Fit-Tests & 12U Tower",
       "deps": ["ci:mechanics"],
       "inputs": [
-        "desktop_stack/stls/**/*.stl",
-        "tower/stls/*.stl",
+        "dgx_stack/stls/**/*.stl",
+        "dgx_tower/stls/*.stl",
         "pipeline/slr/cable_occlusion_validator.py",
         "pipeline/slr/render_fit_test_suite.py"
       ],
@@ -126,8 +126,8 @@
       "description": "Rust 3D voxelized water-analog BFS, Darcy-Forchheimer 40 PPI airflow, 3D CHT, ASA wall-heat & dead-fan safety solve across all 8 enclosures",
       "deps": ["ci:mechanics"],
       "inputs": [
-        "desktop_stack/stls/**/*.stl",
-        "tower/stls/*.stl",
+        "dgx_stack/stls/**/*.stl",
+        "dgx_tower/stls/*.stl",
         "engine/src/fluid_thermal.rs"
       ],
       "outputs": [
@@ -138,7 +138,7 @@
       "command": "cargo run --release --locked -- verify-physics --repo . --dx 2.0 --out ci_artifacts/physics_report.json",
       "execution": {
         "kind": "cluster_gpu",
-        "sync_in": ["Cargo.toml", "Cargo.lock", "engine", "desktop_stack/stls", "tower/stls"],
+        "sync_in": ["Cargo.toml", "Cargo.lock", "engine", "dgx_stack/stls", "dgx_tower/stls"],
         "sync_out": ["ci_artifacts/physics_report.json", "ci_artifacts/fields"]
       }
     },
@@ -166,8 +166,8 @@
       "deps": ["ci:acoustics", "ci:cables"],
       "inputs": [
         "partner_models.json",
-        "desktop_stack/stls/**/*.stl",
-        "tower/stls/*.stl",
+        "dgx_stack/stls/**/*.stl",
+        "dgx_tower/stls/*.stl",
         "engine/src/partners.rs",
         "engine/src/main.rs"
       ],
@@ -177,7 +177,7 @@
       "execution": {
         "kind": "cluster_shard",
         "shards": ["1x_solo", "2x_duo_stackable", "2x_duo_slim_horiz", "2x_duo_slim_sidemount", "4x_quad", "tower_gb10"],
-        "sync_in": ["Cargo.toml", "Cargo.lock", "engine", "partner_models.json", "desktop_stack/stls", "tower/stls"],
+        "sync_in": ["Cargo.toml", "Cargo.lock", "engine", "partner_models.json", "dgx_stack/stls", "dgx_tower/stls"],
         "sync_out": ["ci_artifacts/partners_shard_{shard_index}.json"],
         "shard_command": "cargo build --release --locked --quiet && ./target/release/dgx-ci verify-partners --repo . --enclosures {shards_csv} --out ci_artifacts/partners_shard_{shard_index}.json"
       }
@@ -191,16 +191,16 @@
         "ci_report.json",
         "ci_artifacts/fields/*.json",
         "partner_models.json",
-        "desktop_stack/docs/v25_duo_slim_2500gen.json",
-        "desktop_stack/docs/v25_cad_manifest.json",
-        "desktop_stack/stls/**/*.stl",
-        "tower/stls/*.stl",
+        "dgx_stack/docs/v25_duo_slim_2500gen.json",
+        "dgx_stack/docs/v25_cad_manifest.json",
+        "dgx_stack/stls/**/*.stl",
+        "dgx_tower/stls/*.stl",
         "pipeline/scientific/gen_scientific_figures.py",
         "pipeline/scientific/plot_fig8_v25_evolution_and_fanup.py"
       ],
       "outputs": [
-        "desktop_stack/media/figures/*.png",
-        "tower/media/figures/*.png"
+        "dgx_stack/media/figures/*.png",
+        "dgx_tower/media/figures/*.png"
       ],
       "cwd": ".",
       "command": "python3 pipeline/scientific/gen_scientific_figures.py && python3 pipeline/scientific/plot_fig8_v25_evolution_and_fanup.py",
@@ -214,23 +214,23 @@
       "description": "Blender Cycles 12-MP (3464x3464) Hasselblad 6x6 architectural interior & monolith studies (10-frame curated edit fanned across 4 Sparks)",
       "deps": ["ci:partners"],
       "inputs": [
-        "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
-        "desktop_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl",
-        "desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
+        "dgx_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
+        "dgx_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl",
+        "dgx_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
         "pipeline/slr/render_quad_hasselblad_30.py",
         "pipeline/slr/cluster_render_stream.py"
       ],
-      "outputs": ["desktop_stack/media/interior/*.jpg"],
+      "outputs": ["dgx_stack/media/interior/*.jpg"],
       "cwd": ".",
-      "command": "python3 pipeline/slr/cluster_render_stream.py --script pipeline/slr/render_quad_hasselblad_30.py --out-rel desktop_stack/media/interior --glob 'INT_*.jpg' --shards 'INT_24B,INT_38,INT_06;INT_14,INT_22;INT_01,INT_11;INT_19,INT_21,CLOSER_10A_OMINOUS'",
+      "command": "python3 pipeline/slr/cluster_render_stream.py --script pipeline/slr/render_quad_hasselblad_30.py --out-rel dgx_stack/media/interior --glob 'INT_*.jpg' --shards 'INT_24B,INT_38,INT_06;INT_14,INT_22;INT_01,INT_11;INT_19,INT_21,CLOSER_10A_OMINOUS'",
       "execution": {
         "kind": "cluster_shard",
         "shards": [
           "INT_24B", "INT_38", "INT_06", "INT_14", "INT_22",
           "INT_01", "INT_11", "INT_19", "INT_21", "CLOSER_10A_OMINOUS"
         ],
-        "sync_in": ["desktop_stack/stls", "pipeline/slr"],
-        "sync_out": ["desktop_stack/media/interior"],
+        "sync_in": ["dgx_stack/stls", "pipeline/slr"],
+        "sync_out": ["dgx_stack/media/interior"],
         "shard_command": "blender --background --python pipeline/slr/render_quad_hasselblad_30.py -- --plates {shards_csv} --samples 112 --res 3464x3464 --backend OPTIX"
       }
     },
@@ -240,16 +240,16 @@
       "description": "Blender Cycles bright-studio fit-test & exploded assembly renders across ALL 6 Desktop models, 12U Tower & ALL stacking configurations (20 plates fanned across 4 Sparks)",
       "deps": ["ci:partners"],
       "inputs": [
-        "desktop_stack/stls/**/*.stl",
-        "tower/stls/*.stl",
+        "dgx_stack/stls/**/*.stl",
+        "dgx_tower/stls/*.stl",
         "pipeline/slr/render_fit_test_suite.py",
         "pipeline/slr/hardware_ports_and_cables.py",
         "pipeline/slr/cable_occlusion_validator.py",
         "pipeline/slr/enable_gb10_optix.py"
       ],
       "outputs": [
-        "desktop_stack/media/fit_tests/*.jpg",
-        "tower/media/fit_tests/*.jpg"
+        "dgx_stack/media/fit_tests/*.jpg",
+        "dgx_tower/media/fit_tests/*.jpg"
       ],
       "cwd": ".",
       "command": "blender --background --python pipeline/slr/render_fit_test_suite.py",
@@ -261,62 +261,66 @@
           "FIT_13", "FIT_14", "FIT_15", "FIT_16", "FIT_17",
           "FIT_18", "FIT_19", "FIT_20", "FIT_21", "FIT_22"
         ],
-        "sync_in": ["desktop_stack/stls", "tower/stls", "pipeline/slr"],
-        "sync_out": ["desktop_stack/media/fit_tests", "tower/media/fit_tests"],
+        "sync_in": ["dgx_stack/stls", "dgx_tower/stls", "pipeline/slr"],
+        "sync_out": ["dgx_stack/media/fit_tests", "dgx_tower/media/fit_tests"],
         "shard_command": "blender --background --python pipeline/slr/render_fit_test_suite.py -- --plates {shards_csv}"
       }
     },
     {
       "id": "slr:desktop",
       "stage": "slr",
-      "description": "Blender Cycles 4K photorealistic SLR studio renders for the Stackable Desktop Monolith family (wired flagships, 6-unit lineup & wind-tunnel, vertical Fan-Up & volumetric sims) writing directly into desktop_stack/media/renders/",
+      "description": "Blender Cycles 4K photorealistic SLR studio renders for the Stackable Desktop Monolith family (wired flagships, 6-unit lineup & wind-tunnel, vertical Fan-Up & volumetric sims) writing directly into dgx_stack/media/renders/",
       "deps": ["sci:figures"],
       "inputs": [
-        "desktop_stack/stls/**/*.stl",
+        "dgx_stack/stls/**/*.stl",
+        "dgx_tower/stls/*.stl",
+        "pipeline/slr/studio_palette.py",
         "pipeline/slr/render_desktop_slr_shard.py",
         "pipeline/slr/render_hyperreal_4k.py",
         "pipeline/slr/render_cat04_cat06_6up_v25.py",
         "pipeline/slr/render_v25_flagship_wired.py",
         "pipeline/slr/render_v25_suite.py",
+        "pipeline/slr/render_tower_slr.py",
         "pipeline/slr/hardware_ports_and_cables.py",
         "pipeline/slr/cable_occlusion_validator.py",
         "pipeline/slr/enable_gb10_optix.py"
       ],
-      "outputs": ["desktop_stack/media/renders/*.jpg"],
+      "outputs": ["dgx_stack/media/renders/*.jpg"],
       "cwd": ".",
       "command": "blender --background --python pipeline/slr/render_desktop_slr_shard.py",
       "execution": {
         "kind": "cluster_shard",
         "shards": [
-          "lineup", "windtunnel",
+          "hero_0", "lineup", "windtunnel",
           "hero_1", "hero_2", "hero_3", "hero_4",
           "suite_1", "suite_2", "suite_3", "suite_5", "suite_6", "suite_7", "suite_9"
         ],
-        "sync_in": ["desktop_stack/stls", "pipeline/slr"],
-        "sync_out": ["desktop_stack/media/renders"],
+        "sync_in": ["dgx_stack/stls", "dgx_tower/stls", "pipeline/slr"],
+        "sync_out": ["dgx_stack/media/renders"],
         "shard_command": "blender --background --python pipeline/slr/render_desktop_slr_shard.py -- --shards {shards_csv}"
       }
     },
     {
       "id": "slr:tower",
       "stage": "slr",
-      "description": "Blender Cycles 4K photorealistic SLR studio renders for the 12U RackMate T2 Tower suite (8 plates fanned across 4 Sparks)",
+      "description": "Blender Cycles 4K photorealistic SLR studio renders for the Black-Frame 12U RackMate T2 Tower suite incl. Dark Omarchy Hero T09 (9 plates fanned across 4 Sparks)",
       "deps": ["sci:figures"],
       "inputs": [
-        "tower/stls/*.stl",
+        "dgx_tower/stls/*.stl",
+        "pipeline/slr/assets/omarchy_dark_orange_bg.png",
         "pipeline/slr/render_tower_slr.py",
         "pipeline/slr/hardware_ports_and_cables.py",
         "pipeline/slr/cable_occlusion_validator.py",
         "pipeline/slr/enable_gb10_optix.py"
       ],
-      "outputs": ["tower/media/renders/*.jpg"],
+      "outputs": ["dgx_tower/media/renders/*.jpg"],
       "cwd": ".",
       "command": "blender --background --python pipeline/slr/render_tower_slr.py",
       "execution": {
         "kind": "cluster_shard",
-        "shards": ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08"],
-        "sync_in": ["tower/stls", "pipeline/slr"],
-        "sync_out": ["tower/media/renders"],
+        "shards": ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09"],
+        "sync_in": ["dgx_tower/stls", "pipeline/slr"],
+        "sync_out": ["dgx_tower/media/renders"],
         "shard_command": "blender --background --python pipeline/slr/render_tower_slr.py -- --plates {shards_csv}"
       }
     },
@@ -327,11 +331,11 @@
       "deps": ["slr:desktop", "slr:tower", "slr:interior", "slr:fit_tests"],
       "inputs": [
         "ci_report.json",
-        "desktop_stack/media/renders/*.jpg",
-        "desktop_stack/media/interior/*.jpg",
-        "desktop_stack/media/figures/*.png",
-        "tower/media/renders/*.jpg",
-        "tower/media/figures/*.png",
+        "dgx_stack/media/renders/*.jpg",
+        "dgx_stack/media/interior/*.jpg",
+        "dgx_stack/media/figures/*.png",
+        "dgx_tower/media/renders/*.jpg",
+        "dgx_tower/media/figures/*.png",
         "pipeline/brochure/unified_specs.py",
         "pipeline/brochure/apply_catalog_callouts.py"
       ],
@@ -349,13 +353,13 @@
       "deps": ["slr:desktop", "slr:tower", "slr:interior"],
       "inputs": [
         "ci_report.json",
-        "desktop_stack/media/renders/*.jpg",
-        "desktop_stack/media/interior/*.jpg",
-        "tower/media/renders/*.jpg",
+        "dgx_stack/media/renders/*.jpg",
+        "dgx_stack/media/interior/*.jpg",
+        "dgx_tower/media/renders/*.jpg",
         "pipeline/brochure/unified_specs.py",
         "pipeline/brochure/build_instagram_carousel.py"
       ],
-      "outputs": ["instagram/*.jpg"],
+      "outputs": ["catalog/instagram/*.jpg"],
       "cwd": ".",
       "command": "uv run --with pillow --with numpy python3 pipeline/brochure/build_instagram_carousel.py",
       "execution": {
@@ -369,13 +373,13 @@
       "deps": ["magazine:catalog", "magazine:instagram"],
       "inputs": [
         "ci_report.json",
-        "desktop_stack/stls/**/*.stl",
-        "tower/stls/*.stl",
+        "dgx_stack/stls/**/*.stl",
+        "dgx_tower/stls/*.stl",
         "pipeline/video/config_v25_release.json",
         "pipeline/video/render_v25_release_clips.py",
         "pipeline/video/run_v25_release_farm.py"
       ],
-      "outputs": ["desktop_stack/media/videos/dgx_v25_release_1080p.mp4"],
+      "outputs": ["dgx_stack/media/videos/dgx_v25_release_1080p.mp4"],
       "cwd": ".",
       "command": "python3 pipeline/video/run_v25_release_farm.py --samples 20",
       "execution": {
@@ -387,8 +391,8 @@
           "v25_07_solo_spotlight",
           "v25_08_whole_family_panout"
         ],
-        "sync_in": ["desktop_stack/stls", "tower/stls", "pipeline/slr", "pipeline/video"],
-        "sync_out": ["desktop_stack/media/videos/dgx_v25_release_1080p.mp4"],
+        "sync_in": ["dgx_stack/stls", "dgx_tower/stls", "pipeline/slr", "pipeline/video"],
+        "sync_out": ["dgx_stack/media/videos/dgx_v25_release_1080p.mp4"],
         "shard_command": "python3 pipeline/video/run_v25_release_farm.py --only {shards_csv} --samples 20"
       }
     },
@@ -399,24 +403,24 @@
       "deps": ["magazine:catalog", "magazine:instagram"],
       "inputs": [
         "ci_report.json",
-        "desktop_stack/stls/**/*.stl",
-        "tower/stls/*.stl",
+        "dgx_stack/stls/**/*.stl",
+        "dgx_tower/stls/*.stl",
         "catalog/*.jpg",
-        "instagram/*.jpg",
+        "catalog/instagram/*.jpg",
         "pipeline/slr/render_tower_slr.py",
         "pipeline/slr/enable_gb10_optix.py",
         "pipeline/video/render_technical_videos.py"
       ],
       "outputs": [
-        "desktop_stack/media/videos/dgx_stack_launch_1080p.mp4",
-        "tower/media/videos/dgxtower_launch_1080p.mp4"
+        "dgx_stack/media/videos/dgx_stack_launch_1080p.mp4",
+        "dgx_tower/media/videos/dgxtower_launch_1080p.mp4"
       ],
       "cwd": ".",
       "command": "blender --background --python pipeline/video/render_technical_videos.py -- --stage render --video desktop && python3 pipeline/video/render_technical_videos.py --stage encode --video desktop && blender --background --python pipeline/video/render_technical_videos.py -- --stage render --video tower && python3 pipeline/video/render_technical_videos.py --stage encode --video tower",
       "execution": {
         "kind": "cluster_gpu",
-        "sync_in": ["ci_report.json", "desktop_stack/stls", "tower/stls", "catalog", "instagram", "desktop_stack/media", "tower/media", "pipeline/slr", "pipeline/video"],
-        "sync_out": ["desktop_stack/media/videos", "tower/media/videos"]
+        "sync_in": ["ci_report.json", "dgx_stack/stls", "dgx_tower/stls", "catalog", "catalog/instagram", "dgx_stack/media", "dgx_tower/media", "pipeline/slr", "pipeline/video"],
+        "sync_out": ["dgx_stack/media/videos", "dgx_tower/media/videos"]
       }
     }
   ]

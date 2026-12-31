@@ -12,7 +12,7 @@
   "crossfade_s": 0.28,
   "music_volume_db": -23.0,
   "hud_tag": "DGX STACK & TOWER v2.5  •  OPEN-SOURCE HARDWARE",
-  "output_video": "/home/jeremiah/code/msa2frame/dgxtower_repo/desktop_stack/media/videos/dgx_v25_release_1080p.mp4",
+  "output_video": "/home/jeremiah/code/msa2frame/dgxtower_repo/dgx_stack/media/videos/dgx_v25_release_1080p.mp4",
   "output_poster": "/home/jeremiah/code/msa2frame/video_pipeline/v25_release_film/DGX_v2.5_Poster_1080p.jpg",
   "chapters": [
     {

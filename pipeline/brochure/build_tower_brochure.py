@@ -657,7 +657,7 @@ def page_03_m4_everywhere_fastening():
         dfg.text((sx0 + 8, by + 36), f"{mm:.1f}mm", font=sans("Black", 18 if sw0 > 110 else 15), fill=tc)
         sx0 += sw0
 
-    # Complete Per-Bay & Full-12U M4 Schedule (Synced 1:1 with tower/docs/PARTS_LIST_BOM.md)
+    # Complete Per-Bay & Full-12U M4 Schedule (Synced 1:1 with dgx_tower/docs/PARTS_LIST_BOM.md)
     sy = by + bh + 38
     dfg.text((px, sy), "CAPTIVE STEEL M4 HEX-NUT & BOLT SCHEDULE (14 NUTS / BAY)", font=mono(True, 14), fill=ORANGE)
     sy += 30
@@ -1279,7 +1279,7 @@ def page_09_print_craft_and_m4_slots():
     dfg.text((sx + 4, 232), "PRE-ORIENTED FLAT ON Z = 0  ·  ZERO SUPPORTS", font=mono(True, 16), fill=ORANGE)
     y = draw_wrapped(
         dfg, sx, 278,
-        "Every single STL in tower/stls/ drops onto the slicer bed pre-oriented with +Z print-up. Pure circular Ø4.4 mm M4 bores (self-bridging CI), diamond-ended EIA rack slots, and 42° gabled M4 hex-nut pockets eliminate support scars entirely.",
+        "Every single STL in dgx_tower/stls/ drops onto the slicer bed pre-oriented with +Z print-up. Pure circular Ø4.4 mm M4 bores (self-bridging CI), diamond-ended EIA rack slots, and 42° gabled M4 hex-nut pockets eliminate support scars entirely.",
         serif(True, 24), INK_DARK, sw, line_gap=10
     )
 

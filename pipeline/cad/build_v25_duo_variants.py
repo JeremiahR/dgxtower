@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
 v2.5 PRODUCTION ZERO-SUPPORT CAD GENERATOR:
-  1. `desktop_stack/stls/duo_slim/` (Horizontal / Top-Stand Layout — 4 STLs):
+  1. `dgx_stack/stls/duo_slim/` (Horizontal / Top-Stand Layout — 4 STLs):
      - `DGX_Stack_DuoSlim_Monolith_Body.stl` (2,500-gen evolved 5.96 L, -Z desk feet, smooth +X wall,
        horizontal -Z gravity French-cleat pockets for Rear Gate & Universal NA-FC1 Clip!)
      - `DGX_Stack_DuoSlim_Side40PPI_Bezel.stl`
      - `DGX_Stack_DuoSlim_Orange_FilterGuard.stl`
      - `DGX_Stack_DuoSlim_Rear_Cable_Gate.stl`
 
-  2. `desktop_stack/stls/duo_slim_vert/` (Dedicated Vertical Fan-Up Side-Mount Layout — 5 STLs):
+  2. `dgx_stack/stls/duo_slim_vert/` (Dedicated Vertical Fan-Up Side-Mount Layout — 5 STLs):
      - `DGX_Stack_DuoSlimVert_Monolith_Body.stl` (2,500-gen evolved 5.96 L, 4 integrated 41° +X bottom
        desk feet for vertical Fan-Up stance, RE-ORIENTED +X-GRAVITY 45° FRENCH-CLEAT POCKETS in the
        upper -X rear bulkhead so BOTH the Vertical Rear Cable Gate AND the Vertical NA-FC1 Remote
@@ -33,8 +33,8 @@ import manifold3d as m3d
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
-REPO_STLS = os.path.join(REPO_ROOT, "desktop_stack", "stls")
-DOCS_DIR = os.path.join(REPO_ROOT, "desktop_stack", "docs")
+REPO_STLS = os.path.join(REPO_ROOT, "dgx_stack", "stls")
+DOCS_DIR = os.path.join(REPO_ROOT, "dgx_stack", "docs")
 PARTNERS_JSON = os.path.join(REPO_ROOT, "partner_models.json")
 EVO_JSON = os.path.join(DOCS_DIR, "v25_duo_slim_2500gen.json")
 

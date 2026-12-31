@@ -1,7 +1,7 @@
 {
   "enclosure_id": "2x_duo_slim_horiz",
   "label": "Desktop 2x Duo Slim Interlocking Top-Stand v2.5 (280 W, 1x Phanteks T30, 6.24 L, STACK_PINS_XY)",
-  "stl_file": "desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl",
+  "stl_file": "dgx_stack/stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl",
   "stl_sha256": "d30e95c323e43e23bb4178ec45c7354035737a419f01792edf812498dd6e1710",
   "grid_dx_mm": 2.0,
   "grid_dims": [

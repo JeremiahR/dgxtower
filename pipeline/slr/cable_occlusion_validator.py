@@ -769,7 +769,7 @@ def get_duo2_head_rear_cable_specs(z_gap_mm: float = 0.6) -> list[dict]:
 
 def _load_duo2_head_stack_meshes(repo_root: str, z_gap_mm: float = 0.6) -> tuple[dict, dict]:
     def desk_p(rel):
-        return os.path.join(repo_root, "desktop_stack", "stls", rel)
+        return os.path.join(repo_root, "dgx_stack", "stls", rel)
 
     def load_body(rel, z_top, z_shift=0.0):
         tm = trimesh.load(desk_p(rel), force="mesh").copy()
@@ -856,7 +856,7 @@ def _load_duo2_head_stack_meshes(repo_root: str, z_gap_mm: float = 0.6) -> tuple
 
 def _load_desktop_stack_meshes(repo_root: str, z_gap_mm: float = 0.0) -> tuple[dict, dict]:
     def desk_p(rel):
-        return os.path.join(repo_root, "desktop_stack", "stls", rel)
+        return os.path.join(repo_root, "dgx_stack", "stls", rel)
 
     def load_body(rel, z_top, z_shift=0.0):
         tm = trimesh.load(desk_p(rel), force="mesh").copy()
@@ -939,7 +939,7 @@ def _validate_fit_test_modules(repo_root: str, step_mm: float = 2.0, clearance_m
     import render_fit_test_suite as FIT
 
     def desk_p(rel):
-        return os.path.join(repo_root, "desktop_stack", "stls", rel)
+        return os.path.join(repo_root, "dgx_stack", "stls", rel)
 
     def load_body(rel, z_top):
         tm = trimesh.load(desk_p(rel), force="mesh").copy()
@@ -1212,7 +1212,7 @@ def get_flagship_msa2_bottom_2x_duo_slim_cable_specs(z_gap_mm: float = 0.0) -> l
 
 def _load_flagship_msa2_bottom_2x_duo_slim_meshes(repo_root: str, z_gap_mm: float = 0.0):
     def desk_p(rel):
-        return os.path.join(repo_root, "desktop_stack", "stls", rel)
+        return os.path.join(repo_root, "dgx_stack", "stls", rel)
 
     def load_body(rel, x_min, y_front, z_top, z_off=0.0):
         tm = trimesh.load(desk_p(rel), force="mesh").copy()

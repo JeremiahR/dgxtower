@@ -3,7 +3,7 @@
 ZERO-SUPPORT 0.20 mm CI-GRADE 12U TOWER CAD BUILDER
 (`pipeline/cad/build_tower_zero_support_ci.py`)
 
-Rebuilds ALL 13 12U RackMate T2 Tower STLs directly into `tower/stls/`
+Rebuilds ALL 13 12U RackMate T2 Tower STLs directly into `dgx_tower/stls/`
 with 100% deterministic, mathematically verified ZERO-SUPPORT FDM printability:
   - EVERY STL pre-oriented flat on Z = 0 (+Z = print up, centered in XY)
   - 0 floating mid-air islands at 0.20 mm layer height
@@ -31,7 +31,7 @@ import trimesh
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
-OUT_DIR = os.path.join(REPO_ROOT, "tower", "stls")
+OUT_DIR = os.path.join(REPO_ROOT, "dgx_tower", "stls")
 ASM_DIR = os.path.join(tempfile.gettempdir(), "dgxtower_tower_zero_support_asm")
 AUDIT_PATH = os.path.join(tempfile.gettempdir(), "dgxtower_tower_zero_support_audit.json")
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -953,7 +953,7 @@ def build_tower_floor_gothic_lattice(
 
 
 def load_tower_cascade(mod_name: str) -> dict:
-    p = os.path.join(REPO_ROOT, "desktop_stack", "docs", "v23_progressive_cascade_1000gen", f"cascade_1000gen_{mod_name}.json")
+    p = os.path.join(REPO_ROOT, "dgx_stack", "docs", "v23_progressive_cascade_1000gen", f"cascade_1000gen_{mod_name}.json")
     with open(p, "r") as f:
         return json.load(f)
 

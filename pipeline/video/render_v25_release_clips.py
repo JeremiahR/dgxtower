@@ -4,7 +4,7 @@ DGX STACK & TOWER v2.5 RELEASE FILM — 1080p CYCLES OPTIX 3D CINEMA CLIP RENDER
 (`pipeline/video/render_v25_release_clips.py`)
 
 Renders all 5 bespoke v2.5 3D animated studio sequences directly from the verified v2.5 STLs
-(`desktop_stack/stls/` & `tower/stls/`), sharded across `spark-1..4`:
+(`dgx_stack/stls/` & `dgx_tower/stls/`), sharded across `spark-1..4`:
   1. `v25_04_duo_slim_reveal`     - Duo Classic vs Duo Slim reveal, orbiting onto 38deg top pinstripes & 45deg sockets
   2. `v25_05_duo_slim_vert`       - Duo Slim Vert Fan-Up orbit -> rear +X-gravity gate & NA-FC1 lift -> passive chimney plume
   3. `v25_06_new_flagship_stack`  - 2x Duo Slim drop onto MS-A2+Switch base (21/21 wired) -> sweep to Dual-Flagship wide

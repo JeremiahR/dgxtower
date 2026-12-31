@@ -1,6 +1,6 @@
 # Simulation & Verification Methodology
 
-This document describes the numerical models, boundary conditions, calibration anchors, porous-media filter equations, and geometric printability checks used to evaluate the `tower/` (12U 10-inch rack) and `desktop_stack/` (`1×`/`2×`/`4×` desktop) enclosures.
+This document describes the numerical models, boundary conditions, calibration anchors, porous-media filter equations, and geometric printability checks used to evaluate the `dgx_tower/` (12U 10-inch rack) and `dgx_stack/` (`1×`/`2×`/`4×` desktop) enclosures.
 
 ---
 
@@ -25,9 +25,9 @@ Specifically:
 
 ### Governing Equations & Discretization
 Each candidate geometry is voxelized onto a uniform 3D Cartesian grid in PyTorch on an NVIDIA GB10 GPU (`cuda:0`):
-- **12U Rack bay sweeps (`tower/docs/CUDA_THERMAL_AND_INTEGRATION_AUDIT.json`):** `64 × 96 × 36` = `221,184` cells per bay (`180 × 210 × 88 mm` domain).
-- **Desktop 100-design optimization (`desktop_stack/docs/EVOLUTION_100_GPU_CHT_RESULTS.json`):** `64 × 64 × 48` = `196,608` cells per candidate across `101` candidates (`19,857,408` total cells solved).
-- **Desktop multi-tier stacking (`desktop_stack/docs/STACKING_THERMAL_SIM.json`):** `48 × 48 × (24 × N_sparks)` cells (up to `221,184` cells for 4-node stacks).
+- **12U Rack bay sweeps (`dgx_tower/docs/CUDA_THERMAL_AND_INTEGRATION_AUDIT.json`):** `64 × 96 × 36` = `221,184` cells per bay (`180 × 210 × 88 mm` domain).
+- **Desktop 100-design optimization (`dgx_stack/docs/EVOLUTION_100_GPU_CHT_RESULTS.json`):** `64 × 64 × 48` = `196,608` cells per candidate across `101` candidates (`19,857,408` total cells solved).
+- **Desktop multi-tier stacking (`dgx_stack/docs/STACKING_THERMAL_SIM.json`):** `48 × 48 × (24 × N_sparks)` cells (up to `221,184` cells for 4-node stacks).
 
 The explicit finite-volume update solves coupled solid conduction, upwind fluid advection, buoyant vertical transport, and convective heat exchange:
 
@@ -54,7 +54,7 @@ The explicit finite-volume update solves coupled solid conduction, upwind fluid 
 Solver conductance and heat-source coefficients were calibrated against three reference operating regimes at `24°C` ambient (`140 W` per GB10):
 1. **Bare stacked fanless reference (`0` external fans):** Pins at the `85.0°C` governor ceiling and throttles to `~70–74%` sustained power.
 2. **Unshrouded open-tray / side-pull reference duct (`120×25 mm` fan, open rear port bay):** Exhibits `~47.7%` parasitic ambient short-circuit leakage around the open port area, reaching `81.7°C` simulated peak die (`2×` desktop) or `85.0°C` (`86.4%` sustained) in open 12U fan trays.
-3. **Sealed co-flow plenum (`tower/` `2× 80×25 mm` ARCTIC P8 per bay @ `75%` PWM):** `30.3 CFM/bay` effective airflow, `61.6°C` simulated GB10 die (`0%` throttling), `57.5°C` MS-A2 CPU, `47.5°C` MS-A2 NVMe.
+3. **Sealed co-flow plenum (`dgx_tower/` `2× 80×25 mm` ARCTIC P8 per bay @ `75%` PWM):** `30.3 CFM/bay` effective airflow, `61.6°C` simulated GB10 die (`0%` throttling), `57.5°C` MS-A2 CPU, `47.5°C` MS-A2 NVMe.
 
 ---
 
@@ -67,10 +67,10 @@ $$P_{\text{fan}}(Q) = P_{\max}\left[1 - \left(\frac{Q}{Q_{\max}}\right)^{1.65}\r
 ### Reference Fan Parameters (`75%` PWM unless noted)
 | Fan Model | Diameter × Depth | $Q_{\max}$ (`CFM`) | $P_{\max}$ (`Pa`) | Base Noise (`dBA`) | Used In |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| ARCTIC P8 PWM PST (`2×` per bay) | `80 × 25 mm` | `35.6` *(pair)* | `11.6` | `23.8` *(10-fan stack)* | `tower/`, `desktop_stack/ 1×` |
+| ARCTIC P8 PWM PST (`2×` per bay) | `80 × 25 mm` | `35.6` *(pair)* | `11.6` | `23.8` *(10-fan stack)* | `dgx_tower/`, `dgx_stack/ 1×` |
 | Noctua NF-A12x25 | `120 × 25 mm` | `54.5` | `21.8` | `20.4` | Desktop reference |
-| Phanteks T30 | `120 × 30 mm` | `71.0` | `31.5` | `23.2` | `desktop_stack/ 2×`, `4×` |
-| Noctua NF-A14x25 G2 | `140 × 25 mm` | `84.5` | `24.6` | `21.5` | `desktop_stack/ 2×` |
+| Phanteks T30 | `120 × 30 mm` | `71.0` | `31.5` | `23.2` | `dgx_stack/ 2×`, `4×` |
+| Noctua NF-A14x25 G2 | `140 × 25 mm` | `84.5` | `24.6` | `21.5` | `dgx_stack/ 2×` |
 | ARCTIC P14 Max | `140 × 27 mm` | `89.0` | `29.8` | `23.8` | Desktop evolution sweep |
 
 For PWM speeds other than `75%`, fan affinity laws scale $Q_{\max} \propto (\text{PWM}/75)$ and $P_{\max} \propto (\text{PWM}/75)^2$.
@@ -87,7 +87,7 @@ $$\Delta P_{\text{filter}} = (1 + 1.45\, d_{\text{load}})\left(\frac{\mu}{K}\, v
 
 where:
 - Air properties at `24°C`: dynamic viscosity $\mu = 1.84 \times 10^{-5}\text{ Pa}\cdot\text{s}$, density $\rho = 1.184\text{ kg/m}^3$.
-- Face velocity: $v_{\text{face}} = \dot{V} / A_{\text{face}}$ (e.g., $A_{\text{face}} = 2 \pi (0.038)^2 = 0.009073\text{ m}^2$ for dual `80 mm` bays in `tower/`).
+- Face velocity: $v_{\text{face}} = \dot{V} / A_{\text{face}}$ (e.g., $A_{\text{face}} = 2 \pi (0.038)^2 = 0.009073\text{ m}^2$ for dual `80 mm` bays in `dgx_tower/`).
 - Reticulated PU foam permeability and inertial coefficients:
   - **`40 PPI`** (pore diameter $\approx 0.64\text{ mm}$, porosity $\varepsilon \approx 0.965$): $K = 1.35 \times 10^{-7}\text{ m}^2$, $\beta = 240\text{ m}^{-1}$.
   - **`30 PPI`** (pore diameter $\approx 0.85\text{ mm}$, porosity $\varepsilon \approx 0.972$): $K = 2.40 \times 10^{-7}\text{ m}^2$, $\beta = 155\text{ m}^{-1}$.
@@ -99,7 +99,7 @@ Die-temperature shifts under reduced airflow $Q_{\text{op}}$ are anchored to the
 
 ## 4. Verifiable Rust CAD & Physics CI Engine (`engine/` / `dgx-ci`)
 
-Every STL in `tower/stls/` and `desktop_stack/stls/` can be independently audited locally or in GitHub Actions using the deterministic Rust CI engine in [`engine/`](engine/):
+Every STL in `dgx_tower/stls/` and `dgx_stack/stls/` can be independently audited locally or in GitHub Actions using the deterministic Rust CI engine in [`engine/`](engine/):
 
 ```bash
 # Run unit tests (synthetic cube, floating sphere, flat bridge, blocked pipe)

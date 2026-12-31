@@ -416,7 +416,7 @@ def main():
     ap.add_argument("--gens", type=int, default=500)
     ap.add_argument("--pop", type=int, default=1024)
     ap.add_argument("--survivors", type=int, default=100)
-    ap.add_argument("--out-dir", default="/home/jeremiah/code/msa2frame/dgxtower_repo/desktop_stack/docs/v23_3d_swept_1000pop")
+    ap.add_argument("--out-dir", default="/home/jeremiah/code/msa2frame/dgxtower_repo/dgx_stack/docs/v23_3d_swept_1000pop")
     args = ap.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
     mods = list(MODULES.keys()) if args.modules == "all" else [m.strip() for m in args.modules.split(",")]

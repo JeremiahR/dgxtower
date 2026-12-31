@@ -28,7 +28,7 @@ import trimesh
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO       = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 ROOT       = os.path.abspath(os.path.join(REPO, ".."))
-OUT_DIR    = os.path.join(REPO, "desktop_stack", "media", "renders")
+OUT_DIR    = os.path.join(REPO, "dgx_stack", "media", "renders")
 _LEGACY_ROOT = "/home/jeremiah/code/msa2frame"
 ASSET_DIR  = (
     os.path.join(ROOT, "desktop_dual_spark", "renders", "hyperreal_4k", "assets")
@@ -57,7 +57,7 @@ def srgb_to_lin(rgb_255):
 
 
 def desk_p(rel):
-    return os.path.join(REPO, "desktop_stack", "stls", rel)
+    return os.path.join(REPO, "dgx_stack", "stls", rel)
 
 
 def load_body(rel, z_top, z_shift=0.0):
@@ -1819,7 +1819,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--shot", default=None, choices=["lineup", "front_winner", "rear_winner", "disassembled"])
     ap.add_argument("--plates", default=None, help="Comma-separated list of shots (lineup,front_winner,rear_winner,disassembled)")
-    ap.add_argument("--out-dir", default=OUT_DIR, help="Output directory (defaults to desktop_stack/media/renders)")
+    ap.add_argument("--out-dir", default=OUT_DIR, help="Output directory (defaults to dgx_stack/media/renders)")
     ap.add_argument("--samples", type=int, default=384)
     ap.add_argument("--res", default="1920x1080")
     args = ap.parse_args(argv)

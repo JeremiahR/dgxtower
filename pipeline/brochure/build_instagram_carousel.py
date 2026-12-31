@@ -22,10 +22,10 @@ REPO = Path(__file__).resolve().parents[2]
 if not (REPO / "ci_report.json").exists():
     REPO = Path("/home/jeremiah/code/msa2frame/dgxtower_repo")
 
-RENDERS_DIR = REPO / "desktop_stack" / "media" / "renders"
-INT_DIR = REPO / "desktop_stack" / "media" / "interior"
-TOWER_DIR = REPO / "tower" / "media" / "renders"
-OUT_JPG_DIR = REPO / "instagram"
+RENDERS_DIR = REPO / "dgx_stack" / "media" / "renders"
+INT_DIR = REPO / "dgx_stack" / "media" / "interior"
+TOWER_DIR = REPO / "dgx_tower" / "media" / "renders"
+OUT_JPG_DIR = REPO / "catalog/instagram"
 os.makedirs(OUT_JPG_DIR, exist_ok=True)
 
 S = 1440
@@ -170,31 +170,32 @@ def save_ig(canvas, ov_sh, ov_fg, name: str):
 
 
 # =============================================================================
-# 12 UNIFIED v2.5 INSTAGRAM SQUARE SLIDES (`1440 x 1440`, REPO ROOT `instagram/`)
+# 12 UNIFIED v2.5 INSTAGRAM SQUARE SLIDES (`1440 x 1440`, REPO ROOT `catalog/instagram/`)
 # =============================================================================
 
 def ig_01_cover():
     fa, tw = _US["flagship_a"], _US["tower_12u"]
-    base, _ = fit_crop(load_img(RENDERS_DIR / "10_hero_wide_penthouse_workspace_slr.jpg"), S, S, fx=0.52, fy=0.50)
-    base = add_vignette(base, top_h=380, bot_h=410, top_a=195, bot_a=235)
+    base, _ = fit_crop(load_img(RENDERS_DIR / "00_cover_full_family_walnut_table_slr.jpg"), S, S, fx=0.52, fy=0.52)
+    base = add_vignette(base, top_h=340, bot_h=410, top_a=185, bot_a=235)
     ov_fg, ov_sh = Image.new("RGBA", (S, S), (0, 0, 0, 0)), Image.new("RGBA", (S, S), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
 
-    dfg.text((64, 54), "RELEASE v2.5 · DESKTOP STACK & 12U TOWER", font=mono(True, 25), fill=ORANGE)
+    dfg.text((64, 54), "RELEASE v2.5 · COMPLETE OPEN-HARDWARE FAMILY", font=mono(True, 25), fill=ORANGE)
     draw_slide_num(dfg, "01", "dark")
 
-    dsh.text((64, 102), "DGX STACK", font=sans("Black", 156), fill=SHADOW)
-    dfg.text((60, 98), "DGX STACK", font=sans("Black", 156), fill=WHITE)
+    dsh.text((64, 102), "DGX STACK", font=sans("Black", 148), fill=SHADOW)
+    dfg.text((60, 98), "DGX STACK", font=sans("Black", 148), fill=WHITE)
+    dfg.text((64, 260), "& 12U DGX TOWER", font=sans("ExtraBold", 56), fill=ORANGE)
 
     dfg.line([(64, S - 295), (S - 64, S - 295)], fill=(255, 255, 255, 115), width=2)
     dfg.line([(64, S - 295), (380, S - 295)], fill=ORANGE, width=6)
 
-    dsh.text((66, S - 262), f"735 W IN {fa['liters_str']}.", font=sans("Black", 74), fill=SHADOW)
-    dfg.text((64, S - 265), f"735 W IN {fa['liters_str']}.", font=sans("Black", 74), fill=WHITE)
-    line2 = f"MS-A2 Base + 2× Duo Slim · {fa['die_bare']:.1f}°C ({fa['die_40p']:.1f}° +40P) · {fa['dba_bare']:.1f} dBA"
+    dsh.text((66, S - 262), f"7 MODELS. {fa['liters_str']} TO {tw['liters_str']}.", font=sans("Black", 64), fill=SHADOW)
+    dfg.text((64, S - 265), f"7 MODELS. {fa['liters_str']} TO {tw['liters_str']}.", font=sans("Black", 64), fill=WHITE)
+    line2 = f"Black ASA · Cool Gray Front · Orange Inner Guard · 45 STLs"
     dsh.text((66, S - 174), line2, font=sans("SemiBold", 32), fill=SHADOW)
     dfg.text((64, S - 176), line2, font=sans("SemiBold", 32), fill=WHITE_SOFT)
-    dfg.text((64, S - 120), f"Half the size of our {tw['liters_str']} 12U Tower · 45 zero-support STLs", font=mono(True, 23), fill=CYAN)
+    dfg.text((64, S - 120), f"Solo · Duo Slim & Vert · Stacked Flagship · Quad · Black 12U Tower", font=mono(True, 22), fill=CYAN)
 
     dfg.rectangle([S - 300, S - 108, S - 64, S - 52], fill=ORANGE)
     dfg.text((S - 270, S - 94), "SWIPE  ->", font=mono(True, 26), fill=WHITE)
@@ -457,7 +458,7 @@ def ig_09_one_cord():
 
 def ig_10_tower_12u_rack():
     tw = _US["tower_12u"]
-    base, _ = fit_crop(load_img(TOWER_DIR / "T01_tower_hero_front_34_slr.jpg"), S, S, fx=0.50, fy=0.50)
+    base, _ = fit_crop(load_img(TOWER_DIR / "T09_tower_dark_omarchy_hero_slr.jpg"), S, S, fx=0.50, fy=0.50)
     base = add_vignette(base, top_h=340, bot_h=380, top_a=200, bot_a=235)
     ov_fg, ov_sh = Image.new("RGBA", (S, S), (0, 0, 0, 0)), Image.new("RGBA", (S, S), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
@@ -494,7 +495,7 @@ def ig_11_stack_vs_tower():
     py, ph = 266, 510
     w1 = S // 2 - 4
     im1, _ = fit_crop(load_img(RENDERS_DIR / "02_hero_front_34_desk_slr.jpg"), w1, ph, fx=0.50, fy=0.50)
-    im2, _ = fit_crop(load_img(TOWER_DIR / "T01_tower_hero_front_34_slr.jpg"), S - w1 - 8, ph, fx=0.50, fy=0.50)
+    im2, _ = fit_crop(load_img(TOWER_DIR / "T09_tower_dark_omarchy_hero_slr.jpg"), S - w1 - 8, ph, fx=0.50, fy=0.50)
     canvas.paste(im1, (0, py))
     canvas.paste(im2, (w1 + 8, py))
     dfg.line([(0, py), (S, py)], fill=ORANGE, width=5)

@@ -50,7 +50,7 @@ All 8 Tower SLR plates render in parallel (2 plates per NVIDIA GB10 Spark) using
 ```bash
 # 1. Sync final STLs & SLR pipeline to all 4 Sparks
 for h in spark-1 spark-2 spark-3 spark-4; do
-  rsync -az /home/jeremiah/code/msa2frame/dgxtower_repo/tower/stls/ $h:/home/jeremiah/code/msa2frame/dgxtower_repo/tower/stls/
+  rsync -az /home/jeremiah/code/msa2frame/dgxtower_repo/dgx_tower/stls/ $h:/home/jeremiah/code/msa2frame/dgxtower_repo/dgx_tower/stls/
   rsync -az /home/jeremiah/code/msa2frame/dgxtower_repo/pipeline/slr/ $h:/home/jeremiah/code/msa2frame/dgxtower_repo/pipeline/slr/
 done
 
@@ -67,4 +67,4 @@ ssh spark-1 'for p in T01 T05; do podman run --rm --device nvidia.com/gpu=all \
 # Repeat concurrently for spark-2 (T02, T06), spark-3 (T03, T07), spark-4 (T04, T08)
 ```
 
-Raw `3200 × 1800` PNGs write outside git to `/home/jeremiah/code/msa2frame/video_pipeline/renders/tower_slr/`. Export retina `2400 × 1350` 4:4:4 JPEGs into `dgxtower_repo/tower/media/renders/` for repository & monograph brochure use.
+Raw `3200 × 1800` PNGs write outside git to `/home/jeremiah/code/msa2frame/video_pipeline/renders/tower_slr/`. Export retina `2400 × 1350` 4:4:4 JPEGs into `dgxtower_repo/dgx_tower/media/renders/` for repository & monograph brochure use.

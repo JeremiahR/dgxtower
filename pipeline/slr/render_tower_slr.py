@@ -57,8 +57,8 @@ import trimesh
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 ROOT = os.path.abspath(os.path.join(REPO, ".."))
-STL_DIR = os.path.join(REPO, "tower", "stls")
-DEFAULT_OUT_DIR = os.path.join(REPO, "tower", "media", "renders")
+STL_DIR = os.path.join(REPO, "dgx_tower", "stls")
+DEFAULT_OUT_DIR = os.path.join(REPO, "dgx_tower", "media", "renders")
 MM = 0.001
 
 if SCRIPT_DIR not in sys.path:
@@ -98,6 +98,7 @@ PLATE_FILES = {
     "T06": "T06_tower_40ppi_filters_compare_slr.jpg",
     "T07": "T07_tower_internal_cutaway_airflow_slr.jpg",
     "T08": "T08_tower_print_lines_m4_detail_slr.jpg",
+    "T09": "T09_tower_dark_omarchy_hero_slr.jpg",
 }
 
 # Exact inverse print-orientation -> 12U assembly coordinate map for all 13 pre-oriented STLs
@@ -233,7 +234,7 @@ def make_tower_mats(layer_strength=0.11):
         "lockbar":    CPL.make_directional_fdm_mat("Twr_LockASA",    (46, 51, 58),   print_axis="Z", rough=0.40, cf_speckle=False, layer_strength=layer_strength),
         "orange_x":   CPL.make_directional_fdm_mat("Twr_OrangeX",    (234, 86, 20),  print_axis="X", rough=0.33, cf_speckle=False, layer_strength=layer_strength),
         "orange_y":   CPL.make_directional_fdm_mat("Twr_OrangeY",    (234, 86, 20),  print_axis="Y", rough=0.33, cf_speckle=False, layer_strength=layer_strength),
-        "alu_t2":     HR.make_metal_mat("Twr_RackAlu",     (202, 206, 212), rough=0.20, metal=0.92, bevel_r=0.00035),
+        "alu_t2":     HR.make_metal_mat("Twr_RackAlu",     (18, 20, 24),    rough=0.28, metal=0.88, bevel_r=0.00035),
         "alu_rail":   HR.make_metal_mat("Twr_RackRailBlk", (32, 35, 40),    rough=0.32, metal=0.84, bevel_r=0.00025),
         "acrylic":    make_clear_acrylic_mat("Twr_ClearAcrylic"),
         "rubber":     HR.make_simple_mat("Twr_RubberFoot", (14, 15, 18),    rough=0.86),
@@ -1013,7 +1014,7 @@ def render_plate(plate_key: str, samples: int, res: tuple, out_dir: str, backend
     fname = PLATE_FILES[plate_key]
     # Full 12U assemblies (~800+ objects) use CUDA GPU for 100% crash-free BVH builds on Blackwell GB10;
     # single/dual-shroud plates use OPTIX hardware RT cores!
-    eff_backend = ("CUDA" if plate_key in ("T01", "T02", "T03", "T07") else "OPTIX") if backend == "AUTO" else backend
+    eff_backend = ("CUDA" if plate_key in ("T01", "T02", "T03", "T07", "T09") else "OPTIX") if backend == "AUTO" else backend
 
     if plate_key == "T01":
         # T01: Full 12U RackMate T2 Tower Hero Front 3/4 beside Coke can, Monstera & Omarchy workstation!
@@ -1311,6 +1312,105 @@ def render_plate(plate_key: str, samples: int, res: tuple, out_dir: str, backend
         if "SodaCan_RearCan" in bpy.data.objects:
             bpy.data.objects["SodaCan_RearCan"].location = (-0.42, +0.28, 0.0)
         shoot(sc, cam_o, cam_d, out_dir, fname, (+0.13, -0.50, 0.148), (+0.01, +0.02, 0.048), lens_mm=68.0)
+
+    elif plate_key == "T09":
+        # T09: Dramatic Dark-Background Black-Frame 12U DGX Tower Hero (matching Orange & Black Omarchy aesthetic!)
+        _MESH_CACHE.clear()
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        sc = bpy.context.scene
+        HR.configure_razor_sharp_cycles(sc, samples=samples, res=res)
+        sc.cycles.adaptive_threshold = 0.008
+        sc.cycles.max_bounces = 8
+        sc.cycles.diffuse_bounces = 4
+        sc.cycles.glossy_bounces = 4
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        prefs.compute_device_type = "CUDA"
+        prefs.get_devices()
+        for d in prefs.devices:
+            d.use = (d.type == "CUDA")
+        sc.cycles.device = "GPU"
+        sc.view_settings.view_transform = "AgX"
+        try:
+            sc.view_settings.look = "AgX - High Contrast"
+        except Exception:
+            pass
+        sc.view_settings.exposure = -0.78
+
+        # Deep obsidian dark studio world
+        world = bpy.data.worlds.new("OmarchyDarkWorld")
+        sc.world = world
+        world.use_nodes = True
+        bg = world.node_tree.nodes.get("Background")
+        bg.inputs["Color"].default_value = (0.012, 0.010, 0.010, 1.0)
+        bg.inputs["Strength"].default_value = 0.25
+
+        # Dark charcoal matte obsidian architectural tabletop (zero blown highlights!)
+        m_desk = bpy.data.materials.new("DarkObsidianDesk")
+        m_desk.use_nodes = True
+        bs = m_desk.node_tree.nodes.get("Principled BSDF")
+        bs.inputs["Base Color"].default_value = (0.018, 0.018, 0.020, 1.0)
+        bs.inputs["Roughness"].default_value = 0.42
+        bs.inputs["Metallic"].default_value = 0.06
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.40, -0.025))
+        desk = bpy.context.active_object; desk.name = "ObsidianDesk"
+        desk.scale = (5.0, 2.8, 0.05); bpy.ops.object.transform_apply(scale=True)
+        desk.data.materials.append(m_desk)
+
+        # Giant Authentic Omarchy Ristretto Dark-Orange-and-Black Architectural Wall Backdrop!
+        bg_path = os.path.join(SCRIPT_DIR, "assets", "omarchy_dark_orange_bg.png")
+        m_wall = bpy.data.materials.new("OmarchyBackdrop")
+        m_wall.use_nodes = True
+        wnt = m_wall.node_tree; wnt.nodes.clear()
+        w_out = wnt.nodes.new("ShaderNodeOutputMaterial")
+        w_em = wnt.nodes.new("ShaderNodeEmission")
+        w_em.inputs["Strength"].default_value = 0.46  # Rich moody dark-orange Omarchy glow behind the black tower!
+        w_img = wnt.nodes.new("ShaderNodeTexImage")
+        if os.path.exists(bg_path):
+            w_img.image = bpy.data.images.load(bg_path, check_existing=True)
+            w_img.extension = "EXTEND"
+            wnt.links.new(w_img.outputs["Color"], w_em.inputs["Color"])
+        else:
+            w_em.inputs["Color"].default_value = (0.04, 0.02, 0.01, 1.0)
+        wnt.links.new(w_em.outputs["Emission"], w_out.inputs["Surface"])
+
+        bpy.ops.mesh.primitive_plane_add(size=1.0, location=(0.0, 1.05, 0.34))
+        wall = bpy.context.active_object; wall.name = "OmarchyWall"
+        wall.scale = (3.40, 1.92, 1.0)
+        wall.rotation_euler = (math.radians(90.0), 0.0, 0.0)
+        bpy.ops.object.transform_apply(scale=True)
+        wall.data.materials.append(m_wall)
+        wall.visible_shadow = False
+
+        # Build the complete Black-Frame 12U DGX Tower angled +36 deg so BOTH front fans & all 5 Signal-Orange back hooks shine!
+        mats = make_tower_mats(layer_strength=0.10)
+        pm = HPC.make_port_and_cable_mats()
+        build_complete_12u_tower(
+            stls, mats, pm, x_desk_mm=+30.0, y_desk_mm=+40.0, rot_z_deg=36.0,
+            include_acrylic_left=True, include_acrylic_right=True,
+            include_rear_brackets=True, include_cables=True,
+        )
+
+        # Sculpted Dark-Studio Lighting: crisp key + warm amber rim with ZERO white glare sheet on clear acrylic!
+        def add_l(nm, loc, tgt, e, sx, sy, col, glossy=True):
+            ld = bpy.data.lights.new(nm, type="AREA")
+            ld.shape = "RECTANGLE"; ld.size = sx; ld.size_y = sy; ld.energy = e; ld.color = col
+            ld.spread = math.radians(74.0)
+            lo = bpy.data.objects.new(nm, ld); sc.collection.objects.link(lo)
+            lo.location = Vector(loc)
+            lo.rotation_euler = (Vector(tgt) - lo.location).to_track_quat("-Z", "Y").to_euler()
+            lo.visible_glossy = glossy
+
+        t_mid = (0.03, 0.04, 0.29)
+        add_l("KeyFrontRight", (+1.10, -1.25, 0.85), t_mid, 92.0, 0.90, 1.25, (0.96, 0.98, 1.00), glossy=True)
+        add_l("KeyFrontLeft",  (-1.30, -0.85, 1.05), t_mid, 56.0, 0.85, 1.15, (1.00, 0.95, 0.90), glossy=False)
+        add_l("OrangeHookRim", (-0.95, +0.42, 0.56), t_mid, 72.0, 0.65, 1.10, (1.00, 0.46, 0.14), glossy=False)
+        add_l("TopStrip",      (+0.04, -0.22, 1.48), t_mid, 42.0, 0.70, 0.55, (1.00, 0.98, 0.96), glossy=True)
+
+        cam_d = bpy.data.cameras.new("CamT09")
+        cam_d.sensor_width = 36.0; cam_d.clip_end = 100.0; cam_d.dof.use_dof = False
+        cam_o = bpy.data.objects.new("CamT09", cam_d)
+        sc.collection.objects.link(cam_o); sc.camera = cam_o
+        shoot(sc, cam_o, cam_d, out_dir, fname, (-0.28, -1.68, 0.36), (+0.02, +0.04, 0.295), lens_mm=50.0)
 
 
 def resolve_plate_key(raw: str) -> str:

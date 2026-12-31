@@ -4,7 +4,7 @@
 (`dgxtower_repo/pipeline/slr/render_interior_cad.py`)
 
 Modern industrial-design clay photography (`2400x1350` retina 4:4:4 JPEGs exported into
-`desktop_stack/media/interior/INT_01..10*.jpg`) of the final v2.3 Option B production STLs:
+`dgx_stack/media/interior/INT_01..10*.jpg`) of the final v2.3 Option B production STLs:
   - `INT_01`: `INT_01_upward_plenum_vaults.jpg`
   - `INT_02`: `INT_02_fan_plenum_arches.jpg`
   - `INT_03`: `INT_03_progressive_vane_cascade.jpg`
@@ -31,7 +31,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 ROOT = os.path.abspath(os.path.join(REPO, ".."))
 RAW_DIR = os.path.join(ROOT, "video_pipeline", "renders", "interior_cad")
-OUT_DIR = os.path.join(REPO, "desktop_stack", "media", "interior")
+OUT_DIR = os.path.join(REPO, "dgx_stack", "media", "interior")
 MM = 0.001
 
 if SCRIPT_DIR not in sys.path:

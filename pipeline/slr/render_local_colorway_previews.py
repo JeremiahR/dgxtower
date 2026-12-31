@@ -15,7 +15,7 @@ from mathutils import Vector
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 ROOT = os.path.abspath(os.path.join(REPO, ".."))
-QUAD_DIR = os.path.join(REPO, "desktop_stack", "stls", "quad")
+QUAD_DIR = os.path.join(REPO, "dgx_stack", "stls", "quad")
 OUT_DIR = os.path.join(ROOT, "video_pipeline", "renders", "local_colorway_previews")
 MM = 0.001
 

@@ -17,8 +17,8 @@
     "all_pass": true,
     "stls": [
       {
-        "file": "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl",
+        "group": "dgx_stack",
         "sha256": "9a10fd72a9a67ef4f3523ac38865116c5a8dbea8ad846a8d26af9e1163cd2e64",
         "manifold": {
           "triangles": 86378,
@@ -88,8 +88,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Orange_FilterGuard.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Orange_FilterGuard.stl",
+        "group": "dgx_stack",
         "sha256": "e0545e8cf5cde33f4c96fe7166483b8b662ac7bb76a258d47150d494304e7507",
         "manifold": {
           "triangles": 1336,
@@ -159,8 +159,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl",
+        "group": "dgx_stack",
         "sha256": "8157987b97618c1d0b3ccf9d97bffb31a4c278a56da09b622f58c98fb84db719",
         "manifold": {
           "triangles": 930,
@@ -230,8 +230,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Side40PPI_Bezel.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Side40PPI_Bezel.stl",
+        "group": "dgx_stack",
         "sha256": "8ac10aa623509903a083e578bc4538d7057e84123bf18c940eb0e300971f44f8",
         "manifold": {
           "triangles": 5482,
@@ -301,8 +301,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/duo_classic/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_classic/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
+        "group": "dgx_stack",
         "sha256": "465e8630a6eee99fc698f24a2ed2747e9a39496e53ffcbb6a62b7e63c1b939bb",
         "manifold": {
           "triangles": 156,
@@ -372,8 +372,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl",
+        "group": "dgx_stack",
         "sha256": "d30e95c323e43e23bb4178ec45c7354035737a419f01792edf812498dd6e1710",
         "manifold": {
           "triangles": 84044,
@@ -443,8 +443,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Orange_FilterGuard.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_slim/DGX_Stack_DuoSlim_Orange_FilterGuard.stl",
+        "group": "dgx_stack",
         "sha256": "f89e664cdca5ece5ac0c79abf55e06f4fbadf44ff841c9677a25845accccc327",
         "manifold": {
           "triangles": 1340,
@@ -514,8 +514,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Rear_Cable_Gate.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_slim/DGX_Stack_DuoSlim_Rear_Cable_Gate.stl",
+        "group": "dgx_stack",
         "sha256": "25c2d03368a7b6b10876891803bbe1e380e9c138ff7a9f0c01cc6480489e19ca",
         "manifold": {
           "triangles": 412,
@@ -585,8 +585,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Side40PPI_Bezel.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_slim/DGX_Stack_DuoSlim_Side40PPI_Bezel.stl",
+        "group": "dgx_stack",
         "sha256": "d689b2ec1f507d1402b635a57828a1129a85ccdfb85388b37243eac029f12e46",
         "manifold": {
           "triangles": 5720,
@@ -656,8 +656,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/duo_slim/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_slim/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
+        "group": "dgx_stack",
         "sha256": "465e8630a6eee99fc698f24a2ed2747e9a39496e53ffcbb6a62b7e63c1b939bb",
         "manifold": {
           "triangles": 156,
@@ -727,8 +727,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Monolith_Body.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Monolith_Body.stl",
+        "group": "dgx_stack",
         "sha256": "669a13beb0b3a65fda8ff3664f85105ffd1e02974b8d7307bd550334558d1f07",
         "manifold": {
           "triangles": 83504,
@@ -798,8 +798,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_NAFC1_Rear_Clip.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_NAFC1_Rear_Clip.stl",
+        "group": "dgx_stack",
         "sha256": "56f5a62861bcf45de5d4cc5d1f78696c7b1c3929a83738e0a5155b7da8b8f2bf",
         "manifold": {
           "triangles": 164,
@@ -869,8 +869,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Orange_FilterGuard.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Orange_FilterGuard.stl",
+        "group": "dgx_stack",
         "sha256": "eef944d7555c5c2878700809051a1a8e00fba629f4cef564aaeef95aa89484b0",
         "manifold": {
           "triangles": 1338,
@@ -940,8 +940,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Rear_Cable_Gate.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Rear_Cable_Gate.stl",
+        "group": "dgx_stack",
         "sha256": "38a382528a06e056e8e88191d5c64def5eb84555cf6949f12a6c3a9ca585650f",
         "manifold": {
           "triangles": 366,
@@ -1011,8 +1011,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Side40PPI_Bezel.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Side40PPI_Bezel.stl",
+        "group": "dgx_stack",
         "sha256": "f7b404a3417d1ba593bdc7ff020a46587901f9a5416b75a7bf462b7300f37dbd",
         "manifold": {
           "triangles": 5712,
@@ -1082,8 +1082,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
+        "group": "dgx_stack",
         "sha256": "cad9e58e378132b6501f30ab0926c2e4fd32195a87033cd03cb8f2530202bc4e",
         "manifold": {
           "triangles": 82852,
@@ -1153,8 +1153,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl",
+        "group": "dgx_stack",
         "sha256": "9b0d1f2129556e2b4c3097ebf8c15c42ef576616b69b22e97f8b5eb04ff2d823",
         "manifold": {
           "triangles": 1336,
@@ -1224,8 +1224,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
+        "group": "dgx_stack",
         "sha256": "136eb6ab161fa18ed2a1b83145551e8139558b753307abfa30a3ed6e9a231d0c",
         "manifold": {
           "triangles": 332,
@@ -1295,8 +1295,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl",
+        "group": "dgx_stack",
         "sha256": "2288d5566d0cbe7f8f51c4c0899c9daf537aca4ae88911dae027bc9788747334",
         "manifold": {
           "triangles": 5544,
@@ -1366,8 +1366,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl",
+        "group": "dgx_stack",
         "sha256": "6c41b540d6f3b491c9a7dc116c0ad8d5cb9c5dc45de6acfcc8a5905ab2402151",
         "manifold": {
           "triangles": 1428,
@@ -1437,8 +1437,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/msa2_switch_head/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/msa2_switch_head/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
+        "group": "dgx_stack",
         "sha256": "465e8630a6eee99fc698f24a2ed2747e9a39496e53ffcbb6a62b7e63c1b939bb",
         "manifold": {
           "triangles": 156,
@@ -1508,8 +1508,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
+        "group": "dgx_stack",
         "sha256": "465e8630a6eee99fc698f24a2ed2747e9a39496e53ffcbb6a62b7e63c1b939bb",
         "manifold": {
           "triangles": 156,
@@ -1579,8 +1579,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/quad/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/quad/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
+        "group": "dgx_stack",
         "sha256": "465e8630a6eee99fc698f24a2ed2747e9a39496e53ffcbb6a62b7e63c1b939bb",
         "manifold": {
           "triangles": 156,
@@ -1650,8 +1650,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
+        "group": "dgx_stack",
         "sha256": "8dda2c87ff4eb971043d5037b16887edc65d865f3094e273a9aa13ed854e23b2",
         "manifold": {
           "triangles": 168140,
@@ -1721,8 +1721,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl",
+        "group": "dgx_stack",
         "sha256": "cad4c2e8ca4574dc26d9342a95a81449cc8d332397255f8c7255fbf97bf38bc0",
         "manifold": {
           "triangles": 2286,
@@ -1792,8 +1792,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
+        "group": "dgx_stack",
         "sha256": "8b303a2a535fc23652be7ae4a3fa185cc9c0a9a4a99391cac2b8f6828ae5f890",
         "manifold": {
           "triangles": 1646,
@@ -1863,8 +1863,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
+        "group": "dgx_stack",
         "sha256": "9cc11cb47c3e117a5893f73238dceca3ba0fc45a8fd6ed7154210c500cf98ff9",
         "manifold": {
           "triangles": 10522,
@@ -1934,8 +1934,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/solo/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/solo/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
+        "group": "dgx_stack",
         "sha256": "465e8630a6eee99fc698f24a2ed2747e9a39496e53ffcbb6a62b7e63c1b939bb",
         "manifold": {
           "triangles": 156,
@@ -2005,8 +2005,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
+        "group": "dgx_stack",
         "sha256": "b26801c537f5453b97d9f59a24156e2aec895ad4967bb3f3fd9484dd1906b7f0",
         "manifold": {
           "triangles": 45898,
@@ -2076,8 +2076,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/solo/DGX_Stack_Solo_Orange_FilterGuard.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/solo/DGX_Stack_Solo_Orange_FilterGuard.stl",
+        "group": "dgx_stack",
         "sha256": "d9486e0a52627f1baeb93213b35b26191e7eb5d6925ca4ede897c7cc7b537649",
         "manifold": {
           "triangles": 1192,
@@ -2147,8 +2147,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
+        "group": "dgx_stack",
         "sha256": "4aa55bfd26f098ec6615044701172a3c8e9576e0b23d80ec73cebcacf4c3f53c",
         "manifold": {
           "triangles": 558,
@@ -2218,8 +2218,8 @@
         "failure_reasons": []
       },
       {
-        "file": "desktop_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Bezel.stl",
-        "group": "desktop_stack",
+        "file": "dgx_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Bezel.stl",
+        "group": "dgx_stack",
         "sha256": "8ecc732fda836510c330795f7114cd19d8d2502b997f70f4098a137916606358",
         "manifold": {
           "triangles": 4676,
@@ -2289,7 +2289,7 @@
         "failure_reasons": []
       },
       {
-        "file": "tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl",
+        "file": "dgx_tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl",
         "group": "tower",
         "sha256": "546d34e240887a3b4c7ced32f0def009e3b58aaecbebf7fd1cf103054beac8d6",
         "manifold": {
@@ -2360,7 +2360,7 @@
         "failure_reasons": []
       },
       {
-        "file": "tower/stls/GB10_Airflow_Case_Body.stl",
+        "file": "dgx_tower/stls/GB10_Airflow_Case_Body.stl",
         "group": "tower",
         "sha256": "967d943c6ccac829ea7945c003705b754a5db2d7390cd605f6cd8fe31101c106",
         "manifold": {
@@ -2431,7 +2431,7 @@
         "failure_reasons": []
       },
       {
-        "file": "tower/stls/GB10_Airflow_Case_Rear_LockBar.stl",
+        "file": "dgx_tower/stls/GB10_Airflow_Case_Rear_LockBar.stl",
         "group": "tower",
         "sha256": "2a775db93598790360573e31783a4a0ce7da43efa8f0a20f8a5e65a21bf0fdae",
         "manifold": {
@@ -2502,7 +2502,7 @@
         "failure_reasons": []
       },
       {
-        "file": "tower/stls/MSA2_Airflow_Case_Body.stl",
+        "file": "dgx_tower/stls/MSA2_Airflow_Case_Body.stl",
         "group": "tower",
         "sha256": "702f9577210bbe560ddd02faf89daae9d125c814a4d6c219cf68570d0099bc43",
         "manifold": {
@@ -2573,7 +2573,7 @@
         "failure_reasons": []
       },
       {
-        "file": "tower/stls/MSA2_Airflow_Case_Rear_LockBar.stl",
+        "file": "dgx_tower/stls/MSA2_Airflow_Case_Rear_LockBar.stl",
         "group": "tower",
         "sha256": "eac86cf640fa2139afacf17d1a119a826f1321e94257ee6e4988de1ad14fa1aa",
         "manifold": {
@@ -2644,7 +2644,7 @@
         "failure_reasons": []
       },
       {
-        "file": "tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage.stl",
+        "file": "dgx_tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage.stl",
         "group": "tower",
         "sha256": "4725f62dffdae3cdc9aca126fdca764c6cfef51bbc7f7d71db06b91caf14b847",
         "manifold": {
@@ -2715,7 +2715,7 @@
         "failure_reasons": []
       },
       {
-        "file": "tower/stls/OPTIONAL_Front_Plate_BehindFan_Base.stl",
+        "file": "dgx_tower/stls/OPTIONAL_Front_Plate_BehindFan_Base.stl",
         "group": "tower",
         "sha256": "bb06382ba62113169471c6bc8514e926879e1abfcbc9ba5285e4a48528781298",
         "manifold": {
@@ -2786,7 +2786,7 @@
         "failure_reasons": []
       },
       {
-        "file": "tower/stls/OPTIONAL_Front_Plate_BehindFan_Collar.stl",
+        "file": "dgx_tower/stls/OPTIONAL_Front_Plate_BehindFan_Collar.stl",
         "group": "tower",
         "sha256": "467485e6aa983b230821967a471a7427b57c1ac93d82ca1f811f8fc0bffba065",
         "manifold": {
@@ -2857,7 +2857,7 @@
         "failure_reasons": []
       },
       {
-        "file": "tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter.stl",
+        "file": "dgx_tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter.stl",
         "group": "tower",
         "sha256": "0e88e086a40ffb4cb562c32cf1788f013b7fd731a20aa6a564fea540befa445f",
         "manifold": {
@@ -2928,7 +2928,7 @@
         "failure_reasons": []
       },
       {
-        "file": "tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl",
+        "file": "dgx_tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl",
         "group": "tower",
         "sha256": "8006395202cc1e850297412e364e78eb4a50965a2fe85d5f4411f9ee1794330d",
         "manifold": {
@@ -2999,7 +2999,7 @@
         "failure_reasons": []
       },
       {
-        "file": "tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl",
+        "file": "dgx_tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl",
         "group": "tower",
         "sha256": "631e531c20d73c343597b37f49c45d5992d26ef5f01319f001b29a66402d6fa2",
         "manifold": {
@@ -3070,7 +3070,7 @@
         "failure_reasons": []
       },
       {
-        "file": "tower/stls/ROUTER_TL-SG108_1U_RackMount.stl",
+        "file": "dgx_tower/stls/ROUTER_TL-SG108_1U_RackMount.stl",
         "group": "tower",
         "sha256": "26bd9b05d8f1e70c04137db0b98346d05bb064bbccca017b52d6aa55a8e612ae",
         "manifold": {
@@ -3141,7 +3141,7 @@
         "failure_reasons": []
       },
       {
-        "file": "tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl",
+        "file": "dgx_tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl",
         "group": "tower",
         "sha256": "b44fe07d4c78149615d7a6226841905679f9ff6d3768bc3983d9b67f6d6d5324",
         "manifold": {
@@ -3231,9 +3231,9 @@
     "modules": [
       {
         "module_id": "1x_solo",
-        "assembly_group": "desktop_stack",
-        "body_stl": "desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
-        "rear_gate_stl": "desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
+        "assembly_group": "dgx_stack",
+        "body_stl": "dgx_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
+        "rear_gate_stl": "dgx_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
         "bays_count": 1,
         "seated_body_gate_collisions": 0,
         "seated_hardware_collisions": 0,
@@ -3520,9 +3520,9 @@
       },
       {
         "module_id": "2x_duo",
-        "assembly_group": "desktop_stack",
-        "body_stl": "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl",
-        "rear_gate_stl": "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl",
+        "assembly_group": "dgx_stack",
+        "body_stl": "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl",
+        "rear_gate_stl": "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl",
         "bays_count": 2,
         "seated_body_gate_collisions": 0,
         "seated_hardware_collisions": 0,
@@ -3885,9 +3885,9 @@
       },
       {
         "module_id": "4x_quad",
-        "assembly_group": "desktop_stack",
-        "body_stl": "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
-        "rear_gate_stl": "desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
+        "assembly_group": "dgx_stack",
+        "body_stl": "dgx_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
+        "rear_gate_stl": "dgx_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
         "bays_count": 4,
         "seated_body_gate_collisions": 0,
         "seated_hardware_collisions": 0,
@@ -4426,9 +4426,9 @@
       },
       {
         "module_id": "msa2_switch_head",
-        "assembly_group": "desktop_stack",
-        "body_stl": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
-        "rear_gate_stl": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
+        "assembly_group": "dgx_stack",
+        "body_stl": "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
+        "rear_gate_stl": "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
         "bays_count": 2,
         "seated_body_gate_collisions": 0,
         "seated_hardware_collisions": 0,
@@ -4726,8 +4726,8 @@
       {
         "module_id": "tower_gb10",
         "assembly_group": "tower",
-        "body_stl": "tower/stls/GB10_Airflow_Case_Body.stl",
-        "rear_gate_stl": "tower/stls/GB10_Airflow_Case_Rear_LockBar.stl",
+        "body_stl": "dgx_tower/stls/GB10_Airflow_Case_Body.stl",
+        "rear_gate_stl": "dgx_tower/stls/GB10_Airflow_Case_Rear_LockBar.stl",
         "bays_count": 1,
         "seated_body_gate_collisions": 0,
         "seated_hardware_collisions": 0,
@@ -4862,8 +4862,8 @@
       {
         "module_id": "tower_msa2",
         "assembly_group": "tower",
-        "body_stl": "tower/stls/MSA2_Airflow_Case_Body.stl",
-        "rear_gate_stl": "tower/stls/MSA2_Airflow_Case_Rear_LockBar.stl",
+        "body_stl": "dgx_tower/stls/MSA2_Airflow_Case_Body.stl",
+        "rear_gate_stl": "dgx_tower/stls/MSA2_Airflow_Case_Rear_LockBar.stl",
         "bays_count": 1,
         "seated_body_gate_collisions": 0,
         "seated_hardware_collisions": 0,
@@ -5004,7 +5004,7 @@
       {
         "module_id": "tower_router_tl_sg108",
         "assembly_group": "tower",
-        "body_stl": "tower/stls/ROUTER_TL-SG108_1U_RackMount.stl",
+        "body_stl": "dgx_tower/stls/ROUTER_TL-SG108_1U_RackMount.stl",
         "rear_gate_stl": "integrated_snap_latches",
         "bays_count": 1,
         "seated_body_gate_collisions": 0,
@@ -5085,7 +5085,7 @@
       {
         "module_id": "tower_nafc1_1u",
         "assembly_group": "tower",
-        "body_stl": "tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl",
+        "body_stl": "dgx_tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl",
         "rear_gate_stl": "integrated_dropin_retainer_clip",
         "bays_count": 1,
         "seated_body_gate_collisions": 0,
@@ -5183,7 +5183,7 @@
       {
         "enclosure_id": "1x_solo",
         "label": "Desktop 1x Solo Stackable (140 W, 1x ARCTIC P8)",
-        "stl_file": "desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
+        "stl_file": "dgx_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
         "stl_sha256": "b26801c537f5453b97d9f59a24156e2aec895ad4967bb3f3fd9484dd1906b7f0",
         "grid_dx_mm": 2.0,
         "grid_dims": [
@@ -5265,7 +5265,7 @@
       {
         "enclosure_id": "2x_duo_stackable",
         "label": "Desktop 2x Duo Compact Stackable (280 W, 1x Phanteks T30 120mm)",
-        "stl_file": "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl",
+        "stl_file": "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl",
         "stl_sha256": "9a10fd72a9a67ef4f3523ac38865116c5a8dbea8ad846a8d26af9e1163cd2e64",
         "grid_dx_mm": 2.0,
         "grid_dims": [
@@ -5349,7 +5349,7 @@
       {
         "enclosure_id": "2x_duo_slim_horiz",
         "label": "Desktop 2x Duo Slim Interlocking Top-Stand v2.5 (280 W, 1x Phanteks T30, 6.24 L, STACK_PINS_XY)",
-        "stl_file": "desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl",
+        "stl_file": "dgx_stack/stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl",
         "stl_sha256": "d30e95c323e43e23bb4178ec45c7354035737a419f01792edf812498dd6e1710",
         "grid_dx_mm": 2.0,
         "grid_dims": [
@@ -5433,7 +5433,7 @@
       {
         "enclosure_id": "2x_duo_slim_sidemount",
         "label": "Desktop 2x Duo Slim Side-Mount Fan-Up v2.5 (280 W, 1x Phanteks T30, 5.96 L, +X Feet)",
-        "stl_file": "desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Monolith_Body.stl",
+        "stl_file": "dgx_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Monolith_Body.stl",
         "stl_sha256": "669a13beb0b3a65fda8ff3664f85105ffd1e02974b8d7307bd550334558d1f07",
         "grid_dx_mm": 2.0,
         "grid_dims": [
@@ -5517,7 +5517,7 @@
       {
         "enclosure_id": "msa2_switch_head",
         "label": "Desktop MS-A2 + Switch/NIC Stackable Head-Unit (175 W, 1x Phanteks T30 120mm)",
-        "stl_file": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
+        "stl_file": "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
         "stl_sha256": "cad9e58e378132b6501f30ab0926c2e4fd32195a87033cd03cb8f2530202bc4e",
         "grid_dx_mm": 2.0,
         "grid_dims": [
@@ -5601,7 +5601,7 @@
       {
         "enclosure_id": "4x_quad",
         "label": "Desktop 4x Quad Monolith (560 W, 2x Phanteks T30)",
-        "stl_file": "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
+        "stl_file": "dgx_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
         "stl_sha256": "8dda2c87ff4eb971043d5037b16887edc65d865f3094e273a9aa13ed854e23b2",
         "grid_dx_mm": 2.0,
         "grid_dims": [
@@ -5689,7 +5689,7 @@
       {
         "enclosure_id": "tower_gb10",
         "label": "12U Tower GB10 Shroud Bay (140 W/bay, 750 W Cluster, 2x ARCTIC P8)",
-        "stl_file": "tower/stls/GB10_Airflow_Case_Body.stl",
+        "stl_file": "dgx_tower/stls/GB10_Airflow_Case_Body.stl",
         "stl_sha256": "967d943c6ccac829ea7945c003705b754a5db2d7390cd605f6cd8fe31101c106",
         "grid_dx_mm": 2.0,
         "grid_dims": [
@@ -5771,7 +5771,7 @@
       {
         "enclosure_id": "tower_msa2",
         "label": "12U Tower MS-A2 Shroud Bay (150 W, 750 W Cluster, 2x ARCTIC P8)",
-        "stl_file": "tower/stls/MSA2_Airflow_Case_Body.stl",
+        "stl_file": "dgx_tower/stls/MSA2_Airflow_Case_Body.stl",
         "stl_sha256": "702f9577210bbe560ddd02faf89daae9d125c814a4d6c219cf68570d0099bc43",
         "grid_dx_mm": 2.0,
         "grid_dims": [

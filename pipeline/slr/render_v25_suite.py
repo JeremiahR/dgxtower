@@ -4,7 +4,7 @@ RELEASE v2.5 FULL 4K HASSELBLAD PHOTOGRAPHY & VOLUMETRIC THERMAL SUITE
 (`/home/jeremiah/code/msa2frame/dgxtower_repo/pipeline/slr/render_v25_suite.py`)
 
 Renders 7 canonical 4:3 Hasselblad 4K (2400x1800 @ 160 spp Cycles OptiX) plates directly into
-`desktop_stack/media/renders/` across spark-1..4:
+`dgx_stack/media/renders/` across spark-1..4:
   Product Shots (Uniform Apple White Cyclorama Studio):
     1. 32_duo_slim_vert_fanup_hero_slr.jpg          - Duo Slim Vert standing Fan-Up on +X desk feet
     2. 33_duo_family_size_comparison_slr.jpg        - Duo Classic vs Duo Slim vs Duo Slim Vert side-by-side
@@ -31,11 +31,11 @@ ROOT = "/home/jeremiah/code/msa2frame"
 REPO = os.path.join(ROOT, "dgxtower_repo")
 SLR_DIR = os.path.join(REPO, "pipeline", "slr")
 FILM_DIR = os.path.join(ROOT, "video_pipeline", "dgx_stack_v24_film")
-STLS = os.path.join(REPO, "desktop_stack", "stls")
-OUT_DIR = os.path.join(REPO, "desktop_stack", "media", "renders")
+STLS = os.path.join(REPO, "dgx_stack", "stls")
+OUT_DIR = os.path.join(REPO, "dgx_stack", "media", "renders")
 MM = 0.001
 
-for d in (SLR_DIR, FILM_DIR):
+for d in (FILM_DIR, SLR_DIR):
     if d not in sys.path:
         sys.path.insert(0, d)
 
@@ -488,9 +488,9 @@ def make_oiled_walnut_mat():
     nt = m.node_tree; nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    bs.inputs["Roughness"].default_value = 0.34
-    bs.inputs["Coat Weight"].default_value = 0.22
-    bs.inputs["Coat Roughness"].default_value = 0.24
+    bs.inputs["Roughness"].default_value = 0.56
+    bs.inputs["Coat Weight"].default_value = 0.0
+    bs.inputs["Coat Roughness"].default_value = 0.40
     tc = nt.nodes.new("ShaderNodeTexCoord")
     mp = nt.nodes.new("ShaderNodeMapping")
     mp.inputs["Scale"].default_value = (1.6, 12.0, 2.0)

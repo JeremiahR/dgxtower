@@ -6,7 +6,7 @@
 100% self-contained pure Blender 5.0 + NumPy (zero PIL / trimesh dependency!).
 Adds 30 new 12-Megapixel (3464x3464 exact 1:1 square, 56mm medium-format sensor) studio
 photographs (`INT_11..INT_40*.jpg`) of `DGX_Stack_Quad_Monolith_Body.stl` into
-`desktop_stack/media/interior/` WITHOUT touching existing `INT_01..INT_10*.jpg`.
+`dgx_stack/media/interior/` WITHOUT touching existing `INT_01..INT_10*.jpg`.
 """
 
 import argparse
@@ -20,8 +20,8 @@ from mathutils import Vector
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
-OUT_DIR = os.path.join(REPO, "desktop_stack", "media", "interior")
-QUAD_STL = os.path.join(REPO, "desktop_stack", "stls", "quad", "DGX_Stack_Quad_Monolith_Body.stl")
+OUT_DIR = os.path.join(REPO, "dgx_stack", "media", "interior")
+QUAD_STL = os.path.join(REPO, "dgx_stack", "stls", "quad", "DGX_Stack_Quad_Monolith_Body.stl")
 MM = 0.001
 
 # Exact Quad bay intervals (mm): (z_flr, z_seat, z_ceil, z_mid)
@@ -95,7 +95,7 @@ PLATE_SPECS = {
     "CLOSER_10D": "edit/closer_options/10D_assembled_obsidian_bezel_glow_12mp.jpg",
 }
 
-QUAD_BEZEL_STL = os.path.join(REPO, "desktop_stack", "stls", "quad", "DGX_Stack_Quad_Side40PPI_Bezel.stl")
+QUAD_BEZEL_STL = os.path.join(REPO, "dgx_stack", "stls", "quad", "DGX_Stack_Quad_Side40PPI_Bezel.stl")
 
 
 def load_binary_stl_asm(path: str, z_top: float = 246.6):

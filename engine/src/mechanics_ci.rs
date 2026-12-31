@@ -154,10 +154,10 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
     vec![
         DesktopModuleSpec {
             id: "1x_solo",
-            body_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
-            gate_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
-            bezel_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Bezel.stl",
-            guard_rel: "desktop_stack/stls/solo/DGX_Stack_Solo_Orange_FilterGuard.stl",
+            body_rel: "dgx_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
+            gate_rel: "dgx_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
+            bezel_rel: "dgx_stack/stls/solo/DGX_Stack_Solo_Side40PPI_Bezel.stl",
+            guard_rel: "dgx_stack/stls/solo/DGX_Stack_Solo_Orange_FilterGuard.stl",
             is_head: false,
             z_top: 84.0,
             z_gate_min: 0.8,
@@ -177,10 +177,10 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
         },
         DesktopModuleSpec {
             id: "2x_duo",
-            body_rel: "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl",
-            gate_rel: "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl",
-            bezel_rel: "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Side40PPI_Bezel.stl",
-            guard_rel: "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Orange_FilterGuard.stl",
+            body_rel: "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl",
+            gate_rel: "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl",
+            bezel_rel: "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Side40PPI_Bezel.stl",
+            guard_rel: "dgx_stack/stls/duo_classic/DGX_Stack_Duo_Orange_FilterGuard.stl",
             is_head: false,
             z_top: 128.0,
             z_gate_min: 0.8,
@@ -200,10 +200,10 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
         },
         DesktopModuleSpec {
             id: "4x_quad",
-            body_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
-            gate_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
-            bezel_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
-            guard_rel: "desktop_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl",
+            body_rel: "dgx_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
+            gate_rel: "dgx_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
+            bezel_rel: "dgx_stack/stls/quad/DGX_Stack_Quad_Side40PPI_Bezel.stl",
+            guard_rel: "dgx_stack/stls/quad/DGX_Stack_Quad_Orange_FilterGuard.stl",
             is_head: false,
             z_top: 246.6,
             z_gate_min: 0.8,
@@ -223,10 +223,10 @@ fn desktop_module_specs() -> Vec<DesktopModuleSpec> {
         },
         DesktopModuleSpec {
             id: "msa2_switch_head",
-            body_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
-            gate_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
-            bezel_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl",
-            guard_rel: "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl",
+            body_rel: "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
+            gate_rel: "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
+            bezel_rel: "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Side40PPI_Bezel.stl",
+            guard_rel: "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Orange_FilterGuard.stl",
             is_head: true,
             z_top: 144.0,
             z_gate_min: 6.6,
@@ -1776,7 +1776,7 @@ fn audit_desktop_module(
     let eps = 0.05;
     if spec.is_head {
         let tray_raw = StlMesh::load(
-            &repo.join("desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl"),
+            &repo.join("dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Tray_Insert.stl"),
         )?;
         let tray_dx = -16.5 - 0.5 * (tray_raw.bbox_min[0] + tray_raw.bbox_max[0]);
         let tray_dy = 0.5 * (-166.5 + 29.5) - 0.5 * (tray_raw.bbox_min[1] + tray_raw.bbox_max[1]);
@@ -2176,7 +2176,7 @@ fn audit_desktop_module(
     let mut clip_mesh_opt: Option<StlMesh> = None;
     if let Some((x_clip_max, z_clip)) = spec.nafc1_clip_mount {
         let clip_path =
-            repo.join("desktop_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl");
+            repo.join("dgx_stack/stls/optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl");
         let clip_raw = StlMesh::load(&clip_path)?;
         let clip = restore_clip_assembly(&clip_raw, x_clip_max, z_clip);
         let x_sh = x_clip_max - (-84.3);
@@ -2466,7 +2466,7 @@ fn audit_desktop_module(
     let pass = reasons.is_empty();
     Ok(ModuleMechanicsReport {
         module_id: spec.id.to_string(),
-        assembly_group: "desktop_stack".to_string(),
+        assembly_group: "dgx_stack".to_string(),
         body_stl: spec.body_rel.to_string(),
         rear_gate_stl: spec.gate_rel.to_string(),
         bays_count: spec.bays.len(),
@@ -2510,7 +2510,7 @@ fn audit_desktop_module(
 }
 
 // =============================================================================
-// 12U TOWER ASSEMBLIES (4 ASSEMBLIES DIRECTLY ON tower/stls/*.stl)
+// 12U TOWER ASSEMBLIES (4 ASSEMBLIES DIRECTLY ON dgx_tower/stls/*.stl)
 // =============================================================================
 
 fn audit_tower_shroud(
@@ -2524,8 +2524,8 @@ fn audit_tower_shroud(
         if is_msa2 {
             (
                 "tower_msa2",
-                "tower/stls/MSA2_Airflow_Case_Body.stl",
-                "tower/stls/MSA2_Airflow_Case_Rear_LockBar.stl",
+                "dgx_tower/stls/MSA2_Airflow_Case_Body.stl",
+                "dgx_tower/stls/MSA2_Airflow_Case_Rear_LockBar.stl",
                 222.5,
                 8.0,
                 222.0,
@@ -2536,8 +2536,8 @@ fn audit_tower_shroud(
         } else {
             (
                 "tower_gb10",
-                "tower/stls/GB10_Airflow_Case_Body.stl",
-                "tower/stls/GB10_Airflow_Case_Rear_LockBar.stl",
+                "dgx_tower/stls/GB10_Airflow_Case_Body.stl",
+                "dgx_tower/stls/GB10_Airflow_Case_Rear_LockBar.stl",
                 201.0,
                 13.0,
                 200.5,
@@ -2974,7 +2974,7 @@ fn audit_tower_shroud(
     let pass = reasons.is_empty();
     Ok(ModuleMechanicsReport {
         module_id: module_id.to_string(),
-        assembly_group: "tower".to_string(),
+        assembly_group: "dgx_tower".to_string(),
         body_stl: body_rel.to_string(),
         rear_gate_stl: lock_rel.to_string(),
         bays_count: 1,
@@ -3018,7 +3018,7 @@ fn audit_tower_shroud(
 }
 
 fn audit_tower_router_sg108(repo: &Path) -> Result<ModuleMechanicsReport, String> {
-    let rel = "tower/stls/ROUTER_TL-SG108_1U_RackMount.stl";
+    let rel = "dgx_tower/stls/ROUTER_TL-SG108_1U_RackMount.stl";
     let router = restore_tower_front_plate(&StlMesh::load(&repo.join(rel))?);
     let mut reasons = Vec::new();
     let mut corridors = Vec::new();
@@ -3137,7 +3137,7 @@ fn audit_tower_router_sg108(repo: &Path) -> Result<ModuleMechanicsReport, String
     let pass = reasons.is_empty();
     Ok(ModuleMechanicsReport {
         module_id: "tower_router_tl_sg108".to_string(),
-        assembly_group: "tower".to_string(),
+        assembly_group: "dgx_tower".to_string(),
         body_stl: rel.to_string(),
         rear_gate_stl: "integrated_snap_latches".to_string(),
         bays_count: 1,
@@ -3181,7 +3181,7 @@ fn audit_tower_router_sg108(repo: &Path) -> Result<ModuleMechanicsReport, String
 }
 
 fn audit_tower_nafc1_1u(repo: &Path) -> Result<ModuleMechanicsReport, String> {
-    let rel = "tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl";
+    let rel = "dgx_tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl";
     let raw = StlMesh::load(&repo.join(rel))?;
     let comps = split_connected_components(&raw);
     if comps.len() < 2 {
@@ -3351,7 +3351,7 @@ fn audit_tower_nafc1_1u(repo: &Path) -> Result<ModuleMechanicsReport, String> {
     let pass = reasons.is_empty();
     Ok(ModuleMechanicsReport {
         module_id: "tower_nafc1_1u".to_string(),
-        assembly_group: "tower".to_string(),
+        assembly_group: "dgx_tower".to_string(),
         body_stl: rel.to_string(),
         rear_gate_stl: "integrated_dropin_retainer_clip".to_string(),
         bays_count: 1,
@@ -3400,13 +3400,13 @@ pub fn run_mechanics_audit(repo: &Path) -> Result<MechanicsCiReport, String> {
 
     // Load shared Tower mating parts once for both GB10 and MS-A2 assemblies
     let front_lp = restore_tower_front_plate(&StlMesh::load(
-        &repo.join("tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl"),
+        &repo.join("dgx_tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl"),
     )?);
     let brk_l = restore_tower_bracket_left(&StlMesh::load(
-        &repo.join("tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl"),
+        &repo.join("dgx_tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl"),
     )?);
     let brk_r = restore_tower_bracket_right(&StlMesh::load(
-        &repo.join("tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl"),
+        &repo.join("dgx_tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl"),
     )?);
 
     // Parallelize all 5 Desktop + 4 Tower assembly audits via rayon!
@@ -3438,16 +3438,16 @@ pub fn run_mechanics_audit(repo: &Path) -> Result<MechanicsCiReport, String> {
     let passed = modules.iter().filter(|m| m.pass).count();
     let desktop_total = modules
         .iter()
-        .filter(|m| m.assembly_group == "desktop_stack")
+        .filter(|m| m.assembly_group == "dgx_stack")
         .count();
     let desktop_passed = modules
         .iter()
-        .filter(|m| m.assembly_group == "desktop_stack" && m.pass)
+        .filter(|m| m.assembly_group == "dgx_stack" && m.pass)
         .count();
-    let tower_total = modules.iter().filter(|m| m.assembly_group == "tower").count();
+    let tower_total = modules.iter().filter(|m| m.assembly_group == "dgx_tower").count();
     let tower_passed = modules
         .iter()
-        .filter(|m| m.assembly_group == "tower" && m.pass)
+        .filter(|m| m.assembly_group == "dgx_tower" && m.pass)
         .count();
     let total_m4_nuts_verified: usize = modules.iter().map(|m| m.m4_nuts_checked).sum();
     let total_m4_nuts_anti_rotation_occluded: usize =

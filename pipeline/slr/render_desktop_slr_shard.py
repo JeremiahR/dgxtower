@@ -3,7 +3,7 @@
 Unified Desktop SLR Shard Dispatcher (`pipeline/slr/render_desktop_slr_shard.py`).
 
 Single entry point for the `slr:desktop` DAG node: fans out all canonical Desktop renders
-directly into `desktop_stack/media/renders/*.jpg` across `spark-1..4` with zero versioned
+directly into `dgx_stack/media/renders/*.jpg` across `spark-1..4` with zero versioned
 subdirectories.
 
 Supported shard names:
@@ -21,7 +21,7 @@ if SLR_DIR not in sys.path:
     sys.path.insert(0, SLR_DIR)
 
 ALL_SHARDS = [
-    "lineup", "windtunnel",
+    "hero_0", "lineup", "windtunnel",
     "hero_1", "hero_2", "hero_3", "hero_4",
     "suite_1", "suite_2", "suite_3", "suite_5", "suite_6", "suite_7", "suite_9",
 ]

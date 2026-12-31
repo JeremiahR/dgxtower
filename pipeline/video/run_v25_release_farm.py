@@ -50,8 +50,8 @@ def sync_to_sparks():
         run_ssh(h, f"mkdir -p {REPO}/pipeline/video {REPO}/pipeline/slr {FILM}/frames {FILM}/clips {FILM}/preview_qa")
         subprocess.run(["rsync", "-az", "--delete", f"{REPO}/pipeline/video/", f"{h}:{REPO}/pipeline/video/"], check=True)
         subprocess.run(["rsync", "-az", f"{REPO}/pipeline/slr/", f"{h}:{REPO}/pipeline/slr/"], check=True)
-        subprocess.run(["rsync", "-az", f"{REPO}/desktop_stack/stls/", f"{h}:{REPO}/desktop_stack/stls/"], check=True)
-        subprocess.run(["rsync", "-az", f"{REPO}/tower/stls/", f"{h}:{REPO}/tower/stls/"], check=True)
+        subprocess.run(["rsync", "-az", f"{REPO}/dgx_stack/stls/", f"{h}:{REPO}/dgx_stack/stls/"], check=True)
+        subprocess.run(["rsync", "-az", f"{REPO}/dgx_tower/stls/", f"{h}:{REPO}/dgx_tower/stls/"], check=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
         list(ex.map(_one, SPARKS))
     print("  [SYNC OK] spark-1..4 synchronized.", flush=True)

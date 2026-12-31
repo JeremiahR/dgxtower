@@ -5,7 +5,7 @@ SINGLE SOURCE OF TRUTH — UNIFIED HARDWARE SPECS (LITERS, TEMPS, NOISE, WALL HE
 
 Consumed by:
   - `pipeline/brochure/apply_catalog_callouts.py` (Repo-root `catalog/`, Pages 01-16 incl. 12U Tower)
-  - `pipeline/brochure/build_instagram_carousel.py` (Repo-root `instagram/`, 12-slide v2.5 Carousel)
+  - `pipeline/brochure/build_instagram_carousel.py` (Repo-root `catalog/instagram/`, 12-slide v2.5 Carousel)
 
 Guarantees that EVERY SINGLE PAGE of the catalog and EVERY SINGLE IG slide reports the EXACT SAME
 CAD external volume (Liters), verified `ci_report.json` thermal/acoustic/wall-heat/dead-fan telemetry,
@@ -95,11 +95,11 @@ def load_unified_specs(repo: Path = REPO) -> dict:
     # 12U DGX Tower (DeskPi RackMate T2: 282 × 254 × 564 mm = 40.40 L external chassis!)
     t_gb = _row(
         "tower_gb10", "12U TOWER (GB10 BAY)", "2U Isolated GB10 Bay", "tower_gb10",
-        "199 × 216 × 88 mm", 3.78, 345, "2× 80mm P8", "tower/stls/",
+        "199 × 216 × 88 mm", 3.78, 345, "2× 80mm P8", "dgx_tower/stls/",
     )
     t_a2 = _row(
         "tower_msa2", "12U TOWER (MS-A2 BAY)", "2U MS-A2 + PCIe NIC Bay", "tower_msa2",
-        "205 × 216 × 88 mm", 3.90, 260, "2× 80mm P8", "tower/stls/",
+        "205 × 216 × 88 mm", 3.90, 260, "2× 80mm P8", "dgx_tower/stls/",
     )
     u["tower_gb10"] = t_gb
     u["tower_msa2"] = t_a2
@@ -130,7 +130,7 @@ def load_unified_specs(repo: Path = REPO) -> dict:
         "dead_wall_85": max(t_gb["dead_wall_85"], t_a2["dead_wall_85"]),
         "dead_wall_95": max(t_gb["dead_wall_95"], t_a2["dead_wall_95"]),
         "asa_margin": min(t_gb["asa_margin"], t_a2["asa_margin"]),
-        "folder": "tower/stls/",
+        "folder": "dgx_tower/stls/",
     }
 
     # Two Official 735 W Flagship Desktop Stacks
@@ -192,7 +192,7 @@ def load_unified_specs(repo: Path = REPO) -> dict:
     u["meta"] = {
         "total_stls": geo["total_stls"],
         "passed_stls": geo["passed_stls"],
-        "desktop_stls": sum(1 for s in geo["stls"] if s["group"] == "desktop_stack"),
+        "desktop_stls": sum(1 for s in geo["stls"] if s["group"] == "dgx_stack"),
         "tower_stls": sum(1 for s in geo["stls"] if s["group"] == "tower"),
         "total_oem": pmat["total_combinations"],
         "passed_oem": pmat["passed_combinations"],

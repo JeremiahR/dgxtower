@@ -6,7 +6,7 @@ Scripts for rendering Cycles OptiX 3D technical flyaround/airflow animations on 
 
 | Script | Purpose |
 | :--- | :--- |
-| `render_technical_videos.py` | Two-stage (`--stage render` in Blender 5.0.1 Cycles OptiX, `--stage encode` via Pillow HUD + `ffmpeg`) 1080p @ 24 fps technical video pipeline generating `desktop_stack/media/videos/dgx_stack_launch_1080p.mp4` and `tower/media/videos/dgxtower_launch_1080p.mp4` directly from verified STLs and `ci_report.json`. |
+| `render_technical_videos.py` | Two-stage (`--stage render` in Blender 5.0.1 Cycles OptiX, `--stage encode` via Pillow HUD + `ffmpeg`) 1080p @ 24 fps technical video pipeline generating `dgx_stack/media/videos/dgx_stack_launch_1080p.mp4` and `dgx_tower/media/videos/dgxtower_launch_1080p.mp4` directly from verified STLs and `ci_report.json`. |
 | `04_master_film.py` | Final audio/video mastering stage: synthesizes 48 kHz stereo ambient harmonic underscore ducked under narration, aligns chapter crossfades (`xfade`), and encodes mastered 1080p/4K MP4 (CPU `libx264` or `--nvenc` hardware `h264_nvenc`) plus a 16:9 poster frame. |
 
 ## Usage

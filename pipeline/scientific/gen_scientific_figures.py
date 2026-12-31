@@ -6,17 +6,17 @@ Publication-Grade Scientific Engineering Figure Generator
 Generates 4 high-DPI (240 DPI) academic/engineering figures directly from the real
 watertight STLs and 3D CHT / Darcy-Forchheimer simulation JSONs in `dgxtower_repo/`:
 
-  1. `desktop_stack/media/figures/fig1_overhang_and_print_proof.png`
+  1. `dgx_stack/media/figures/fig1_overhang_and_print_proof.png`
      Real 6-axis overhang-angle distributions, layer-by-layer floating-island audit,
      and bed-contact summary across all 21 Desktop STLs + 12 Tower STLs.
-  2. `desktop_stack/media/figures/fig2_ortho_section_dimensions.png`
+  2. `dgx_stack/media/figures/fig2_ortho_section_dimensions.png`
      True planar orthographic cross-sections sliced directly from
      `DGX_Stack_2x_Monolith_Body.stl` and `DGX_Stack_2x_Rear_Cable_Gate.stl`
      (XY mid-plane, YZ centerline + pyramidal foot/socket zoom, XZ rear port elevation).
-  3. `desktop_stack/media/figures/fig3_pq_filter_and_evolution.png`
+  3. `dgx_stack/media/figures/fig3_pq_filter_and_evolution.png`
      Fan P-Q static pressure vs. airflow curves intersecting bare & 40 PPI Darcy-Forchheimer
      filter impedance curves, plus 100-evolution 3D CHT convergence & Pareto frontier.
-  4. `tower/media/figures/fig1_tower_saturation_and_filter_pq.png`
+  4. `dgx_tower/media/figures/fig1_tower_saturation_and_filter_pq.png`
      12U Rack 750.1 W thermal saturation & clock-throttle curves (0-120 min, 3D CHT sim)
      plus Behind-Fan vs. Front-Cassette 40 PPI Darcy-Forchheimer P-Q & thermal/acoustic trade-off.
 
@@ -46,7 +46,7 @@ import trimesh
 
 _SCRIPT_REPO = Path(__file__).resolve().parents[2]
 REPO = _SCRIPT_REPO if (_SCRIPT_REPO / "ci_report.json").exists() else Path("/home/jeremiah/code/msa2frame/dgxtower_repo")
-DESK_FIGS = REPO / "desktop_stack" / "media" / "figures"
+DESK_FIGS = REPO / "dgx_stack" / "media" / "figures"
 TOWER_FIGS = REPO / "tower" / "media" / "figures"
 
 # Academic / IEEE-style palette (colorblind-safe Okabe-Ito inspired)
@@ -198,8 +198,8 @@ def make_fig1() -> dict:
     ci_rep = json.loads((REPO / "ci_report.json").read_text())
     ci_by_file = {Path(s["file"]).name: s for s in ci_rep["geometry"]["stls"]}
 
-    desk_paths = sorted(REPO.glob("desktop_stack/stls/**/*.stl"))
-    tower_paths = sorted(REPO.glob("tower/stls/**/*.stl"))
+    desk_paths = sorted(REPO.glob("dgx_stack/stls/**/*.stl"))
+    tower_paths = sorted(REPO.glob("dgx_tower/stls/**/*.stl"))
 
     desk_audits = [audit_stl_6axis(p, prefer_as_exported_z=True) for p in desk_paths]
     tower_audits = [audit_stl_6axis(p, prefer_as_exported_z=True) for p in tower_paths]
@@ -616,10 +616,10 @@ def draw_dim(ax, p1, p2, label, offset=(0.0, 0.0), text_offset=(0.0, 0.0), color
 # FIGURE 2: TRUE ORTHOGRAPHIC CROSS-SECTIONS FROM REAL 2X STLS
 # =============================================================================
 def make_fig2() -> dict:
-    body_path = REPO / "desktop_stack" / "stls" / "duo" / "DGX_Stack_Duo_Monolith_Body.stl"
-    bezel_path = REPO / "desktop_stack" / "stls" / "duo" / "DGX_Stack_Duo_Side40PPI_Bezel.stl"
-    guard_path = REPO / "desktop_stack" / "stls" / "duo" / "DGX_Stack_Duo_Orange_FilterGuard.stl"
-    gate_path = REPO / "desktop_stack" / "stls" / "duo" / "DGX_Stack_Duo_Rear_Cable_Gate.stl"
+    body_path = REPO / "dgx_stack" / "stls" / "duo" / "DGX_Stack_Duo_Monolith_Body.stl"
+    bezel_path = REPO / "dgx_stack" / "stls" / "duo" / "DGX_Stack_Duo_Side40PPI_Bezel.stl"
+    guard_path = REPO / "dgx_stack" / "stls" / "duo" / "DGX_Stack_Duo_Orange_FilterGuard.stl"
+    gate_path = REPO / "dgx_stack" / "stls" / "duo" / "DGX_Stack_Duo_Rear_Cable_Gate.stl"
 
     body = orient_to_assembly_coords(trimesh.load(str(body_path), force="mesh"), "body", z_top=128.0)
     bezel = orient_to_assembly_coords(trimesh.load(str(bezel_path), force="mesh"), "bezel", z_top=128.0)
@@ -875,9 +875,9 @@ def make_fig2() -> dict:
 def make_fig3() -> dict:
     ci_rep = json.loads((REPO / "ci_report.json").read_text())
     phys_by_id = {e["enclosure_id"]: e for e in ci_rep["physics"]["enclosures"]}
-    v23_duo = json.loads((REPO / "desktop_stack" / "docs" / "v23_500gen_pareto" / "v23_evo_duo.json").read_text())
-    v23_quad = json.loads((REPO / "desktop_stack" / "docs" / "v23_500gen_pareto" / "v23_evo_quad.json").read_text())
-    gaudi_duo = json.loads((REPO / "desktop_stack" / "docs" / "v23_gaudi_1000gen" / "gaudi_1000gen_duo.json").read_text())
+    v23_duo = json.loads((REPO / "dgx_stack" / "docs" / "v23_500gen_pareto" / "v23_evo_duo.json").read_text())
+    v23_quad = json.loads((REPO / "dgx_stack" / "docs" / "v23_500gen_pareto" / "v23_evo_quad.json").read_text())
+    gaudi_duo = json.loads((REPO / "dgx_stack" / "docs" / "v23_gaudi_1000gen" / "gaudi_1000gen_duo.json").read_text())
 
     fig = plt.figure(figsize=(16.8, 8.6), dpi=240)
     gs_l = gridspec.GridSpec(1, 1, left=0.052, right=0.455, top=0.882, bottom=0.095)
@@ -1077,7 +1077,7 @@ def make_fig3() -> dict:
 
     fig.text(
         0.055, 0.015,
-        "Sources: ci_report.json (SHA-256: " + ci_rep.get("report_sha256", "")[:12] + "), desktop_stack/docs/v23_500gen_pareto/v23_evo_{duo,quad}.json, v23_gaudi_1000gen/ & v23_progressive_cascade_1000gen/. "
+        "Sources: ci_report.json (SHA-256: " + ci_rep.get("report_sha256", "")[:12] + "), dgx_stack/docs/v23_500gen_pareto/v23_evo_{duo,quad}.json, v23_gaudi_1000gen/ & v23_progressive_cascade_1000gen/. "
         "All thermal/acoustic metrics are 3D simulations @ 24 °C ambient (unvalidated physically).",
         fontsize=7.6, color=C_MUTED
     )
@@ -1132,7 +1132,7 @@ def make_fig4() -> dict:
     style_ax(ax_t)
 
     ts = np.linspace(0.0, 120.0, 241)
-    # Exact saturation curves matching tower/docs/ & README 120-min soak benchmark
+    # Exact saturation curves matching dgx_tower/docs/ & README 120-min soak benchmark
     raw_bare  = 24.0 + 79.0 * (1.0 - np.exp(-ts / 16.5))
     t_bare    = np.minimum(85.0, raw_bare)
     p_bare    = np.where(raw_bare < 85.0, 100.0, np.maximum(70.2, 100.0 - 29.8 * (1.0 - np.exp(-np.maximum(0.0, ts - 24.0) / 14.0))))
@@ -1323,7 +1323,7 @@ def make_fig4() -> dict:
 
     fig.text(
         0.052, 0.015,
-        "Source: tower/docs/REV32_DUST_FILTER_AUDIT.json, p8_12u_production_results.json, jta2_10fan_cluster_sim.json, fanless_and_honeycomb_cht.json.\n"
+        "Source: dgx_tower/docs/REV32_DUST_FILTER_AUDIT.json, p8_12u_production_results.json, jta2_10fan_cluster_sim.json, fanless_and_honeycomb_cht.json.\n"
         "All thermal & acoustic predictions are 3D CHT / porous-media simulations (24 °C ambient) and are not yet physically thermocouple-validated.",
         fontsize=7.6, color=C_MUTED
     )
@@ -1607,8 +1607,8 @@ def make_fig6_partner_fit_and_thermals() -> dict:
             "id": "1x_solo",
             "short": "Solo 80",
             "title": "(a) Desktop Solo 80 (216 mm D)",
-            "body": "desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
-            "gate": "desktop_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
+            "body": "dgx_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
+            "gate": "dgx_stack/stls/solo/DGX_Stack_Solo_Rear_Cable_Gate.stl",
             "kind": "desktop",
             "y_start": 38.0,
             "z_seats": [17.7],
@@ -1618,8 +1618,8 @@ def make_fig6_partner_fit_and_thermals() -> dict:
             "id": "2x_duo_stackable",
             "short": "Duo 128",
             "title": "(b) Desktop Duo (128 mm T30)",
-            "body": "desktop_stack/stls/duo/DGX_Stack_Duo_Monolith_Body.stl",
-            "gate": "desktop_stack/stls/duo/DGX_Stack_Duo_Rear_Cable_Gate.stl",
+            "body": "dgx_stack/stls/duo/DGX_Stack_Duo_Monolith_Body.stl",
+            "gate": "dgx_stack/stls/duo/DGX_Stack_Duo_Rear_Cable_Gate.stl",
             "kind": "desktop",
             "y_start": 38.0,
             "z_seats": [10.2, 71.8],
@@ -1629,8 +1629,8 @@ def make_fig6_partner_fit_and_thermals() -> dict:
             "id": "4x_quad",
             "short": "Quad Stack",
             "title": "(c) Desktop Quad (249.8 mm H)",
-            "body": "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
-            "gate": "desktop_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
+            "body": "dgx_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
+            "gate": "dgx_stack/stls/quad/DGX_Stack_Quad_Rear_Cable_Gate.stl",
             "kind": "desktop",
             "y_start": 38.0,
             "z_seats": [9.4, 69.9, 130.4, 190.9],
@@ -1640,8 +1640,8 @@ def make_fig6_partner_fit_and_thermals() -> dict:
             "id": "tower_gb10",
             "short": "12U GB10",
             "title": "(d) 12U Tower GB10 Shroud",
-            "body": "tower/stls/GB10_Airflow_Case_Body.stl",
-            "gate": "tower/stls/GB10_Airflow_Case_Rear_LockBar.stl",
+            "body": "dgx_tower/stls/GB10_Airflow_Case_Body.stl",
+            "gate": "dgx_tower/stls/GB10_Airflow_Case_Rear_LockBar.stl",
             "kind": "tower",
             "y_start": 42.5,
             "z_seats": [15.5],
@@ -1651,8 +1651,8 @@ def make_fig6_partner_fit_and_thermals() -> dict:
             "id": "msa2_switch_head",
             "short": "MS-A2+SW",
             "title": "(e) MS-A2 + Switch Head (216 D)",
-            "body": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
-            "gate": "desktop_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
+            "body": "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Monolith_Body.stl",
+            "gate": "dgx_stack/stls/msa2_switch_head/DGX_Stack_MSA2Switch_Rear_Gate.stl",
             "kind": "msa2_head",
             "y_start": 19.5,
             "z_seats": [17.7, 90.9],

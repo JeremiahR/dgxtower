@@ -27,7 +27,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 ROOT = os.path.abspath(os.path.join(REPO, ".."))
 V22_DIR = os.path.join(ROOT, "video_pipeline", "v22_baseline_stls")
-V23_DIR = os.path.join(REPO, "desktop_stack", "stls")
+V23_DIR = os.path.join(REPO, "dgx_stack", "stls")
 OUT_DIR = os.path.join(ROOT, "video_pipeline", "renders", "v22_vs_v23_compare")
 MM = 0.001
 

@@ -45,9 +45,9 @@ import manifold3d as m3d
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 PARTNERS_JSON = os.path.join(REPO_ROOT, "partner_models.json")
-REPO_STLS = os.path.join(REPO_ROOT, "desktop_stack", "stls")
+REPO_STLS = os.path.join(REPO_ROOT, "dgx_stack", "stls")
 STLS = os.path.join(tempfile.gettempdir(), "dgxtower_stackable_family_stls")
-DOCS = os.path.join(REPO_ROOT, "desktop_stack", "docs")
+DOCS = os.path.join(REPO_ROOT, "dgx_stack", "docs")
 os.makedirs(STLS, exist_ok=True)
 os.makedirs(DOCS, exist_ok=True)
 
@@ -243,7 +243,7 @@ def save_fam_stl(m: m3d.Manifold, filename: str, print_up, print_note: str) -> d
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, filename)
     tm.export(path)
-    rel_path = f"desktop_stack/stls/{sub}/{filename}" if sub else f"desktop_stack/stls/{filename}"
+    rel_path = f"dgx_stack/stls/{sub}/{filename}" if sub else f"dgx_stack/stls/{filename}"
     ext = tm.extents.tolist()
     vol_cm3 = float(tm.volume) / 1000.0
     real_mass_g = compute_real_fdm_mass_g(tm)

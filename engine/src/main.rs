@@ -107,7 +107,7 @@ enum DagSubcommand {
 
 #[derive(Subcommand, Debug)]
 enum Commands {
-    /// Audit ALL STLs in desktop_stack/stls/ and tower/stls/ at 0.20 mm layer height (exits non-zero if ANY fails)
+    /// Audit ALL STLs in dgx_stack/stls/ and dgx_tower/stls/ at 0.20 mm layer height (exits non-zero if ANY fails)
     VerifyGeometry {
         #[arg(long, default_value = "..")]
         repo: PathBuf,
@@ -297,8 +297,8 @@ fn run_geometry_audit(
 
     let mut targets: Vec<(String, PathBuf)> = Vec::new();
     for (group, rel) in [
-        ("desktop_stack", "desktop_stack/stls"),
-        ("tower", "tower/stls"),
+        ("dgx_stack", "dgx_stack/stls"),
+        ("dgx_tower", "dgx_tower/stls"),
     ] {
         let dir = repo.join(rel);
         for p in collect_stls(&dir) {
@@ -319,7 +319,7 @@ fn run_geometry_audit(
 
     if targets.is_empty() {
         return Err(format!(
-            "No STL files found under {}/desktop_stack/stls or {}/tower/stls",
+            "No STL files found under {}/dgx_stack/stls or {}/dgx_tower/stls",
             repo.display(),
             repo.display()
         ));
@@ -334,7 +334,7 @@ fn run_geometry_audit(
                 .unwrap_or(path)
                 .to_string_lossy()
                 .replace('\\', "/");
-            let strict_250 = group == "desktop_stack";
+            let strict_250 = group == "dgx_stack";
             let manifold = mesh.manifold_summary(strict_250);
             let slicer = audit_slicer_zero_support(&mesh, &cfg);
 
@@ -374,15 +374,15 @@ fn run_geometry_audit(
     let stls = entries?;
     let total = stls.len();
     let passed = stls.iter().filter(|e| e.pass).count();
-    let desk_tot = stls.iter().filter(|e| e.group == "desktop_stack").count();
+    let desk_tot = stls.iter().filter(|e| e.group == "dgx_stack").count();
     let desk_pass = stls
         .iter()
-        .filter(|e| e.group == "desktop_stack" && e.pass)
+        .filter(|e| e.group == "dgx_stack" && e.pass)
         .count();
-    let tow_tot = stls.iter().filter(|e| e.group == "tower").count();
+    let tow_tot = stls.iter().filter(|e| e.group == "dgx_tower").count();
     let tow_pass = stls
         .iter()
-        .filter(|e| e.group == "tower" && e.pass)
+        .filter(|e| e.group == "dgx_tower" && e.pass)
         .count();
 
     Ok(GeometryReport {
@@ -407,7 +407,7 @@ fn print_geometry_table(rep: &GeometryReport) {
         "\n=== DGX-CI GEOMETRY AUDIT ({:.2} mm Z layers, {:.2} mm XY grid) ===",
         rep.layer_height_mm, rep.xy_res_mm
     );
-    for group in ["desktop_stack", "tower"] {
+    for group in ["dgx_stack", "dgx_tower"] {
         let sub: Vec<&StlAuditEntry> = rep.stls.iter().filter(|e| e.group == group).collect();
         if sub.is_empty() {
             continue;
@@ -729,7 +729,7 @@ fn print_mechanics_table(rep: &MechanicsCiReport) {
         println!(
             "{:<22} | {:<7} | {:>5} | {:>5} | {:>9} | {:>9} | {:>6} | {:>7} | {:>7} | {:>4}/{:<3} | {:>3}/{:<4} | {}",
             m.module_id,
-            if m.assembly_group == "desktop_stack" { "desktop" } else { "tower" },
+            if m.assembly_group == "dgx_stack" { "desktop" } else { "tower" },
             join_s,
             m.seated_hardware_collisions,
             nuts_s,

@@ -25,10 +25,10 @@ ROOT = "/home/jeremiah/code/msa2frame"
 REPO = os.path.join(ROOT, "dgxtower_repo")
 SLR_DIR = os.path.join(REPO, "pipeline", "slr")
 FILM_DIR = os.path.join(ROOT, "video_pipeline", "dgx_stack_v24_film")
-OUT_DIR = os.path.join(REPO, "desktop_stack", "media", "renders")
+OUT_DIR = os.path.join(REPO, "dgx_stack", "media", "renders")
 MM = 0.001
 
-for d in (SLR_DIR, FILM_DIR):
+for d in (FILM_DIR, SLR_DIR):
     if d not in sys.path:
         sys.path.insert(0, d)
 
@@ -125,9 +125,83 @@ def place_all_6_units(mats: dict, translucent: bool = False, with_gas: bool = Fa
                 V25.add_volumetric_cloud(f"{tag}_Ex", -74,  +74,  +22, +135, z0, z1, m_ex, r)
 
 
+def place_tower_windtunnel(mats: dict, x_center_mm: float = +885.0):
+    """Places translucent Black-Frame 12U DGX Tower with glowing 2U FLIR cores & isolated volumetric plumes."""
+    import render_tower_slr as TWR
+    import hardware_ports_and_cables as HPC
+    t_stls = TWR.load_all_tower_stls()
+    t_mats = TWR.make_tower_mats(layer_strength=0.08)
+    # Swap Tower shroud bodies & lockplates to crisp Fresnel glass so internal FLIR bays + orange rear hooks shine!
+    t_mats["body"]    = V25.make_fresnel_glass_mat("TwrWT_BodyG", (0.58, 0.72, 0.90), 0.14, 0.56)
+    t_mats["plate"]   = V25.make_fresnel_glass_mat("TwrWT_PltG",  (0.35, 0.42, 0.52), 0.18, 0.58)
+    t_mats["lockbar"] = V25.make_fresnel_glass_mat("TwrWT_LckG",  (0.35, 0.42, 0.52), 0.16, 0.54)
+    t_mats["spark_gold"] = V25.make_calibrated_flir_mat("TwrWT_GB10_FLIR", 60.3, emit_str=0.68)
+    t_mats["msa2_gun"]   = V25.make_calibrated_flir_mat("TwrWT_MSA2_FLIR", 61.8, emit_str=0.65)
+    t_pm = HPC.make_port_and_cable_mats()
+
+    r_twr, _ = TWR.build_complete_12u_tower(
+        t_stls, t_mats, t_pm,
+        x_desk_mm=x_center_mm, y_desk_mm=+40.0, rot_z_deg=+22.0,
+        include_acrylic_left=False, include_acrylic_right=False,
+        include_rear_brackets=True, include_cables=False,
+    )
+    # Add crisp blue front intake & warm amber rear exhaust volumetric plumes across all 5 active 2U bays!
+    m_in = WT.make_zone_gas_mat("TwrWT_In", (0.02, 0.46, 1.00), (0.02, 0.92, 0.98), density=17.0, emit_str=6.2, axis="Y")
+    m_ex = WT.make_zone_gas_mat("TwrWT_Ex", (1.00, 0.62, 0.05), (1.00, 0.22, 0.02), density=18.0, emit_str=6.6, axis="Y")
+    m_by, _ = WT.make_local_coflow_gas_mat("TwrWT_By", 60.8, density=12.0, emit_str=4.4, shape_mode="ellipsoid")
+    # Tower local coords inside r_twr: X in [-127..+127], Y in [-125..+125], Z in [20..560]
+    V25.add_volumetric_cloud("TwrWT_InCloud", -105, +105, -225, -115, 28, 505, m_in, r_twr)
+    V25.add_volumetric_cloud("TwrWT_ByCloud",  -95,  +95, -110, +105, 28, 505, m_by, r_twr)
+    V25.add_volumetric_cloud("TwrWT_ExCloud",  -95,  +95, +110, +235, 28, 505, m_ex, r_twr)
+    return r_twr
+
+
+def place_all_7_windtunnel_units(mats: dict):
+    """Places ALL 6 Desktop Monoliths + 12U DGX Tower side-by-side in ONE 7-unit Wind-Tunnel Lineup!"""
+    specs_7 = [
+        ("01_Solo",       "solo",               -940.0, 22.0, False, 68.3),
+        ("02_DuoSlimSM",  "duo_slim_sidemount", -660.0,  0.0, True,  63.5),
+        ("03_DuoSlimHz",  "duo_slim_horiz",     -380.0, 22.0, False, 64.8),
+        ("04_DuoClassic", "duo",                 -80.0, 22.0, False, 62.4),
+        ("05_Quad",       "quad",               +225.0, 22.0, False, 66.6),
+        ("06_MSA2Base",   "msa2_switch_head",   +535.0, 22.0, False, 63.4),
+    ]
+    m_in = WT.make_zone_gas_mat("WT7In", (0.02, 0.46, 1.00), (0.02, 0.92, 0.98), density=19.0, emit_str=6.4, axis="X")
+    for tag, kind, xc, rot_z, is_fanup, t_pk in specs_7:
+        if kind == "msa2_switch_head":
+            r, cfg = build_head_assembly(tag, mats, translucent=True, flir_temp=t_pk)
+        else:
+            r, cfg = V25.build_module_assembly(tag, kind, mats, translucent=True, flir_temp=t_pk, include_nafc1=False)
+        if is_fanup:
+            V25.orient_fanup(r, x_bottom_mm=87.3, x_desk_mm=xc - 62.7, y_desk_mm=+80.8, rot_z_deg=0.0)
+        else:
+            cx_off = 35.1 if "duo_slim" in kind else 37.4
+            r.location = ((xc + cx_off) * MM, +78.0 * MM, 3.2 * MM)
+            r.rotation_euler = (0.0, 0.0, math.radians(rot_z))
+        m_by, _ = WT.make_local_coflow_gas_mat(f"{tag}_ByG", t_pk, density=14.0, emit_str=4.8, shape_mode="ellipsoid")
+        m_ex = WT.make_zone_gas_mat(f"{tag}_ExG", (1.00, 0.62, 0.05), (1.00, 0.22, 0.02), density=20.0, emit_str=6.8, axis="Y")
+        z0, z1 = cfg["bays"][0], cfg["z_top"] - 4.0
+        if is_fanup:
+            V25.add_volumetric_cloud(f"{tag}_In", -232, -142, -172, -62, 8, 118, m_in, r)
+            V25.add_volumetric_cloud(f"{tag}_By", -138, +74, -175, +16, 8, 118, m_by, r)
+            V25.add_volumetric_cloud(f"{tag}_Ex", -74,  +74, +14, +125, 8, 118, m_ex, r)
+        else:
+            x_in0 = -232 if "duo_slim" in kind else -238
+            x_in1 = -142 if "duo_slim" in kind else -148
+            V25.add_volumetric_cloud(f"{tag}_In", x_in0, x_in1, -175, -62, z0, z1, m_in, r)
+            V25.add_volumetric_cloud(f"{tag}_By", -140, +74,  -176, +18, z0, z1, m_by, r)
+            V25.add_volumetric_cloud(f"{tag}_Ex", -74,  +74,  +22, +135, z0, z1, m_ex, r)
+
+    place_tower_windtunnel(mats, x_center_mm=+895.0)
+
+
 def render_mode(mode: str, samples: int, res: tuple):
+    cam_loc, cam_tgt, cam_lens = CAM_LOC, CAM_TGT, CAM_LENS
     if mode == "lineup":
         sc = SP.init_apple_white_studio(samples=samples, res=res)[0]
+        flr = bpy.data.objects.get("AppleStudioFloor")
+        if flr is not None:
+            bpy.data.objects.remove(flr, do_unlink=True)
         mats = SP.make_user_palette()
         m_walnut = V25.make_oiled_walnut_mat()
         bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.35, -0.025))
@@ -137,18 +211,30 @@ def render_mode(mode: str, samples: int, res: tuple):
         place_all_6_units(mats, translucent=False, with_gas=False)
         out_p = os.path.join(OUT_DIR, "30_family_6_modules_lineup_slr.jpg")
     else:
-        sc = V25.make_dark_studio(samples=samples, res=res, exposure=-0.38, light_scale=0.48)
+        sc = V25.make_dark_studio(samples=samples, res=res, exposure=-0.42, light_scale=0.48)
+        # 7-unit lineup incl. 12U Tower (~900 objects): use CUDA GPU for crash-free BVH on GB10!
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        prefs.compute_device_type = "CUDA"
+        prefs.get_devices()
+        for d in prefs.devices:
+            d.use = (d.type == "CUDA")
+        sc.cycles.volume_bounces = 0
+        sc.cycles.volume_step_rate = 1.4
+        sc.cycles.volume_max_steps = 48
         mats = SP.make_user_palette()
-        place_all_6_units(mats, translucent=True, with_gas=True)
+        place_all_7_windtunnel_units(mats)
+        cam_loc = (+0.02, -3.76, 0.56)
+        cam_tgt = (+0.04,  0.04, 0.258)
+        cam_lens = 41.0
         out_p = os.path.join(OUT_DIR, "31_windtunnel_6_modules_thermal_slr.jpg")
 
     cam_d = bpy.data.cameras.new("Cam6Up")
-    cam_d.lens = CAM_LENS; cam_d.clip_end = 100.0; cam_d.dof.use_dof = False
+    cam_d.lens = cam_lens; cam_d.clip_end = 100.0; cam_d.dof.use_dof = False
     cam_o = bpy.data.objects.new("Cam6Up", cam_d)
     sc.collection.objects.link(cam_o)
     sc.camera = cam_o
-    cam_o.location = Vector(CAM_LOC)
-    cam_o.rotation_euler = (Vector(CAM_TGT) - Vector(CAM_LOC)).to_track_quat("-Z", "Y").to_euler()
+    cam_o.location = Vector(cam_loc)
+    cam_o.rotation_euler = (Vector(cam_tgt) - Vector(cam_loc)).to_track_quat("-Z", "Y").to_euler()
 
     sc.render.image_settings.file_format = "JPEG"
     sc.render.image_settings.quality = 94

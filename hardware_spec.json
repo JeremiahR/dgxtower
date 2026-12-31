@@ -5,7 +5,7 @@
   "variant": "Option B — Bauhaus Exterior x Sagrada Familia Interior (v2.4 Universal Case-Mounted French-Cleat NA-FC1, Triangle-Free Solid Rear Gates, >=1.60 mm Pocket Walls, 57/57 Gravity-Captive M4 Nuts, 31 STLs)",
   "total_stls": 31,
   "stl_breakdown": {
-    "desktop_stack": 18,
+    "dgx_stack": 18,
     "tower": 13
   },
   "unified_fan_ecosystem": [
@@ -92,7 +92,7 @@
     "transport": "ssh+rsync",
     "gpu_architecture": "NVIDIA GB10 Grace Blackwell (OptiX / CUDA)"
   },
-  "desktop_stack": {
+  "dgx_stack": {
     "stl_count": 18,
     "footprint_mm": [231.2, 216.0],
     "footprint_with_bezel_mm": [241.2, 216.0],

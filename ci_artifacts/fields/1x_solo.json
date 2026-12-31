@@ -1,7 +1,7 @@
 {
   "enclosure_id": "1x_solo",
   "label": "Desktop 1x Solo Stackable (140 W, 1x ARCTIC P8)",
-  "stl_file": "desktop_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
+  "stl_file": "dgx_stack/stls/solo/DGX_Stack_Solo_Monolith_Body.stl",
   "stl_sha256": "b26801c537f5453b97d9f59a24156e2aec895ad4967bb3f3fd9484dd1906b7f0",
   "grid_dx_mm": 2.0,
   "grid_dims": [
