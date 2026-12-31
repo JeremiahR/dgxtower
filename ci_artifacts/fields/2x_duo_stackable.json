@@ -1,7 +1,7 @@
 {
   "enclosure_id": "2x_duo_stackable",
   "label": "Desktop 2x Duo Compact Stackable (280 W, 1x Phanteks T30 120mm)",
-  "stl_file": "desktop_stack/stls/duo/DGX_Stack_Duo_Monolith_Body.stl",
+  "stl_file": "desktop_stack/stls/duo_classic/DGX_Stack_Duo_Monolith_Body.stl",
   "stl_sha256": "9a10fd72a9a67ef4f3523ac38865116c5a8dbea8ad846a8d26af9e1163cd2e64",
   "grid_dx_mm": 2.0,
   "grid_dims": [

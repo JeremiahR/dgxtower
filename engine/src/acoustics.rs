@@ -333,10 +333,8 @@ pub fn default_acoustic_inputs(
                     "1x_solo" => (5usize, 3000.0, 22.5, 0.75, -1.75, -1.15, 1.5, 4.8, 8.0),
                     // Compact 128 mm Duo: 1x Phanteks T30 120x30mm Performance mode (7 blades, 2000 RPM, 27.3 dBA @ 100% 1.0 m)
                     "2x_duo_stackable" => (7usize, 2000.0, 27.3, 0.95, -2.05, -1.25, 14.5, 7.5, 12.5),
-                    // v2.5 Duo Slim: 2,500-gen evolved 83.5% louver + scimitar vanes (quieter inflow!)
-                    "2x_duo_slim" => (7usize, 2000.0, 27.3, 0.80, -2.15, -1.25, 14.2, 7.4, 12.3),
-                    // v2.5 Duo Top-Cap: 3-Stack #3 with Coanda rear exhaust & thermal-break plinth
-                    "2x_duo_top" => (7usize, 2000.0, 27.3, 0.88, -2.10, -1.25, 13.8, 7.3, 12.1),
+                    // v2.5 Duo Slim (Horizontal & Side-Mount Fan-Up): 2,500-gen evolved 83.5% louver + scimitar vanes
+                    "2x_duo_slim_horiz" | "2x_duo_slim_sidemount" => (7usize, 2000.0, 27.3, 0.80, -2.15, -1.25, 14.2, 7.4, 12.3),
                     // Head-Unit: 1x Phanteks T30 120x30mm Performance mode (7 blades, 2000 RPM, 27.3 dBA @ 100% 1.0 m)
                     "msa2_switch_head" => (7usize, 2000.0, 27.3, 0.95, -2.05, -1.25, 4.7, 10.2, 16.8),
                     // Quad: 2x Phanteks T30 120x30mm Performance mode (incoherent +3.01 dBA)

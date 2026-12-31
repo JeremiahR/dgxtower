@@ -262,34 +262,44 @@ def build_module_assembly(
             clip_x=-94.9, clip_y=59.4, clip_z=24.0,
         ),
         "duo": dict(
-            body="duo/DGX_Stack_Duo_Monolith_Body.stl",
-            bez="duo/DGX_Stack_Duo_Side40PPI_Bezel.stl",
-            grd="duo/DGX_Stack_Duo_Orange_FilterGuard.stl",
-            gate="duo/DGX_Stack_Duo_Rear_Cable_Gate.stl",
+            body="duo_classic/DGX_Stack_Duo_Monolith_Body.stl",
+            bez="duo_classic/DGX_Stack_Duo_Side40PPI_Bezel.stl",
+            grd="duo_classic/DGX_Stack_Duo_Orange_FilterGuard.stl",
+            gate="duo_classic/DGX_Stack_Duo_Rear_Cable_Gate.stl",
             x_min=-148.0, x_max=+83.2, y_front=-186.0, y_rear=+30.0, y_bez=-10.0, z_min=-3.2, z_top=128.0, z_gmin=0.8,
             bays=[7.0, 68.6], fan_c=[(-121.0, 64.0)], fan_sz=120.0, fan_x=-135.0,
             boss=[(-121+dy, 64+dz) for dy in (-52.5,52.5) for dz in (-52.5,52.5)] + [(-18.5,14.0),(-18.5,114.0)],
             clip_x=-84.3, clip_y=59.4, clip_z=44.0,
         ),
-        "duo_slim": dict(
+        "duo_slim_horiz": dict(
             body="duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl",
             bez="duo_slim/DGX_Stack_DuoSlim_Side40PPI_Bezel.stl",
             grd="duo_slim/DGX_Stack_DuoSlim_Orange_FilterGuard.stl",
             gate="duo_slim/DGX_Stack_DuoSlim_Rear_Cable_Gate.stl",
-            x_min=-143.0, x_max=+82.8, y_front=-181.6, y_rear=+20.0, y_bez=-12.0, z_min=0.0, z_top=125.4, z_gmin=0.8,
+            x_min=-143.0, x_max=+82.8, y_front=-181.6, y_rear=+20.0, y_bez=-12.0, z_min=-3.2, z_top=125.4, z_gmin=0.8,
             bays=[6.2, 67.5], fan_c=[(-117.5, 62.7)], fan_sz=120.0, fan_x=-130.0,
             boss=[(-117.5+dy, 62.7+dz) for dy in (-52.5,52.5) for dz in (-52.5,52.5)] + [(-20.5,14.0),(-20.5,111.4)],
             clip_x=-84.3, clip_y=49.4, clip_z=42.0,
         ),
-        "duo_top": dict(
-            body="duo_top/DGX_Stack_DuoTop_Monolith_Body.stl",
-            bez="duo_top/DGX_Stack_DuoTop_Side40PPI_Bezel.stl",
-            grd="duo_top/DGX_Stack_DuoTop_Orange_FilterGuard.stl",
-            gate="duo_top/DGX_Stack_DuoTop_Rear_Cable_Gate.stl",
-            x_min=-148.0, x_max=+83.2, y_front=-186.0, y_rear=+30.0, y_bez=-10.0, z_min=-3.2, z_top=135.3, z_gmin=9.4,
-            bays=[15.5, 77.1], fan_c=[(-121.0, 72.3)], fan_sz=120.0, fan_x=-135.0,
-            boss=[(-121+dy, 72.3+dz) for dy in (-52.5,52.5) for dz in (-52.5,52.5)] + [(-18.5,21.8),(-18.5,121.3)],
-            clip_x=-84.3, clip_y=59.4, clip_z=52.0,
+        "duo_slim_sidemount": dict(
+            body="duo_slim_vert/DGX_Stack_DuoSlimVert_Monolith_Body.stl",
+            bez="duo_slim_vert/DGX_Stack_DuoSlimVert_Side40PPI_Bezel.stl",
+            grd="duo_slim_vert/DGX_Stack_DuoSlimVert_Orange_FilterGuard.stl",
+            gate="duo_slim_vert/DGX_Stack_DuoSlimVert_Rear_Cable_Gate.stl",
+            x_min=-143.0, x_max=+82.8, y_front=-181.6, y_rear=+20.0, y_bez=-12.0, z_min=0.0, z_top=125.4, z_gmin=10.0,
+            bays=[6.2, 67.5], fan_c=[(-117.5, 62.7)], fan_sz=120.0, fan_x=-130.0,
+            boss=[(-117.5+dy, 62.7+dz) for dy in (-52.5,52.5) for dz in (-52.5,52.5)] + [(-20.5,14.0),(-20.5,111.4)],
+            clip_x=-77.0, clip_y=49.4, clip_z=36.8, is_vert_clip=True,
+        ),
+        "duo_slim": dict(
+            body="duo_slim_vert/DGX_Stack_DuoSlimVert_Monolith_Body.stl",
+            bez="duo_slim_vert/DGX_Stack_DuoSlimVert_Side40PPI_Bezel.stl",
+            grd="duo_slim_vert/DGX_Stack_DuoSlimVert_Orange_FilterGuard.stl",
+            gate="duo_slim_vert/DGX_Stack_DuoSlimVert_Rear_Cable_Gate.stl",
+            x_min=-143.0, x_max=+82.8, y_front=-181.6, y_rear=+20.0, y_bez=-12.0, z_min=0.0, z_top=125.4, z_gmin=10.0,
+            bays=[6.2, 67.5], fan_c=[(-117.5, 62.7)], fan_sz=120.0, fan_x=-130.0,
+            boss=[(-117.5+dy, 62.7+dz) for dy in (-52.5,52.5) for dz in (-52.5,52.5)] + [(-20.5,14.0),(-20.5,111.4)],
+            clip_x=-77.0, clip_y=49.4, clip_z=36.8, is_vert_clip=True,
         ),
         "quad": dict(
             body="quad/DGX_Stack_Quad_Monolith_Body.stl",
@@ -353,22 +363,34 @@ def build_module_assembly(
     if cutaway_z_mm is None:
         add_m4_bolts(tag, cfg["x_min"] - 10.6, cfg["boss"], m_bolt, m_hex, root)
 
-    # Universal NA-FC1 Rear Clip + Simulated Noctua Controller Body & Dial
+    # Universal or Dedicated Vertical NA-FC1 Rear Clip + Simulated Noctua Controller Body & Dial
     if include_nafc1 and cutaway_z_mm is None:
-        vc, fc = load_stl_transformed(
-            "optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
-            lambda v: _restore_clip_mm(v, cfg["clip_x"], cfg["clip_y"], cfg["clip_z"]),
-        )
-        add_np_mesh(f"{tag}_NAFC1Clip", vc, fc, m_clip, root)
-        # Compact Noctua NA-FC1 controller body inside holster (25 x 13.8 x 48 mm) + rotary dial!
-        cx0 = cfg["clip_x"] - 17.5
-        cy0 = cfg["clip_y"] - 27.4
-        cz0 = cfg["clip_z"] + 2.6
-        add_box_mm(f"{tag}_NAFCBody", cx0, cx0 + 13.5, cy0, cy0 + 24.5, cz0, cz0 + 46.5, m_nafc_body, root)
-        dial = HR.add_cyl(f"{tag}_NAFCDial", 0, 0, 0, 7.5, 6.0, m_nafc_dial, verts=28)
-        dial.rotation_euler = (0.0, math.radians(90.0), 0.0)
-        dial.location = ((cx0 - 2.8) * MM, (cy0 + 12.2) * MM, (cz0 + 27.0) * MM)
-        dial.parent = root
+        if cfg.get("is_vert_clip", False):
+            vc, fc = load_stl_transformed(
+                "duo_slim_vert/DGX_Stack_DuoSlimVert_NAFC1_Rear_Clip.stl",
+                lambda v: _restore_gate_mm(v, cfg["clip_x"], cfg["clip_y"], cfg["clip_z"]),
+            )
+            add_np_mesh(f"{tag}_NAFC1Clip", vc, fc, m_clip, root)
+            # Noctua NA-FC1 controller seated inside vertical holster with rear-facing rotary dial!
+            add_box_mm(f"{tag}_NAFCBody", -93.2, -79.4, 22.4, 47.2, 40.3, 88.3, m_nafc_body, root)
+            dial = HR.add_cyl(f"{tag}_NAFCDial", 0, 0, 0, 7.5, 6.0, m_nafc_dial, verts=28)
+            dial.rotation_euler = (math.radians(90.0), 0.0, 0.0)
+            dial.location = (-86.5 * MM, 49.5 * MM, 64.3 * MM)
+            dial.parent = root
+        else:
+            vc, fc = load_stl_transformed(
+                "optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl",
+                lambda v: _restore_clip_mm(v, cfg["clip_x"], cfg["clip_y"], cfg["clip_z"]),
+            )
+            add_np_mesh(f"{tag}_NAFC1Clip", vc, fc, m_clip, root)
+            cx0 = cfg["clip_x"] - 17.5
+            cy0 = cfg["clip_y"] - 27.4
+            cz0 = cfg["clip_z"] + 2.6
+            add_box_mm(f"{tag}_NAFCBody", cx0, cx0 + 13.5, cy0, cy0 + 24.5, cz0, cz0 + 46.5, m_nafc_body, root)
+            dial = HR.add_cyl(f"{tag}_NAFCDial", 0, 0, 0, 7.5, 6.0, m_nafc_dial, verts=28)
+            dial.rotation_euler = (0.0, math.radians(90.0), 0.0)
+            dial.location = ((cx0 - 2.8) * MM, (cy0 + 12.2) * MM, (cz0 + 27.0) * MM)
+            dial.parent = root
 
     return root, cfg
 
@@ -490,36 +512,45 @@ def make_oiled_walnut_mat():
 
 
 def render_shot_04(samples, res):
-    """V25_04: Full 3x Duo (840 W) Stack + Evolved Duo Top-Cap (#3) on Golden-Hour Walnut Desk."""
+    """V25_04: NEW FLAGSHIP HERO — MS-A2 + Switch Base on BOTTOM + 2x Duo Slim on TOP (Walnut Desk)!"""
+    import render_cat04_cat06_6up_v25 as C6
     sc = SP.init_apple_white_studio(samples=samples, res=res)[0]
-    # Warm sunlit architectural walnut desk pedestal inside clean bright penthouse daylight!
     mats = SP.make_user_palette()
     m_walnut = make_oiled_walnut_mat()
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.45, -0.025))
     desk = bpy.context.active_object; desk.name = "WalnutDesk"
-    desk.scale = (4.2, 2.6, 0.05); bpy.ops.object.transform_apply(scale=True)
+    desk.scale = (4.6, 2.8, 0.05); bpy.ops.object.transform_apply(scale=True)
     desk.data.materials.append(m_walnut)
 
-    stack_root = bpy.data.objects.new("Stack3xDuo", None)
+    stack_root = bpy.data.objects.new("FlagshipMSA2Base2xSlim", None)
     sc.collection.objects.link(stack_root)
     stack_root.location = (0.032, 0.076, 3.2 * MM)
-    stack_root.rotation_euler = (0.0, 0.0, math.radians(34.0))
+    stack_root.rotation_euler = (0.0, 0.0, math.radians(32.0))
 
-    for ti, (kind, z_off) in enumerate([("duo", 0.0), ("duo", 128.4), ("duo_top", 256.8)]):
-        r, _ = build_module_assembly(f"T{ti}_{kind}", kind, mats, include_nafc1=(ti == 0))
-        r.parent = stack_root
-        r.location = (0.0, 0.0, z_off * MM)
+    # Tier 1 (BOTTOM): MS-A2 + Switch Coordination Host (heavy weighted desk base, Z = 0..144.0)
+    r_base, _ = C6.build_head_assembly("BaseMSA2", mats, translucent=False)
+    r_base.parent = stack_root
+    r_base.location = (0.0, 0.0, 0.0)
 
-    shoot(sc, "V25_04_3duo_stack_840w_penthouse_desk.jpg", (-0.52, -0.84, 0.34), (0.01, 0.0, 0.205), lens_mm=52.0)
+    # Tier 2 & Tier 3 (TOP): 2x Duo Slim Horizontal (Top-Stand) stacked cleanly on top of MS-A2 Base!
+    # Centered subtly inside MS-A2's 241x216 deck (X shift -2.5 mm so left bezels step in cleanly, Y shift +0.0 mm)
+    r_s1, _ = build_module_assembly("SlimT2", "duo_slim_horiz", mats, include_nafc1=True)
+    r_s1.parent = stack_root
+    r_s1.location = (-2.0 * MM, -2.0 * MM, (144.0 + 3.2) * MM)
+
+    r_s2, _ = build_module_assembly("SlimT3", "duo_slim_horiz", mats, include_nafc1=False)
+    r_s2.parent = stack_root
+    r_s2.location = (-2.0 * MM, -2.0 * MM, (144.0 + 3.2 + 125.4 + 3.2) * MM)
+
+    shoot(sc, "V25_04_flagship_msa2_bottom_2x_duo_slim_top.jpg", (-0.54, -0.86, 0.35), (0.01, 0.0, 0.205), lens_mm=50.0)
 
 
 def render_shot_05(samples, res):
     """V25_05: Rear 3/4 Macro of Duo Slim Fan-Up showing Rear Gate, NA-FC1 Clip & +X Bottom Feet."""
     sc = SP.init_apple_white_studio(samples=samples, res=res)[0]
     mats = SP.make_user_palette()
-    root, _ = build_module_assembly("SlimRear", "duo_slim", mats, include_nafc1=True)
+    root, _ = build_module_assembly("SlimRear", "duo_slim_sidemount", mats, include_nafc1=True)
     orient_fanup(root, x_bottom_mm=87.3, x_desk_mm=-62.7, y_desk_mm=+80.8, rot_z_deg=0.0)
-    # Full rear 3/4 framing showing top bezel, NA-FC1 dial, full Rear Gate, AND bottom +X desk feet!
     shoot(sc, "V25_05_duo_slim_rear_nafc1_and_feet_macro.jpg", (-0.38, +0.58, 0.26), (0.0, +0.02, 0.115), lens_mm=54.0)
 
 
@@ -527,12 +558,10 @@ def render_shot_06(samples, res):
     """V25_06: Top-Sliced Interior Hero of Duo Slim showing 2,500-Gen 3D Scimitar Vanes + Organic S-Lattice + T30!"""
     sc = make_dark_studio(samples=samples, res=res, exposure=-0.28, light_scale=0.85)
     mats = SP.make_user_palette()
-    # Empty Bay 0 interior so EVERY evolved 2,500-gen 3D scimitar blade, cove-airfoil, & S-curved floor petal is crystal clear!
     root, _ = build_module_assembly(
-        "SlimInt", "duo_slim", mats, translucent=False, cutaway_z_mm=52.0, include_nafc1=False, include_sparks=False,
+        "SlimInt", "duo_slim_sidemount", mats, translucent=False, cutaway_z_mm=52.0, include_nafc1=False, include_sparks=False,
     )
     root.location = (0.032, 0.080, 0.0)
-    # Subtle translucent cyan-to-emerald-to-amber airflow wisps gliding through the 7 scimitar blades & across the S-lattice!
     m_in = WT.make_zone_gas_mat("SlimInGas", (0.04, 0.62, 1.00), (0.02, 0.94, 0.96), density=8.0, emit_str=3.2, axis="X")
     m_by, _ = WT.make_local_coflow_gas_mat("SlimBayGas", 64.3, density=5.5, emit_str=2.4, shape_mode="ellipsoid")
     m_ex = WT.make_zone_gas_mat("SlimExGas", (1.00, 0.64, 0.06), (1.00, 0.28, 0.04), density=9.5, emit_str=3.8, axis="Y")
@@ -546,68 +575,89 @@ def render_shot_07(samples, res):
     """V25_07: Translucent Vertical FAN-UP Duo Slim Volumetric Downflow Thermal Simulation."""
     sc = make_dark_studio(samples=samples, res=res, exposure=-0.38, light_scale=0.45)
     mats = SP.make_user_palette()
-    root, _ = build_module_assembly("SlimFanUpSim", "duo_slim", mats, translucent=True, flir_temp=64.5, include_nafc1=True)
+    root, _ = build_module_assembly("SlimFanUpSim", "duo_slim_sidemount", mats, translucent=True, flir_temp=64.5, include_nafc1=True)
     orient_fanup(root, x_bottom_mm=87.3, x_desk_mm=-62.7, y_desk_mm=+80.8, rot_z_deg=0.0)
-    # Lush cool-blue top intake plunging DOWN through horizontal T30 -> emerald bays -> fiery amber rear exhaust!
     m_in = WT.make_zone_gas_mat("FUIn", (0.02, 0.48, 1.00), (0.02, 0.92, 0.98), density=22.0, emit_str=7.5, axis="X")
     m_by, _ = WT.make_local_coflow_gas_mat("FUBay", 64.5, density=17.0, emit_str=5.6, shape_mode="ellipsoid")
     m_ex = WT.make_zone_gas_mat("FUEx", (1.00, 0.62, 0.05), (1.00, 0.22, 0.02), density=24.0, emit_str=8.2, axis="Y")
     add_volumetric_cloud("FU_In", -235, -142, -172, -62, 8, 118, m_in, root)
     add_volumetric_cloud("FU_By", -138, +74, -175, +16, 8, 118, m_by, root)
     add_volumetric_cloud("FU_Ex", -74, +74, +14, +135, 8, 118, m_ex, root)
-    # Side-3/4 angle so BOTH top downflow blue plume AND rear horizontal amber exhaust jet are dramatically visible!
     shoot(sc, "V25_07_duo_slim_fanup_downflow_volumetric.jpg", (-0.54, -0.34, 0.30), (0.0, 0.04, 0.135), lens_mm=50.0)
 
 
 def render_shot_08(samples, res):
-    """V25_08: Duo #2 -> Duo Top (#3) Interface Cutaway: 7.8 mm Ventilated Thermal-Break Plinth + 15.3° Coanda Hood."""
-    sc = make_dark_studio(samples=samples, res=res, exposure=-0.34, light_scale=0.58)
+    """V25_08: Twin Side-Mount 2x Duo Slim Fan-Up on MS-A2 Base + Duo Classic Clean Tower Comparison!"""
+    import render_cat04_cat06_6up_v25 as C6
+    sc = SP.init_apple_white_studio(samples=samples, res=res)[0]
     mats = SP.make_user_palette()
-    r2, _ = build_module_assembly("D2Base", "duo", mats, translucent=False, flir_temp=65.8, include_nafc1=False)
-    r2.location = (0.032, 0.076, 3.2 * MM)
-    r3, _ = build_module_assembly("D3TopCut", "duo_top", mats, translucent=False, flir_temp=63.4, cutaway_x_mm=18.0, include_nafc1=False)
-    r3.location = (0.032, 0.076, (128.0 + 3.2) * MM)
+    m_walnut = make_oiled_walnut_mat()
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.45, -0.025))
+    desk = bpy.context.active_object; desk.name = "WalnutDesk"
+    desk.scale = (5.0, 2.8, 0.05); bpy.ops.object.transform_apply(scale=True)
+    desk.data.materials.append(m_walnut)
 
-    # Vivid cool cyan air sweeping through the 7.8 mm ventilated under-floor thermal-break gap + Coanda upward amber jet!
-    m_tb = WT.make_zone_gas_mat("TBGapGas", (0.02, 0.86, 1.00), (0.06, 0.98, 0.72), density=26.0, emit_str=7.8, axis="Y")
-    m_co = WT.make_zone_gas_mat("CoandaGas", (1.00, 0.62, 0.04), (1.00, 0.24, 0.02), density=22.0, emit_str=7.5, axis="Y")
-    add_volumetric_cloud("TB_Tunnel", -62, +22, -184, +46, 0.6, 7.6, m_tb, r3)
-    add_volumetric_cloud("Coanda_Plume", -72, +16, +26, +135, 82, 165, m_co, r3)
-    shoot(sc, "V25_08_duo_top_thermal_break_and_coanda_cutaway.jpg", (+0.54, +0.44, 0.28), (0.01, 0.02, 0.175), lens_mm=52.0)
+    # Left: MS-A2 Base + 2x Duo Slim Side-Mount standing vertically side-by-side on top!
+    l_root = bpy.data.objects.new("MSA2_TwinSideMount", None)
+    sc.collection.objects.link(l_root)
+    l_root.location = (-0.24, 0.076, 3.2 * MM)
+    l_root.rotation_euler = (0.0, 0.0, math.radians(24.0))
+    rb, _ = C6.build_head_assembly("L_MSA2", mats, translucent=False)
+    rb.parent = l_root
+    # Two Duo Slim Side-Mount standing vertically side-by-side on top of MS-A2 roof (Z = 144.0)!
+    # Under orient_fanup: local Z (0..125.4) maps to X! Place left at X=-155..-29.6, right at X=-27.6..+97.8 -> centered on MS-A2 (-158..+83)!
+    for si, x_sh in enumerate((-156.0, -28.0)):
+        rs, _ = build_module_assembly(f"L_SlimSM{si}", "duo_slim_sidemount", mats, include_nafc1=False)
+        rs.parent = l_root
+        rs.rotation_euler = (0.0, math.radians(90.0), 0.0)
+        rs.location = (x_sh * MM, -4.0 * MM, (144.0 + 87.3) * MM)
+
+    # Right: Clean 3x Duo Classic Vertical Tower (840 W, flush interlocking monolith!)
+    r_root = bpy.data.objects.new("DuoClassic3Tower", None)
+    sc.collection.objects.link(r_root)
+    r_root.location = (+0.26, 0.076, 3.2 * MM)
+    r_root.rotation_euler = (0.0, 0.0, math.radians(24.0))
+    for ti in range(3):
+        rd, _ = build_module_assembly(f"R_DuoC{ti}", "duo", mats, include_nafc1=(ti == 0))
+        rd.parent = r_root
+        rd.location = (0.0, 0.0, ti * 128.4 * MM)
+
+    shoot(sc, "V25_08_msa2_twin_sidemount_vs_duo_classic_tower.jpg", (0.00, -1.24, 0.40), (0.01, 0.0, 0.20), lens_mm=50.0)
 
 
 def render_shot_09(samples, res):
-    """V25_09: Full 3x Duo (840 W, 6x GB10) Translucent Stack Volumetric Heat Simulation with Duo Top-Cap (#3)!"""
+    """V25_09: NEW FLAGSHIP 735 W LIVE VOLUMETRIC THERMAL SIM — MS-A2 Base + 2x Duo Slim Top!"""
+    import render_cat04_cat06_6up_v25 as C6
     sc = make_dark_studio(samples=samples, res=res, exposure=-0.42, light_scale=0.42)
     mats = SP.make_user_palette()
-    stack_root = bpy.data.objects.new("Stack840WSim", None)
+    stack_root = bpy.data.objects.new("Flagship735WSim", None)
     sc.collection.objects.link(stack_root)
     stack_root.location = (0.032, 0.076, 3.2 * MM)
     stack_root.rotation_euler = (0.0, 0.0, math.radians(32.0))
 
-    tiers = [
-        ("T1", "duo",     0.0,   64.4),
-        ("T2", "duo",     128.4, 65.8),
-        ("T3", "duo_top", 256.8, 63.4),
-    ]
     m_in = WT.make_zone_gas_mat("S3In", (0.02, 0.46, 1.00), (0.02, 0.92, 0.98), density=21.0, emit_str=7.2, axis="X")
-    m_tb = WT.make_zone_gas_mat("S3TB", (0.02, 0.94, 1.00), (0.08, 0.98, 0.70), density=28.0, emit_str=8.5, axis="Y")
-    for nm, kind, z_off, t_pk in tiers:
-        r, cfg = build_module_assembly(nm, kind, mats, translucent=True, flir_temp=t_pk, include_nafc1=(nm == "T1"))
-        r.parent = stack_root
-        r.location = (0.0, 0.0, z_off * MM)
+    # Tier 1: MS-A2 + Switch Base
+    r1, cfg1 = C6.build_head_assembly("T1_MSA2", mats, translucent=True, flir_temp=63.4)
+    r1.parent = stack_root; r1.location = (0.0, 0.0, 0.0)
+    # Tier 2 & 3: 2x Duo Slim Horizontal on Top!
+    r2, cfg2 = build_module_assembly("T2_Slim", "duo_slim_horiz", mats, translucent=True, flir_temp=64.3, include_nafc1=True)
+    r2.parent = stack_root; r2.location = (-2.0 * MM, -2.0 * MM, (144.0 + 3.2) * MM)
+    r3, cfg3 = build_module_assembly("T3_Slim", "duo_slim_horiz", mats, translucent=True, flir_temp=64.5, include_nafc1=False)
+    r3.parent = stack_root; r3.location = (-2.0 * MM, -2.0 * MM, (144.0 + 3.2 + 125.4 + 3.2) * MM)
+
+    for nm, r, cfg, t_pk, is_slim in [
+        ("T1", r1, cfg1, 63.4, False),
+        ("T2", r2, cfg2, 64.3, True),
+        ("T3", r3, cfg3, 64.5, True),
+    ]:
         m_by, _ = WT.make_local_coflow_gas_mat(f"{nm}_BayG", t_pk, density=15.0, emit_str=5.2, shape_mode="ellipsoid")
         m_ex = WT.make_zone_gas_mat(f"{nm}_ExG", (1.00, 0.60, 0.05), (1.00, 0.22, 0.02), density=22.0, emit_str=7.6, axis="Y")
-        z0 = cfg["bays"][0]
-        z1 = cfg["z_top"] - 4.0
-        add_volumetric_cloud(f"{nm}_In", -245, -148, -175, -62, z0, z1, m_in, r)
-        add_volumetric_cloud(f"{nm}_By", -142, +74,  -176, +18, z0, z1, m_by, r)
-        ex_z_lift = 22.0 if kind == "duo_top" else 0.0
-        add_volumetric_cloud(f"{nm}_Ex", -74,  +74,  +22, +148, z0 + ex_z_lift, z1 + ex_z_lift, m_ex, r)
-        if kind == "duo_top":
-            add_volumetric_cloud("T3_TB_Gap", -148, +82, -184, +40, 0.5, 7.6, m_tb, r)
+        z0, z1 = cfg["bays"][0], cfg["z_top"] - 4.0
+        add_volumetric_cloud(f"{nm}_In", -240 if not is_slim else -232, -144, -175, -62, z0, z1, m_in, r)
+        add_volumetric_cloud(f"{nm}_By", -140, +74, -176, +18, z0, z1, m_by, r)
+        add_volumetric_cloud(f"{nm}_Ex", -74,  +74, +22, +148, z0, z1, m_ex, r)
 
-    shoot(sc, "V25_09_3duo_stack_840w_volumetric_heat_sim.jpg", (-0.68, -0.78, 0.38), (0.01, 0.02, 0.205), lens_mm=48.0)
+    shoot(sc, "V25_09_flagship_msa2_bottom_2x_duo_slim_volumetric.jpg", (-0.68, -0.78, 0.38), (0.01, 0.02, 0.205), lens_mm=48.0)
 
 
 SHOTS = {

@@ -1,98 +1,24 @@
 {
-  "version": "v2.5",
-  "elapsed_s": 3.04,
   "duo_slim": {
-    "tag": "DuoSlim",
-    "z_top_mm": 125.4,
-    "x_bounds_mm": [
-      -153.0,
-      82.8
-    ],
-    "x_with_side_feet_mm": [
-      -153.0,
-      87.3
-    ],
-    "y_bounds_mm": [
-      -181.6,
-      20.0
-    ],
-    "bays": [
-      [
-        2.6,
-        6.2,
-        61.5
-      ],
-      [
-        63.9,
-        67.5,
-        122.8
-      ]
-    ],
-    "centers_mm": [
-      [
-        -117.5,
-        62.7,
-        57.0
-      ]
-    ],
-    "side_feet_yz_mm": [
-      [
-        -164.0,
-        18.0
-      ],
-      [
-        -164.0,
-        107.4
-      ],
-      [
-        -2.0,
-        18.0
-      ],
-      [
-        -2.0,
-        107.4
-      ]
-    ],
-    "side_foot_h_mm": 4.5,
-    "nafc1_mount_xyz_mm": [
-      0.0,
-      -10.0,
-      42.0
-    ],
-    "bezel_meta": {
-      "louver_open_pct": 81.0,
-      "guard_open_pct": 91.2,
-      "foam_slot_w_mm": 121.8,
-      "x_bounds_mm": [
-        -153.0,
-        -143.0
-      ],
-      "y_bounds_mm": [
-        -181.6,
-        -12.0
-      ]
-    },
-    "hook_pullout_lock_mm3": 68.7,
-    "nafc1_pullout_lock_mm3": 38.5,
     "body_stl": {
       "file": "DGX_Stack_DuoSlim_Monolith_Body.stl",
       "path": "desktop_stack/stls/duo_slim/DGX_Stack_DuoSlim_Monolith_Body.stl",
       "watertight": true,
       "pre_oriented_print_z_up": true,
-      "triangles": 82612,
+      "triangles": 83442,
       "extents_mm": [
-        230.3,
-        125.4,
+        225.8,
+        128.6,
         201.6
       ],
       "fits_250mm_bed": true,
-      "est_asa_mass_g": 661.9,
+      "est_asa_mass_g": 664.3,
       "print_orientation": "Front face flat on bed (+Y up)",
       "fdm_zero_support_audit": {
         "height_mm": 201.6,
         "bed_contact_cm2": 205.5,
-        "overhang_gt48deg_cm2": 1.32,
-        "overhang_gt60deg_cm2": 1.02,
+        "overhang_gt48deg_cm2": 1.25,
+        "overhang_gt60deg_cm2": 0.94,
         "true_zero_support": true,
         "floating_midair_islands": 0,
         "thin_air_cantilever_layers": 1,
@@ -137,7 +63,7 @@
       ],
       "fits_250mm_bed": true,
       "est_asa_mass_g": 19.3,
-      "print_orientation": "Anti-suck guard mesh flat on bed (+X up)",
+      "print_orientation": "Guard mesh flat on bed (+X up)",
       "fdm_zero_support_audit": {
         "height_mm": 3.4,
         "bed_contact_cm2": 84.4,
@@ -175,95 +101,49 @@
       }
     }
   },
-  "duo_top": {
-    "tag": "DuoTop",
-    "z_top_mm": 135.3,
-    "tb_gap_mm": 7.8,
-    "floor_insul_t_mm": 4.1,
-    "deflector_deg": 15.3,
-    "deflector_len_mm": 13.8,
-    "side_skirt_mm": 5.8,
-    "bays": [
-      [
-        11.899999999999999,
-        15.499999999999998,
-        71.1
-      ],
-      [
-        73.5,
-        77.1,
-        132.7
-      ]
-    ],
-    "centers_mm": [
-      [
-        -121.0,
-        72.3,
-        57.0
-      ]
-    ],
-    "nafc1_mount_xyz_mm": [
-      0.0,
-      0.0,
-      52.0
-    ],
-    "bezel_meta": {
-      "louver_open_pct": 79.0,
-      "guard_open_pct": 91.2,
-      "foam_slot_w_mm": 123.6,
-      "x_bounds_mm": [
-        -158.0,
-        -148.0
-      ],
-      "y_bounds_mm": [
-        -186.0,
-        -10.0
-      ]
-    },
-    "hook_pullout_lock_mm3": 72.3,
-    "nafc1_pullout_lock_mm3": 38.5,
+  "duo_slim_vert": {
     "body_stl": {
-      "file": "DGX_Stack_DuoTop_Monolith_Body.stl",
-      "path": "desktop_stack/stls/duo_top/DGX_Stack_DuoTop_Monolith_Body.stl",
+      "file": "DGX_Stack_DuoSlimVert_Monolith_Body.stl",
+      "path": "desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Monolith_Body.stl",
       "watertight": true,
       "pre_oriented_print_z_up": true,
-      "triangles": 85886,
+      "triangles": 83504,
       "extents_mm": [
-        231.2,
-        142.27,
-        229.8
+        230.3,
+        125.4,
+        201.6
       ],
       "fits_250mm_bed": true,
-      "est_asa_mass_g": 769.8,
+      "est_asa_mass_g": 664.2,
       "print_orientation": "Front face flat on bed (+Y up)",
       "fdm_zero_support_audit": {
-        "height_mm": 229.8,
-        "bed_contact_cm2": 215.0,
-        "overhang_gt48deg_cm2": 1.29,
-        "overhang_gt60deg_cm2": 0.98,
+        "height_mm": 201.6,
+        "bed_contact_cm2": 205.5,
+        "overhang_gt48deg_cm2": 1.32,
+        "overhang_gt60deg_cm2": 1.02,
         "true_zero_support": true,
         "floating_midair_islands": 0,
-        "thin_air_cantilever_layers": 0,
-        "max_cantilever_mm2": 0.0
+        "thin_air_cantilever_layers": 1,
+        "max_cantilever_mm2": 19.25
       }
     },
     "bezel_stl": {
-      "file": "DGX_Stack_DuoTop_Side40PPI_Bezel.stl",
-      "path": "desktop_stack/stls/duo_top/DGX_Stack_DuoTop_Side40PPI_Bezel.stl",
+      "file": "DGX_Stack_DuoSlimVert_Side40PPI_Bezel.stl",
+      "path": "desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Side40PPI_Bezel.stl",
       "watertight": true,
       "pre_oriented_print_z_up": true,
-      "triangles": 5540,
+      "triangles": 5712,
       "extents_mm": [
-        134.1,
-        176.0,
+        124.2,
+        169.6,
         6.6
       ],
       "fits_250mm_bed": true,
-      "est_asa_mass_g": 58.4,
+      "est_asa_mass_g": 45.4,
       "print_orientation": "Outer louver face flat on bed (+X up)",
       "fdm_zero_support_audit": {
         "height_mm": 6.6,
-        "bed_contact_cm2": 119.0,
+        "bed_contact_cm2": 97.9,
         "overhang_gt48deg_cm2": 0.0,
         "overhang_gt60deg_cm2": 0.0,
         "true_zero_support": true,
@@ -273,22 +153,22 @@
       }
     },
     "guard_stl": {
-      "file": "DGX_Stack_DuoTop_Orange_FilterGuard.stl",
-      "path": "desktop_stack/stls/duo_top/DGX_Stack_DuoTop_Orange_FilterGuard.stl",
+      "file": "DGX_Stack_DuoSlimVert_Orange_FilterGuard.stl",
+      "path": "desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Orange_FilterGuard.stl",
       "watertight": true,
       "pre_oriented_print_z_up": true,
       "triangles": 1338,
       "extents_mm": [
-        134.1,
-        176.0,
+        124.2,
+        169.6,
         3.4
       ],
       "fits_250mm_bed": true,
-      "est_asa_mass_g": 25.4,
-      "print_orientation": "Anti-suck guard mesh flat on bed (+X up)",
+      "est_asa_mass_g": 19.3,
+      "print_orientation": "Guard mesh flat on bed (+X up)",
       "fdm_zero_support_audit": {
         "height_mm": 3.4,
-        "bed_contact_cm2": 101.2,
+        "bed_contact_cm2": 84.4,
         "overhang_gt48deg_cm2": 0.0,
         "overhang_gt60deg_cm2": 0.0,
         "true_zero_support": true,
@@ -298,22 +178,47 @@
       }
     },
     "gate_stl": {
-      "file": "DGX_Stack_DuoTop_Rear_Cable_Gate.stl",
-      "path": "desktop_stack/stls/duo_top/DGX_Stack_DuoTop_Rear_Cable_Gate.stl",
+      "file": "DGX_Stack_DuoSlimVert_Rear_Cable_Gate.stl",
+      "path": "desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_Rear_Cable_Gate.stl",
       "watertight": true,
       "pre_oriented_print_z_up": true,
-      "triangles": 412,
+      "triangles": 366,
       "extents_mm": [
-        166.7,
-        95.7,
+        172.8,
+        105.4,
         29.0
       ],
       "fits_250mm_bed": true,
-      "est_asa_mass_g": 29.9,
+      "est_asa_mass_g": 40.7,
       "print_orientation": "Rear face flat on bed (-Y up)",
       "fdm_zero_support_audit": {
         "height_mm": 29.0,
-        "bed_contact_cm2": 26.5,
+        "bed_contact_cm2": 52.1,
+        "overhang_gt48deg_cm2": 0.0,
+        "overhang_gt60deg_cm2": 0.0,
+        "true_zero_support": true,
+        "floating_midair_islands": 0,
+        "thin_air_cantilever_layers": 1,
+        "max_cantilever_mm2": 87.12
+      }
+    },
+    "clip_stl": {
+      "file": "DGX_Stack_DuoSlimVert_NAFC1_Rear_Clip.stl",
+      "path": "desktop_stack/stls/duo_slim_vert/DGX_Stack_DuoSlimVert_NAFC1_Rear_Clip.stl",
+      "watertight": true,
+      "pre_oriented_print_z_up": true,
+      "triangles": 164,
+      "extents_mm": [
+        17.0,
+        55.0,
+        43.4
+      ],
+      "fits_250mm_bed": true,
+      "est_asa_mass_g": 7.7,
+      "print_orientation": "Rear dial-face flat on bed (-Y up)",
+      "fdm_zero_support_audit": {
+        "height_mm": 43.4,
+        "bed_contact_cm2": 6.1,
         "overhang_gt48deg_cm2": 0.0,
         "overhang_gt60deg_cm2": 0.0,
         "true_zero_support": true,
@@ -322,5 +227,11 @@
         "max_cantilever_mm2": 0.0
       }
     }
-  }
+  },
+  "bezel_meta": {
+    "louver_open_pct": 81.0,
+    "guard_open_pct": 91.2
+  },
+  "version": "v2.5",
+  "elapsed_s": 2.97
 }
