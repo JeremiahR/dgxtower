@@ -646,86 +646,189 @@ def page_05_stacking_and_interlock():
 
 
 # =============================================================================
-# PAGE 06 — INTERNAL AIRFLOW I: VERTICAL CUTAWAY & 3D CHT THERMAL CHART (SLR 21)
+# PAGE 06 — SCIENTIFIC WIND-TUNNEL & BUYER'S THERMAL / ACOUSTIC / SAFETY SPEC
+# Matches CAT_04's exact 4-unit horizontal alignment (`29_windtunnel_4_modules_thermal_slr.jpg`)!
 # =============================================================================
 def page_06_airflow_and_thermals():
     canvas = Image.new("RGBA", (W, H), DARK_BG)
     ov_fg, ov_sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dfg, dsh = ImageDraw.Draw(ov_fg), ImageDraw.Draw(ov_sh)
+    draw_folio_bar(
+        dfg, dsh, "06", "WIND TUNNEL · BUYER'S SPEC",
+        "FULL-LOAD THERMAL SIGNATURES, FAN SPEED, NOISE, PRINTED ASA WALL HEAT & DEAD-FAN SAFETY",
+        theme="dark",
+    )
 
-    split_x = 2120
-    im, cb = _fit_crop(load_slr("21_internal_cutaway_airflow_slr.png"), split_x, H, fx=0.49, fy=0.50)
-    canvas.paste(im, (0, 0))
+    # Top Wind-Tunnel 4-Up Hero Strip (EXACT SAME X-ALIGNMENT AS CAT_04!)
+    px0, py0, pw, ph = 72, 92, W - 144, 790
+    wt_path = FALLBACK_SLR_DIR / "29_windtunnel_4_modules_thermal_slr.jpg"
+    im_wt = Image.open(wt_path).convert("RGBA")
+    im, cb = _fit_crop(im_wt, pw, ph, fx=0.50, fy=0.55)
+    canvas.paste(im, (px0, py0))
+    dfg.rectangle([px0, py0, px0 + pw, py0 + ph], outline=DARK_RULE, width=2)
 
-    draw_numbered_pins(dfg, dsh, 0, 0, split_x, H, cb, [
-        ("01", 0.418, 0.305),
-        ("02", 0.545, 0.245),
-        ("03", 0.555, 0.485),
-        ("04", 0.545, 0.625),
-        ("05", 0.435, 0.745),
-    ], radius=22)
+    # Pull LIVE verified Rust dgx-ci 2.0 mm 3D CHT + psychoacoustics + dead-fan wall safety metrics!
+    p_s = _ci_phys("1x_solo")
+    p_d = _ci_phys("2x_duo_stackable")
+    p_q = _ci_phys("4x_quad")
+    p_h = _ci_phys("msa2_switch_head")
+    a_s = _ci_ac("1x_solo")
+    a_d = _ci_ac("2x_duo_stackable")
+    a_q = _ci_ac("4x_quad")
+    a_h = _ci_ac("msa2_switch_head")
 
-    dfg.rectangle([60, 44, 650, 126], fill=(14, 16, 22, 208))
-    dfg.line([(60, 44), (60, 126)], fill=CYAN, width=5)
-    dfg.text((84, 56), "INTERNAL AIRFLOW I  ·  VERTICAL CUTAWAY", font=mono(True, 17), fill=CYAN)
-    dfg.text((84, 84), "Pressurized Co-Flow Across All 6 Compute Devices", font=sans("SemiBold", 21), fill=WHITE)
+    def _t(p, k, default): return p.get("thermal_test", {}).get(k, default)
+    def _a(p, k, default): return p.get("airflow_test", {}).get(k, default)
 
-    sx, sw = split_x + 68, W - (split_x + 68) - 68
-    dfg.line([(split_x, 0), (split_x, H)], fill=CYAN, width=5)
-    dfg.text((sx, 54), "AIRFLOW & 3D CHT THERMALS", font=mono(True, 17), fill=CYAN)
-    dfg.text((W - 190, 54), "PAGE 06 / 11", font=mono(True, 17), fill=WHITE_DIM)
-    dfg.line([(sx, 92), (W - 68, 92)], fill=DARK_RULE, width=1)
+    # Top-left wind-tunnel test bench tag inside hero strip
+    dfg.rectangle([px0 + 20, py0 + 18, px0 + 890, py0 + 86], fill=(12, 16, 24, 218), outline=DARK_RULE, width=1)
+    dfg.line([(px0 + 20, py0 + 18), (px0 + 20, py0 + 86)], fill=CYAN, width=5)
+    dfg.text((px0 + 40, py0 + 26), "WIND-TUNNEL FULL-LOAD THERMAL SIGNATURE  ·  24°C AMBIENT", font=mono(True, 16), fill=CYAN)
+    dfg.text((px0 + 40, py0 + 52), "Translucent Shell + FLIR Core Gradient + Side-Push Co-Flow Plumes (Aligned to Page 04)", font=sans("Regular", 17), fill=WHITE_SOFT)
 
-    p_q  = _ci_phys("4x_quad")
-    p_d  = _ci_phys("2x_duo_stackable")
-    p_h  = _ci_phys("msa2_switch_head")
-    p_80 = _ci_phys("1x_solo")
-    tq_f = p_q.get("thermal_test", {}).get("peak_die_40ppi_clean_c", 68.8)
-    td_b = p_d.get("thermal_test", {}).get("peak_die_c", 62.4)
-    td_f = p_d.get("thermal_test", {}).get("peak_die_40ppi_clean_c", 64.4)
-    qd_b = p_d.get("airflow_test", {}).get("intake_cfm", 43.2)
-    th_b = p_h.get("thermal_test", {}).get("peak_die_c", 63.4)
-    t80_b = p_80.get("thermal_test", {}).get("peak_die_c", 68.3)
-    a80_b = _ci_ac("1x_solo").get("spl_bare_1m_dba", 18.4)
-
-    dfg.text((sx, 118), f"-{89.7 - td_b:.1f}°C", font=sans("Black", 122), fill=ORANGE)
-    dfg.text((sx + 4, 248), "2× DUO THERMAL-BREAK ADVANTAGE VS SIDE-PULL", font=mono(True, 16), fill=WHITE_SOFT)
-
-    cy = 314
-    dfg.rectangle([sx, cy, W - 68, cy + 510], fill=DARK_CARD, outline=DARK_RULE, width=1)
-    dfg.text((sx + 26, cy + 22), "LIVE RUST dgx-ci v2.3 PEAK DIE TEMP  (24°C AMBIENT)", font=mono(True, 15), fill=CYAN)
-    chart = [
-        ("Conventional Side-Pull Duct",  89.7, CRIMSON, "BASELINE"),
-        ("Optional Quad Monolith (+40P)", tq_f, AMBER,   "560 W · single chamber (+4.4°C vs 2× Duo)"),
-        ("2× Duo Stack (+40 PPI Foam)",  td_f, ORANGE,  f"560 W · 0.35°C spread · 2× isolated plenums!"),
-        ("MS-A2 + Switch Head (v2.3)",   th_b, TEAL,    f"175 W · -8.0% dT · -43% noise · 1 spool"),
-        ("2× Duo Stack (v2.3 Bare)",     td_b, CYAN,    f"560 W · {2*qd_b:.1f} CFM · -27.6% FDM · 1 sp/unit"),
+    # Top-right wind-tunnel thermal color scale legend
+    sx1 = px0 + pw - 24
+    sx0 = sx1 - 690
+    dfg.rectangle([sx0, py0 + 18, sx1, py0 + 86], fill=(12, 16, 24, 218), outline=DARK_RULE, width=1)
+    dfg.text((sx0 + 18, py0 + 24), "THERMAL SCALE (AIR & CORE)", font=mono(True, 13), fill=WHITE_SOFT)
+    dfg.text((sx1 - 210, py0 + 24), "ASA HDT LIMIT: 95°C", font=mono(True, 13), fill=ORANGE)
+    bar_x0, bar_y0, bar_w, bar_h = sx0 + 18, py0 + 48, 654, 14
+    stops = [
+        (0.00, (10, 112, 255)),
+        (0.28, (6, 224, 245)),
+        (0.54, (36, 238, 134)),
+        (0.78, (255, 168, 14)),
+        (1.00, (255, 52, 12)),
     ]
-    by, bmw = cy + 72, sw - 52
-    for lbl, temp, col, sub in chart:
-        dfg.text((sx + 26, by), lbl, font=sans("SemiBold", 20), fill=WHITE)
-        ts = f"{temp:.1f}°C"
-        dfg.text((W - 94 - int(dfg.textlength(ts, font=mono(True, 21))), by - 2), ts, font=mono(True, 21), fill=col)
-        dfg.rectangle([sx + 26, by + 32, sx + 26 + bmw, by + 54], fill=(38, 42, 52, 255))
-        frac = max(0.08, min(1.0, (temp - 40.0) / 55.0))
-        dfg.rectangle([sx + 26, by + 32, sx + 26 + int(bmw * frac), by + 54], fill=col)
-        dfg.text((sx + 34, by + 35), sub, font=mono(True, 13), fill=(16, 18, 24, 255))
-        by += 84
+    for xi in range(bar_w):
+        u = xi / float(max(1, bar_w - 1))
+        for si in range(len(stops) - 1):
+            u0, c0 = stops[si]
+            u1, c1 = stops[si + 1]
+            if u0 <= u <= u1:
+                k = (u - u0) / max(1e-6, u1 - u0)
+                col = tuple(int(c0[j] + (c1[j] - c0[j]) * k) for j in range(3)) + (255,)
+                dfg.line([(bar_x0 + xi, bar_y0), (bar_x0 + xi, bar_y0 + bar_h)], fill=col)
+                break
+    for tx, tl in [(0.0, "24°C INTAKE"), (0.30, "34°C PLENUM"), (0.58, "44°C EXHAUST"), (0.86, "68°C PEAK DIE")]:
+        dfg.text((bar_x0 + int(bar_w * tx), bar_y0 + 17), tl, font=mono(True, 11), fill=WHITE_DIM)
 
-    ly = cy + 548
-    for num, ttl, desc in [
-        ("01", "7× 3D SCIMITAR TURBINE FINS",     "1M-solve GPU · crescent trailing edge · −1.3 dBA"),
-        ("02", "CREASE-FREE 3D COVE-AIRFOILS",    "Unified 28-station loft · zero 90° L-bracket seams"),
-        ("03", "ORGANIC S-CURVED FLOOR & ROOF",   "Counter-inflected soffit + 2.67× hydrofoil petals"),
-        ("04", "REVOLVED cosh BELLMOUTH BEZEL",   "6.6 mm Bezel + 3.4 mm Orange Guard + 40 PPI (−3.7°C)"),
-        ("05", "CONSOLIDATED 2-FAN ECOSYSTEM",    f"T30 (Duo/Quad/Head) · P8 Solo ({t80_b:.1f}°C @ {a80_b:.1f} dBA)"),
-    ]:
-        dfg.rectangle([sx, ly + 4, sx + 40, ly + 36], fill=ORANGE)
-        dfg.text((sx + 9, ly + 9), num, font=mono(True, 17), fill=WHITE)
-        dfg.text((sx + 56, ly + 2), ttl, font=sans("Bold", 20), fill=WHITE)
-        ly = draw_wrapped(dfg, sx + 56, ly + 30, desc, sans("Regular", 17), WHITE_SOFT, sw - 56, line_gap=4) + 20
+    # Numbered pins + floating telemetry badges directly over each of the 4 units (matching CAT_04!)
+    unit_badges = [
+        ("01", 0.200, 0.340, f"140 W  ·  {_a(p_s,'intake_cfm',18.9):.1f} CFM  ·  {_t(p_s,'peak_die_c',68.4):.1f}°C", AMBER),
+        ("02", 0.415, 0.310, f"280 W  ·  {_a(p_d,'intake_cfm',43.2):.1f} CFM  ·  {_t(p_d,'peak_die_c',62.4):.1f}°C", TEAL),
+        ("03", 0.595, 0.165, f"560 W  ·  {2*_a(p_d,'intake_cfm',43.2):.1f} CFM  ·  {_t(p_d,'peak_die_c',62.4):.1f}°C", CYAN),
+        ("04", 0.775, 0.295, f"175 W  ·  {_a(p_h,'intake_cfm',64.2):.1f} CFM  ·  {_t(p_h,'peak_die_c',63.4):.1f}°C", TEAL),
+    ]
+    for num, ux, uy, label, col in unit_badges:
+        bx = px0 + int(pw * ux)
+        by = py0 + int(ph * uy)
+        tw = int(dfg.textlength(label, font=mono(True, 15)))
+        pill_w = tw + 66
+        x0 = max(px0 + 12, min(px0 + pw - pill_w - 12, bx - pill_w // 2))
+        y0 = by - 22
+        dfg.rounded_rectangle([x0, y0, x0 + pill_w, y0 + 38], radius=6, fill=(12, 16, 24, 224), outline=col, width=2)
+        dfg.rectangle([x0 + 4, y0 + 4, x0 + 42, y0 + 34], fill=ORANGE)
+        dfg.text((x0 + 12, y0 + 10), num, font=mono(True, 15), fill=WHITE)
+        dfg.text((x0 + 52, y0 + 10), label, font=mono(True, 15), fill=WHITE)
 
-    dfg.text((sx, H - 56), "* All thermal figures are coupled 3D CHT simulations @ 24°C ambient.", font=mono(False, 14), fill=WHITE_DIM)
+    # 4 Perfectly Aligned Scientific Buyer-Comparison Columns (directly under 01, 02, 03, 04!)
+    GREEN_OK = (52, 211, 153, 255)
+    RED_BAD  = (248, 113, 113, 255)
+
+    # Duo2 = 2x isolated Duo (+3.01 dB incoherent noise sum over 1x Duo)
+    d2_bare_dba = a_d.get("spl_bare_1m_dba", 23.5) + 3.01
+    d2_40p_dba  = a_d.get("spl_40ppi_clean_1m_dba", 24.2) + 3.01
+
+    cols = [
+        {
+            "num": "01", "title": "SOLO v2.4", "sub": "1× DGX Spark · 140 W · 84 mm H", "accent": CYAN,
+            "rows": [
+                ("FAN & SPEED",    f"1× ARCTIC P8 80mm · {a_s.get('pwm_pct',85):.0f}% ({a_s.get('rpm_operating',2550):.0f} RPM)", WHITE),
+                ("AIRFLOW CFM",    f"{_a(p_s,'intake_cfm',18.9):.1f} bare  /  {_a(p_s,'filter_40ppi_clean_cfm',14.9):.1f} +40P  (0.0% leak)", CYAN),
+                ("PEAK DIE TEMP",  f"{_t(p_s,'peak_die_c',68.4):.1f}°C bare  /  {_t(p_s,'peak_die_40ppi_clean_c',72.9):.1f}°C +40P", AMBER),
+                ("NOISE @ 1.0 M",  f"{a_s.get('spl_bare_1m_dba',18.4):.1f} / {a_s.get('spl_40ppi_clean_1m_dba',19.3):.1f} dBA  ({a_s.get('bpf_hz',212):.0f} Hz BPF)", WHITE),
+                ("ASA WALL HEAT",  f"{_t(p_s,'mean_printed_wall_c',28.8):.1f}° mean · {_t(p_s,'peak_printed_wall_c',50.4):.1f}° pk ({_t(p_s,'peak_printed_wall_40ppi_50dust_c',55.6):.1f}° 50%d)", WHITE_SOFT),
+                ("DEAD-FAN (0 CFM)", f"85°C in {_t(p_s,'fan_fail_time_to_throttle_min',4.2):.1f} min  →  {_t(p_s,'fan_fail_sustained_power_pct',59.8):.0f}% throttled P", AMBER),
+                ("DEAD-FAN WALL",  f"{_t(p_s,'fan_fail_peak_wall_throttled_c',68.0):.1f}°C (85° soak)  /  {_t(p_s,'fan_fail_peak_wall_shutdown_c',75.2):.1f}°C (95° trip)", WHITE),
+                ("POLYMER SAFETY", f"ASA +{_t(p_s,'asa_hdt_margin_fan_fail_c',19.8):.1f}°C OK  ·  PLA FAIL (55°)", GREEN_OK),
+                ("BUYER'S PICK",   "615 g (1 sp) · Quietest 1-Spark Desk Unit", WHITE_SOFT),
+            ],
+        },
+        {
+            "num": "02", "title": "DUO [PRIMARY]", "sub": "2× DGX Sparks · 280 W · 128 mm H", "accent": ORANGE,
+            "rows": [
+                ("FAN & SPEED",    f"1× Phanteks T30 120mm · {a_d.get('pwm_pct',75):.0f}% ({a_d.get('rpm_operating',1500):.0f} RPM)", WHITE),
+                ("AIRFLOW CFM",    f"{_a(p_d,'intake_cfm',43.2):.1f} bare  /  {_a(p_d,'filter_40ppi_clean_cfm',37.9):.1f} +40P  (0.0% leak)", CYAN),
+                ("PEAK DIE TEMP",  f"{_t(p_d,'peak_die_c',62.4):.1f}°C bare  /  {_t(p_d,'peak_die_40ppi_clean_c',64.4):.1f}°C +40P (0.35° Δ)", TEAL),
+                ("NOISE @ 1.0 M",  f"{a_d.get('spl_bare_1m_dba',23.5):.1f} / {a_d.get('spl_40ppi_clean_1m_dba',24.2):.1f} dBA  ({a_d.get('bpf_hz',175):.0f} Hz BPF)", WHITE),
+                ("ASA WALL HEAT",  f"{_t(p_d,'mean_printed_wall_c',29.4):.1f}° mean · {_t(p_d,'peak_printed_wall_c',44.7):.1f}° pk ({_t(p_d,'peak_printed_wall_40ppi_50dust_c',47.1):.1f}° 50%d)", WHITE_SOFT),
+                ("DEAD-FAN (0 CFM)", f"85°C in {_t(p_d,'fan_fail_time_to_throttle_min',5.0):.1f} min  →  {_t(p_d,'fan_fail_sustained_power_pct',53.9):.0f}% throttled P", AMBER),
+                ("DEAD-FAN WALL",  f"{_t(p_d,'fan_fail_peak_wall_throttled_c',70.0):.1f}°C (85° soak)  /  {_t(p_d,'fan_fail_peak_wall_shutdown_c',77.5):.1f}°C (95° trip)", WHITE),
+                ("POLYMER SAFETY", f"ASA +{_t(p_d,'asa_hdt_margin_fan_fail_c',17.5):.1f}°C OK  ·  PLA & PETG FAIL", GREEN_OK),
+                ("BUYER'S PICK",   "875 g (1 sp) · ★ BEST ALL-ROUNDER", ORANGE),
+            ],
+        },
+        {
+            "num": "03", "title": "2× DUO [FLAGSHIP]", "sub": "4× DGX Sparks · 560 W · 257 mm H", "accent": ORANGE,
+            "rows": [
+                ("FAN & SPEED",    f"2× Phanteks T30 120mm · {a_d.get('pwm_pct',75):.0f}% ({a_d.get('rpm_operating',1500):.0f} RPM)", WHITE),
+                ("AIRFLOW CFM",    f"{2*_a(p_d,'intake_cfm',43.2):.1f} bare  /  {2*_a(p_d,'filter_40ppi_clean_cfm',37.9):.1f} +40P  (2× isolated)", CYAN),
+                ("PEAK DIE TEMP",  f"{_t(p_d,'peak_die_c',62.4):.1f}° / {_t(p_d,'peak_die_40ppi_clean_c',64.4):.1f}°C  (Quad: {_t(p_q,'peak_die_40ppi_clean_c',68.8):.1f}°C)", TEAL),
+                ("NOISE @ 1.0 M",  f"{d2_bare_dba:.1f} / {d2_40p_dba:.1f} dBA  (Quad: {a_q.get('spl_40ppi_clean_1m_dba',27.2):.1f} dBA)", WHITE),
+                ("ASA WALL HEAT",  f"{_t(p_d,'mean_printed_wall_c',29.4):.1f}° / {_t(p_d,'peak_printed_wall_c',44.7):.1f}° pk  (Quad: {_t(p_q,'peak_printed_wall_c',48.5):.1f}°)", WHITE_SOFT),
+                ("DEAD-FAN (0 CFM)", f"85°C in {_t(p_d,'fan_fail_time_to_throttle_min',5.0):.1f}m  (Quad: {_t(p_q,'fan_fail_time_to_throttle_min',4.0):.1f}m, {_t(p_q,'fan_fail_sustained_power_pct',45.1):.0f}% P)", AMBER),
+                ("DEAD-FAN WALL",  f"{_t(p_d,'fan_fail_peak_wall_throttled_c',70.0):.1f}/{_t(p_d,'fan_fail_peak_wall_shutdown_c',77.5):.1f}°  (Quad: {_t(p_q,'fan_fail_peak_wall_throttled_c',73.8):.1f}/{_t(p_q,'fan_fail_peak_wall_shutdown_c',82.0):.1f}°)", WHITE),
+                ("POLYMER SAFETY", f"ASA +{_t(p_d,'asa_hdt_margin_fan_fail_c',17.5):.1f}° OK  (Quad +{_t(p_q,'asa_hdt_margin_fan_fail_c',13.0):.1f}°) · NO PETG", GREEN_OK),
+                ("BUYER'S PICK",   "2× 875 g (0 swaps) · ★ BEST 4× CLUSTER", ORANGE),
+            ],
+        },
+        {
+            "num": "04", "title": "HEAD-UNIT v2.4", "sub": "MS-A2 + 8P Switch · 175 W · 144 mm", "accent": ORANGE,
+            "rows": [
+                ("FAN & SPEED",    f"1× Phanteks T30 120mm · {a_h.get('pwm_pct',75):.0f}% ({a_h.get('rpm_operating',1500):.0f} RPM)", WHITE),
+                ("AIRFLOW CFM",    f"{_a(p_h,'intake_cfm',64.2):.1f} bare  /  {_a(p_h,'filter_40ppi_clean_cfm',50.9):.1f} +40P  (weir split)", CYAN),
+                ("PEAK DIE TEMP",  f"{_t(p_h,'peak_die_c',63.4):.1f}°C bare  /  {_t(p_h,'peak_die_40ppi_clean_c',66.3):.1f}°C +40P", TEAL),
+                ("NOISE @ 1.0 M",  f"{a_h.get('spl_bare_1m_dba',20.7):.1f} / {a_h.get('spl_40ppi_clean_1m_dba',21.6):.1f} dBA  ({a_h.get('bpf_hz',175):.0f} Hz BPF)", WHITE),
+                ("ASA WALL HEAT",  f"{_t(p_h,'mean_printed_wall_c',27.6):.1f}° mean · {_t(p_h,'peak_printed_wall_c',44.6):.1f}° pk ({_t(p_h,'peak_printed_wall_40ppi_50dust_c',47.9):.1f}° 50%d)", WHITE_SOFT),
+                ("DEAD-FAN (0 CFM)", f"85°C in {_t(p_h,'fan_fail_time_to_throttle_min',9.3):.1f} min  →  {_t(p_h,'fan_fail_sustained_power_pct',86.3):.0f}% throttled P", AMBER),
+                ("DEAD-FAN WALL",  f"{_t(p_h,'fan_fail_peak_wall_throttled_c',70.0):.1f}°C (85° soak)  /  {_t(p_h,'fan_fail_peak_wall_shutdown_c',77.6):.1f}°C (95° trip)", WHITE),
+                ("POLYMER SAFETY", f"ASA +{_t(p_h,'asa_hdt_margin_fan_fail_c',17.4):.1f}°C OK  ·  PLA & PETG FAIL", GREEN_OK),
+                ("BUYER'S PICK",   "922 g (1 sp) · ★ TOP STACK HEAD-UNIT", ORANGE),
+            ],
+        },
+    ]
+
+    cy0, cy1, gap = py0 + ph + 20, H - 96, 24
+    cw = (pw - 3 * gap) // 4
+    for i, c in enumerate(cols):
+        cx = px0 + i * (cw + gap)
+        dfg.rectangle([cx, cy0, cx + cw, cy1], fill=DARK_CARD, outline=DARK_RULE, width=1)
+        dfg.line([(cx, cy0), (cx + cw, cy0)], fill=c["accent"], width=5)
+        dfg.rectangle([cx + 18, cy0 + 16, cx + 56, cy0 + 48], fill=ORANGE)
+        dfg.text((cx + 26, cy0 + 21), c["num"], font=mono(True, 16), fill=WHITE)
+        dfg.text((cx + 70, cy0 + 12), c["title"], font=sans("Black", 25), fill=WHITE)
+        dfg.text((cx + 70, cy0 + 46), c["sub"], font=serif(True, 16), fill=WHITE_DIM)
+
+        ry = cy0 + 86
+        row_h = (cy1 - ry - 10) // len(c["rows"])
+        for rk, rv, vcol in c["rows"]:
+            dfg.line([(cx + 18, ry), (cx + cw - 18, ry)], fill=DARK_RULE, width=1)
+            dfg.text((cx + 18, ry + 13), rk, font=mono(True, 13), fill=ORANGE if "DEAD-FAN" not in rk else AMBER)
+            dfg.text((cx + 198, ry + 11), rv, font=sans("SemiBold", 16), fill=vcol)
+            ry += row_h
+
+    # Bottom Full-Width Material & Thermal Safety Spec Banner
+    sy0, sy1 = cy1 + 14, H - 26
+    dfg.rectangle([px0, sy0, px0 + pw, sy1], fill=(24, 20, 18, 255), outline=ORANGE, width=2)
+    dfg.rectangle([px0 + 12, sy0 + 10, px0 + 340, sy1 - 10], fill=ORANGE)
+    dfg.text((px0 + 26, sy0 + 17), "MANDATORY: PRINT BODIES IN ASA", font=mono(True, 15), fill=WHITE)
+    dfg.text(
+        (px0 + 360, sy0 + 17),
+        "ASA (95°C HDT) keeps +13°C to +20°C structural margin even under 0 CFM dead-fan 95°C trip. NEVER print main bodies in PLA (55°C warps) — PETG/PETG-CF (70–78°C) is safe for cool intake bezels, orange guards & rear gates.  ·  Rust dgx-ci 2.0 mm 3D CHT.",
+        font=sans("SemiBold", 16), fill=WHITE_SOFT,
+    )
+
     save_plate(canvas, ov_sh, ov_fg, "CAT_06_airflow_and_thermals.png")
 
 
