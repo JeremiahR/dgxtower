@@ -56,6 +56,7 @@ if HAS_BPY:
     import render_hyperreal_4k as HR
     import render_tower_slr as TWR
     import hardware_ports_and_cables as HPC
+    import cable_occlusion_validator as COV
 
 PLATE_SPECS = {
     "FIT_01": (DESK_OUT,  "FIT_01_solo80_assembled_wires.jpg"),
@@ -68,12 +69,23 @@ PLATE_SPECS = {
     "FIT_10": (DESK_OUT,  "FIT_10_head_msa2_switch_exploded_dropin.jpg"),
     "FIT_11": (DESK_OUT,  "FIT_11_stack_configs_fit_comparison.jpg"),
     "FIT_12": (TOWER_OUT, "FIT_12_tower_gb10_msa2_exploded_fit.jpg"),
+    "FIT_13": (DESK_OUT,  "FIT_13_duo_slim_assembled_wires.jpg"),
+    "FIT_14": (DESK_OUT,  "FIT_14_duo_slim_exploded_dropin.jpg"),
+    "FIT_15": (DESK_OUT,  "FIT_15_duo_slim_vert_assembled_wires.jpg"),
+    "FIT_16": (DESK_OUT,  "FIT_16_duo_slim_vert_exploded_dropin.jpg"),
+    "FIT_17": (DESK_OUT,  "FIT_17_stack_msa2_base_2x_duo_slim_wired_fit.jpg"),
+    "FIT_18": (DESK_OUT,  "FIT_18_stack_msa2_base_2x_duo_slim_exploded_interlock.jpg"),
+    "FIT_19": (DESK_OUT,  "FIT_19_stack_2x_duo_classic_msa2_top_wired_fit.jpg"),
+    "FIT_20": (DESK_OUT,  "FIT_20_stack_3x_duo_classic_840w_fit.jpg"),
+    "FIT_21": (DESK_OUT,  "FIT_21_stack_solo_and_duo_combos_fit.jpg"),
+    "FIT_22": (DESK_OUT,  "FIT_22_stack_quad_plus_msa2_top_fit.jpg"),
 }
 
-# Exact Desktop Stack v2.3 Option B (2-Fan Unified Ecosystem) module specs matching build_stackable_family_cad.py
+# Exact Desktop Stack v2.5 (2-Fan Unified Ecosystem) module specs matching build_stackable_family_cad.py & build_v25_duo_variants.py
 MOD_SPECS = {
     "solo": {
         "dir": "solo", "prefix": "DGX_Stack_Solo",
+        "x_min": -148.0, "x_max": +83.2, "y_front": -186.0, "y_rear": +30.0, "y_bez_end": -30.0,
         "z_top": 84.0, "bays": [14.5], "gate_z_min": 0.8,
         "fans": [(-132.0, 42.0, 80.0, 25.0)], "foam_cy": -132.0, "foam_h": 74.0, "foam_w": 92.0,
         "fan_bolts": [(-132.0 + dy, 42.0 + dz) for dy in (-35.75, 35.75) for dz in (-35.75, 35.75)],
@@ -82,7 +94,8 @@ MOD_SPECS = {
         "pwm_x": -86.9, "pwm_zs": [41.90],
     },
     "duo": {
-        "dir": "duo", "prefix": "DGX_Stack_Duo",
+        "dir": "duo_classic", "prefix": "DGX_Stack_Duo",
+        "x_min": -148.0, "x_max": +83.2, "y_front": -186.0, "y_rear": +30.0, "y_bez_end": -10.0,
         "z_top": 128.0, "bays": [7.0, 68.6], "gate_z_min": 0.8,
         "fans": [(-121.0, 64.0, 120.0, 30.0)], "foam_cy": -121.0, "foam_h": 116.0, "foam_w": 122.0,
         "fan_bolts": [(-121.0 + dy, 64.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)],
@@ -90,8 +103,31 @@ MOD_SPECS = {
         "fan_bolt_len": 45.0,
         "pwm_x": -86.9, "pwm_zs": [33.00],
     },
+    "duo_slim": {
+        "dir": "duo_slim", "prefix": "DGX_Stack_DuoSlim",
+        "x_min": -143.0, "x_max": +82.8, "y_front": -182.2, "y_rear": +26.0, "y_bez_end": -12.0,
+        "z_top": 127.2, "bays": [6.2, 67.5], "gate_z_min": 0.8,
+        "fans": [(-117.5, 62.7, 120.0, 30.0)], "foam_cy": -117.5, "foam_h": 114.0, "foam_w": 122.0,
+        "fan_bolts": [(-117.5 + dy, 62.7 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)],
+        "rear_bolts": [(-20.5, 14.0), (-20.5, 113.2)],
+        "fan_bolt_len": 45.0,
+        "pwm_x": -86.9, "pwm_zs": [32.05],
+        "clip_z": 42.0, "clip_y_max": 55.4,
+    },
+    "duo_slim_vert": {
+        "dir": "duo_slim_vert", "prefix": "DGX_Stack_DuoSlimVert",
+        "x_min": -143.0, "x_max": +82.8, "y_front": -181.6, "y_rear": +20.0, "y_bez_end": -12.0,
+        "z_top": 125.4, "bays": [6.2, 67.5], "gate_z_min": 10.0,
+        "fans": [(-117.5, 62.7, 120.0, 30.0)], "foam_cy": -117.5, "foam_h": 112.0, "foam_w": 122.0,
+        "fan_bolts": [(-117.5 + dy, 62.7 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)],
+        "rear_bolts": [(-20.5, 14.0), (-20.5, 111.4)],
+        "fan_bolt_len": 45.0,
+        "pwm_x": -86.9, "pwm_zs": [32.05],
+        "is_vert": True,
+    },
     "quad": {
         "dir": "quad", "prefix": "DGX_Stack_Quad",
+        "x_min": -148.0, "x_max": +83.2, "y_front": -186.0, "y_rear": +30.0, "y_bez_end": -10.0,
         "z_top": 246.6, "bays": [6.2, 66.7, 127.2, 187.7], "gate_z_min": 0.8,
         "fans": [(-121.0, 63.0, 120.0, 30.0), (-121.0, 183.0, 120.0, 30.0)], "foam_cy": -121.0, "foam_h": 234.0, "foam_w": 122.0,
         "fan_bolts": [(-121.0 + dy, cz + dz) for cz in (63.0, 183.0) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)],
@@ -101,6 +137,7 @@ MOD_SPECS = {
     },
     "head": {
         "dir": "msa2_switch_head", "prefix": "DGX_Stack_MSA2Switch",
+        "x_min": -148.0, "x_max": +83.2, "y_front": -186.0, "y_rear": +30.0, "y_bez_end": -10.0,
         "z_top": 144.0, "bays": [], "gate_z_min": 6.6,
         "fans": [(-121.0, 72.0, 120.0, 30.0)], "foam_cy": -121.0, "foam_h": 122.0, "foam_w": 122.0,
         "fan_bolts": [(-121.0 + dy, 72.0 + dz) for dy in (-52.5, 52.5) for dz in (-52.5, 52.5)],
@@ -269,10 +306,60 @@ def shoot_jpeg(sc, cam_o, cam_d, plate_key, loc_m, tgt_m, lens_mm=68.0):
 # DESKTOP MODULE LOADERS & REALISTIC HARDWARE / FAN / CABLE BUILDERS
 # =============================================================================
 
+def _load_stl_tm(rel: str) -> trimesh.Trimesh:
+    return trimesh.load(os.path.join(REPO, "desktop_stack", "stls", rel), force="mesh").copy()
+
+
+def _restore_custom_body(rel: str, x_min: float, y_front: float, z_top: float) -> trimesh.Trimesh:
+    tm = _load_stl_tm(rel)
+    v = np.asarray(tm.vertices, dtype=np.float64)
+    va = np.column_stack([v[:, 0], v[:, 2], -v[:, 1]])
+    va[:, 0] += x_min - va[:, 0].min()
+    va[:, 1] += y_front - va[:, 1].min()
+    va[:, 2] += z_top - va[:, 2].max()
+    tm.vertices = va
+    return tm
+
+
+def _restore_custom_fascia(rel: str, x_min: float, y_front: float, y_bez_end: float, z_top: float) -> trimesh.Trimesh:
+    tm = _load_stl_tm(rel)
+    v = np.asarray(tm.vertices, dtype=np.float64)
+    va = np.column_stack([v[:, 2], v[:, 1], -v[:, 0]])
+    va[:, 0] += x_min - va[:, 0].min()
+    va[:, 1] += 0.5 * (y_front + y_bez_end) - 0.5 * (va[:, 1].min() + va[:, 1].max())
+    va[:, 2] += 0.5 * z_top - 0.5 * (va[:, 2].min() + va[:, 2].max())
+    tm.vertices = va
+    return tm
+
+
+def _restore_custom_gate(rel: str, x_max: float, y_max: float, z_min: float) -> trimesh.Trimesh:
+    tm = _load_stl_tm(rel)
+    v = np.asarray(tm.vertices, dtype=np.float64)
+    va = np.column_stack([v[:, 0], -v[:, 2], v[:, 1]])
+    va[:, 0] += x_max - va[:, 0].max()
+    va[:, 1] += y_max - va[:, 1].max()
+    va[:, 2] += z_min - va[:, 2].min()
+    tm.vertices = va
+    return tm
+
+
 def load_desktop_module(mod_key: str) -> dict:
     sp = MOD_SPECS[mod_key]
     d, pfx, z_top = sp["dir"], sp["prefix"], sp["z_top"]
     gate_fn = f"{d}/{pfx}_Rear_Gate.stl" if mod_key == "head" else f"{d}/{pfx}_Rear_Cable_Gate.stl"
+    if mod_key in ("duo_slim", "duo_slim_vert"):
+        bez_only = _restore_custom_fascia(f"{d}/{pfx}_Side40PPI_Bezel.stl", sp["x_min"] - 10.0, sp["y_front"], sp["y_bez_end"], z_top)
+        grd_only = _restore_custom_fascia(f"{d}/{pfx}_Orange_FilterGuard.stl", sp["x_min"] - 3.4, sp["y_front"], sp["y_bez_end"], z_top)
+        return {
+            "body":       _restore_custom_body(f"{d}/{pfx}_Monolith_Body.stl", sp["x_min"], sp["y_front"], z_top),
+            "bezel":      trimesh.util.concatenate([bez_only, grd_only]),
+            "bezel_only": bez_only,
+            "guard_only": grd_only,
+            "gate":       _restore_custom_gate(gate_fn, sp["x_max"], sp["y_rear"] + 15.0, sp["gate_z_min"]),
+            "tray":       None,
+            "vert_clip":  _restore_custom_gate(f"{d}/{pfx}_NAFC1_Rear_Clip.stl", -77.0, 49.4, 36.8) if sp.get("is_vert") else None,
+            "spec":       sp,
+        }
     bez_only, grd_only = HR.load_fascia_parts(f"{d}/{pfx}_Side40PPI_Bezel.stl", -158.0, z_top)
     res = {
         "body":       HR.load_body(f"{d}/{pfx}_Monolith_Body.stl", z_top),
@@ -281,6 +368,7 @@ def load_desktop_module(mod_key: str) -> dict:
         "guard_only": grd_only,
         "gate":       HR.load_gate(gate_fn, +83.2, 45.0, sp["gate_z_min"]),
         "tray":       HR.load_tray(f"{d}/{pfx}_Tray_Insert.stl", -16.5, -68.5, 85.5) if mod_key == "head" else None,
+        "vert_clip":  None,
         "spec":       sp,
     }
     return res
@@ -532,11 +620,71 @@ def get_desktop_module_cables(mod_key, z_base=0.0, include_nafc1=False):
 
 def add_desktop_module_cables(mod_key, mats, pm, parent, z_base=0.0, include_nafc1=False):
     """Places all zero-clip validated cables (+ optional universal French-cleat NA-FC1 clip) into Blender."""
+    sp = MOD_SPECS[mod_key]
     mat_map = {
         "pwm": mats["pwm_blk"], "pwr": pm["cbl_pwr"], "cat6": pm["cbl_25g"],
         "ring": pm["cbl_ring"], "uplink": mats["uplink_gry"],
     }
     boot_map = {"blk": pm["boot_blk"], "cop": pm["boot_cop"], None: None}
+    if mod_key == "duo_slim":
+        dy_r = sp["y_rear"] - 30.0  # -4.0 mm
+        bays = sp["bays"]
+        zc = sp["clip_z"]
+        # PWM lead -> horizontal NA-FC1 Clip on duo_slim
+        TWR.add_smooth_cable("Slim_PWM0", [
+            (-86.9, -30.0, z_base + 32.05), (-86.9, +18.0, z_base + 32.05),
+            (-86.9, +35.0, z_base + 32.05), (-94.5, +40.0, z_base + zc + 1.5),
+        ], 1.55, mats["pwm_blk"], parent, boot_mat=pm["boot_blk"])
+        if include_nafc1:
+            TWR.add_smooth_cable("Slim_PWM12V", [
+                (-95.0, +40.0, z_base + zc + 1.5), (-95.0, +36.0, z_base + 14.0),
+                (-95.0, +32.0, z_base + 4.6), (+68.0, +32.0, z_base + 4.6), (+72.0, +64.0, z_base + 6.5),
+            ], 1.45, mats["pwm_blk"], parent, boot_mat=pm["boot_blk"])
+        for bi, zs in enumerate(bays):
+            zp = z_base + zs + 17.5
+            tx = +68.0 + bi * 3.5
+            TWR.add_smooth_cable(f"Slim_Pwr_{bi}", [
+                (+51.0, +4.0, zp), (+51.0, +20.0, zp - 2.0), (+55.0, +32.0, z_base + zs + 10.0),
+                (tx, +32.5, z_base + zs + 10.0), (tx, +32.5, z_base + 11.0), (+71.0, +64.0, z_base + 6.8),
+            ], 1.80, pm["cbl_pwr"], parent, boot_mat=pm["boot_blk"])
+            lx = -5.4 + bi * 3.6
+            TWR.add_smooth_cable(f"Slim_Cat6_{bi}", [
+                (-8.0, +4.0, zp), (-8.0, +20.0, zp), (lx, +32.2, zp),
+                (lx, +32.2, z_base + 21.0), (lx, +50.0, z_base + 21.0), (lx, +68.0, z_base + 6.5),
+            ], 1.45, pm["cbl_25g"], parent, boot_mat=pm["boot_blk"])
+        TWR.add_smooth_cable("Slim_QSFP01", [
+            (-32.0, +4.0, z_base + bays[0] + 17.5), (-32.0, +44.0, z_base + bays[0] + 17.5),
+            (-43.5, +56.0, z_base + 0.5 * (bays[0] + bays[1]) + 17.5),
+            (-55.0, +44.0, z_base + bays[1] + 17.5), (-55.0, +4.0, z_base + bays[1] + 17.5),
+        ], 2.80, pm["cbl_ring"], parent, boot_mat=pm["boot_cop"], pull_tab_mat=pm["pull_tab"])
+        if include_nafc1:
+            clip_m = HR.load_clip("duo_slim/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -84.3, sp["clip_y_max"], zc)
+            HR.add_mesh("Slim_NAFC1_Clip", clip_m, mats["clip_slate"], (0.0, 0.0, z_base)).parent = parent
+            TWR.mk_box("Slim_NAFC1_Body", -101.7, +32.3 + dy_r, z_base + zc + 2.6, 13.8, 25.0, 48.0, pm["boot_blk"], parent, bevel_mm=0.8)
+            TWR.mk_cyl_axis("Slim_NAFC1_Dial", -101.7, +44.8 + dy_r, z_base + zc + 26.6, 8.5, 8.0, "X", mats["noctua_brn"], parent, verts=28)
+            TWR.mk_box("Slim_NAFC1_LED", -102.2, +44.8 + dy_r, z_base + zc + 40.5, 2.0, 2.0, 2.0, mats["led_green"], parent)
+        return
+    if mod_key == "duo_slim_vert":
+        bays = sp["bays"]
+        # PWM exits Bay 0 groove (-86.9, Z=32.05) -> sweeps straight into Vertical NA-FC1 Clip (Z=36.8..91.8, X=-94..-77, Y=20..49.4)!
+        TWR.add_smooth_cable("SlimV_PWM0", [
+            (-86.9, -30.0, 32.05), (-86.9, +18.0, 32.05), (-86.9, +28.0, 32.05), (-86.9, +34.0, 42.0),
+        ], 1.55, mats["pwm_blk"], parent, boot_mat=pm["boot_blk"])
+        for bi, zs in enumerate(bays):
+            zp = zs + 17.5
+            TWR.add_smooth_cable(f"SlimV_Pwr_{bi}", [
+                (+51.0, +4.0, zp), (+51.0, +24.0, zp), (+68.0, +28.0, zp), (+76.0, +56.0, zp),
+            ], 1.80, pm["cbl_pwr"], parent, boot_mat=pm["boot_blk"])
+            TWR.add_smooth_cable(f"SlimV_Cat6_{bi}", [
+                (-8.0, +4.0, zp), (-8.0, +24.0, zp), (+6.0, +42.0, zp), (+62.0, +58.0, zp),
+            ], 1.45, pm["cbl_25g"], parent, boot_mat=pm["boot_blk"])
+        TWR.add_smooth_cable("SlimV_QSFP01", [
+            (-32.0, +4.0, bays[0] + 17.5), (-32.0, +38.0, bays[0] + 17.5),
+            (-43.5, +48.0, 0.5 * (bays[0] + bays[1]) + 17.5),
+            (-55.0, +38.0, bays[1] + 17.5), (-55.0, +4.0, bays[1] + 17.5),
+        ], 2.80, pm["cbl_ring"], parent, boot_mat=pm["boot_cop"], pull_tab_mat=pm["pull_tab"])
+        return
+
     for c in get_desktop_module_cables(mod_key, z_base=z_base, include_nafc1=include_nafc1):
         TWR.add_smooth_cable(
             c["name"], c["pts"], c["radius"], mat_map[c["mat"]], parent,
@@ -551,35 +699,73 @@ def add_desktop_module_cables(mod_key, mats, pm, parent, z_base=0.0, include_naf
         TWR.mk_box(f"{mod_key}_NAFC1_LED", -102.2, +44.8, z_base + zc + 40.5, 2.0, 2.0, 2.0, mats["led_green"], parent)
 
 
+def add_validated_stack_cables(tag, specs, mats, pm, parent, clip_desk_y=120.0):
+    """Render exact 21/21 occlusion-verified NURBS cable specs from `cable_occlusion_validator.py`."""
+    mat_lu = {
+        "pwm": mats["pwm_blk"], "cbl_ring": pm["cbl_ring"], "cbl_25g": pm["cbl_25g"],
+        "uplink": mats["uplink_gry"], "cbl_pwr": pm["cbl_pwr"],
+    }
+    boot_lu = {None: None, "boot_blk": pm["boot_blk"], "boot_cop": pm["boot_cop"]}
+    tab_lu = {None: None, "pull_tab": pm["pull_tab"]}
+    for sp in specs:
+        pts = list(sp["pts"])
+        if sp["name"] == "UnifiedTrunk":
+            pts = [(+72.0, +52.0, 6.8), (+72.0, +90.0, 6.8), (+72.0, clip_desk_y, 6.8)]
+        TWR.add_smooth_cable(
+            f"{tag}_{sp['name']}", pts, sp["radius"], mat_lu[sp["mat_key"]], parent,
+            boot_mat=boot_lu[sp["boot_key"]], pull_tab_mat=tab_lu[sp["pull_tab_key"]],
+        )
+    TWR.mk_cyl_axis(f"{tag}_Collar", +72.0, +60.0, 6.8, 8.2, 22.0, "Y", pm["boot_blk"], parent, verts=20)
+
+
 def place_desktop_fit_unit(tag, mod_key, mats, pm, loc_mm=(0, 0, 3.2), rot_z_deg=214.0,
-                           exploded=False, with_wires=True, with_nafc1=False):
-    """Places any Desktop module either ASSEMBLED (with routed wires!) or EXPLODED (showing rigid drop-in +5mm/+45mm Rear Gate L-hooks & M4 hardware!)."""
+                           exploded=False, with_wires=True, with_nafc1=False, fan_up=False):
+    """Places any Desktop module either ASSEMBLED (with routed wires!) or EXPLODED (showing rigid drop-in L-hooks & M4 hardware!)."""
     mod = load_desktop_module(mod_key)
     sp = mod["spec"]
+    x_min = sp["x_min"]
     root = bpy.data.objects.new(f"Fit_{tag}", None)
     bpy.context.scene.collection.objects.link(root)
     root.location = (loc_mm[0] * MM, loc_mm[1] * MM, loc_mm[2] * MM)
-    root.rotation_euler = (0.0, 0.0, math.radians(rot_z_deg))
-    ox, oy = +32.0, +76.0
-    mloc = bpy.data.objects.new(f"Fit_{tag}_Loc", None)
-    bpy.context.scene.collection.objects.link(mloc)
-    mloc.location = (ox * MM, oy * MM, 0.0)
-    mloc.parent = root
+    if fan_up:
+        # Stand vertically Fan-Up on +X bottom feet (X_bottom = +87.3 -> Z_world = 0, Bezel X=-153 -> Z_world=+240.3)!
+        # Outer root spins around world Z; inner tilt rotates +90° around Y so local (-X) -> world (+Z)!
+        root.rotation_euler = (0.0, 0.0, math.radians(rot_z_deg))
+        tilt = bpy.data.objects.new(f"Fit_{tag}_Tilt", None)
+        bpy.context.scene.collection.objects.link(tilt)
+        tilt.location = (0.0, 0.0, 87.3 * MM)
+        tilt.rotation_euler = (0.0, math.radians(90.0), 0.0)
+        tilt.parent = root
+        mloc = bpy.data.objects.new(f"Fit_{tag}_Loc", None)
+        bpy.context.scene.collection.objects.link(mloc)
+        mloc.location = (0.0, +80.8 * MM, -0.5 * sp["z_top"] * MM)
+        mloc.parent = tilt
+    else:
+        root.rotation_euler = (0.0, 0.0, math.radians(rot_z_deg))
+        mloc = bpy.data.objects.new(f"Fit_{tag}_Loc", None)
+        bpy.context.scene.collection.objects.link(mloc)
+        mloc.location = (+32.0 * MM, +76.0 * MM, 0.0)
+        mloc.parent = root
 
     # Body
     HR.add_mesh(f"{tag}_Body", mod["body"], mats["body"], (0, 0, 0)).parent = mloc
 
     if not exploded:
-        # Assembled unit: Single-piece merged Bezel (NO Retainer!), expanded 40 PPI foam, M4 screws, Fans, Rigid Drop-In Orange Rear Gate, Devices & Wires!
-        HR.add_bezel_two_tone(f"{tag}_Bezel", mod["bezel"], mats["bezel"], mats["orange"], (0, 0, 0)).parent = mloc
-        HR.add_mesh(f"{tag}_Gate",  mod["gate"],     mats["orange"], (0, 0, 0)).parent = mloc
+        HR.add_mesh(f"{tag}_BezOnly", mod["bezel_only"], mats["bezel"], (0, 0, 0)).parent = mloc
+        if mod.get("guard_only") is not None:
+            HR.add_mesh(f"{tag}_GrdOnly", mod["guard_only"], mats["orange"], (0, 0, 0)).parent = mloc
+        HR.add_mesh(f"{tag}_Gate",  mod["gate"], mats["orange"], (0, 0, 0)).parent = mloc
         if mod["tray"] is not None:
             HR.add_mesh(f"{tag}_Tray", mod["tray"], mats["orange"], (0, 0, 0)).parent = mloc
-        TWR.mk_box(f"{tag}_Foam", -155.6, sp["foam_cy"] - 0.5 * sp["foam_w"], 0.5 * (sp["z_top"] - sp["foam_h"]), 5.4, sp["foam_w"], sp["foam_h"], mats["foam_40ppi"], mloc)
+        if mod.get("vert_clip") is not None and with_nafc1:
+            HR.add_mesh(f"{tag}_VClip", mod["vert_clip"], mats["clip_slate"], (0, 0, 0)).parent = mloc
+            TWR.mk_box(f"{tag}_VNC", -93.0, +22.2, 40.3, 13.8, 25.0, 48.0, pm["boot_blk"], mloc, bevel_mm=0.8)
+            TWR.mk_cyl_axis(f"{tag}_VNCD", -87.0, +48.5, 64.3, 8.5, 8.0, "Y", mats["noctua_brn"], mloc, verts=24)
+        TWR.mk_box(f"{tag}_Foam", x_min - 7.6, sp["foam_cy"] - 0.5 * sp["foam_w"], 0.5 * (sp["z_top"] - sp["foam_h"]), 5.4, sp["foam_w"], sp["foam_h"], mats["foam_40ppi"], mloc)
         for fi, (fy, fz, fsz, fdp) in enumerate(sp["fans"]):
-            add_pc_fan_x(f"{tag}_Fan{fi}", -148.0 + 0.5 * fdp, fy, fz, fsz, fdp, mats, mloc, is_noctua=(fsz in (92.0, 140.0)))
+            add_pc_fan_x(f"{tag}_Fan{fi}", x_min + 0.5 * fdp, fy, fz, fsz, fdp, mats, mloc, is_noctua=(fsz in (92.0, 140.0)))
         for bi, (by, bz) in enumerate(sp["fan_bolts"] + sp["rear_bolts"]):
-            TWR.add_m4_bolt_x(f"{tag}_M4_{bi}", -158.0, by, bz, 0.0, mats, mloc, "+X")
+            TWR.add_m4_bolt_x(f"{tag}_M4_{bi}", x_min - 10.0, by, bz, 0.0, mats, mloc, "+X")
         if mod_key == "head":
             add_desktop_msa2_and_switch(f"{tag}_HW", 0.0, mats, pm, mloc)
         else:
@@ -588,41 +774,76 @@ def place_desktop_fit_unit(tag, mod_key, mats, pm, loc_mm=(0, 0, 3.2), rot_z_deg
         if with_wires:
             add_desktop_module_cables(mod_key, mats, pm, mloc, z_base=0.0, include_nafc1=with_nafc1)
     else:
-        # EXPLODED FIT VIEW (v2.3 Option B 3-Part Architecture — Single-Piece Merged Bezel, NO Retainer!):
-        #  - Rigid Drop-In Signal-Orange Rear Gate lifted +5.0 mm UP and pulled +56 mm REARWARD so the rigid 45-deg L-hooks & keyhole pockets are unmistakable!
-        #  - Devices slid +24 mm rearward out of bays (or MS-A2 + Switch + Orange Tray neatly stepped out!)
-        #  - Side Fan(s) (-50 mm), Expanded 40 PPI Foam (-106 mm), Single-Piece Merged Bezel (-154 mm), M4x40/M4x45 & M4x20 bolts (-196 mm) + silver steel M4 hex nuts hovering outside slots!
-        HR.add_mesh(f"{tag}_GateExp", mod["gate"], mats["orange"], (0.0, +58.0, +5.0)).parent = mloc
+        gate_lift = (-5.0, +58.0, 0.0) if sp.get("is_vert") else (0.0, +58.0, +5.0)
+        HR.add_mesh(f"{tag}_GateExp", mod["gate"], mats["orange"], gate_lift).parent = mloc
         if mod["tray"] is not None:
             HR.add_mesh(f"{tag}_TrayExp", mod["tray"], mats["orange"], (0.0, +48.0, 0.0)).parent = mloc
         for fi, (fy, fz, fsz, fdp) in enumerate(sp["fans"]):
-            add_pc_fan_x(f"{tag}_Fan{fi}", -148.0 + 0.5 * fdp - 48.0, fy, fz, fsz, fdp, mats, mloc, is_noctua=(fsz in (92.0, 140.0)))
-        # True physical exploded sandwich order: Fan (-48) -> Orange Anti-Suck Guard (-90) -> 40PPI Foam (-126) -> Outer Black Bezel (-162)!
+            add_pc_fan_x(f"{tag}_Fan{fi}", x_min + 0.5 * fdp - 48.0, fy, fz, fsz, fdp, mats, mloc, is_noctua=(fsz in (92.0, 140.0)))
         if mod.get("guard_only") is not None:
             HR.add_mesh(f"{tag}_GuardExp", mod["guard_only"], mats["orange"], (-90.0, 0.0, 0.0)).parent = mloc
-        TWR.mk_box(f"{tag}_FoamExp", -155.6 - 126.0, sp["foam_cy"] - 0.5 * sp["foam_w"], 0.5 * (sp["z_top"] - sp["foam_h"]), 5.4, sp["foam_w"], sp["foam_h"], mats["foam_40ppi"], mloc)
+        TWR.mk_box(f"{tag}_FoamExp", x_min - 7.6 - 126.0, sp["foam_cy"] - 0.5 * sp["foam_w"], 0.5 * (sp["z_top"] - sp["foam_h"]), 5.4, sp["foam_w"], sp["foam_h"], mats["foam_40ppi"], mloc)
         HR.add_mesh(f"{tag}_BezelExp", mod["bezel_only"], mats["bezel"], (-162.0, 0.0, 0.0)).parent = mloc
         for bi, (by, bz) in enumerate(sp["fan_bolts"]):
-            x_nut_exp = (-120.6 if mod_key == "solo" else -115.6) - 16.0
-            TWR.add_m4_bolt_x(f"{tag}_FB_{bi}", -158.0 - 204.0, by, bz, sp["fan_bolt_len"], mats, mloc, "+X")
+            x_nut_exp = (x_min + 27.4 if mod_key == "solo" else x_min + 32.4) - 16.0
+            TWR.add_m4_bolt_x(f"{tag}_FB_{bi}", x_min - 10.0 - 204.0, by, bz, sp["fan_bolt_len"], mats, mloc, "+X")
             TWR.add_m4_hex_nut(f"{tag}_FN_{bi}", x_nut_exp, by, bz, "X", mats, mloc)
         for bi, (by, bz) in enumerate(sp["rear_bolts"]):
-            TWR.add_m4_bolt_x(f"{tag}_RB_{bi}", -158.0 - 200.0, by, bz, 20.0, mats, mloc, "+X")
-            TWR.add_m4_hex_nut(f"{tag}_RN_{bi}", -143.8 - 16.0, by, bz, "X", mats, mloc)
+            TWR.add_m4_bolt_x(f"{tag}_RB_{bi}", x_min - 10.0 - 200.0, by, bz, 20.0, mats, mloc, "+X")
+            TWR.add_m4_hex_nut(f"{tag}_RN_{bi}", x_min + 4.2 - 16.0, by, bz, "X", mats, mloc)
         if mod_key == "head":
             add_desktop_msa2_and_switch(f"{tag}_HW", 0.0, mats, pm, mloc, dy_a2=+24.0, dy_sw=+54.0)
         else:
             for bi, zs in enumerate(sp["bays"]):
                 add_desktop_gb10(f"{tag}_GB{bi}", zs, mats, pm, mloc, dy_slide=+24.0)
-        if with_nafc1 and mod_key in ("duo", "quad"):
-            # Show optional French-cleat NA-FC1 Rear Clip lifted +5 mm UP & pulled +58 mm REARWARD alongside Rear Gate!
-            zc = 44.0 if mod_key == "duo" else 94.0
-            clip_m = HR.load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -84.3, +59.4, zc)
-            HR.add_mesh(f"{tag}_ClipExp", clip_m, mats["clip_slate"], (0.0, +58.0, +5.0)).parent = mloc
-            TWR.mk_box(f"{tag}_NC_Exp", -101.7, +90.3, zc + 7.6, 13.8, 25.0, 48.0, pm["boot_blk"], mloc, bevel_mm=0.8)
-            TWR.mk_cyl_axis(f"{tag}_NCD_Exp", -101.7, +102.8, zc + 31.6, 8.5, 8.0, "X", mats["noctua_brn"], mloc, verts=24)
+        if with_nafc1:
+            if sp.get("is_vert") and mod.get("vert_clip") is not None:
+                HR.add_mesh(f"{tag}_VClipExp", mod["vert_clip"], mats["clip_slate"], (-26.0, +42.0, 0.0)).parent = mloc
+                TWR.mk_box(f"{tag}_VNC_Exp", -93.0 - 26.0, +22.2 + 42.0, 40.3, 13.8, 25.0, 48.0, pm["boot_blk"], mloc, bevel_mm=0.8)
+                TWR.mk_cyl_axis(f"{tag}_VNCD_Exp", -87.0 - 26.0, +48.5 + 42.0, 64.3, 8.5, 8.0, "Y", mats["noctua_brn"], mloc, verts=24)
+            elif mod_key in ("duo", "quad", "duo_slim"):
+                zc = sp.get("clip_z", 44.0 if mod_key == "duo" else 94.0)
+                cy_max = sp.get("clip_y_max", 59.4)
+                dy_r = sp["y_rear"] - 30.0
+                clip_m = HR.load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -84.3, cy_max, zc)
+                HR.add_mesh(f"{tag}_ClipExp", clip_m, mats["clip_slate"], (0.0, +58.0, +5.0)).parent = mloc
+                TWR.mk_box(f"{tag}_NC_Exp", -101.7, +90.3 + dy_r, zc + 7.6, 13.8, 25.0, 48.0, pm["boot_blk"], mloc, bevel_mm=0.8)
+                TWR.mk_cyl_axis(f"{tag}_NCD_Exp", -101.7, +102.8 + dy_r, zc + 31.6, 8.5, 8.0, "X", mats["noctua_brn"], mloc, verts=24)
 
     return root
+
+
+def _add_pyramidal_pin_highlights(tag, mloc, mats, sc):
+    """Orange 45-deg pyramidal foot highlight caps + dashed drop-axis alignment guides for exploded interlock plates."""
+    stack_pins_xy = [(-98.0, -174.0), (+71.0, -174.0), (+71.0, +18.0), (-79.5, +18.0)]
+    for pi, (px, py) in enumerate(stack_pins_xy):
+        bm_p = bmesh.new()
+        r_top, r_bot, fh = 3.3, 0.55, 3.25
+        vt = [
+            bm_p.verts.new(((px - r_top) * MM, (py - r_top) * MM, +0.1 * MM)),
+            bm_p.verts.new(((px + r_top) * MM, (py - r_top) * MM, +0.1 * MM)),
+            bm_p.verts.new(((px + r_top) * MM, (py + r_top) * MM, +0.1 * MM)),
+            bm_p.verts.new(((px - r_top) * MM, (py + r_top) * MM, +0.1 * MM)),
+        ]
+        vb = [
+            bm_p.verts.new(((px - r_bot) * MM, (py - r_bot) * MM, -fh * MM)),
+            bm_p.verts.new(((px + r_bot) * MM, (py - r_bot) * MM, -fh * MM)),
+            bm_p.verts.new(((px + r_bot) * MM, (py + r_bot) * MM, -fh * MM)),
+            bm_p.verts.new(((px - r_bot) * MM, (py + r_bot) * MM, -fh * MM)),
+        ]
+        bm_p.faces.new((vt[0], vt[1], vt[2], vt[3]))
+        bm_p.faces.new((vb[3], vb[2], vb[1], vb[0]))
+        for k in range(4):
+            kn = (k + 1) % 4
+            bm_p.faces.new((vt[k], vb[k], vb[kn], vt[kn]))
+        pm_m = bpy.data.meshes.new(f"{tag}_PyrFoot_{pi}")
+        bm_p.to_mesh(pm_m); bm_p.free()
+        po = bpy.data.objects.new(f"{tag}_PyrFoot_{pi}", pm_m)
+        sc.collection.objects.link(po)
+        po.data.materials.append(mats["orange"])
+        po.parent = mloc
+        for ti, tz in enumerate((-7.5, -14.5, -21.5)):
+            TWR.mk_cyl_axis(f"{tag}_Align_{pi}_{ti}", px, py, tz, 0.75, 4.0, "Z", mats["orange"], mloc, verts=12)
 
 
 # =============================================================================
@@ -717,60 +938,29 @@ def render_fit_plate(plate_key: str, samples: int, res: tuple, backend: str = "O
         lo_sw.location = Vector((0.0, -0.35, 1.75))
         lo_sw.rotation_euler = (Vector((0.0, 1.85, 0.95)) - lo_sw.location).to_track_quat("-Z", "Y").to_euler()
 
-        # Side-by-side stacking fit comparison:
-        #   Left  (Solo 92 + Head): FLUSH SEATED (0.0 mm gap -> crisp architectural shadow-seam!)
-        #   Center(Duo + Head):     FLUSH SEATED (0.0 mm gap -> crisp architectural shadow-seam!)
-        #   Right (Quad + Head):    INTENTIONAL +28.0 mm exploded-interlock lift with signal-orange
-        #                           45-deg pyramidal foot highlight caps & alignment guide ticks!
+        # Side-by-side ALL 4 Primary Stacking Architectures on Bright Studio Sweep:
+        #   1. Solo + MS-A2 Top (228 mm, 315 W)
+        #   2. Flagship A: MS-A2 Base + 2x Duo Slim Top (398.4 mm, 735 W — NEW HERO!)
+        #   3. Flagship B: 2x Duo Classic + MS-A2 Top (400 mm, 735 W — CLEAN TOWER!)
+        #   4. Quad + MS-A2 Top (+28 mm exploded pyramidal interlock highlight!)
         configs = [
-            ("S80_Hd", ["solo", "head"], -355.0,  0.0),
-            ("Duo_Hd", ["duo",  "head"],    0.0,  0.0),
-            ("Qd_Hd",  ["quad", "head"], +355.0, 28.0),
+            ("S80_Hd",     ["solo", "head"],                   -520.0, 0.0),
+            ("FlagA_Slim", ["head", "duo_slim", "duo_slim"],   -175.0, 0.0),
+            ("FlagB_Clsc", ["duo",  "duo",      "head"],       +175.0, 0.0),
+            ("Qd_Hd",      ["quad", "head"],                   +520.0, 28.0),
         ]
-        stack_pins_xy = [(-98.0, -174.0), (+71.0, -174.0), (+71.0, +18.0), (-79.5, +18.0)]
         for tag, mks, x_pos, head_gap in configs:
             z_cur = 3.2
             for mi, mk in enumerate(mks):
-                gap = head_gap if mi == 1 else 0.0
+                gap = head_gap if (head_gap > 0.0 and mi == len(mks) - 1) else 0.0
                 unit_root = place_desktop_fit_unit(
                     f"{tag}_{mi}", mk, mats, pm, loc_mm=(x_pos, 0.0, z_cur + gap),
                     rot_z_deg=32.0, exploded=False, with_wires=False,
                 )
-                if mi == 1 and head_gap > 0.0:
-                    # Highlight the 4x 45-deg pyramidal interlock feet + subtle dashed alignment guides!
-                    mloc = unit_root.children[0]
-                    for pi, (px, py) in enumerate(stack_pins_xy):
-                        # Crisp signal-orange 45-deg pyramidal foot highlight shell matching the real foot geometry
-                        bm_p = bmesh.new()
-                        r_top, r_bot, fh = 3.3, 0.55, 3.25
-                        vt = [
-                            bm_p.verts.new(((px - r_top) * MM, (py - r_top) * MM, +0.1 * MM)),
-                            bm_p.verts.new(((px + r_top) * MM, (py - r_top) * MM, +0.1 * MM)),
-                            bm_p.verts.new(((px + r_top) * MM, (py + r_top) * MM, +0.1 * MM)),
-                            bm_p.verts.new(((px - r_top) * MM, (py + r_top) * MM, +0.1 * MM)),
-                        ]
-                        vb = [
-                            bm_p.verts.new(((px - r_bot) * MM, (py - r_bot) * MM, -fh * MM)),
-                            bm_p.verts.new(((px + r_bot) * MM, (py - r_bot) * MM, -fh * MM)),
-                            bm_p.verts.new(((px + r_bot) * MM, (py + r_bot) * MM, -fh * MM)),
-                            bm_p.verts.new(((px - r_bot) * MM, (py + r_bot) * MM, -fh * MM)),
-                        ]
-                        bm_p.faces.new((vt[0], vt[1], vt[2], vt[3]))
-                        bm_p.faces.new((vb[3], vb[2], vb[1], vb[0]))
-                        for k in range(4):
-                            kn = (k + 1) % 4
-                            bm_p.faces.new((vt[k], vb[k], vb[kn], vt[kn]))
-                        pm_m = bpy.data.meshes.new(f"{tag}_PyrFoot_{pi}")
-                        bm_p.to_mesh(pm_m); bm_p.free()
-                        po = bpy.data.objects.new(f"{tag}_PyrFoot_{pi}", pm_m)
-                        sc.collection.objects.link(po)
-                        po.data.materials.append(mats["orange"])
-                        po.parent = mloc
-                        # Subtle dashed orange drop-axis ticks from foot tip down into Quad's top socket
-                        for ti, tz in enumerate((-7.5, -14.5, -21.5)):
-                            TWR.mk_cyl_axis(f"{tag}_Align_{pi}_{ti}", px, py, tz, 0.75, 4.0, "Z", mats["orange"], mloc, verts=12)
+                if gap > 0.0:
+                    _add_pyramidal_pin_highlights(tag, unit_root.children[0], mats, sc)
                 z_cur += MOD_SPECS[mk]["z_top"]
-        shoot_jpeg(sc, cam_o, cam_d, plate_key, (-0.10, -2.02, 0.68), (0.0, 0.0, 0.19), lens_mm=58.0)
+        shoot_jpeg(sc, cam_o, cam_d, plate_key, (-0.10, -2.42, 0.74), (0.0, 0.0, 0.21), lens_mm=56.0)
 
     elif plate_key == "FIT_12":
         # 12U Tower GB10 2U + MS-A2 (w/ PCIe NIC) 2U technical exploded fit side-by-side in bright studio!
@@ -840,6 +1030,114 @@ def render_fit_plate(plate_key: str, samples: int, res: tuple, backend: str = "O
 
         shoot_jpeg(sc, cam_o, cam_d, plate_key, (0.0, -1.78, 0.68), (0.0, 0.0, 0.055), lens_mm=58.0)
 
+    elif plate_key == "FIT_13":
+        # Duo Slim Interlocking Top-Stand (`duo_slim/`): Assembled rear-left 3/4 + 2x GB10 + T30 + NA-FC1 + Wires!
+        place_desktop_fit_unit("DuoSlim_Asm", "duo_slim", mats, pm, loc_mm=(0, 0, 3.2), rot_z_deg=142.0, exploded=False, with_wires=True, with_nafc1=True)
+        shoot_jpeg(sc, cam_o, cam_d, plate_key, (+0.14, -0.96, 0.36), (0.0, 0.0, 0.080), lens_mm=64.0)
+
+    elif plate_key == "FIT_14":
+        # Duo Slim Interlocking Top-Stand (`duo_slim/`): Exploded Drop-In Fit showing STACK_PINS_XY, 38° decks, Orange Guard, Rear Gate & NA-FC1!
+        place_desktop_fit_unit("DuoSlim_Exp", "duo_slim", mats, pm, loc_mm=(-35, 0, 3.2), rot_z_deg=134.0, exploded=True, with_wires=False, with_nafc1=True)
+        shoot_jpeg(sc, cam_o, cam_d, plate_key, (+0.14, -1.26, 0.48), (+0.02, -0.02, 0.080), lens_mm=58.0)
+
+    elif plate_key == "FIT_15":
+        # Duo Slim Vert (`duo_slim_vert/`): Standing Vertically Fan-Up on +X feet, Assembled + Re-Oriented +X Gate & Vertical NA-FC1 + Wires!
+        place_desktop_fit_unit("DuoSlimV_Asm", "duo_slim_vert", mats, pm, loc_mm=(0, 0, 0.0), rot_z_deg=145.0, exploded=False, with_wires=True, with_nafc1=True, fan_up=True)
+        shoot_jpeg(sc, cam_o, cam_d, plate_key, (+0.10, -0.96, 0.34), (0.0, 0.0, 0.125), lens_mm=62.0)
+
+    elif plate_key == "FIT_16":
+        # Duo Slim Vert (`duo_slim_vert/`): Exploded Vertical Fan-Up showing top Bezel/Guard/T30 lifting UP (-X) & Vertical Gate + Vertical NA-FC1 lifting UP (-X) & OUT (+Y)!
+        place_desktop_fit_unit("DuoSlimV_Exp", "duo_slim_vert", mats, pm, loc_mm=(0, 0, 0.0), rot_z_deg=140.0, exploded=True, with_wires=False, with_nafc1=True, fan_up=True)
+        shoot_jpeg(sc, cam_o, cam_d, plate_key, (+0.14, -1.36, 0.56), (0.0, 0.0, 0.215), lens_mm=56.0)
+
+    elif plate_key == "FIT_17":
+        # FLAGSHIP OPTION A (NEW HERO): MS-A2 Base (Bottom) + 2x Interlocking Duo Slim (Top) — Full 21/21 Wired Rear Fit!
+        sr = bpy.data.objects.new("Fit17_Root", None); sc.collection.objects.link(sr)
+        sr.location = (0.0, 0.0, 3.2 * MM); sr.rotation_euler = (0.0, 0.0, math.radians(146.0))
+        sl = bpy.data.objects.new("Fit17_Loc", None); sc.collection.objects.link(sl)
+        sl.location = (+32.0 * MM, +76.0 * MM, 0.0); sl.parent = sr
+        for ti, (mk, z0) in enumerate([("head", 0.0), ("duo_slim", 144.0), ("duo_slim", 271.2)]):
+            ur = place_desktop_fit_unit(f"F17_T{ti}", mk, mats, pm, loc_mm=(0, 0, z0), rot_z_deg=0.0, exploded=False, with_wires=False, with_nafc1=False)
+            ur.children[0].location = (0.0, 0.0, 0.0)
+            ur.parent = sl
+        # Mid-tier NA-FC1 Clip on Duo Slim #1 + ALL 21/21 Verified NURBS Cables!
+        zc = 144.0 + 42.0
+        clip_m = HR.load_clip("duo_slim/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -84.3, 55.4, zc)
+        HR.add_mesh("F17_NAFC1_Clip", clip_m, mats["clip_slate"], (0, 0, 0)).parent = sl
+        TWR.mk_box("F17_NAFC1_Body", -101.7, +28.3, zc + 2.6, 13.8, 25.0, 48.0, pm["boot_blk"], sl, bevel_mm=0.8)
+        TWR.mk_cyl_axis("F17_NAFC1_Dial", -101.7, +40.8, zc + 26.6, 8.5, 8.0, "X", mats["noctua_brn"], sl, verts=28)
+        add_validated_stack_cables("F17", COV.get_flagship_msa2_bottom_2x_duo_slim_cable_specs(z_gap_mm=0.0), mats, pm, sl)
+        shoot_jpeg(sc, cam_o, cam_d, plate_key, (+0.18, -1.28, 0.44), (0.0, 0.0, 0.205), lens_mm=58.0)
+
+    elif plate_key == "FIT_18":
+        # FLAGSHIP OPTION A Exploded Interlock: MS-A2 Base <-> Duo Slim #1 <-> Duo Slim #2 hovering +32 mm with 45° pyramidal pin alignment guides!
+        z_cur = 3.2
+        for ti, (mk, gap) in enumerate([("head", 0.0), ("duo_slim", 32.0), ("duo_slim", 32.0)]):
+            z_cur += gap
+            ur = place_desktop_fit_unit(f"F18_T{ti}", mk, mats, pm, loc_mm=(0, 0, z_cur), rot_z_deg=34.0, exploded=False, with_wires=False, with_nafc1=(ti == 1))
+            if gap > 0.0:
+                _add_pyramidal_pin_highlights(f"F18_T{ti}", ur.children[0], mats, sc)
+            z_cur += MOD_SPECS[mk]["z_top"]
+        shoot_jpeg(sc, cam_o, cam_d, plate_key, (-0.12, -1.48, 0.56), (0.0, 0.0, 0.235), lens_mm=56.0)
+
+    elif plate_key == "FIT_19":
+        # FLAGSHIP OPTION B (CLEAN TOWER): 2x Duo Classic (Bottom) + MS-A2 + Switch Head (Top) — Full 21/21 Wired Rear Fit!
+        sr = bpy.data.objects.new("Fit19_Root", None); sc.collection.objects.link(sr)
+        sr.location = (0.0, 0.0, 3.2 * MM); sr.rotation_euler = (0.0, 0.0, math.radians(146.0))
+        sl = bpy.data.objects.new("Fit19_Loc", None); sc.collection.objects.link(sl)
+        sl.location = (+32.0 * MM, +76.0 * MM, 0.0); sl.parent = sr
+        for ti, (mk, z0) in enumerate([("duo", 0.0), ("duo", 128.0), ("head", 256.0)]):
+            ur = place_desktop_fit_unit(f"F19_T{ti}", mk, mats, pm, loc_mm=(0, 0, z0), rot_z_deg=0.0, exploded=False, with_wires=False, with_nafc1=False)
+            ur.children[0].location = (0.0, 0.0, 0.0)
+            ur.parent = sl
+        clip_m = HR.load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -84.3, 59.4, 44.0)
+        HR.add_mesh("F19_NAFC1_Clip", clip_m, mats["clip_slate"], (0, 0, 0)).parent = sl
+        TWR.mk_box("F19_NAFC1_Body", -101.7, +32.3, 46.6, 13.8, 25.0, 48.0, pm["boot_blk"], sl, bevel_mm=0.8)
+        TWR.mk_cyl_axis("F19_NAFC1_Dial", -101.7, +44.8, 70.6, 8.5, 8.0, "X", mats["noctua_brn"], sl, verts=28)
+        add_validated_stack_cables("F19", COV.get_duo2_head_rear_cable_specs(z_gap_mm=0.0), mats, pm, sl)
+        shoot_jpeg(sc, cam_o, cam_d, plate_key, (+0.18, -1.28, 0.44), (0.0, 0.0, 0.205), lens_mm=58.0)
+
+    elif plate_key == "FIT_20":
+        # 3x DUO CLASSIC (840 W, 6x GB10) Clean Vertical Tower — Full Assembled & Rear Alignment Fit!
+        for ti in range(3):
+            place_desktop_fit_unit(
+                f"F20_D{ti}", "duo", mats, pm, loc_mm=(0, 0, 3.2 + ti * 128.0),
+                rot_z_deg=142.0, exploded=False, with_wires=False, with_nafc1=(ti == 1),
+            )
+        shoot_jpeg(sc, cam_o, cam_d, plate_key, (+0.16, -1.26, 0.46), (0.0, 0.0, 0.195), lens_mm=58.0)
+
+    elif plate_key == "FIT_21":
+        # Entry & Mid Stacking Combos Side-by-Side: 2x Solo (280W) | Duo+Solo (420W) | Duo+MS-A2 (455W) | MS-A2+Duo Slim (455W)!
+        combos = [
+            ("2xSolo",    ["solo", "solo"],     -510.0),
+            ("DuoSolo",   ["duo",  "solo"],     -170.0),
+            ("DuoHead",   ["duo",  "head"],     +170.0),
+            ("MSA2Slim",  ["head", "duo_slim"], +510.0),
+        ]
+        for tag, mks, x_pos in combos:
+            z_cur = 3.2
+            for mi, mk in enumerate(mks):
+                place_desktop_fit_unit(f"F21_{tag}_{mi}", mk, mats, pm, loc_mm=(x_pos, 0.0, z_cur), rot_z_deg=32.0, exploded=False, with_wires=False)
+                z_cur += MOD_SPECS[mk]["z_top"]
+        shoot_jpeg(sc, cam_o, cam_d, plate_key, (-0.08, -2.30, 0.66), (0.0, 0.0, 0.145), lens_mm=56.0)
+
+    elif plate_key == "FIT_22":
+        # QUAD (560 W) + MS-A2 + Switch Head (Top) — Full 21-Cable Wired Rear Fit!
+        sr = bpy.data.objects.new("Fit22_Root", None); sc.collection.objects.link(sr)
+        sr.location = (0.0, 0.0, 3.2 * MM); sr.rotation_euler = (0.0, 0.0, math.radians(146.0))
+        sl = bpy.data.objects.new("Fit22_Loc", None); sc.collection.objects.link(sl)
+        sl.location = (+32.0 * MM, +76.0 * MM, 0.0); sl.parent = sr
+        for ti, (mk, z0) in enumerate([("quad", 0.0), ("head", 246.6)]):
+            ur = place_desktop_fit_unit(f"F22_T{ti}", mk, mats, pm, loc_mm=(0, 0, z0), rot_z_deg=0.0, exploded=False, with_wires=False, with_nafc1=False)
+            ur.children[0].location = (0.0, 0.0, 0.0)
+            ur.parent = sl
+        clip_m = HR.load_clip("optional/DGX_Stack_Optional_NAFC1_Rear_Clip.stl", -84.3, 59.4, 94.0)
+        HR.add_mesh("F22_NAFC1_Clip", clip_m, mats["clip_slate"], (0, 0, 0)).parent = sl
+        TWR.mk_box("F22_NAFC1_Body", -101.7, +32.3, 96.6, 13.8, 25.0, 48.0, pm["boot_blk"], sl, bevel_mm=0.8)
+        TWR.mk_cyl_axis("F22_NAFC1_Dial", -101.7, +44.8, 120.6, 8.5, 8.0, "X", mats["noctua_brn"], sl, verts=28)
+        add_validated_stack_cables("F22", COV.get_desktop_rear_cable_specs(z_gap_mm=0.0), mats, pm, sl)
+        shoot_jpeg(sc, cam_o, cam_d, plate_key, (+0.18, -1.28, 0.44), (0.0, 0.0, 0.200), lens_mm=58.0)
+
 
 def resolve_plate_key(raw: str) -> str:
     s = raw.strip()
@@ -872,8 +1170,8 @@ def main():
     rw, rh = [int(x) for x in args.res.split("x")]
     for rp in raw_list:
         pk = resolve_plate_key(rp)
-        # Use CUDA for multi-unit FIT_11 / FIT_12 to guarantee 100% BVH stability on GB10
-        b = "CUDA" if pk in ("FIT_11", "FIT_12") else args.backend
+        # Use CUDA for multi-unit stack plates to guarantee 100% BVH stability on GB10
+        b = "CUDA" if pk in ("FIT_11", "FIT_12", "FIT_17", "FIT_18", "FIT_19", "FIT_20", "FIT_21", "FIT_22") else args.backend
         render_fit_plate(pk, args.samples, (rw, rh), backend=b)
 
 

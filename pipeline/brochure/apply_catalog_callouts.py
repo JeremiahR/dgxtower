@@ -516,7 +516,7 @@ def page_04_modular_family():
     )
 
     px0, py0, pw, ph = 72, 92, W - 144, 1020
-    im_raw = Image.open(FALLBACK_SLR_DIR / "30_family_6_modules_v25_lineup_slr.png").convert("RGBA")
+    im_raw = Image.open(FALLBACK_SLR_DIR / "30_family_6_modules_v25_lineup_slr.jpg").convert("RGBA")
     im, cb = _fit_crop(im_raw, pw, ph, fx=0.50, fy=0.53)
     canvas.paste(im, (px0, py0))
     dfg.rectangle([px0, py0, px0 + pw, py0 + ph], outline=INK_DARK, width=2)
@@ -682,7 +682,7 @@ def page_06_airflow_and_thermals():
     )
 
     px0, py0, pw, ph = 72, 92, W - 144, 770
-    wt_path = FALLBACK_SLR_DIR / "31_windtunnel_6_modules_v25_thermal_slr.png"
+    wt_path = FALLBACK_SLR_DIR / "31_windtunnel_6_modules_v25_thermal_slr.jpg"
     im_wt = Image.open(wt_path).convert("RGBA")
     im, cb = _fit_crop(im_wt, pw, ph, fx=0.50, fy=0.53)
     canvas.paste(im, (px0, py0))
@@ -1396,13 +1396,13 @@ def page_12_v25_duo_slim_and_flagship():
     dfg.line([(mx, top_y), (mx + w1, top_y)], fill=ORANGE, width=4)
     draw_panel_badge(dfg, mx, top_y + th - 44, w1, 44, "A", "TWO 735 W FLAGSHIPS: MS-A2 BASE + 2× DUO SLIM TOP  vs.  2× DUO CLASSIC + MS-A2 TOP", "Both 45° STACK_PINS_XY interlocked & 21/21 cable-verified!")
 
-    # Top-Right: Twin Side-Mount 2× Duo Slim Vert on MS-A2 Base vs. Clean 3× Duo Classic Tower (V25_08)
+    # Top-Right: Standalone Vertical Fan-Up Duo Slim Vert Hero (V25_01 — clean +X desk feet & 38° side pinstripes!)
     rx = mx + w1 + gap
-    im2, _ = _fit_crop(Image.open(v25_dir / "V25_08_msa2_twin_sidemount_vs_duo_classic_tower.jpg").convert("RGBA"), w2, th, fx=0.50, fy=0.50)
+    im2, _ = _fit_crop(Image.open(v25_dir / "V25_01_duo_slim_fanup_hero_white.jpg").convert("RGBA"), w2, th, fx=0.50, fy=0.48)
     canvas.paste(im2, (rx, top_y))
     dfg.rectangle([rx, top_y, rx + w2, top_y + th], outline=DARK_RULE, width=1)
     dfg.line([(rx, top_y), (rx + w2, top_y)], fill=CYAN, width=4)
-    draw_panel_badge(dfg, rx, top_y + th - 44, w2, 44, "B", "TWIN VERTICAL DUO SLIM ON MS-A2 BASE  vs.  CLEAN 3× DUO CLASSIC TOWER", "Side-mount Fan-Up (+X feet & locks) or flush 840 W 3-tier tower")
+    draw_panel_badge(dfg, rx, top_y + th - 44, w2, 44, "B", "DUO SLIM VERT — STANDALONE VERTICAL FAN-UP MONOLITH (5.96 L)", "Integrated +X desk feet · 38° diagonal side pinstripes · -6.7°C chimney bonus!")
 
     # Bottom Row: 3 Technical Feature Cards (Wired Rear Harness + Vertical Fan-Up +X Locks + 735 W Volumetric Sim)
     by = top_y + th + gap

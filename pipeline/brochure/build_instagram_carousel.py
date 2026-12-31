@@ -298,7 +298,7 @@ def ig_04_modular_family():
     dfg.text((64, 212), "Unified 241 × 216 mm base · Fits 9/9 GB10 OEMs", font=sans("Medium", 35), fill=INK_MUTED)
 
     py, ph = 286, 770
-    im, _ = fit_crop(load_slr("24_family_4_modules_lineup_slr.png"), S, ph, fx=0.50, fy=0.50)
+    im, _ = fit_crop(load_slr("30_family_6_modules_v25_lineup_slr.jpg"), S, ph, fx=0.50, fy=0.50)
     canvas.paste(im, (0, py))
     dfg.line([(0, py), (S, py)], fill=INK_DARK, width=4)
     dfg.line([(0, py + ph), (S, py + ph)], fill=INK_DARK, width=4)

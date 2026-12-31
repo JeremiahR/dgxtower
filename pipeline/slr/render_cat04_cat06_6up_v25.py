@@ -135,12 +135,12 @@ def render_mode(mode: str, samples: int, res: tuple):
         desk.scale = (5.4, 2.8, 0.05); bpy.ops.object.transform_apply(scale=True)
         desk.data.materials.append(m_walnut)
         place_all_6_units(mats, translucent=False, with_gas=False)
-        out_p = os.path.join(OUT_DIR, "30_family_6_modules_v25_lineup_slr.png")
+        out_p = os.path.join(OUT_DIR, "30_family_6_modules_v25_lineup_slr.jpg")
     else:
         sc = V25.make_dark_studio(samples=samples, res=res, exposure=-0.38, light_scale=0.48)
         mats = SP.make_user_palette()
         place_all_6_units(mats, translucent=True, with_gas=True)
-        out_p = os.path.join(OUT_DIR, "31_windtunnel_6_modules_v25_thermal_slr.png")
+        out_p = os.path.join(OUT_DIR, "31_windtunnel_6_modules_v25_thermal_slr.jpg")
 
     cam_d = bpy.data.cameras.new("Cam6Up")
     cam_d.lens = CAM_LENS; cam_d.clip_end = 100.0; cam_d.dof.use_dof = False
@@ -150,7 +150,8 @@ def render_mode(mode: str, samples: int, res: tuple):
     cam_o.location = Vector(CAM_LOC)
     cam_o.rotation_euler = (Vector(CAM_TGT) - Vector(CAM_LOC)).to_track_quat("-Z", "Y").to_euler()
 
-    sc.render.image_settings.file_format = "PNG"
+    sc.render.image_settings.file_format = "JPEG"
+    sc.render.image_settings.quality = 94
     sc.render.filepath = out_p
     t0 = time.time()
     bpy.ops.render.render(write_still=True)

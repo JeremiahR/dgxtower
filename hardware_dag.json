@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "dgx-tower-hardware-dag",
-  "description": "End-to-end deterministic, content-addressed (SHA-256) Hardware Engineering DAG: spec -> CAD STLs -> zero-support geometry, 9-assembly mechanics/M4/occlusion/wires, 3D CHT thermals, psychoacoustics, OEM partner matrix -> scientific figures -> cluster-sharded 4K SLR renders -> editorial magazines -> launch video. Run locally (`dgx-ci dag plan --repo .`) or fan out across DGX Sparks (`dgx-ci dag plan --repo . --hosts spark-1,spark-2,spark-3,spark-4` / `dgx-ci dag build --repo . --cluster`).",
+  "description": "End-to-end deterministic, content-addressed (SHA-256) Hardware Engineering DAG (v2.5): spec -> 45 zero-support STLs (32 Desktop + 13 Tower) -> 0.20mm geometry, mechanics/gravity/M4, 21/21 NURBS cable occlusion, 8-enclosure 3D CHT thermals & wall-heat/dead-fan, psychoacoustics, 54/54 OEM partner matrix -> scientific figures -> cluster-sharded 20-plate fit tests, 12MP interior studies, 4K SLR & wired v2.5 flagship renders -> 12-page Desktop & 10-page Tower monographs -> launch videos.",
   "cluster": {
     "default_hosts": ["spark-1", "spark-2", "spark-3", "spark-4"],
     "remote_dir": "/tmp/dgxtower_dag_cluster"
@@ -23,20 +23,23 @@
     {
       "id": "cad:desktop",
       "stage": "cad",
-      "description": "Generate all 18 zero-support v2.3 Option B Stackable Desktop Monolith STLs (2-fan ecosystem: Solo P8, 128mm T30 Duo, Quad, MS-A2+Switch, Orange Filter-Guards, Gravity-Stopped NA-FC1 Clip)",
+      "description": "Generate all 32 zero-support v2.5 Stackable Desktop STLs (Solo, Duo Classic, Interlocking Duo Slim, Vertical Duo Slim Vert w/ +X locks, Quad, MS-A2+Switch Base/Head, & cloned NA-FC1 remote clips)",
       "deps": ["spec"],
       "inputs": [
         "hardware_spec.json",
         "partner_models.json",
+        "desktop_stack/docs/v25_duo_slim_2500gen.json",
         "pipeline/cad/build_stackable_family_cad.py",
+        "pipeline/cad/build_v25_duo_variants.py",
         "pipeline/cad/build_winner_cad.py"
       ],
       "outputs": [
         "desktop_stack/stls/**/*.stl",
-        "desktop_stack/docs/STACKABLE_FAMILY_CAD_AUDIT.json"
+        "desktop_stack/docs/STACKABLE_FAMILY_CAD_AUDIT.json",
+        "desktop_stack/docs/v25_cad_manifest.json"
       ],
       "cwd": ".",
-      "command": "python3 pipeline/cad/build_stackable_family_cad.py",
+      "command": "python3 pipeline/cad/build_stackable_family_cad.py && python3 pipeline/cad/build_v25_duo_variants.py",
       "execution": {
         "kind": "local"
       }
@@ -61,7 +64,7 @@
     {
       "id": "ci:geometry",
       "stage": "ci",
-      "description": "Rust 0.20 mm zero-support slicer, watertight manifold, bed-fit & cantilever CI across all 31 STLs (18 Desktop + 13 Tower)",
+      "description": "Rust 0.20 mm zero-support slicer, watertight manifold, bed-fit & cantilever CI across all 45 STLs (32 Desktop + 13 Tower)",
       "deps": ["cad:desktop", "cad:tower"],
       "inputs": [
         "desktop_stack/stls/**/*.stl",
@@ -84,16 +87,35 @@
     {
       "id": "ci:mechanics",
       "stage": "ci",
-      "description": "Rust 8-assembly joining, stacking interlock, rear occlusion, ISO 4032 M4 nut/bolt, NIC slide-out & cable-flow audit",
+      "description": "Rust 8-assembly mechanics/M4/interlock + 17/17 gravity, dual-orientation Fan-Up, wired flagship & structural diagnostic tests",
       "deps": ["ci:geometry"],
       "inputs": [
         "desktop_stack/stls/**/*.stl",
         "tower/stls/*.stl",
-        "engine/src/mechanics_ci.rs"
+        "engine/src/mechanics_ci.rs",
+        "engine/tests/assembly_gravity_orientation_integration.rs"
       ],
       "outputs": ["ci_artifacts/mechanics_report.json"],
       "cwd": ".",
-      "command": "cargo run --release --locked -- verify-mechanics --repo . --out ci_artifacts/mechanics_report.json",
+      "command": "cargo test --release --locked && cargo run --release --locked -- verify-mechanics --repo . --out ci_artifacts/mechanics_report.json",
+      "execution": {
+        "kind": "local"
+      }
+    },
+    {
+      "id": "ci:cables",
+      "stage": "ci",
+      "description": "Strict 3D NURBS cable-spline occlusion audit (<=2.0 mm arc-length sampling) across Flagship MS-A2+2x Duo Slim (21/21), 2x Duo Classic+Head, Quad+Head, Fit-Tests & 12U Tower",
+      "deps": ["ci:mechanics"],
+      "inputs": [
+        "desktop_stack/stls/**/*.stl",
+        "tower/stls/*.stl",
+        "pipeline/slr/cable_occlusion_validator.py",
+        "pipeline/slr/render_fit_test_suite.py"
+      ],
+      "outputs": ["pipeline/slr/cable_occlusion_validator.py"],
+      "cwd": ".",
+      "command": "python3 pipeline/slr/cable_occlusion_validator.py --mode flagship_msa2_slim --z-gap 0.0 && python3 pipeline/slr/cable_occlusion_validator.py --mode duo2 --z-gap 0.0",
       "execution": {
         "kind": "local"
       }
@@ -101,7 +123,7 @@
     {
       "id": "ci:thermals",
       "stage": "ci",
-      "description": "Rust 3D voxelized water-analog BFS, Darcy-Forchheimer 40 PPI airflow & 3D CHT thermal solve (6 enclosures + 2D field exports)",
+      "description": "Rust 3D voxelized water-analog BFS, Darcy-Forchheimer 40 PPI airflow, 3D CHT, ASA wall-heat & dead-fan safety solve across all 8 enclosures",
       "deps": ["ci:mechanics"],
       "inputs": [
         "desktop_stack/stls/**/*.stl",
@@ -123,7 +145,7 @@
     {
       "id": "ci:acoustics",
       "stage": "ci",
-      "description": "Rust deterministic f64 psychoacoustic & octave-band fan-noise CI (RPM^5, P-Q shift, 40 PPI foam, BPF, <=28/30 dBA gate)",
+      "description": "Rust deterministic f64 psychoacoustic & octave-band fan-noise CI across all 8 enclosures (RPM^5, P-Q shift, 40 PPI foam, BPF, <=28/30 dBA gate)",
       "deps": ["ci:thermals"],
       "inputs": [
         "hardware_spec.json",
@@ -140,8 +162,8 @@
     {
       "id": "ci:partners",
       "stage": "ci",
-      "description": "Rust GB10 OEM partner fit (0 colliding triangles) & 3D CHT matrix (36/36) + unified SHA-256 ci_report.json",
-      "deps": ["ci:acoustics"],
+      "description": "Rust GB10 OEM partner fit (0 colliding triangles) & 3D CHT matrix (54/54 across all 6 GB10 enclosures x 9 OEM SKUs) + unified SHA-256 ci_report.json",
+      "deps": ["ci:acoustics", "ci:cables"],
       "inputs": [
         "partner_models.json",
         "desktop_stack/stls/**/*.stl",
@@ -154,7 +176,7 @@
       "command": "cargo run --release --locked -- verify-all --repo . --layer-height 0.20 --out ci_report.json",
       "execution": {
         "kind": "cluster_shard",
-        "shards": ["1x_solo", "2x_duo_stackable", "4x_quad", "tower_gb10"],
+        "shards": ["1x_solo", "2x_duo_stackable", "2x_duo_slim_horiz", "2x_duo_slim_sidemount", "4x_quad", "tower_gb10"],
         "sync_in": ["Cargo.toml", "Cargo.lock", "engine", "partner_models.json", "desktop_stack/stls", "tower/stls"],
         "sync_out": ["ci_artifacts/partners_shard_{shard_index}.json"],
         "shard_command": "cargo build --release --locked --quiet && ./target/release/dgx-ci verify-partners --repo . --enclosures {shards_csv} --out ci_artifacts/partners_shard_{shard_index}.json"
@@ -163,22 +185,25 @@
     {
       "id": "sci:figures",
       "stage": "scientific",
-      "description": "Generate publication-grade scientific engineering figures (CHT fields, P-Q curves, acoustics, partner matrix, mechanics proof)",
+      "description": "Generate publication-grade scientific engineering figures (CHT fields, P-Q curves, acoustics, partner matrix, v2.5 2,500-gen & Fan-Up Fig 8)",
       "deps": ["ci:partners"],
       "inputs": [
         "ci_report.json",
         "ci_artifacts/fields/*.json",
         "partner_models.json",
+        "desktop_stack/docs/v25_duo_slim_2500gen.json",
+        "desktop_stack/docs/v25_cad_manifest.json",
         "desktop_stack/stls/**/*.stl",
         "tower/stls/*.stl",
-        "pipeline/scientific/gen_scientific_figures.py"
+        "pipeline/scientific/gen_scientific_figures.py",
+        "pipeline/scientific/plot_fig8_v25_evolution_and_fanup.py"
       ],
       "outputs": [
         "desktop_stack/media/figures/*.png",
         "tower/media/figures/*.png"
       ],
       "cwd": ".",
-      "command": "python3 pipeline/scientific/gen_scientific_figures.py",
+      "command": "python3 pipeline/scientific/gen_scientific_figures.py && python3 pipeline/scientific/plot_fig8_v25_evolution_and_fanup.py",
       "execution": {
         "kind": "local"
       }
@@ -186,7 +211,7 @@
     {
       "id": "slr:interior",
       "stage": "slr",
-      "description": "Blender Cycles 12-MP (3464x3464) Hasselblad 6x6 architectural interior & monolith studies (10-frame curated edit fanned across 4 Sparks via live streaming)",
+      "description": "Blender Cycles 12-MP (3464x3464) Hasselblad 6x6 architectural interior & monolith studies (10-frame curated edit fanned across 4 Sparks)",
       "deps": ["ci:partners"],
       "inputs": [
         "desktop_stack/stls/quad/DGX_Stack_Quad_Monolith_Body.stl",
@@ -212,7 +237,7 @@
     {
       "id": "slr:fit_tests",
       "stage": "slr",
-      "description": "Blender Cycles technical bright-studio fit-test & exploded assembly renders across every Desktop & Tower hardware product (10 plates fanned across 4 Sparks)",
+      "description": "Blender Cycles bright-studio fit-test & exploded assembly renders across ALL 6 Desktop models, 12U Tower & ALL stacking configurations (20 plates fanned across 4 Sparks)",
       "deps": ["ci:partners"],
       "inputs": [
         "desktop_stack/stls/**/*.stl",
@@ -231,9 +256,10 @@
       "execution": {
         "kind": "cluster_shard",
         "shards": [
-          "FIT_01", "FIT_02",
-          "FIT_05", "FIT_06", "FIT_07", "FIT_08",
-          "FIT_09", "FIT_10", "FIT_11", "FIT_12"
+          "FIT_01", "FIT_02", "FIT_05", "FIT_06", "FIT_07",
+          "FIT_08", "FIT_09", "FIT_10", "FIT_11", "FIT_12",
+          "FIT_13", "FIT_14", "FIT_15", "FIT_16", "FIT_17",
+          "FIT_18", "FIT_19", "FIT_20", "FIT_21", "FIT_22"
         ],
         "sync_in": ["desktop_stack/stls", "tower/stls", "pipeline/slr"],
         "sync_out": ["desktop_stack/media/fit_tests", "tower/media/fit_tests"],
@@ -243,24 +269,47 @@
     {
       "id": "slr:desktop",
       "stage": "slr",
-      "description": "Blender Cycles 4K photorealistic SLR studio renders for the Stackable Desktop Monolith family",
+      "description": "Blender Cycles 4K photorealistic SLR studio renders for the Stackable Desktop Monolith family & 6-unit pixel-locked lineup/wind-tunnel",
       "deps": ["sci:figures"],
       "inputs": [
         "desktop_stack/stls/**/*.stl",
         "pipeline/slr/render_hyperreal_4k.py",
+        "pipeline/slr/render_cat04_cat06_6up_v25.py",
         "pipeline/slr/hardware_ports_and_cables.py",
         "pipeline/slr/cable_occlusion_validator.py",
         "pipeline/slr/enable_gb10_optix.py"
       ],
       "outputs": ["desktop_stack/media/renders/*.jpg"],
       "cwd": ".",
-      "command": "blender --background --python pipeline/slr/render_hyperreal_4k.py -- --plates lineup,front_winner,rear_winner,disassembled",
+      "command": "blender --background --python pipeline/slr/render_cat04_cat06_6up_v25.py -- --mode lineup && blender --background --python pipeline/slr/render_cat04_cat06_6up_v25.py -- --mode windtunnel",
       "execution": {
         "kind": "cluster_shard",
-        "shards": ["lineup", "front_winner", "rear_winner", "disassembled"],
+        "shards": ["lineup", "windtunnel", "front_winner", "rear_winner"],
         "sync_in": ["desktop_stack/stls", "pipeline/slr"],
         "sync_out": ["desktop_stack/media/renders"],
-        "shard_command": "blender --background --python pipeline/slr/render_hyperreal_4k.py -- --plates {shards_csv}"
+        "shard_command": "blender --background --python pipeline/slr/render_cat04_cat06_6up_v25.py -- --mode {shards_csv}"
+      }
+    },
+    {
+      "id": "slr:v25_flagship",
+      "stage": "slr",
+      "description": "Blender Cycles 4K wired flagship hero plates (MS-A2 Bottom + 2x Duo Slim Top vs 2x Duo Classic + MS-A2 Top), Duo Slim Vert & volumetric thermal simulations",
+      "deps": ["sci:figures"],
+      "inputs": [
+        "desktop_stack/stls/**/*.stl",
+        "pipeline/slr/render_v25_flagship_wired.py",
+        "pipeline/slr/render_v25_suite.py",
+        "pipeline/slr/cable_occlusion_validator.py"
+      ],
+      "outputs": ["desktop_stack/media/v25_release/*.jpg"],
+      "cwd": ".",
+      "command": "blender --background --python pipeline/slr/render_v25_flagship_wired.py -- --shots 1,2,3,4 && blender --background --python pipeline/slr/render_v25_suite.py -- --shots 1,2,3,5,6,7,9",
+      "execution": {
+        "kind": "cluster_shard",
+        "shards": ["1", "2", "3", "4"],
+        "sync_in": ["desktop_stack/stls", "pipeline/slr"],
+        "sync_out": ["desktop_stack/media/v25_release"],
+        "shard_command": "blender --background --python pipeline/slr/render_v25_flagship_wired.py -- --shots {shards_csv}"
       }
     },
     {
@@ -289,11 +338,12 @@
     {
       "id": "magazine:desktop",
       "stage": "magazine",
-      "description": "Assemble 11-page Desktop Stack monograph catalog (including v2.2 vs v2.3 evolution spread) & 10-slide Instagram carousel",
-      "deps": ["slr:desktop", "slr:interior"],
+      "description": "Assemble 12-page Desktop Stack v2.5 monograph catalog (6-unit matrix, 6-unit wind-tunnel spec, dual wired flagships) & 10-slide Instagram carousel",
+      "deps": ["slr:desktop", "slr:v25_flagship", "slr:interior", "slr:fit_tests"],
       "inputs": [
         "ci_report.json",
         "desktop_stack/media/renders/*.jpg",
+        "desktop_stack/media/v25_release/*.jpg",
         "desktop_stack/media/interior/*.jpg",
         "desktop_stack/media/figures/*.png",
         "pipeline/slr/render_v22_vs_v23_comparison.py",
@@ -331,7 +381,7 @@
     {
       "id": "video:launch",
       "stage": "video",
-      "description": "Master end-to-end 1080p technical launch & thermal flow videos directly from verified v2.4 STLs and ci_report.json",
+      "description": "Master end-to-end 1080p technical launch & thermal flow videos directly from verified v2.5 STLs and ci_report.json",
       "deps": ["magazine:desktop", "magazine:tower"],
       "inputs": [
         "ci_report.json",

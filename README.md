@@ -38,8 +38,8 @@ Evolved across **`2,500 generations × 1,024 candidates = 5,120,000` physics sol
 | <a href="desktop_stack/media/v25_release/V25_HERO_04_two_flagships_side_by_side.jpg"><img src="desktop_stack/media/v25_release/V25_HERO_04_two_flagships_side_by_side.jpg" alt="Side-by-side wired comparison: MS-A2 Bottom + 2x Duo Slim Top vs 2x Duo Classic Bottom + MS-A2 Top" width="100%"></a> | <a href="desktop_stack/media/v25_release/V25_HERO_03_flagship_rear_wired.jpg"><img src="desktop_stack/media/v25_release/V25_HERO_03_flagship_rear_wired.jpg" alt="Full 21-cable wired rear proof of MS-A2 Base + 2x Duo Slim Top" width="100%"></a> |
 | **`Duo Slim Vert` Side-Mount Fan-Up Hero (`+X` Feet & `38°` Pinstripes)** | **`Duo Slim Vert` Re-Oriented `+X`-Gravity Gate & Vertical `NA-FC1` Macro** |
 | <a href="desktop_stack/media/v25_release/V25_01_duo_slim_fanup_hero_white.jpg"><img src="desktop_stack/media/v25_release/V25_01_duo_slim_fanup_hero_white.jpg" alt="Duo Slim Vert v2.5 standing vertically Fan-Up on integrated +X desk feet with 38deg diagonal pinstripes" width="100%"></a> | <a href="desktop_stack/media/v25_release/V25_05_duo_slim_rear_nafc1_and_feet_macro.jpg"><img src="desktop_stack/media/v25_release/V25_05_duo_slim_rear_nafc1_and_feet_macro.jpg" alt="Duo Slim Vert Re-Oriented +X-Gravity Rear Cable Gate, Vertical NA-FC1 Clip and +X Feet Macro" width="100%"></a> |
-| **`Duo Slim` Interior Cutaway (2,500-Gen Scimitar Fins + S-Lattice)** | **Twin `2× Duo Slim Vert` on `MS-A2 Base` vs. `3× Duo Classic` Tower** |
-| <a href="desktop_stack/media/v25_release/V25_06_duo_slim_interior_scimitar_cutaway.jpg"><img src="desktop_stack/media/v25_release/V25_06_duo_slim_interior_scimitar_cutaway.jpg" alt="Duo Slim top-sliced interior showing 2,500-gen 3D scimitar fins and S-lattice" width="100%"></a> | <a href="desktop_stack/media/v25_release/V25_08_msa2_twin_sidemount_vs_duo_classic_tower.jpg"><img src="desktop_stack/media/v25_release/V25_08_msa2_twin_sidemount_vs_duo_classic_tower.jpg" alt="Twin Vertical Duo Slim Vert on MS-A2 Base vs 3x Duo Classic Clean Vertical Tower" width="100%"></a> |
+| **`Duo Slim` Interior Cutaway (2,500-Gen Scimitar Fins + S-Lattice)** | **`Duo Classic` vs. `Duo Slim` vs. `Duo Slim Vert` Size Comparison** |
+| <a href="desktop_stack/media/v25_release/V25_06_duo_slim_interior_scimitar_cutaway.jpg"><img src="desktop_stack/media/v25_release/V25_06_duo_slim_interior_scimitar_cutaway.jpg" alt="Duo Slim top-sliced interior showing 2,500-gen 3D scimitar fins and S-lattice" width="100%"></a> | <a href="desktop_stack/media/v25_release/V25_02_duo_slim_vs_duo_v24_compare_white.jpg"><img src="desktop_stack/media/v25_release/V25_02_duo_slim_vs_duo_v24_compare_white.jpg" alt="Duo Classic vs Duo Slim vs Duo Slim Vert size comparison" width="100%"></a> |
 | **`Duo Slim Vert` Vertical Fan-Up Downflow Volumetric Sim** | **Flagship `MS-A2 Bottom + 2× Duo Slim Top` `735 W` Volumetric Sim** |
 | <a href="desktop_stack/media/v25_release/V25_07_duo_slim_fanup_downflow_volumetric.jpg"><img src="desktop_stack/media/v25_release/V25_07_duo_slim_fanup_downflow_volumetric.jpg" alt="Duo Slim Vert Fan-Up downward volumetric thermal airflow simulation" width="100%"></a> | <a href="desktop_stack/media/v25_release/V25_09_flagship_msa2_bottom_2x_duo_slim_volumetric.jpg"><img src="desktop_stack/media/v25_release/V25_09_flagship_msa2_bottom_2x_duo_slim_volumetric.jpg" alt="Marketed Flagship MS-A2 Bottom plus 2x Duo Slim Top 735W Volumetric Thermal Simulation" width="100%"></a> |
 
@@ -120,17 +120,22 @@ Ten curated **`12.0 MP` (`3464 × 3464`, `56 × 56 mm` Hasselblad 6×6 medium-fo
 | **`09` Orthographic Top-Down Plan Section (`INT_09`)** | **`10` Full Monolith Reveal (`INT_10`)** |
 | <a href="desktop_stack/media/interior/INT_09_topdown_horizontal_section_bay1_12mp.jpg"><img src="desktop_stack/media/interior/INT_09_topdown_horizontal_section_bay1_12mp.jpg" alt="09 — Top-Down Horizontal Plan Section of Bay 1" width="100%"></a> | <a href="desktop_stack/media/interior/INT_10_monolith_cathedral_lantern_12mp.jpg"><img src="desktop_stack/media/interior/INT_10_monolith_cathedral_lantern_12mp.jpg" alt="10 — Quad Monolith Reveal with Cubic-Bezier Alcove" width="100%"></a> |
 
-### Per-Product Technical Fit-Test & Exploded Assembly Suite (`slr:fit_tests` DAG Node)
+### Complete Per-Product & All-Stack-Config Technical Fit-Test Suite (`slr:fit_tests` DAG Node — `20` Plates)
 
-Generated directly from exported `v2.4` STLs by [`pipeline/slr/render_fit_test_suite.py`](pipeline/slr/render_fit_test_suite.py) with **`0` wall-clipping wires** (`93/93` occlusion-checked across Desktop, Fit-Tests & Tower via [`pipeline/slr/cable_occlusion_validator.py`](pipeline/slr/cable_occlusion_validator.py)):
+Generated directly from exported `v2.5` STLs by [`pipeline/slr/render_fit_test_suite.py`](pipeline/slr/render_fit_test_suite.py) and sharded across `spark-1..4` via [`hardware_dag.json`](hardware_dag.json) (`slr:fit_tests`) — covering **every single model** (`Solo`, `Duo Classic`, `Duo Slim`, `Duo Slim Vert`, `Quad`, `MS-A2 Base/Head`, `12U Tower`) and **every single stacking configuration** (`0` wall-clipping cables):
 
-| Assembled + Hardware + Routed Wires | Exploded Fit (Rigid Drop-In L-Hooks + Captive M4 + Merged Bezel) |
+| Assembled + Hardware + Routed Wires | Exploded Drop-In / Interlock Fit |
 | :---: | :---: |
-| <a href="desktop_stack/media/fit_tests/FIT_01_solo80_assembled_wires.jpg"><img src="desktop_stack/media/fit_tests/FIT_01_solo80_assembled_wires.jpg" alt="Solo Assembled + Wires" width="100%"></a><br>**Solo (`1× GB10`, `84 mm` H, `80mm` P8)** | <a href="desktop_stack/media/fit_tests/FIT_02_solo80_exploded_dropin.jpg"><img src="desktop_stack/media/fit_tests/FIT_02_solo80_exploded_dropin.jpg" alt="Solo Exploded Rigid Drop-In" width="100%"></a><br>**Solo Exploded Drop-In Fit (`606.9 g`)** |
-| <a href="desktop_stack/media/fit_tests/FIT_05_duo_assembled_wires.jpg"><img src="desktop_stack/media/fit_tests/FIT_05_duo_assembled_wires.jpg" alt="Duo 128mm T30 Assembled + Wires" width="100%"></a><br>**Duo (`2× GB10`, `128 mm` H, `1× 120mm` T30)** | <a href="desktop_stack/media/fit_tests/FIT_06_duo_exploded_dropin.jpg"><img src="desktop_stack/media/fit_tests/FIT_06_duo_exploded_dropin.jpg" alt="Duo 128mm T30 Exploded Rigid Drop-In" width="100%"></a><br>**Duo Exploded Drop-In Fit (`860.2 g` — 1 Spool!)** |
-| <a href="desktop_stack/media/fit_tests/FIT_07_quad_assembled_wires.jpg"><img src="desktop_stack/media/fit_tests/FIT_07_quad_assembled_wires.jpg" alt="Quad Assembled + Wires + Slide-On NA-FC1" width="100%"></a><br>**Quad (`4× GB10`, `2× T30`, Alcove `NA-FC1`)** | <a href="desktop_stack/media/fit_tests/FIT_08_quad_exploded_dropin.jpg"><img src="desktop_stack/media/fit_tests/FIT_08_quad_exploded_dropin.jpg" alt="Quad Exploded Rigid Drop-In" width="100%"></a><br>**Quad Exploded Drop-In Fit (`1,515.6 g`)** |
-| <a href="desktop_stack/media/fit_tests/FIT_09_head_msa2_switch_assembled_wires.jpg"><img src="desktop_stack/media/fit_tests/FIT_09_head_msa2_switch_assembled_wires.jpg" alt="MS-A2 + Switch Head Assembled + Wires" width="100%"></a><br>**MS-A2 + PCIe NIC + Switch Head-Unit (`1× T30`)** | <a href="desktop_stack/media/fit_tests/FIT_10_head_msa2_switch_exploded_dropin.jpg"><img src="desktop_stack/media/fit_tests/FIT_10_head_msa2_switch_exploded_dropin.jpg" alt="MS-A2 + Switch Head Exploded Drop-In" width="100%"></a><br>**Head-Unit Exploded Drop-In + Switch Tray (`902.2 g`)** |
-| <a href="desktop_stack/media/fit_tests/FIT_11_stack_configs_fit_comparison.jpg"><img src="desktop_stack/media/fit_tests/FIT_11_stack_configs_fit_comparison.jpg" alt="Desktop Multi-Stack Fit Comparison" width="100%"></a><br>**Desktop Multi-Stack Interlock (`Solo / Duo 128mm / Quad + Head`)** | <a href="tower/media/fit_tests/FIT_12_tower_gb10_msa2_exploded_fit.jpg"><img src="tower/media/fit_tests/FIT_12_tower_gb10_msa2_exploded_fit.jpg" alt="12U Tower GB10 + MS-A2 Exploded Fit" width="100%"></a><br>**12U Tower `GB10` & `MS-A2 + PCIe NIC` Exploded Fit** |
+| <a href="desktop_stack/media/fit_tests/FIT_01_solo80_assembled_wires.jpg"><img src="desktop_stack/media/fit_tests/FIT_01_solo80_assembled_wires.jpg" alt="Solo Assembled + Wires" width="100%"></a><br>**Solo (`1× GB10`, `84 mm` H, `80mm` P8)** | <a href="desktop_stack/media/fit_tests/FIT_02_solo80_exploded_dropin.jpg"><img src="desktop_stack/media/fit_tests/FIT_02_solo80_exploded_dropin.jpg" alt="Solo Exploded Rigid Drop-In" width="100%"></a><br>**Solo Exploded Drop-In Fit (`615 g`)** |
+| <a href="desktop_stack/media/fit_tests/FIT_05_duo_assembled_wires.jpg"><img src="desktop_stack/media/fit_tests/FIT_05_duo_assembled_wires.jpg" alt="Duo Classic Assembled + Wires" width="100%"></a><br>**Duo Classic (`duo_classic/`, `128 mm` H, `1× T30`)** | <a href="desktop_stack/media/fit_tests/FIT_06_duo_exploded_dropin.jpg"><img src="desktop_stack/media/fit_tests/FIT_06_duo_exploded_dropin.jpg" alt="Duo Classic Exploded Rigid Drop-In" width="100%"></a><br>**Duo Classic Exploded Drop-In Fit (`870 g` — 1 Spool!)** |
+| <a href="desktop_stack/media/fit_tests/FIT_13_duo_slim_assembled_wires.jpg"><img src="desktop_stack/media/fit_tests/FIT_13_duo_slim_assembled_wires.jpg" alt="Duo Slim Interlocking Top-Stand Assembled + Wires" width="100%"></a><br>**Duo Slim (`duo_slim/`, `6.24 L`, `STACK_PINS_XY`)** | <a href="desktop_stack/media/fit_tests/FIT_14_duo_slim_exploded_dropin.jpg"><img src="desktop_stack/media/fit_tests/FIT_14_duo_slim_exploded_dropin.jpg" alt="Duo Slim Exploded Drop-In Fit" width="100%"></a><br>**Duo Slim Exploded Drop-In Fit (`798 g` — 1 Spool!)** |
+| <a href="desktop_stack/media/fit_tests/FIT_15_duo_slim_vert_assembled_wires.jpg"><img src="desktop_stack/media/fit_tests/FIT_15_duo_slim_vert_assembled_wires.jpg" alt="Duo Slim Vert Fan-Up Assembled + Wires" width="100%"></a><br>**Duo Slim Vert (`duo_slim_vert/`, `5.96 L`, `+X` Locks)** | <a href="desktop_stack/media/fit_tests/FIT_16_duo_slim_vert_exploded_dropin.jpg"><img src="desktop_stack/media/fit_tests/FIT_16_duo_slim_vert_exploded_dropin.jpg" alt="Duo Slim Vert Exploded Vertical Drop-In" width="100%"></a><br>**Duo Slim Vert Exploded Vertical `-X` Lift & `+Y` Pull (`777 g`)** |
+| <a href="desktop_stack/media/fit_tests/FIT_07_quad_assembled_wires.jpg"><img src="desktop_stack/media/fit_tests/FIT_07_quad_assembled_wires.jpg" alt="Quad Assembled + Wires" width="100%"></a><br>**Quad (`4× GB10`, `2× T30`, Alcove `NA-FC1`)** | <a href="desktop_stack/media/fit_tests/FIT_08_quad_exploded_dropin.jpg"><img src="desktop_stack/media/fit_tests/FIT_08_quad_exploded_dropin.jpg" alt="Quad Exploded Rigid Drop-In" width="100%"></a><br>**Quad Exploded Drop-In Fit (`1,534 g`)** |
+| <a href="desktop_stack/media/fit_tests/FIT_09_head_msa2_switch_assembled_wires.jpg"><img src="desktop_stack/media/fit_tests/FIT_09_head_msa2_switch_assembled_wires.jpg" alt="MS-A2 + Switch Base/Head Assembled + Wires" width="100%"></a><br>**MS-A2 + PCIe NIC + Switch Base/Head (`1× T30`)** | <a href="desktop_stack/media/fit_tests/FIT_10_head_msa2_switch_exploded_dropin.jpg"><img src="desktop_stack/media/fit_tests/FIT_10_head_msa2_switch_exploded_dropin.jpg" alt="MS-A2 + Switch Exploded Drop-In" width="100%"></a><br>**MS-A2 Base/Head Exploded + Switch Tray (`920 g`)** |
+| <a href="desktop_stack/media/fit_tests/FIT_17_stack_msa2_base_2x_duo_slim_wired_fit.jpg"><img src="desktop_stack/media/fit_tests/FIT_17_stack_msa2_base_2x_duo_slim_wired_fit.jpg" alt="Flagship A: MS-A2 Base + 2x Duo Slim Top Wired Fit" width="100%"></a><br>**Flagship A: `MS-A2 Base + 2× Duo Slim` (`21/21` Wired)** | <a href="desktop_stack/media/fit_tests/FIT_18_stack_msa2_base_2x_duo_slim_exploded_interlock.jpg"><img src="desktop_stack/media/fit_tests/FIT_18_stack_msa2_base_2x_duo_slim_exploded_interlock.jpg" alt="Flagship A Exploded Interlock Fit" width="100%"></a><br>**Flagship A Exploded `45°` Pyramidal Interlock (`398 mm`)** |
+| <a href="desktop_stack/media/fit_tests/FIT_19_stack_2x_duo_classic_msa2_top_wired_fit.jpg"><img src="desktop_stack/media/fit_tests/FIT_19_stack_2x_duo_classic_msa2_top_wired_fit.jpg" alt="Flagship B: 2x Duo Classic + MS-A2 Top Wired Fit" width="100%"></a><br>**Flagship B: `2× Duo Classic + MS-A2 Top` (`21/21` Wired)** | <a href="desktop_stack/media/fit_tests/FIT_20_stack_3x_duo_classic_840w_fit.jpg"><img src="desktop_stack/media/fit_tests/FIT_20_stack_3x_duo_classic_840w_fit.jpg" alt="3x Duo Classic 840W Vertical Tower Fit" width="100%"></a><br>**`3× Duo Classic` (`840 W`, `6× GB10`) Clean Vertical Tower** |
+| <a href="desktop_stack/media/fit_tests/FIT_21_stack_solo_and_duo_combos_fit.jpg"><img src="desktop_stack/media/fit_tests/FIT_21_stack_solo_and_duo_combos_fit.jpg" alt="Entry and Mid Stacking Combos Fit" width="100%"></a><br>**Entry/Mid Stacks (`2×Solo / Duo+Solo / Duo+MS-A2 / MS-A2+Slim`)** | <a href="desktop_stack/media/fit_tests/FIT_22_stack_quad_plus_msa2_top_fit.jpg"><img src="desktop_stack/media/fit_tests/FIT_22_stack_quad_plus_msa2_top_fit.jpg" alt="Quad + MS-A2 Top Wired Fit" width="100%"></a><br>**`Quad + MS-A2 Top` (`735 W`, `21` Wired)** |
+| <a href="desktop_stack/media/fit_tests/FIT_11_stack_configs_fit_comparison.jpg"><img src="desktop_stack/media/fit_tests/FIT_11_stack_configs_fit_comparison.jpg" alt="Desktop Multi-Stack Fit Comparison" width="100%"></a><br>**All 4 Primary Stacks (`Solo+MS-A2 / Flagship A / Flagship B / Quad+MS-A2`)** | <a href="tower/media/fit_tests/FIT_12_tower_gb10_msa2_exploded_fit.jpg"><img src="tower/media/fit_tests/FIT_12_tower_gb10_msa2_exploded_fit.jpg" alt="12U Tower GB10 + MS-A2 Exploded Fit" width="100%"></a><br>**12U Tower `GB10` & `MS-A2 + PCIe NIC` Exploded Fit** |
 
 ### Product Launch Film & 3D Thermal Simulation Videos (`1080p @ 24fps`)
 
@@ -317,32 +322,37 @@ Every GB10 enclosure in this repository (`Solo`, `Duo`, `Quad`, and `12U Tower G
 
 ## 5. Unified Rust Hardware DAG Framework & Cluster Orchestration (`engine/` + `pipeline/`)
 
-Every single deliverable in this repository — STLs, zero-support slicer audits, 8-assembly mechanical/bolt/NIC/wire checks, 3D CHT thermals, psychoacoustics, OEM partner matrix, scientific figures, architectural interior CAD plates (`slr:interior`), per-product fit-test renders, penthouse SLR photography, 10-page editorial monographs, and launch videos — is wired into one 16-node SHA-256 content-addressed DAG ([`hardware_dag.json`](hardware_dag.json), driven by [`hardware_spec.json`](hardware_spec.json) and executed by [`engine/src/dag.rs`](engine/src/dag.rs)). Editing any upstream spec or STL automatically invalidates only its affected downstream DAG frontier and fans sharded workloads across `spark-1..4` via SSH/rsync:
+Every single deliverable in this repository — STLs, zero-support slicer audits, 8-assembly mechanical/bolt/NIC/wire checks, 21/21 NURBS cable occlusion, 3D CHT thermals, psychoacoustics, 54/54 OEM partner matrix, scientific figures, architectural interior CAD plates (`slr:interior`), 20-plate per-model & all-stack fit-test renders (`slr:fit_tests`), 4K wired flagship & penthouse SLR photography, 12-page editorial monograph, and launch videos — is wired into one 18-node SHA-256 content-addressed DAG ([`hardware_dag.json`](hardware_dag.json), driven by [`hardware_spec.json`](hardware_spec.json) and executed by [`engine/src/dag.rs`](engine/src/dag.rs)). Editing any upstream spec or STL automatically invalidates only its affected downstream DAG frontier and fans sharded workloads across `spark-1..4` via SSH/rsync:
 
 ```mermaid
 flowchart LR
-  spec["spec | hardware_spec.json (v2.4)"]
-  cad_desktop["cad:desktop | 18 STLs"]
+  spec["spec | hardware_spec.json (v2.5)"]
+  cad_desktop["cad:desktop | 32 STLs"]
   cad_tower["cad:tower | 13 STLs"]
-  ci_geometry["ci:geometry | cluster_shard (31 STLs)"]
-  ci_mechanics["ci:mechanics | 8 Assemblies · M4 · 0-Flex · Wires"]
-  ci_thermals["ci:thermals | cluster_gpu (3D CHT)"]
+  ci_geometry["ci:geometry | cluster_shard (45 STLs)"]
+  ci_mechanics["ci:mechanics | 8 Assemblies · 17 Rust Tests"]
+  ci_cables["ci:cables | 21/21 NURBS Occlusion"]
+  ci_thermals["ci:thermals | cluster_gpu (8x 3D CHT)"]
   ci_acoustics["ci:acoustics | RPM^5 · 8-Band SPL"]
-  ci_partners["ci:partners | cluster_shard (36 Matrix)"]
-  sci_figures["sci:figures | 240 DPI Plots"]
+  ci_partners["ci:partners | cluster_shard (54 Matrix)"]
+  sci_figures["sci:figures | 240/300 DPI Plots"]
   slr_interior["slr:interior | cluster_shard (10× 12MP Sq)"]
-  slr_fit_tests["slr:fit_tests | cluster_shard (FIT_01..12)"]
-  slr_desktop["slr:desktop | cluster_shard (Penthouse SLR)"]
+  slr_fit_tests["slr:fit_tests | cluster_shard (20 Plates: FIT_01..22)"]
+  slr_desktop["slr:desktop | cluster_shard (6-Up & SLR)"]
+  slr_v25["slr:v25_flagship | cluster_shard (Wired Heroes)"]
   slr_tower["slr:tower | cluster_shard (T01..T08 SLR)"]
   magazine_desktop["magazine:desktop | 12-Page + IG"]
   magazine_tower["magazine:tower | 10-Page Monograph"]
   video_launch["video:launch | cluster_gpu (1080p/4K)"]
 
   spec --> cad_desktop & cad_tower
-  cad_desktop & cad_tower --> ci_geometry --> ci_mechanics --> ci_thermals --> ci_acoustics --> ci_partners
+  cad_desktop & cad_tower --> ci_geometry --> ci_mechanics
+  ci_mechanics --> ci_cables & ci_thermals
+  ci_thermals --> ci_acoustics --> ci_partners
+  ci_cables --> ci_partners
   ci_partners --> sci_figures & slr_interior & slr_fit_tests
-  sci_figures --> slr_desktop & slr_tower
-  slr_desktop --> magazine_desktop --> video_launch
+  sci_figures --> slr_desktop & slr_v25 & slr_tower
+  slr_desktop & slr_v25 & slr_interior & slr_fit_tests --> magazine_desktop --> video_launch
   slr_tower --> magazine_tower --> video_launch
 ```
 
