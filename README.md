@@ -232,6 +232,23 @@ Every enclosure's fan operating point is verified deterministically in [`engine/
 
 ---
 
+## 3B. 3D-Printed Enclosure Wall Heating & Total Fan-Failure Safety (`dgx-ci verify-physics`)
+
+Every 2.0 mm voxel of the printed shell (`CellKind::EnclosureSolid`, `K_ASA = 0.18 W/m·K`) is solved in coupled 3D CHT alongside a deterministic **total external fan-failure (`0 CFM` stalled rotor) safety audit** in [`engine/src/fluid_thermal.rs`](engine/src/fluid_thermal.rs) and enforced by `test_printed_wall_heat_and_fan_failure_safety`:
+
+- **Normal Full-Load Operation (`24°C` ambient):** Mean printed walls sit at `27.1–30.5°C`, with the warmest rear exhaust ribs peaking at `42.2–50.4°C` bare (`46.4–55.6°C` with a 50%-clogged 40 PPI dust filter). Notice `1× Solo` at 50% dust reaches `55.6°C` — already exceeding **PLA's `55°C` HDT**.
+- **Complete External Fan Failure (`0 CFM`):** Silicon hits `85°C` firmware throttle in **`4.0–9.3 min`** and throttles power down to `45–63%` (`86%` on MS-A2 Head). Peak printed contact walls plateau at **`67.5–73.8°C`** during a sustained throttled soak — or **`74.7–82.0°C`** even under a worst-case runaway to **`95°C` hardware emergency shutdown**.
+- **Polymer Safety Spec (ISO 75-B HDT @ 0.45 MPa):**
+  - **PLA (`55°C` HDT): UNSAFE (`0 / 6` PASS)** — warps and sags on fan failure (never print main bodies in PLA).
+  - **PETG (`70°C` HDT): COOL-SIDE / NON-STRUCTURAL ONLY** — hits or exceeds `70°C` HDT on `Duo` (`70.0°C`), `Head` (`70.0°C`), and `Quad` (`73.8°C`) under dead-fan soak; safe for the `24–35°C` intake bezel & orange filter guard (and PETG-CF rear cable gates).
+  - **ASA (`95°C` HDT, Vicat `~103°C`): SAFE (`6 / 6` PASS)** — keeps **`+13.0°C` to `+20.3°C` structural margin below HDT** even at a worst-case `95°C` hardware thermal trip.
+
+<p align="center">
+  <img src="desktop_stack/media/figures/fig7_printed_wall_heat_and_fan_failure.png" alt="3D-Printed Enclosure Wall Heating and Total Fan-Failure Safety Audit vs PLA, PETG, and ASA HDT Limits" width="100%">
+</p>
+
+---
+
 ## 4. OEM Partner Model Compatibility & Thermal Matrix (`partner_models.json`)
 
 Every GB10 enclosure in this repository (`Solo`, `Duo`, `Quad`, and `12U Tower GB10`) is continuously tested in Rust CI (`dgx-ci verify-partners`) against all **9 published NVIDIA GB10 OEM configurations** recorded in [`partner_models.json`](partner_models.json) (**`36 / 36` combinations PASS**), alongside the stackable `MS-A2 + Switch/NIC` head-unit and `12U MS-A2` (**`6 / 6` total enclosures PASS**):

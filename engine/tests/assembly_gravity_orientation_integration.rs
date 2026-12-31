@@ -1372,3 +1372,52 @@ fn test_flagship_2x_duo_plus_head_full_stack_world_integration() {
     let hd_grav = hd_body.transformed(|p| [p[0], p[1], p[2] - 0.65]);
     assert!(count_mesh_intersections_in_roi(&d2_body, &hd_grav, [-149.0, -187.0, z_hd - 5.0], [84.5, 31.0, z_hd + 2.0]) > 0);
 }
+
+#[test]
+fn test_printed_wall_heat_and_fan_failure_safety() {
+    let repo = repo_root();
+    let specs = dgx_ci::fluid_thermal::default_enclosure_specs();
+    let tmp = std::env::temp_dir().join("dgx_ci_wall_safety_test");
+    let _ = std::fs::create_dir_all(&tmp);
+
+    println!("\n=== 3D-PRINTED ENCLOSURE WALL HEAT & TOTAL FAN-FAILURE SAFETY AUDIT ===");
+    for spec in &specs {
+        let res = dgx_ci::fluid_thermal::verify_enclosure_physics(spec, &repo, &tmp, 2.0)
+            .unwrap_or_else(|e| panic!("{}: physics failed: {}", spec.id, e));
+        let t = &res.thermal_test;
+        println!(
+            "  {:18} | Wall normal={:4.1}C (mean {:4.1}C, 50%dust {:4.1}C) | Dead-fan: t85={:4.1}m P={:4.1}% Wall(85C/95C)={:4.1}/{:4.1}C | ASA_margin={:+.1}C",
+            spec.id,
+            t.peak_printed_wall_c,
+            t.mean_printed_wall_c,
+            t.peak_printed_wall_40ppi_50dust_c,
+            t.fan_fail_time_to_throttle_min,
+            t.fan_fail_sustained_power_pct,
+            t.fan_fail_peak_wall_throttled_c,
+            t.fan_fail_peak_wall_shutdown_c,
+            t.asa_hdt_margin_fan_fail_c,
+        );
+        // 1. Normal full-load wall heating stays safely below 58 C (well below PETG 70 C and ASA 95 C HDT)
+        assert!(
+            t.peak_printed_wall_c < 58.0,
+            "{}: normal peak printed wall {:.2}C exceeds 58C!",
+            spec.id,
+            t.peak_printed_wall_c
+        );
+        // 2. Under complete external fan failure + worst-case 95 C hardware shutdown, ASA (95 C HDT) MUST retain >= 10 C structural margin!
+        assert!(
+            t.asa_safe_fan_fail && t.asa_hdt_margin_fan_fail_c >= 10.0,
+            "{}: ASA fan-failure margin {:.2}C < 10.0C (shutdown wall {:.2}C)!",
+            spec.id,
+            t.asa_hdt_margin_fan_fail_c,
+            t.fan_fail_peak_wall_shutdown_c
+        );
+        // 3. PLA (55 C HDT) is explicitly unsafe under total fan failure on every enclosure (justifies mandatory ASA BOM!)
+        assert!(
+            !t.pla_safe_fan_fail,
+            "{}: expected PLA to fail dead-fan thermal soak (> 55 C HDT)",
+            spec.id
+        );
+    }
+    let _ = std::fs::remove_dir_all(&tmp);
+}

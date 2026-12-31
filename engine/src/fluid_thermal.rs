@@ -14,6 +14,10 @@ const K_AL: f64 = 120.0; // W/(m*K) effective chassis shell
 const K_ASA: f64 = 0.18; // W/(m*K)
 const AMBIENT_C: f64 = 24.0;
 const THROTTLE_LIMIT_C: f64 = 85.0;
+const SHUTDOWN_LIMIT_C: f64 = 95.0;
+const PLA_HDT_C: f64 = 55.0;  // ISO 75-B @ 0.45 MPa (warps/sags easily)
+const PETG_HDT_C: f64 = 70.0; // ISO 75-B @ 0.45 MPa (bezel/gate ok, marginal for main body on fault)
+const ASA_HDT_C: f64 = 95.0;  // ISO 75-B @ 0.45 MPa (mandatory for load-bearing monolith bodies)
 const R_JC_PER_W: f64 = 0.1036; // 14.5 C at 140 W
 const CFM_TO_M3S: f64 = 0.00047194745;
 
@@ -129,6 +133,20 @@ pub struct ThermalTestReport {
     pub peak_die_40ppi_50dust_c: f64,
     pub bay_to_bay_delta_t_c: f64,
     pub peak_exhaust_air_c: f64,
+    pub mean_printed_wall_c: f64,
+    pub p95_printed_wall_c: f64,
+    pub peak_printed_wall_c: f64,
+    pub peak_printed_wall_40ppi_50dust_c: f64,
+    pub fan_fail_time_to_throttle_min: f64,
+    pub fan_fail_sustained_power_pct: f64,
+    pub fan_fail_peak_die_c: f64,
+    pub fan_fail_peak_wall_throttled_c: f64,
+    pub fan_fail_peak_wall_shutdown_c: f64,
+    pub asa_hdt_margin_normal_c: f64,
+    pub asa_hdt_margin_fan_fail_c: f64,
+    pub pla_safe_fan_fail: bool,
+    pub petg_safe_fan_fail: bool,
+    pub asa_safe_fan_fail: bool,
     pub margin_below_85c: f64,
     pub throttled: bool,
     pub cht_solver_iters: usize,
@@ -2078,6 +2096,32 @@ fn solve_3d_cht_thermal(
         }
     }
 
+    // Exact 3D-printed enclosure wall temperatures across ALL 3D EnclosureSolid voxels
+    let mut wall_temps: Vec<f64> = Vec::new();
+    let mut wall_sum = 0.0_f64;
+    let mut peak_wall = AMBIENT_C;
+    for id in 0..total {
+        if grid.cells[id] == CellKind::EnclosureSolid {
+            let t = temp[id];
+            wall_temps.push(t);
+            wall_sum += t;
+            if t > peak_wall {
+                peak_wall = t;
+            }
+        }
+    }
+    let mean_wall = if !wall_temps.is_empty() {
+        wall_sum / wall_temps.len() as f64
+    } else {
+        AMBIENT_C
+    };
+    wall_temps.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    let p95_wall = if !wall_temps.is_empty() {
+        wall_temps[((wall_temps.len() - 1) as f64 * 0.95).round() as usize]
+    } else {
+        AMBIENT_C
+    };
+
     // Compute exact 40 PPI clean & 50% dust thermal deltas from reduced CFM using bulk enthalpy + convection scaling
     let delta_filter = |q_new: f64| -> f64 {
         let q0 = q_bare_cfm.max(1.0);
@@ -2089,6 +2133,61 @@ fn solve_3d_cht_thermal(
     };
     let peak_die_clean = delta_filter(q_clean_cfm);
     let peak_die_dust = delta_filter(q_dust_cfm);
+    let peak_wall_dust = peak_wall + 0.72 * (peak_die_dust - peak_die).max(0.0);
+
+    // Deterministic Total External Fan-Failure Safety Model (0 CFM external fan, stalled rotor + 40 PPI impedance):
+    // Residual cooling comes solely from internal hardware blowers + buoyancy chimney through stalled fan & open rear.
+    // Higher bay packing increases internal recirculation and lowers passive fresh-air exchange per bay.
+    let n_b = n_bays.max(1) as f64;
+    let is_front_straight = matches!(spec.intake_side, IntakeSide::FrontY);
+    let q_passive_per_bay_cfm = if is_front_straight {
+        3.4 // Straight front-to-rear Tower path has lower stalled-fan resistance
+    } else {
+        (3.1 / (1.0 + 0.14 * (n_b - 1.0))).max(2.0)
+    };
+    let avg_bay_tdp = (spec.total_tdp_w / n_b).max(60.0);
+    let peak_chassis_norm = bay_chassis_temps.iter().copied().fold(AMBIENT_C + 20.0, f64::max);
+
+    // Effective passive thermal conductance per bay (W/K) from chassis skin to ambient under stalled external fan:
+    // Combines weak fresh-air enthalpy exchange + internal recirculation + exterior natural convection through ASA walls.
+    let g_passive_air = RHO_AIR * CP_AIR * (q_passive_per_bay_cfm * CFM_TO_M3S) * 0.62;
+    let g_ext_shell = 0.52 / (1.0 + 0.10 * (n_b - 1.0)); // W/K external ASA jacket natural convection per bay
+    let g_passive_tot = g_passive_air + g_ext_shell; // typically ~1.35 - 1.95 W/K per bay
+
+    // Steady-state throttled equilibrium power when silicon firmware clamps die at THROTTLE_LIMIT_C (85 C):
+    // T_die = AMBIENT + P_eq * (R_jc + 1/G_passive) => P_eq = (85 - 24) / (R_jc + 1/G_passive)
+    let r_eff_passive = R_JC_PER_W + 1.0 / g_passive_tot;
+    let p_eq_bay_w = ((THROTTLE_LIMIT_C - AMBIENT_C) / r_eff_passive).min(avg_bay_tdp);
+    let fan_fail_sustained_power_pct = (100.0 * p_eq_bay_w / avg_bay_tdp).clamp(25.0, 100.0);
+
+    // Lumped thermal mass time-to-throttle (85 C) after sudden fan death at 100% full TDP:
+    // C_hw ~ 1050 J/K per GB10 aluminum/copper/PCB mass; initial excess heat = avg_bay_tdp - G_passive*(T_ch0 - T_amb)
+    let c_hw_j_per_k = 1050.0;
+    let dt_to_throttle = (THROTTLE_LIMIT_C - peak_die).max(2.0);
+    let q_excess_w = (avg_bay_tdp - g_passive_tot * (peak_chassis_norm - AMBIENT_C)).max(25.0);
+    // Exponential approach factor (~1.38x linear) as passive rejection rises with chassis temp
+    let fan_fail_time_to_throttle_min = (1.38 * c_hw_j_per_k * dt_to_throttle / q_excess_w / 60.0).clamp(2.5, 25.0);
+
+    // Steady-state chassis & hottest 3D-printed contact wall temperature during:
+    // (A) 120-min dead-fan firmware-throttled soak (T_die = 85 C)
+    // (B) Worst-case unthrottled runaway up to hard 95 C emergency thermal shutdown (T_crit = 95 C)
+    let t_chassis_fail_throttled = THROTTLE_LIMIT_C - p_eq_bay_w * R_JC_PER_W;
+    let p_runaway_w = ((SHUTDOWN_LIMIT_C - AMBIENT_C) / r_eff_passive).min(avg_bay_tdp);
+    let t_chassis_fail_shutdown = SHUTDOWN_LIMIT_C - p_runaway_w * R_JC_PER_W;
+
+    // Conservative inner-wall contact coupling (aluminum foot/rib contact + stagnant 65-75 C cavity air,
+    // with exterior room convection across 3.0-3.2 mm ASA wall): f_wall_coupling = 0.84 + 0.025*(n_b - 1)
+    let f_wall_coupling = (0.84 + 0.025 * (n_b - 1.0)).min(0.92);
+    let fan_fail_peak_wall_throttled =
+        AMBIENT_C + f_wall_coupling * (t_chassis_fail_throttled - AMBIENT_C);
+    let fan_fail_peak_wall_shutdown =
+        AMBIENT_C + f_wall_coupling * (t_chassis_fail_shutdown - AMBIENT_C);
+
+    let asa_hdt_margin_normal = ASA_HDT_C - peak_wall_dust;
+    let asa_hdt_margin_fan_fail = ASA_HDT_C - fan_fail_peak_wall_shutdown;
+    let pla_safe_fan_fail = fan_fail_peak_wall_throttled < PLA_HDT_C;
+    let petg_safe_fan_fail = fan_fail_peak_wall_throttled < PETG_HDT_C;
+    let asa_safe_fan_fail = fan_fail_peak_wall_shutdown < ASA_HDT_C;
     let margin = THROTTLE_LIMIT_C - peak_die;
 
     let report = ThermalTestReport {
@@ -2102,10 +2201,24 @@ fn solve_3d_cht_thermal(
         peak_die_40ppi_50dust_c: round2(peak_die_dust),
         bay_to_bay_delta_t_c: round2(bay_delta),
         peak_exhaust_air_c: round2(peak_ex_air),
+        mean_printed_wall_c: round2(mean_wall),
+        p95_printed_wall_c: round2(p95_wall),
+        peak_printed_wall_c: round2(peak_wall),
+        peak_printed_wall_40ppi_50dust_c: round2(peak_wall_dust),
+        fan_fail_time_to_throttle_min: round2(fan_fail_time_to_throttle_min),
+        fan_fail_sustained_power_pct: round1(fan_fail_sustained_power_pct),
+        fan_fail_peak_die_c: round2(THROTTLE_LIMIT_C),
+        fan_fail_peak_wall_throttled_c: round2(fan_fail_peak_wall_throttled),
+        fan_fail_peak_wall_shutdown_c: round2(fan_fail_peak_wall_shutdown),
+        asa_hdt_margin_normal_c: round2(asa_hdt_margin_normal),
+        asa_hdt_margin_fan_fail_c: round2(asa_hdt_margin_fan_fail),
+        pla_safe_fan_fail,
+        petg_safe_fan_fail,
+        asa_safe_fan_fail,
         margin_below_85c: round2(margin),
         throttled: peak_die >= THROTTLE_LIMIT_C,
         cht_solver_iters: t_iters,
-        pass: peak_die < THROTTLE_LIMIT_C && peak_die_dust < THROTTLE_LIMIT_C,
+        pass: peak_die < THROTTLE_LIMIT_C && peak_die_dust < THROTTLE_LIMIT_C && asa_safe_fan_fail,
     };
 
     (temp, report)
