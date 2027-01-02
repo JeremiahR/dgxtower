@@ -1,6 +1,6 @@
 # 12U 10-Inch Rack System (`dgx_tower/`)
 
-> [← Home](../README.md) · [Desktop Stack](DESKTOP_STACK.md) · [12U Rack](TOWER_12U.md) · [Thermals & OEM](THERMALS_AND_OEM.md) · [Gallery](GALLERY_AND_MEDIA.md) · [Architecture & CI](ARCHITECTURE_AND_CI.md) · [Changelog](CHANGELOG.md)
+> [← Home](../README.md) · [Desktop Stack](DESKTOP_STACK.md) · [12U Rack](TOWER_12U.md) · [Thermals & OEM](THERMALS_AND_OEM.md) · [Learnings](ENGINEERING_LEARNINGS.md) · [Gallery](GALLERY_AND_MEDIA.md) · [Architecture & CI](ARCHITECTURE_AND_CI.md) · [Changelog](CHANGELOG.md)
 
 **What we built:** A `40.4 L`, `750 W` 10-inch rack enclosure built for the **DeskPi RackMate T2 (`DP-0048`)**. It stacks `4×` NVIDIA DGX Sparks, `1×` Minisforum MS-A2 (with room for a low-profile PCIe x16 NIC), `1×` TP-Link `TL-SG108` switch, and `1×` Noctua `NA-FC1` fan controller — cooled by `10× ARCTIC P8` fans with **100% M4 fasteners** (zero M3 screws, zero heat-set inserts) and **zero print supports**.
 
@@ -70,6 +70,7 @@ Simulated at `24°C` ambient (`10× ARCTIC P8 @ 75% PWM`, `750.1 W` continuous l
 | <a href="../dgx_tower/media/renders/T03_tower_rear_full_cabled_slr.jpg"><img src="../dgx_tower/media/renders/T03_tower_rear_full_cabled_slr.jpg" alt="12U Rear Cabled" width="100%"></a> | <a href="../dgx_tower/media/renders/T04_tower_msa2_nic_slideout_slr.jpg"><img src="../dgx_tower/media/renders/T04_tower_msa2_nic_slideout_slr.jpg" alt="12U MS-A2 Slide-Out" width="100%"></a> | <a href="../dgx_tower/media/renders/T06_tower_40ppi_filters_compare_slr.jpg"><img src="../dgx_tower/media/renders/T06_tower_40ppi_filters_compare_slr.jpg" alt="12U Filter Options" width="100%"></a> |
 
 - **Thermal Soak & Filter P-Q Curve:** [`fig1_tower_saturation_and_filter_pq.png`](../dgx_tower/media/figures/fig1_tower_saturation_and_filter_pq.png)
-- **40s 1080p Flyaround & Thermal Video:** [`dgx_tower_12u_technical_showcase_1080p.mp4`](../dgx_tower/media/video/dgx_tower_12u_technical_showcase_1080p.mp4)
+- **1080p Launch & Flyaround Video:** [`dgxtower_launch_1080p.mp4`](../dgx_tower/media/videos/dgxtower_launch_1080p.mp4)
+- **1080p Thermal Soak Video:** [`06_VIDEO_SATURATION_THERMAL_SOAK_1080p.mp4`](../dgx_tower/media/videos/06_VIDEO_SATURATION_THERMAL_SOAK_1080p.mp4)
 
 </details>

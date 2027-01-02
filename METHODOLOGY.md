@@ -1,5 +1,8 @@
 # Simulation & Verification Methodology
 
+> [← Home](README.md) · [Desktop Stack](docs/DESKTOP_STACK.md) · [12U Rack](docs/TOWER_12U.md) · [Thermals & OEM](docs/THERMALS_AND_OEM.md) · [Learnings](docs/ENGINEERING_LEARNINGS.md) · [Architecture & CI](docs/ARCHITECTURE_AND_CI.md)
+
+
 This document describes the numerical models, boundary conditions, calibration anchors, porous-media filter equations, and geometric printability checks used to evaluate the `dgx_tower/` (12U 10-inch rack) and `dgx_stack/` (`1×`/`2×`/`4×` desktop) enclosures.
 
 ---

@@ -1,5 +1,8 @@
 # 12U 10-Inch Rack System — Bill of Materials (BOM) (`v2.3 Aero Upgrade`)
 
+> [← Home](../../README.md) · [Desktop Stack](../../docs/DESKTOP_STACK.md) · [12U Rack](../../docs/TOWER_12U.md) · [Thermals & OEM](../../docs/THERMALS_AND_OEM.md) · [Learnings](../../docs/ENGINEERING_LEARNINGS.md)
+
+
 Complete non-GB10 parts list for building the 12U DeskPi RackMate T2 cooling rack around `4×` NVIDIA GB10 systems (*all 9 published OEM configurations in [`../../partner_models.json`](../../partner_models.json), up to `151 × 151 × 56.0 mm`*) plus `1×` Minisforum MS-A2 coordination host.
 
 **v2.3 Industrial Aero Upgrades:** `80%` high-open-area IEC finger-safe louvers (`bar_t = 1.45 mm`, `pitch = 7.20 mm`) + revolved `16`-station true `cosh` catenary intake bellmouths (`42.5°→0.0°` G1 throat tangent, `0.00 cm²` overhang!) on all front intake plates, **Mirrored Raised Floor + Upward-Coffered `40°` Ceiling Relief** (`Big V + Little v + 3 Micro-Diamonds`, `40 mm` pitch) inside both `GB10_Airflow_Case_Body.stl` and `MSA2_Airflow_Case_Body.stl`, pure clean circular M4 bolt bores (zero teardrops!), smooth cubic-Bezier swept risers, `cosh` PWM cable arches (`37.1°→43.2°`), and a `16`-station curved Bezier nose-cone splitter on MS-A2.

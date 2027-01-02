@@ -1,4 +1,4 @@
-# DGX Tower (`v2.5.1`)
+# DGX Tower (`v2.5.2`)
 
 **Zero-support, 100% M4-fastened, Rust CI-verified 3D-printable forced-airflow enclosures for NVIDIA DGX Spark / GB10 clusters.**
 
@@ -21,6 +21,7 @@ Clean Bauhaus exterior outside. GPU-evolved 3D forced-airflow ducts inside (`5.1
 
 - **Thermals, Noise & OEM Fit (`9` GB10 SKUs):** [Thermals, Acoustics & OEM Matrix](docs/THERMALS_AND_OEM.md) · [Methodology](METHODOLOGY.md)
 - **Visual Catalog, Photography & Videos:** [Gallery & Media](docs/GALLERY_AND_MEDIA.md) · [16-Page Catalog](catalog/)
+- **Engineering & Print Learnings:** [Engineering Learnings](docs/ENGINEERING_LEARNINGS.md)
 - **Rust CI, Hardware DAG & Contributing:** [Architecture & CI](docs/ARCHITECTURE_AND_CI.md) · [Changelog](docs/CHANGELOG.md)
 
 ---

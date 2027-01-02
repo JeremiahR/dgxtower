@@ -1,5 +1,8 @@
 # Stackable Desktop Series (`dgx_stack/`) — Bill of Materials (BOM) (`v2.5 — Flagship MS-A2 + 2× Duo Slim, Duo Slim Vert w/ +X Locks & Unified Duo Classic`)
 
+> [← Home](../../README.md) · [Desktop Stack](../../docs/DESKTOP_STACK.md) · [12U Rack](../../docs/TOWER_12U.md) · [Thermals & OEM](../../docs/THERMALS_AND_OEM.md) · [Learnings](../../docs/ENGINEERING_LEARNINGS.md)
+
+
 Parts list for building the stackable desktop enclosure modules — led by the **marketed flagship `MS-A2 + Switch` on the BOTTOM + `2× Duo Slim` on TOP (`735 W`)** and our clean 3-folder Duo lineup (**`duo_classic/`** clean vertical tower, **`duo_slim/`** minimal-volume `5.96 L` Top-Stand horizontal with `-Z` feet, and **`duo_slim_vert/`** dedicated vertical Fan-Up Side-Mount with `+X` bottom feet & **re-oriented `+X`-gravity Rear Cable Gate + Vertical `NA-FC1` Remote Control Clip**), alongside `Solo`, `Quad`, and `MS-A2 + Switch Base/Head` — for NVIDIA DGX Spark / GB10 systems (*all 9 published OEM configurations in [`../../partner_models.json`](../../partner_models.json)*) and Minisforum MS-A2 + compact desktop switches.
 
 **Consolidated 2-Fan Ecosystem Across Desktop + 12U Tower:**

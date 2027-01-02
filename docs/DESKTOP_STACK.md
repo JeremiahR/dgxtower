@@ -1,6 +1,6 @@
 # Stackable Desktop Series (`dgx_stack/`)
 
-> [← Home](../README.md) · [Desktop Stack](DESKTOP_STACK.md) · [12U Rack](TOWER_12U.md) · [Thermals & OEM](THERMALS_AND_OEM.md) · [Gallery](GALLERY_AND_MEDIA.md) · [Architecture & CI](ARCHITECTURE_AND_CI.md) · [Changelog](CHANGELOG.md)
+> [← Home](../README.md) · [Desktop Stack](DESKTOP_STACK.md) · [12U Rack](TOWER_12U.md) · [Thermals & OEM](THERMALS_AND_OEM.md) · [Learnings](ENGINEERING_LEARNINGS.md) · [Gallery](GALLERY_AND_MEDIA.md) · [Architecture & CI](ARCHITECTURE_AND_CI.md) · [Changelog](CHANGELOG.md)
 
 **What we built:** Interlocking, single-spool, zero-support desktop enclosures for `1` to `4` NVIDIA DGX Sparks plus a Minisforum MS-A2 & 8-port switch. Every unit prints flat with zero supports, bolts together with standard M4 hardware, and cools quietly with a single `Phanteks T30-120` fan (`ARCTIC P8` on Solo).
 
