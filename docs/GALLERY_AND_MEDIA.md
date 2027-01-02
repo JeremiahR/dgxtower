@@ -1,8 +1,14 @@
-# Visual Catalog, Photography, Fit-Tests & Videos
+# Gallery, Catalog & Videos
 
-> [← Back to README](../README.md) · [Desktop Stack](DESKTOP_STACK.md) · [12U Rack](TOWER_12U.md) · [Thermals & OEM](THERMALS_AND_OEM.md) · [Gallery & Media](GALLERY_AND_MEDIA.md) · [Architecture & CI](ARCHITECTURE_AND_CI.md) · [Changelog](CHANGELOG.md)
+> [← Home](../README.md) · [Desktop Stack](DESKTOP_STACK.md) · [12U Rack](TOWER_12U.md) · [Thermals & OEM](THERMALS_AND_OEM.md) · [Learnings](ENGINEERING_LEARNINGS.md) · [Gallery](GALLERY_AND_MEDIA.md) · [Architecture & CI](ARCHITECTURE_AND_CI.md) · [Changelog](CHANGELOG.md)
 
-### 4K Wired Flagship Photography, Dual-Stack Comparison & Volumetric Simulations (`dgx_stack/media/renders/`)
+**Jump to:** [4K Flagship Renders](#4k-flagship-renders) · [16-Page Monograph Catalog](#16-page-catalog) · [Videos](#1080p-keynote--thermal-videos) · [12-MP Interior Study](#12-mp-interior-study) · [20-Plate Fit-Test Suite](#20-plate-fit-test-suite)
+
+---
+
+## 4K Flagship Renders
+
+Wired `MS-A2 Base + 2× Duo Slim Top` flagship photography, dual-stack comparisons, and volumetric thermal renders in [`dgx_stack/media/renders/`](../dgx_stack/media/renders/).
 
 <p align="center">
   <a href="../dgx_stack/media/renders/10_hero_wide_penthouse_workspace_slr.jpg"><img src="../dgx_stack/media/renders/10_hero_wide_penthouse_workspace_slr.jpg" alt="DGX Stack v2.5 New Main Hero — Wired MS-A2 + Switch Base on Bottom with 2x Interlocking Duo Slim on Top" width="100%"></a>
@@ -26,11 +32,24 @@
 
 ---
 
-### 16-Page Unified Monograph Catalog (`catalog/` — Desktop Stack + 12U DGX Tower)
+---
+
+## 1080p Keynote & Thermal Videos
+
+91-second `v2.5` release film plus 3D thermal & aerodynamic simulation showcase videos.
 
 <p align="center">
-  <img src="../catalog/CAT_01_cover_desk_reveal.jpg" alt="DGX Stack & Tower v2.5 — 16-Page Unified Monograph Cover & Wide Desk Reveal" width="100%">
+  <img src="../dgx_stack/media/figures/fig2_ortho_section_dimensions.png" alt="True Orthographic Cross-Sections Sliced from v2.3 Production STLs" width="100%">
 </p>
+
+---
+
+## 16-Page Catalog
+
+Full 16-page desktop + 12U rack monograph in [`catalog/`](../catalog/) and 12-slide square Instagram carousel in [`catalog/instagram/`](../catalog/instagram/).
+
+<details>
+<summary><strong>Expand all 16 Catalog Spreads</strong></summary>
 
 | Full-Family 7-Unit Wind-Tunnel Thermal Lineup (incl. `12U Tower`) | Flagship Architecture & Compact `19.98 L` Dimensions |
 | :---: | :---: |
@@ -52,13 +71,16 @@
   <a href="../catalog/CAT_16_full_ecosystem_master_spec.jpg"><img src="../catalog/CAT_16_full_ecosystem_master_spec.jpg" alt="Page 16 — 12U Tower Rear 4-Post Cabling & Complete 9-Row Master Ecosystem Specification Matrix (Liters, Temps, Noise & ASA Dead-Fan Safety)" width="100%"></a>
 </p>
 
-### 12-Slide Unified Instagram Square Carousel (`catalog/instagram/` — `v2.5` Complete Family)
+</details>
 
-- Browse all 12 Retina `1440×1440` slides in [`catalog/instagram/`](../catalog/instagram/): [`IG_01_cover.jpg`](../catalog/instagram/IG_01_cover.jpg) (`19.98 L` Hero) · [`IG_03_duo_slim_and_vert.jpg`](../catalog/instagram/IG_03_duo_slim_and_vert.jpg) (`6.24 L` & `5.96 L`) · [`IG_04_modular_family.jpg`](../catalog/instagram/IG_04_modular_family.jpg) (All 6 Desktop Monoliths) · [`IG_06_wind_tunnel_thermals.jpg`](../catalog/instagram/IG_06_wind_tunnel_thermals.jpg) (All 7 Models incl. `40.40 L` Tower) · [`IG_10_tower_12u_rack.jpg`](../catalog/instagram/IG_10_tower_12u_rack.jpg) (`12U Tower`) · [`IG_11_stack_vs_tower.jpg`](../catalog/instagram/IG_11_stack_vs_tower.jpg) (`19.98 L` vs `40.40 L` Showdown) · [`IG_12_v25_open_source_cta.jpg`](../catalog/instagram/IG_12_v25_open_source_cta.jpg) (`45/45` STLs).
+---
 
-### 12-MP Hasselblad 6×6 Architectural Study (`dgx_stack/media/interior/`, `10`-Frame Curated Edit)
+## 12-MP Interior Study
 
-Ten curated **`12.0 MP` (`3464 × 3464`, `56 × 56 mm` Hasselblad 6×6 medium-format)** deep burnt-orange Cycles OptiX plates sequenced from inside the 3D scimitar blade canyon out to the full Bauhaus monolith — inspired by Antoni Gaudí’s Sagrada Família and evolved across `3.75M+` GPU iterations:
+10 curated Hasselblad 6×6 architectural interior plates in [`dgx_stack/media/interior/`](../dgx_stack/media/interior/).
+
+<details>
+<summary><strong>Expand 10 Interior CAD Plates</strong></summary>
 
 | `01` Inside the Fins: Back-Right Blade Canyon (`INT_01`) | `02` Organic Floor Relief & Hydrofoil Petals (`INT_02`) |
 | :---: | :---: |
@@ -72,9 +94,16 @@ Ten curated **`12.0 MP` (`3464 × 3464`, `56 × 56 mm` Hasselblad 6×6 medium-fo
 | **`09` Orthographic Top-Down Plan Section (`INT_09`)** | **`10` Full Monolith Reveal (`INT_10`)** |
 | <a href="../dgx_stack/media/interior/INT_09_topdown_horizontal_section_bay1_12mp.jpg"><img src="../dgx_stack/media/interior/INT_09_topdown_horizontal_section_bay1_12mp.jpg" alt="09 — Top-Down Horizontal Plan Section of Bay 1" width="100%"></a> | <a href="../dgx_stack/media/interior/INT_10_monolith_cathedral_lantern_12mp.jpg"><img src="../dgx_stack/media/interior/INT_10_monolith_cathedral_lantern_12mp.jpg" alt="10 — Quad Monolith Reveal with Cubic-Bezier Alcove" width="100%"></a> |
 
-### Complete Per-Product & All-Stack-Config Technical Fit-Test Suite (`slr:fit_tests` DAG Node — `20` Plates)
+</details>
 
-Generated directly from exported `v2.5` STLs by [`pipeline/slr/render_fit_test_suite.py`](../pipeline/slr/render_fit_test_suite.py) and sharded across `spark-1..4` via [`hardware_dag.json`](../hardware_dag.json) (`slr:fit_tests`) — covering **every single model** (`Solo`, `Duo Classic`, `Duo Slim`, `Duo Slim Vert`, `Quad`, `MS-A2 Base/Head`, `12U Tower`) and **every single stacking configuration** (`0` wall-clipping cables):
+---
+
+## 20-Plate Fit-Test Suite
+
+Per-product & multi-stack mechanical fit-test renders (`FIT_01..22`) verifying bolts, nuts, gates, filters, and stacking clearance.
+
+<details>
+<summary><strong>Expand all 20 Fit-Test Plates</strong></summary>
 
 | Assembled + Hardware + Routed Wires | Exploded Drop-In / Interlock Fit |
 | :---: | :---: |
@@ -89,17 +118,4 @@ Generated directly from exported `v2.5` STLs by [`pipeline/slr/render_fit_test_s
 | <a href="../dgx_stack/media/fit_tests/FIT_21_stack_solo_and_duo_combos_fit.jpg"><img src="../dgx_stack/media/fit_tests/FIT_21_stack_solo_and_duo_combos_fit.jpg" alt="Entry and Mid Stacking Combos Fit" width="100%"></a><br>**Entry/Mid Stacks (`2×Solo / Duo+Solo / Duo+MS-A2 / MS-A2+Slim`)** | <a href="../dgx_stack/media/fit_tests/FIT_22_stack_quad_plus_msa2_top_fit.jpg"><img src="../dgx_stack/media/fit_tests/FIT_22_stack_quad_plus_msa2_top_fit.jpg" alt="Quad + MS-A2 Top Wired Fit" width="100%"></a><br>**`Quad + MS-A2 Top` (`735 W`, `21` Wired)** |
 | <a href="../dgx_stack/media/fit_tests/FIT_11_stack_configs_fit_comparison.jpg"><img src="../dgx_stack/media/fit_tests/FIT_11_stack_configs_fit_comparison.jpg" alt="Desktop Multi-Stack Fit Comparison" width="100%"></a><br>**All 4 Primary Stacks (`Solo+MS-A2 / Flagship A / Flagship B / Quad+MS-A2`)** | <a href="../dgx_tower/media/fit_tests/FIT_12_tower_gb10_msa2_exploded_fit.jpg"><img src="../dgx_tower/media/fit_tests/FIT_12_tower_gb10_msa2_exploded_fit.jpg" alt="12U Tower GB10 + MS-A2 Exploded Fit" width="100%"></a><br>**12U Tower `GB10` & `MS-A2 + PCIe NIC` Exploded Fit** |
 
-### Release `v2.5` Keynote Film & 3D Thermal Simulation Videos (`1080p @ 24fps`)
-
-https://github.com/JeremiahR/dgxtower/raw/main/dgx_stack/media/videos/dgx_v25_release_1080p.mp4
-
-- [**Release `v2.5` 90-second Keynote Film** — ecosystem recap (Tower, Stack, Thermals), Duo Slim (`6.24 L`), Duo Slim Vert (`5.96 L`), new wired `MS-A2 Base + 2× Duo Slim` stack (`19.98 L`), Solo (`4.38 L`) & full 7-product family pan-out (`dgx_stack/media/videos/dgx_v25_release_1080p.mp4`, `1m 31s`)](https://github.com/JeremiahR/dgxtower/raw/main/dgx_stack/media/videos/dgx_v25_release_1080p.mp4)
-- [DGX Stack `v2.4` deep-dive thermal film — heat problem, rear-pull comparison, side-push aerodynamics & 750 W stacked simulation (`dgx_stack/media/videos/dgx_stack_launch_1080p.mp4`, `1m 59s`)](https://github.com/JeremiahR/dgxtower/raw/main/dgx_stack/media/videos/dgx_stack_launch_1080p.mp4)
-- [3-column 280 W simulated thermal soak (`dgx_stack/media/videos/dgx_duo_280w_thermal_soak_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/dgx_stack/media/videos/dgx_duo_280w_thermal_soak_1080p.mp4)
-- [16-Page Unified Hardware Monograph Catalog (`catalog/CAT_01_cover_desk_reveal.jpg` – `CAT_16_full_ecosystem_master_spec.jpg`)](../catalog/CAT_01_cover_desk_reveal.jpg)
-- [12-Slide Unified Instagram Square Carousel (`instagram/IG_01_cover.jpg` – `IG_12_v25_open_source_cta.jpg`)](../catalog/instagram/IG_01_cover.jpg)
-- [Full Desktop Parts List, M4 Bolt Schedule & Real ASA BOM (`dgx_stack/docs/PARTS_LIST_BOM.md`)](../dgx_stack/docs/PARTS_LIST_BOM.md)
-
-<p align="center">
-  <img src="../dgx_stack/media/figures/fig2_ortho_section_dimensions.png" alt="True Orthographic Cross-Sections Sliced from v2.3 Production STLs" width="100%">
-</p>
+</details>

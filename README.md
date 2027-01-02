@@ -1,4 +1,4 @@
-# DGX Tower (`v2.5.2`)
+# DGX Tower (`v2.5.3`)
 
 **Zero-support, 100% M4-fastened, Rust CI-verified 3D-printable forced-airflow enclosures for NVIDIA DGX Spark / GB10 clusters.**
 

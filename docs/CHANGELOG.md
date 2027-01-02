@@ -1,69 +1,37 @@
-# Release History (`v2.3` – `v2.5`)
+# Release History
 
-> [← Back to README](../README.md) · [Desktop Stack](DESKTOP_STACK.md) · [12U Rack](TOWER_12U.md) · [Thermals & OEM](THERMALS_AND_OEM.md) · [Gallery & Media](GALLERY_AND_MEDIA.md) · [Architecture & CI](ARCHITECTURE_AND_CI.md) · [Changelog](CHANGELOG.md)
+> [← Home](../README.md) · [Desktop Stack](DESKTOP_STACK.md) · [12U Rack](TOWER_12U.md) · [Thermals & OEM](THERMALS_AND_OEM.md) · [Learnings](ENGINEERING_LEARNINGS.md) · [Gallery](GALLERY_AND_MEDIA.md) · [Architecture & CI](ARCHITECTURE_AND_CI.md) · [Changelog](CHANGELOG.md)
 
-## What's New in `v2.5` (`MS-A2 Base + 2× Duo Slim Top` Wired Flagship, `Duo Slim Vert` `+X` Locks, & `2× Duo Classic + MS-A2 Top`)
-
-Evolved across **`2,500 generations × 1,024 candidates = 5,120,000` physics solves on NVIDIA GB10 CUDA** ([`pipeline/thermal/evolve_v25_duo_slim_2500gen.py`](../pipeline/thermal/evolve_v25_duo_slim_2500gen.py), [`dgx_stack/docs/v25_duo_slim_2500gen.json`](../dgx_stack/docs/v25_duo_slim_2500gen.json)) and verified across **`45/45` STLs (`32` Desktop + `13` Tower), `21/21` real 3D NURBS cable occlusion tests (`0` wall clips), `8/8` 3D CHT + Wall-Heat + Dead-Fan physics runs, `8/8` acoustics, `54/54` OEM partner cases, and `17/17` Rust unit/integration tests**:
-
-- **Two Official `735 W` Interlocking Flagship Stacks (Same `MS-A2 + Switch` Module, Same `45°` `STACK_PINS_XY` Pyramidal Lock!):**
-  1. **Flagship Option A (New Main Hero — Wired & Tested):** **`MS-A2 + Switch` on the BOTTOM + `2× Duo Slim` on TOP** (`398.4 mm` H · `241.2 × 216.0 mm` weighted host base + compact `235.8 × 208.2 mm` interlocking `Duo Slim`s on top). Anchors the desk with the Ryzen 9 + 8-Port Switch base while all `4×` DGX Sparks drop straight into Switch Ports 1–4 (`21/21` occlusion-verified cables -> `1` sleeved cord off the desk!).
-  2. **Flagship Option B (Clean Flush Tower):** **`2× Duo Classic` on the BOTTOM + `MS-A2 + Switch` on TOP** (`401.2 mm` H · seamless flush `241.2 × 216.0 mm` vertical monolith tower).
-- **Clean 3-Folder Duo Architecture (`duo_classic/`, `duo_slim/`, `duo_slim_vert/`) + Cloned Remote Clip in EVERY Folder:**
-  - **`Duo Slim` (`dgx_stack/stls/duo_slim/`) — Interlocking Top-Stand (`6.24 L`, `797.7 g` total / `701.6 g` body ASA — 1 spool with `202 g` spare!):** Exact **`STACK_PINS_XY` `45°` pyramidal bottom feet + top sockets** so `MS-A2 Base ↔ Duo Slim #1 ↔ Duo Slim #2` lock mechanically against 4-way shear & tipping (`0` slip!), **signature `38°` Bauhaus diagonal pinstripes on BOTH Top & Bottom decks**, `1× Phanteks T30-120`, `40 PPI` top-loading filter + Signal-Orange guard, `-Z`-gravity Rear Cable Gate, cloned horizontal `NA-FC1` Remote Clip, and **all `9/9` OEM GB10 partner fit (`0` collisions)**.
-  - **`Duo Slim Vert` (`dgx_stack/stls/duo_slim_vert/`) — Dedicated Vertical Fan-Up Side-Mount (`5.96 L`, `777.3 g` total / `664.2 g` body ASA):** Ultra-minimal `5.96 L` envelope with **`4×` integrated `41°` `+X` bottom desk feet** (`4.5 mm` breathing gap), **`38°` diagonal pinstripes on BOTH vertical side facades**, AND **RE-ORIENTED `+X`-GRAVITY `45°` FRENCH-CLEAT LOCKS** on BOTH `DGX_Stack_DuoSlimVert_Rear_Cable_Gate.stl` (`38.5 mm³` pull lock) AND `DGX_Stack_DuoSlimVert_NAFC1_Rear_Clip.stl` (`38.5 mm³` pull lock, `7.7 g`, `0.00 cm²` overhang) — both drop straight DOWN under vertical gravity (`+X`) and lift UP (`-X`) + pull OUT (`+Y`) independently!
-  - **`Duo Classic` (`dgx_stack/stls/duo_classic/`) — Unified Clean Vertical Tower (`6.67 L`, `870.2 g` total):** Stackable `1× / 2× / 3×` (`840 W`) monolith with `45°` pyramidal interlock, `38°` top & bottom pinstripes, dual-orientation Rust certification, and cloned horizontal `NA-FC1` Remote Clip (`62.35°C` bare / `64.39°C` +40 PPI, `24.24 dBA`).
-- **Full World-Space Wired Integration & Dual-Orientation Verification (`17/17` Rust Tests + `21/21` Cables PASS):**
-  - New Rust integration test `test_flagship_msa2_bottom_plus_2x_duo_slim_top_wired_integration` proves `0` seated collisions, 4-way `±X / ±Y` pyramidal shear locks at BOTH seams (`Z = 144.0` & `271.2`), in-situ `1.0 mm` stepped lift-up-and-out removal of all 3 Rear Gates + mid-tier `NA-FC1` Clip, and open corridors for all `21/21` occlusion-verified NURBS cables (`4×` 200GbE QSFP28 closed ring + `5×` Cat6A into Bottom Switch + Uplink + `6×` Power + `4×` PWM + `1×` sleeved desk cord)!
-  - **Fan-Up Dead-Fan Chimney Bonus (`-6.1°C` to `-6.9°C` cooler wall temps under `0 CFM` fan failure!):** With the `80–84%` louvered fan bezel facing straight UP, buoyant hot air vents passively out the top during a stalled-fan fault (`70.0°C → 63.6°C` on `Duo Classic`/`Duo Slim`), widening the ASA `95°C` HDT safety margin even further!
-
-### 4K Wired Flagship Photography, Dual-Stack Comparison & Volumetric Simulations (`dgx_stack/media/renders/`)
-
-<p align="center">
-  <a href="../dgx_stack/media/renders/10_hero_wide_penthouse_workspace_slr.jpg"><img src="../dgx_stack/media/renders/10_hero_wide_penthouse_workspace_slr.jpg" alt="DGX Stack v2.5 New Main Hero — Wired MS-A2 + Switch Base on Bottom with 2x Interlocking Duo Slim on Top" width="100%"></a>
-</p>
-
-| Two Official Wired `735 W` Flagships (`MS-A2 Bottom + 2× Duo Slim` vs. `2× Duo Classic + MS-A2 Top`) | Full Wired Rear Harness (`21/21` Occlusion-Verified Cables -> `1` Desk Cord) |
-| :---: | :---: |
-| <a href="../dgx_stack/media/renders/25_stacking_configurations_desk_slr.jpg"><img src="../dgx_stack/media/renders/25_stacking_configurations_desk_slr.jpg" alt="Side-by-side wired comparison: MS-A2 Bottom + 2x Duo Slim Top vs 2x Duo Classic Bottom + MS-A2 Top" width="100%"></a> | <a href="../dgx_stack/media/renders/11_rear_34_full_cabled_slr.jpg"><img src="../dgx_stack/media/renders/11_rear_34_full_cabled_slr.jpg" alt="Full 21-cable wired rear proof of MS-A2 Base + 2x Duo Slim Top" width="100%"></a> |
-| **`Duo Slim Vert` Side-Mount Fan-Up Hero (`+X` Feet & `38°` Pinstripes)** | **`Duo Slim Vert` Re-Oriented `+X`-Gravity Gate & Vertical `NA-FC1` Macro** |
-| <a href="../dgx_stack/media/renders/32_duo_slim_vert_fanup_hero_slr.jpg"><img src="../dgx_stack/media/renders/32_duo_slim_vert_fanup_hero_slr.jpg" alt="Duo Slim Vert standing vertically Fan-Up on integrated +X desk feet with 38deg diagonal pinstripes" width="100%"></a> | <a href="../dgx_stack/media/renders/35_duo_slim_vert_rear_locks_macro_slr.jpg"><img src="../dgx_stack/media/renders/35_duo_slim_vert_rear_locks_macro_slr.jpg" alt="Duo Slim Vert Re-Oriented +X-Gravity Rear Cable Gate, Vertical NA-FC1 Clip and +X Feet Macro" width="100%"></a> |
-| **`Duo Slim` Interior Cutaway (2,500-Gen Scimitar Fins + S-Lattice)** | **`Duo Classic` vs. `Duo Slim` vs. `Duo Slim Vert` Size Comparison** |
-| <a href="../dgx_stack/media/renders/36_duo_slim_interior_scimitar_cutaway_slr.jpg"><img src="../dgx_stack/media/renders/36_duo_slim_interior_scimitar_cutaway_slr.jpg" alt="Duo Slim top-sliced interior showing 2,500-gen 3D scimitar fins and S-lattice" width="100%"></a> | <a href="../dgx_stack/media/renders/33_duo_family_size_comparison_slr.jpg"><img src="../dgx_stack/media/renders/33_duo_family_size_comparison_slr.jpg" alt="Duo Classic vs Duo Slim vs Duo Slim Vert size comparison" width="100%"></a> |
-| **`Duo Slim Vert` Vertical Fan-Up Downflow Volumetric Sim** | **Flagship `MS-A2 Bottom + 2× Duo Slim Top` `735 W` Volumetric Sim** |
-| <a href="../dgx_stack/media/renders/37_duo_slim_fanup_downflow_volumetric_slr.jpg"><img src="../dgx_stack/media/renders/37_duo_slim_fanup_downflow_volumetric_slr.jpg" alt="Duo Slim Vert Fan-Up downward volumetric thermal airflow simulation" width="100%"></a> | <a href="../dgx_stack/media/renders/38_flagship_735w_volumetric_thermal_slr.jpg"><img src="../dgx_stack/media/renders/38_flagship_735w_volumetric_thermal_slr.jpg" alt="Marketed Flagship MS-A2 Bottom plus 2x Duo Slim Top 735W Volumetric Thermal Simulation" width="100%"></a> |
-
-<p align="center">
-  <a href="../dgx_stack/media/figures/fig8_v25_duo_slim_2500gen_and_fanup.png"><img src="../dgx_stack/media/figures/fig8_v25_duo_slim_2500gen_and_fanup.png" alt="Figure 8 — 2,500-Gen GB10 Evolution Convergence, Volume/Mass Shrinkage, Dual-Orientation Fan-Up Chimney & 3x Duo 840W Thermal Leakage" width="100%"></a>
-</p>
+Summary of public releases on `main`.
 
 ---
 
-## Previous Milestone: `v2.4` (Universal French-Cleat `NA-FC1`, Clean Solid Gates, Structural & Gravity-Lock CI Hardening)
+## `v2.5.3` — Documentation Overhaul & Self-Audit
 
-- **Universal Case-Mounted Rigid `45°` French-Cleat `Noctua NA-FC1` Rear Clip (`0.00 cm²` Overhang, Fits All 4 Desktop Enclosures):** Replaced the v2.3 rear-gate slide keyway with the exact same zero-flex rigid `45°` drop-in French-cleat L-hook mechanism used on our Rear Cable Gates. The clip prints flat on its right wall + L-hooks (`10.7 g`, `0.00 cm²` overhang, full XY-plane fiber continuity through the hook root -> `60.7 N` bend / `3.04×` SF under `20 N` finger push), fits directly into matching recessed pockets on **all 4 Desktop Monolith Bodies** (`Solo` `Z = 24–76 mm` w/ `27.2 mm` desk plug clearance, `Duo` `Z = 44–96 mm`, `Head` `Z = 54–106 mm`, `Quad` `Z = 94–146 mm`) tucked flush inside the rear-left alcove (`Y = +59.4 mm`), stays **100% independent of removing any Rear Cable Gate**, and widens its Y-cavity to `25.60 mm` (`+0.60 mm` over Noctua's `25.0 mm` spec) with a `20.4 mm` open dial/button/LED window.
-- **Clean Triangle-Free Rear Cable Gates + `>= 1.60 mm` Solid Pocket Walls Everywhere (`26/26` Pockets PASS):** Removed all pointed catenary triangle cutouts from all 4 Desktop Rear Cable Gates (`Solo`, `Duo`, `Quad`, `Head`), squared the rear-right corner flush with the Rear Gate, feathered exterior Right-Wall V-grooves to zero at `Y = +12.5 mm`, and verified all `26/26` Desktop body pockets have `>= 1.60 mm` solid walls (0 breaches).
-- **Hardened `Head` Bay 2 Switch Retention & `12U Tower` Captive M4 Nut Gravity Lock (`57/57` Nuts PASS):** Raised the `Head` Bay 2 rear retention lip to `Z = 91.2 mm` (`3.5 mm` solid lip above the switch tray, blocking switches even with `1.5–2.5 mm` rubber feet while leaving all `Z >= 91.4 mm` ports open), and shifted `MSA2_Airflow_Case_Body.stl`'s lower rear cable chases `9 mm` inboard so both Rear LockBar M4 nut bosses maintain a solid `2.35 mm` `-Z` gravity floor and `2.15 mm` inboard stop wall (`57/57` nuts pass `-Z` gravity + diagonal retention!).
-- **Expanded Rust Structural, Gravity (`-Z`) & Up-and-Out Removal Verification (`14/14` Tests PASS):** Added comprehensive `-Z` gravity support, `+Y` pull-out lock, fine `1.0 mm` lift-and-pull (`+5 mm +Z` then `+Y`) removal sweeps across all 4 Desktop modules, 7 stacking pairs, the 3-tier flagship stack, and all 13 Tower STLs, plus STL-measured VDI 2230 bolt diagnostics, localized Z-layer impact / Euler buckling, and mount/hook strength verification:
+- Rewrote `README.md` into a concise landing page explaining every enclosure model with direct top links to Desktop and 12U Rack build instructions.
+- Split long technical sections into focused guides in `docs/` (`DESKTOP_STACK.md`, `TOWER_12U.md`, `THERMALS_AND_OEM.md`, `ENGINEERING_LEARNINGS.md`, `GALLERY_AND_MEDIA.md`, `ARCHITECTURE_AND_CI.md`, `CHANGELOG.md`).
+- Added consistent top navigation bars across all guides, BOMs, and `METHODOLOGY.md`, and verified zero broken links or wall-of-text blocks.
 
-| Subsystem | STL-Measured / VDI 2230 Structural Diagnostic (`v2.4`) | Status |
-| :--- | :--- | :---: |
-| **M4 Bolts & Captive Nuts** (`69` bolts / `57` nuts) | ISO 898-1 Class 12.9 (`6,427 N` thread-in-shear) / A2-70 (`3,688 N`); STL 3-sided ASA U-slot (`2.4–4.5 mm`) is governing element: Desktop Fascia **`SF = 43.4–70.8×`** (+20 N push); 12U Tower **`SF = 43.8×` (2-post) / `53.0×` (4-post)** @ 1g (**`14.6–17.7×` @ 3g shock**) | **PASS** |
-| **Mounts, French-Cleat Hooks & Interlock** | `NA-FC1` 2× XY-flat L-hooks: **`60.7 N` bend (`SF = 3.04×` @ `20 N` push, `135×` static)**; Rear Gates (`2×–8×` L-hooks): **`36.5–146.0 N` bend (`SF = 16.2–16.7×` @ `90°` tip)**, pocket tear-out `712–2,847 N`; Pyramidal stack interlock: **`52.2–116.0 N` unbolted 45° cam-out** / **`2,829 N` (`288 kgf`)** 3w+18% shear; 12U Tower ears + 4× rear brackets: **`SF = 6.5×` (2-post) / `28.7×` (4-post)** | **PASS** |
-| **Case Buckling & Impact Honesty** | Euler slender-wall buckling (`K=1.2`, `E=2.1 GPa`): **`SF = 4.0×` (`Head`) to `59.9×` (`Solo`)** under `9 kg` stack load; localized Z-layer bending-hinge impact: **desk-knock safe (`11–15 mm` rigid-floor drop / `24–33 mm` wood-desk impact), NOT hard-drop rated** (honest FDM Z-layer limit) | **PASS** |
-| **Gravity (`-Z`) & Up-and-Out Sweep** | All 4 Desktop enclosures, 7 stacking pairs, flagship `2× Duo + Head`, & 13/13 Tower STLs locked against `-Z` gravity & straight `+Y` pull; Gates & `NA-FC1` require deliberate `+5 mm` lift + `+Y` pull (`0` collisions at `1.0 mm` steps); `57/57` M4 nuts gravity-captive | **PASS** |
+## `v2.5.2` — Engineering Learnings & Link Fixes
 
-## Built on `v2.3` (Bauhaus Exterior × Sagrada Família Interior)
+- Added [`docs/ENGINEERING_LEARNINGS.md`](ENGINEERING_LEARNINGS.md) documenting airtight exterior cladding, symmetric gravity cleats, knife-edge `45°` gabled zero-support blind pockets, single-remote 3-tier stacks, single-shell gate audits, and negative CI join regression guards.
+- Simplified `docs/THERMALS_AND_OEM.md` and `docs/ARCHITECTURE_AND_CI.md`, added top navigation to BOMs and `METHODOLOGY.md`, and fixed 12U video links.
 
-> **v2.3 Designer Notes:** v2.3 is inspired by Antoni Gaudí's Sagrada Família. We ran over **3.75 million evolutionary iterations**, merging as many internal shapes as possible into parameterized curves and replacing abrupt right angles and straight baffles—keeping only what improved airflow while remaining strictly printable without supports on commodity 3D printers. In the **Quad** design, we removed **22% of the ASA mass** (`429 g`, down from `1,944 g` to `1,516 g`), cut filtered peak temperature rise by **6.8%** (`−3.3°C`, to `68.8°C` at `560 W`), and lowered acoustic sound power by **38%** (`−2.1 dBA`, to `27.2 dBA` at `1.0 m`). *It turns out great architecture is also great thermal design.*
+## `v2.5.1` — Model Chooser & Top Build Guides
 
-- **Compact `216.0 mm` Option B Architecture + `3.4 mm` Signal-Orange PETG Anti-Suck Filter-Guard Sandwich (`-21.1%` to `-27.6%` Real FDM Mass):** Trimmed `20 mm` of dead front-to-rear depth (`236 → 216 mm`), carved a `48`-segment cubic-Bezier S-curve rear-left alcove (recessing the `NA-FC1` flush inside the footprint), and replaced v2.2's bulky `16.8 mm` Bezel+Retainer with a `10.0 mm` zero-support assembly: **`6.6 mm` Black PETG-CF `cosh`-bellmouth Bezel + `3.4 mm` Signal-Orange PETG Filter-Guard Sandwich** (`91.2%` open anti-suck-in mesh preventing foam sag into fan blades, zero AMS swaps, exact same M4 bolts!). **`Duo` (`870.2 g`, `-27.6%`) and `Head` (`919.6 g`, `-23.4%`) each still print on ONE single `1 kg` spool**, and **`Quad` drops `-410 g` (`1,534.2 g`)!**
-- **Consolidated 2-Fan Ecosystem (`Phanteks T30-120` + `ARCTIC P8`) & `31` Total STLs (`18` Desktop + `13` Tower):**
-  - **`Duo` unified to `1× Phanteks T30 120×30 mm` (`128.0 mm` tall — `-16 mm` slimmer than v2.2's `144 mm` 140mm Duo!):** Shares the exact same `T30` fan & `M4 × 45 mm` bolt kit as `Quad` and `Head`, yet runs **`-1.73°C` cooler** (`64.39°C` +40 PPI) and quieter (`24.24 dBA`) than v2.2's larger `140 mm` Duo!
-  - **Compact `84 mm` `Solo` (`1× ARCTIC P8 80×25 mm`, same fan as 12U Tower) is now thermally rock-solid on its own** (`68.34°C` bare / `72.92°C` +40 PPI / `75.66°C` 50% dust at **`18.44 / 19.34 dBA`**) — retiring the oversized `96 mm` `solo_92mm` variant cleanly (`35 → 27` STLs!).
-- **Multi-Million-Solve GPU-Evolved 3D Interior (`3.75M+` CUDA Solves on `spark-1..3`):**
-  - **16-Station 3D Swept Scimitar/Crescent Turbine Fins:** Dramatic floor-to-ceiling `(X, Z)` lean (`+9.4 to +10.7 mm`) + parabolic C-bow + alternating bay-to-bay S-wave counter-swirl + curved in-and-out `(Y, Z)` crescent trailing edges (up to `13 mm` scoop) + staggered leading edges — cutting turning pressure loss, breaking blade-pass tones (**`-1.89 to -2.59 dBA`**), and shaving `-44 g` on `Quad` with **`0.00 cm²` overhang** along the `+Y` print axis!
-  - **Crease-Free 28-Station 3D Cove-Airfoil Entry Fairings + Organic S-Curved Variable-Height Floor & Counter-Inflected Ceiling Relief:** Unified sweeping `18 mm`-radius cove-airfoils (zero `90°` L-bracket seams) feeding progressive boundary-layer S-curved floor chevrons, counter-inflected upward-coffered `40°` ceiling soffits, and streamlined `2.67×` NACA-teardrop hydrofoil petal islands.
-- **Bauhaus Exterior Craft & Pure Circular `Ø 4.4 mm` M4 Bolt Bores:** `38°` minimal diagonal top/bottom deck pinstripes (framed inside a `16 mm` smooth stacking perimeter), continuous `45°` horizontal V-grooves wrapping cleanly around the exterior S-curve alcove, matching staggered interior horizontal sidewall V-channels (`>= 5.5 mm` wall thickness), sleek continuous 32-segment M4 nut pods, **universal case-mounted French-cleat `NA-FC1` pockets on all 4 Desktop enclosures (`Solo`, `Duo`, `Head`, `Quad`)**, and **zero teardrop bolt holes** (validated by `slicer_ci.rs`'s real two-sided `<= 2.6 mm` micro-bore bridge physics + `14/14` Rust unit & gravity/orientation integration tests PASS!).
+- Simplified `docs/DESKTOP_STACK.md` and `docs/TOWER_12U.md` with plain-English model explainers, zero-support print settings, and 5-step assembly instructions right at the top.
 
----
+## `v2.5` — Wired Flagship Stacks & `Duo Slim Vert`
+
+- Evolved `Duo Slim` (`6.24 L`, `798 g`) and `Duo Slim Vert` (`5.96 L`, `+X`-gravity rear gate & vertical `NA-FC1` clip) across `5.12M` GPU physics solves on GB10 CUDA.
+- Added two interlocking `735 W` 3-tier flagships (`MS-A2 Base + 2× Duo Slim Top` and `2× Duo Classic + MS-A2 Top`) with `21/21` occlusion-verified 3D NURBS cables exiting into one cord.
+- Consolidated the entire Desktop + 12U ecosystem to `2` fan SKUs (`Phanteks T30-120` and `ARCTIC P8`) and `45` zero-support STLs (`32` Desktop + `13` Tower), licensed under `CC BY-NC-SA 4.0`.
+
+## `v2.4` — Universal French-Cleat `NA-FC1` & Structural CI
+
+- Added universal rigid `45°` French-cleat `Noctua NA-FC1` rear mount across all Desktop enclosures (`0` bendable clips, `0` flex).
+- Hardened Rust `dgx-ci` with VDI 2230 bolt-strength diagnostics, `0.20 mm` slicer micro-bore bridge checks, wall-heating & dead-fan polymer safety audits, and 9-SKU OEM compatibility checks.
+
+## `v2.3` — Bauhaus Exterior × Evolved Aerodynamic Interior
+
+- Introduced clean Bauhaus / Dieter Rams facades paired with GPU-evolved `7×` scimitar internal ducts, `38°` diagonal top/bottom pinstripes, and `100% M4` fastening across the Desktop and 12U Rack lines.
