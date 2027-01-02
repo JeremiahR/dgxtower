@@ -1,62 +1,75 @@
 # 12U 10-Inch Rack System (`dgx_tower/`)
 
-> [← Back to README](../README.md) · [Desktop Stack](DESKTOP_STACK.md) · [12U Rack](TOWER_12U.md) · [Thermals & OEM](THERMALS_AND_OEM.md) · [Gallery & Media](GALLERY_AND_MEDIA.md) · [Architecture & CI](ARCHITECTURE_AND_CI.md) · [Changelog](CHANGELOG.md)
+> [← Home](../README.md) · [Desktop Stack](DESKTOP_STACK.md) · [12U Rack](TOWER_12U.md) · [Thermals & OEM](THERMALS_AND_OEM.md) · [Gallery](GALLERY_AND_MEDIA.md) · [Architecture & CI](ARCHITECTURE_AND_CI.md) · [Changelog](CHANGELOG.md)
 
-## 2. 12U 10-Inch Rack System (`dgx_tower/`, `40.40 L` · `750 W`)
+**What we built:** A `40.4 L`, `750 W` 10-inch rack enclosure built for the **DeskPi RackMate T2 (`DP-0048`)**. It stacks `4×` NVIDIA DGX Sparks, `1×` Minisforum MS-A2 (with room for a low-profile PCIe x16 NIC), `1×` TP-Link `TL-SG108` switch, and `1×` Noctua `NA-FC1` fan controller — cooled by `10× ARCTIC P8` fans with **100% M4 fasteners** (zero M3 screws, zero heat-set inserts) and **zero print supports**.
 
-Full 12U RackMate T2 architectural spreads (`CAT_13`–`CAT_16`) are unified directly inside the repo-root **[16-Page Monograph Catalog (`catalog/`)](../catalog/CAT_13_tower_12u_architecture.jpg)** and **[12-Slide Instagram Carousel (`catalog/instagram/`)](../catalog/instagram/IG_10_tower_12u_rack.jpg)** with identical verified Liters (`40.40 L` vs `19.98 L` Desktop Flagship), thermal (`60.3°C` bare / `64.0°C` +40 PPI GB10; `61.8°C` / `65.9°C` MS-A2), acoustic (`26.5` / `28.1 dBA`), and ASA dead-fan (`67.5°C` wall) telemetry.
-
-| 12U Architecture (`40.40 L`) & Thermals (`CAT_13`–`CAT_14`) | 100% M4, MS-A2 NIC Dock & Master Spec (`CAT_15`–`CAT_16`) |
-| :---: | :---: |
-| <a href="../catalog/CAT_13_tower_12u_architecture.jpg"><img src="../catalog/CAT_13_tower_12u_architecture.jpg" alt="12U DGX Tower Architecture & 40.40 L Engineering Spec" width="100%"></a> | <a href="../catalog/CAT_14_tower_12u_thermals_vs_stack.jpg"><img src="../catalog/CAT_14_tower_12u_thermals_vs_stack.jpg" alt="12U Tower Thermals vs Desktop Flagships" width="100%"></a> |
-| <a href="../catalog/CAT_15_tower_12u_m4_msa2_filters.jpg"><img src="../catalog/CAT_15_tower_12u_m4_msa2_filters.jpg" alt="12U Tower 100% M4, MS-A2 NIC Dock & Dual 40 PPI Filters" width="100%"></a> | <a href="../catalog/CAT_16_full_ecosystem_master_spec.jpg"><img src="../catalog/CAT_16_full_ecosystem_master_spec.jpg" alt="12U Tower Rear Cabling & Complete 9-Row Master Ecosystem Spec" width="100%"></a> |
-
-### Technical Flyaround & 3D Thermal Video (`1080p @ 24fps`, `40s`)
-
-https://github.com/JeremiahR/dgxtower/raw/main/dgx_tower/media/videos/dgxtower_launch_1080p.mp4
-
-- [12U Tower technical flyaround & 3D thermal flow (`dgx_tower/media/videos/dgxtower_launch_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/dgx_tower/media/videos/dgxtower_launch_1080p.mp4)
-- [3-column 750 W thermal soak video (`dgx_tower/media/videos/06_VIDEO_SATURATION_THERMAL_SOAK_1080p.mp4`)](https://github.com/JeremiahR/dgxtower/raw/main/dgx_tower/media/videos/06_VIDEO_SATURATION_THERMAL_SOAK_1080p.mp4)
-- [Parts list / 100% M4 BOM (`dgx_tower/docs/PARTS_LIST_BOM.md`)](../dgx_tower/docs/PARTS_LIST_BOM.md)
-- [Engineering report (`dgx_tower/docs/ENGINEERING_REPORT.md`)](../dgx_tower/docs/ENGINEERING_REPORT.md)
+**Jump to:** [How to Print It](#how-to-print-it-zero-supports) · [Step-by-Step Build](#step-by-step-assembly) · [Hardware BOM](../dgx_tower/docs/PARTS_LIST_BOM.md) · [All 13 STL Files](#all-13-stl-files) · [Simulated Thermals](#simulated-750-w-thermal--acoustic-performance) · [Engineering Report](../dgx_tower/docs/ENGINEERING_REPORT.md)
 
 <p align="center">
-  <img src="../dgx_tower/media/renders/sci_01_tower_printbed_overhang_proof.jpg" alt="12U Rack Tower Calibrated 250x250mm Print-Bed Overhang Proof" width="100%">
+  <img src="../dgx_tower/media/renders/T01_tower_hero_front_34_slr.jpg" alt="12U 10-Inch Rack Hero Render" width="72%">
 </p>
-
-### Live Rust `dgx-ci` `750.1 W` Thermal & Acoustic Performance (`10× ARCTIC P8 @ 75% PWM`)
-
-| Configuration | Bare CFM / Die | `+40 PPI` CFM / Die | `50%` Dust Die | Rust CI `10×` Noise (`1.0 m`) |
-| :--- | :---: | :---: | :---: | :---: |
-| Bare shelves (no fans) | `85.0°C` *(throttles @ 24m)* | — | Throttles | Passive |
-| Open front fan trays (no shrouds) | `85.0°C` *(throttles @ 52m)* | — | Throttles | `27.7 dBA` |
-| **v2.3 `12U GB10` Shroud (`×4`)** | `30.0` / **`60.32°C`** (`-1.39`) | `22.9` / **`63.98°C`** (`-2.17`) | **`66.14°C`** (`-2.56`) | **`26.53 dBA`** (`28.13` +40P, `10×` total!) |
-| **v2.3 `12U MS-A2` Shroud (`×1`)** | `31.1` / **`61.76°C`** (`-1.78`) | `23.4` / **`65.85°C`** (`-2.71`) | **`68.24°C`** (`-3.15`) | `19.31 dBA` bay (`20.90` +40P) |
-
-<p align="center">
-  <img src="../dgx_tower/media/figures/fig1_tower_saturation_and_filter_pq.png" alt="12U Rack 750.1 W Saturation Soak and v2.3 40 PPI Filter P-Q Trade-Off" width="100%">
-</p>
-
-### 12U Penthouse SLR Plates (`dgx_tower/media/renders/T01..T08`)
-
-| Front 12U Hero (`T01`) | Full-Cabled Rear (`T03`, 0 Clips) | MS-A2 + PCIe NIC Slide-Out (`T04`) | Dual `40 PPI` Filters (`T06`) |
-| :---: | :---: | :---: | :---: |
-| <a href="../dgx_tower/media/renders/T01_tower_hero_front_34_slr.jpg"><img src="../dgx_tower/media/renders/T01_tower_hero_front_34_slr.jpg" alt="12U Tower Front 3/4 Hero SLR" width="100%"></a> | <a href="../dgx_tower/media/renders/T03_tower_rear_full_cabled_slr.jpg"><img src="../dgx_tower/media/renders/T03_tower_rear_full_cabled_slr.jpg" alt="12U Tower Full-Cabled Rear SLR" width="100%"></a> | <a href="../dgx_tower/media/renders/T04_tower_msa2_nic_slideout_slr.jpg"><img src="../dgx_tower/media/renders/T04_tower_msa2_nic_slideout_slr.jpg" alt="12U Tower MS-A2 + PCIe NIC Slide-Out SLR" width="100%"></a> | <a href="../dgx_tower/media/renders/T06_tower_40ppi_filters_compare_slr.jpg"><img src="../dgx_tower/media/renders/T06_tower_40ppi_filters_compare_slr.jpg" alt="12U Tower Side-by-Side 40 PPI Filters SLR" width="100%"></a> |
-
-### 12U Rack STLs (`dgx_tower/stls/`, `13 / 13` Pre-Oriented, 100% M4 & Zero-Support CI-Verified, `~2.53 kg` Base ASA)
-
-| STL File | Qty | Build-Plate Orientation (`Z = 0`, `+Z` Up) | Notes |
-| :--- | :---: | :--- | :--- |
-| [`dgx_tower/stls/GB10_Airflow_Case_Body.stl`](../dgx_tower/stls/GB10_Airflow_Case_Body.stl) | `×4` | Front face flat on bed | `199 × 88 × 210 mm`; `0.03 cm²` `> 48°`; pure circular M4 bores, mirrored floor + coffered ceiling relief, 14× captive M4 nut slots, shared `Z=78.5 mm` rear bosses |
-| [`dgx_tower/stls/GB10_Airflow_Case_Rear_LockBar.stl`](../dgx_tower/stls/GB10_Airflow_Case_Rear_LockBar.stl) | `×4` | Bottom chin flat on bed | `0.00 cm²` `> 48°`; `M4 × 20 mm` captive lockbar (`+1.91 mm` nut exit protrusion) |
-| [`dgx_tower/stls/MSA2_Airflow_Case_Body.stl`](../dgx_tower/stls/MSA2_Airflow_Case_Body.stl) | `×1` | Front face flat on bed | `205 × 88 × 216 mm`; `0.06 cm²` `> 48°`; `52.0 mm` bay clears MS-A2 + feet + low-profile PCIe x16 NIC, pure circular M4 bores, mirrored floor/ceiling relief |
-| [`dgx_tower/stls/MSA2_Airflow_Case_Rear_LockBar.stl`](../dgx_tower/stls/MSA2_Airflow_Case_Rear_LockBar.stl) | `×1` | Bottom chin flat on bed | `0.00 cm²` `> 48°`; `184 × 49 mm` unobstructed rear I/O + 19V DC-IN + PCIe NIC window (`M4 × 20 mm`) |
-| [`dgx_tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl`](../dgx_tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl) | `×5` | Outer louver face flat on bed | `0.00 cm²` `> 48°`; `80%` open louvers + revolved `cosh` catenary bellmouth (`254 mm` EIA width) |
-| [`dgx_tower/stls/ROUTER_TL-SG108_1U_RackMount.stl`](../dgx_tower/stls/ROUTER_TL-SG108_1U_RackMount.stl) | `×1` | Front faceplate flat on bed | `0.00 cm²` `> 48°`; 1U TL-SG108 mount w/ `30.5 mm` front DC-plug bay, side cord exit portals & open rear `8× RJ45` |
-| [`dgx_tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl`](../dgx_tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl) | `×1` | Front faceplate flat on bed | `0.00 cm²` `> 48°`; 1U mount + retention clip for Noctua NA-FC1 (`254 mm` EIA width) |
-| [`dgx_tower/stls/OPTIONAL_Front_Plate_BehindFan_Base.stl`](../dgx_tower/stls/OPTIONAL_Front_Plate_BehindFan_Base.stl) + [`Collar.stl`](../dgx_tower/stls/OPTIONAL_Front_Plate_BehindFan_Collar.stl) | *Opt* | Both halves flat on bed | `0.00 cm²` `> 48°`; 2-piece behind-fan `40 PPI` filter plate w/ catenary bellmouth |
-| [`dgx_tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage.stl`](../dgx_tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage.stl) | *Opt* | Rear grid flat on bed | `0.00 cm²` `> 48°`; foam retention cage (`×2` per bay, `75×75×9.4 mm` pad) |
-| [`dgx_tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter.stl`](../dgx_tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter.stl) | *Opt* | Outer louver face flat on bed | `0.00 cm²` `> 48°`; bolt-on front slide-out `40 PPI` cassette bezel w/ catenary bellmouth (`5× M4×30 SHCS`) |
-| [`dgx_tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl`](../dgx_tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl) / [`Right.stl`](../dgx_tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl) | *Opt* | Arm flat on bed | `0.00 cm²` `> 48°`; identical Left/Right M4 brackets fitting BOTH `GB10` and `MS-A2` bodies (`Y = 214 / 240 / 264 mm` RackMate T2 rear posts) |
 
 ---
+
+## How to Print It (Zero Supports)
+
+All **13 STLs** in [`dgx_tower/stls/`](../dgx_tower/stls/) ship pre-oriented flat on `Z = 0` and pass the Rust `dgx-ci` `0.20 mm` zero-support gate (`0` floating islands, `0` cantilevers).
+
+- **Total filament (base kit):** `~2.53 kg` **ASA** (recommended) or **PETG**. Do not use PLA.
+- **Slicer settings:** `0.20 mm` layer height · `3` walls · `20%` gyroid infill · **Supports OFF** · optional `5 mm` outer brim on the 5 chassis bodies.
+- **Core print counts:** `4×` GB10 Body + `4×` GB10 Rear LockBar + `1×` MS-A2 Body + `1×` MS-A2 Rear LockBar + `5×` Shared Front Fan LockPlates + `1×` TL-SG108 1U Mount + `1×` NA-FC1 1U Mount.
+- **Optional add-ons:** Choose either the front slide-out `40 PPI` filter cassette OR the 2-piece behind-fan filter plate, plus optional Left/Right 4-post rear rail brackets (`Y = 214 / 240 / 264 mm` RackMate T2 posts).
+
+---
+
+## Step-by-Step Assembly
+
+Complete bolt lengths, nut counts, and fan/rack shopping list: [**12U Rack Parts List & BOM →**](../dgx_tower/docs/PARTS_LIST_BOM.md)
+
+1. **Load captive M4 nuts:** Press standard M4 hex nuts into the side/front/rear pockets of each body (`14×` per body). Zero M3 screws or heat-set inserts anywhere.
+2. **Bolt front fans & lockplates:** Mount `2× ARCTIC P8` fans (`10×` total) behind each `SHARED_Front_Fan_LockPlate_LinearSlots` (or optional filter plate) using M4 bolts.
+3. **Slide in compute & lock the rear:** Slide each DGX Spark (or MS-A2 + low-profile PCIe NIC) into its shroud and secure the Rear LockBar with `M4 × 20 mm` bolts.
+4. **Mount 1U switch & fan controller:** Snap the `TL-SG108` switch and `Noctua NA-FC1` into their 1U faceplates (use a 10-way PWM hub to drive all `10× P8` fans from the single NA-FC1 dial).
+5. **Install into DeskPi RackMate T2:** Bolt front EIA ears into the 12U rails (plus optional shared Left/Right rear rail brackets for 4-post rigidity).
+
+---
+
+## All 13 STL Files (`dgx_tower/stls/`)
+
+| STL File | Qty | Bed Face (`Z = 0`) | Purpose |
+| :--- | :---: | :--- | :--- |
+| [`GB10_Airflow_Case_Body.stl`](../dgx_tower/stls/GB10_Airflow_Case_Body.stl) | `×4` | Front face | `199 × 88 × 210 mm` GB10 shroud (`14×` captive M4 nut slots) |
+| [`GB10_Airflow_Case_Rear_LockBar.stl`](../dgx_tower/stls/GB10_Airflow_Case_Rear_LockBar.stl) | `×4` | Bottom chin | Captive rear retainer (`M4 × 20 mm`) |
+| [`MSA2_Airflow_Case_Body.stl`](../dgx_tower/stls/MSA2_Airflow_Case_Body.stl) | `×1` | Front face | `205 × 88 × 216 mm` shroud clearing MS-A2 + low-profile PCIe x16 NIC |
+| [`MSA2_Airflow_Case_Rear_LockBar.stl`](../dgx_tower/stls/MSA2_Airflow_Case_Rear_LockBar.stl) | `×1` | Bottom chin | Open `184 × 49 mm` I/O, 19V DC-IN & PCIe NIC window |
+| [`SHARED_Front_Fan_LockPlate_LinearSlots.stl`](../dgx_tower/stls/SHARED_Front_Fan_LockPlate_LinearSlots.stl) | `×5` | Outer louvers | `254 mm` EIA front fan faceplate w/ revolved `cosh` bellmouth |
+| [`ROUTER_TL-SG108_1U_RackMount.stl`](../dgx_tower/stls/ROUTER_TL-SG108_1U_RackMount.stl) | `×1` | Front face | 1U rack mount for TP-Link TL-SG108 (`8× RJ45` rear open) |
+| [`FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl`](../dgx_tower/stls/FAN_CONTROLLER_Noctua_NA-FC1_1U_RackMount.stl) | `×1` | Front face | 1U rack mount + retention clip for Noctua NA-FC1 |
+| [`OPTIONAL_Front_Plate_FrontCassette_Filter.stl`](../dgx_tower/stls/OPTIONAL_Front_Plate_FrontCassette_Filter.stl) | *Opt* | Outer louvers | Bolt-on front slide-out `40 PPI` filter cassette (`5× M4×30`) |
+| [`OPTIONAL_Front_Plate_BehindFan_Base.stl`](../dgx_tower/stls/OPTIONAL_Front_Plate_BehindFan_Base.stl) + [`Collar.stl`](../dgx_tower/stls/OPTIONAL_Front_Plate_BehindFan_Collar.stl) | *Opt* | Flat on bed | 2-piece behind-fan `40 PPI` filter plate |
+| [`OPTIONAL_BehindFan_40PPI_Foam_Cage.stl`](../dgx_tower/stls/OPTIONAL_BehindFan_40PPI_Foam_Cage.stl) | *Opt* | Rear grid | Foam retention cage (`×2` per bay, `75 × 75 × 9.4 mm` pad) |
+| [`OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl`](../dgx_tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Left.stl) / [`Right.stl`](../dgx_tower/stls/OPTIONAL_SHARED_Rear_Rail_Bracket_Right.stl) | *Opt* | Arm flat | Shared 4-post rear brackets fitting both GB10 & MS-A2 bodies |
+
+---
+
+## Simulated `750 W` Thermal & Acoustic Performance
+
+Simulated at `24°C` ambient (`10× ARCTIC P8 @ 75% PWM`, `750.1 W` continuous load — see [`METHODOLOGY.md`](../METHODOLOGY.md)):
+
+| Module | Bare CFM / Die | `+40 PPI` Filter CFM / Die | `50%` Dust Die | Simulated Noise (`1.0 m`) |
+| :--- | :---: | :---: | :---: | :---: |
+| **12U GB10 Shroud (`×4`)** | `30.0` / **`60.3°C`** | `22.9` / **`64.0°C`** | **`66.1°C`** | **`26.5 dBA`** (`28.1` +Filter, all `10×` fans) |
+| **12U MS-A2 Shroud (`×1`)** | `31.1` / **`61.8°C`** | `23.4` / **`65.9°C`** | **`68.2°C`** | `19.3 dBA` single bay |
+
+<details>
+<summary><strong>View 12U Rack Renders, Soak Chart & Flyaround Video</strong></summary>
+
+| Rear Cabled (`T03`) | MS-A2 + PCIe NIC Slide-Out (`T04`) | Dual `40 PPI` Filters (`T06`) |
+| :---: | :---: | :---: |
+| <a href="../dgx_tower/media/renders/T03_tower_rear_full_cabled_slr.jpg"><img src="../dgx_tower/media/renders/T03_tower_rear_full_cabled_slr.jpg" alt="12U Rear Cabled" width="100%"></a> | <a href="../dgx_tower/media/renders/T04_tower_msa2_nic_slideout_slr.jpg"><img src="../dgx_tower/media/renders/T04_tower_msa2_nic_slideout_slr.jpg" alt="12U MS-A2 Slide-Out" width="100%"></a> | <a href="../dgx_tower/media/renders/T06_tower_40ppi_filters_compare_slr.jpg"><img src="../dgx_tower/media/renders/T06_tower_40ppi_filters_compare_slr.jpg" alt="12U Filter Options" width="100%"></a> |
+
+- **Thermal Soak & Filter P-Q Curve:** [`fig1_tower_saturation_and_filter_pq.png`](../dgx_tower/media/figures/fig1_tower_saturation_and_filter_pq.png)
+- **40s 1080p Flyaround & Thermal Video:** [`dgx_tower_12u_technical_showcase_1080p.mp4`](../dgx_tower/media/video/dgx_tower_12u_technical_showcase_1080p.mp4)
+
+</details>
