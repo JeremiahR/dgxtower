@@ -1,88 +1,58 @@
-# Stackable Desktop Series (`dgx_stack/`)
+# Desk Mount Chooser (`dgx_stack/`)
 
-> [← Home](../README.md) · [Desktop Stack](DESKTOP_STACK.md) · [12U Rack](TOWER_12U.md) · [Thermals & OEM](THERMALS_AND_OEM.md) · [Learnings](ENGINEERING_LEARNINGS.md) · [Gallery](GALLERY_AND_MEDIA.md) · [Architecture & CI](ARCHITECTURE_AND_CI.md) · [Changelog](CHANGELOG.md)
+> [← Home](../README.md) · [Desk Mount](DESKTOP_STACK.md) · [12U Rack](TOWER_12U.md) · [Desktop BOM](../dgx_stack/docs/PARTS_LIST_BOM.md) · [Thermals & OEM](THERMALS_AND_OEM.md) · [Learnings](ENGINEERING_LEARNINGS.md) · [Gallery](GALLERY_AND_MEDIA.md)
 
-**What we built:** Interlocking, single-spool, zero-support desktop enclosures for `1` to `4` NVIDIA DGX Sparks plus a Minisforum MS-A2 & 8-port switch. Every unit prints flat with zero supports, bolts together with standard M4 hardware, and cools quietly with a single `Phanteks T30-120` fan (`ARCTIC P8` on Solo).
-
-**Jump to:** [Choose Your Model](#choose-your-model) · [Print Settings](#how-to-print-zero-supports) · [Build Instructions](#step-by-step-build-instructions) · [Hardware BOM](../dgx_stack/docs/PARTS_LIST_BOM.md) · [STL Files](#stl-file-directory-32-files) · [Simulated Thermals](#simulated-thermal--acoustic-scorecard)
-
----
-
-## Choose Your Model
-
-| Model | Folder | What It Is & When to Pick It | Filament | Fan |
-| :--- | :--- | :--- | :---: | :--- |
-| **Duo Slim** *(Flagship)* | [`duo_slim/`](../dgx_stack/stls/duo_slim/) | Compact `6.24 L` 2-Spark block with interlocking `45°` pyramidal stacking pins. Pick this to stack **`2× Duo Slim` on top of `MS-A2 Base`** (`735 W` flagship). | `~800 g` (1 spool) | `1× Phanteks T30-120` |
-| **Duo Slim Vert** | [`duo_slim_vert/`](../dgx_stack/stls/duo_slim_vert/) | Vertical fan-up `5.96 L` 2-Spark unit with dedicated `+X`-gravity rear gate & clip. Pick this for the narrowest desk footprint and strongest passive chimney cooling. | `~780 g` (1 spool) | `1× Phanteks T30-120` |
-| **Duo Classic** | [`duo_classic/`](../dgx_stack/stls/duo_classic/) | Full-footprint (`241 × 216 mm`) 2-Spark block. Pick this if you want a **seamless flush vertical tower** (`2× Duo Classic` on bottom + `MS-A2 Head` on top). | `~870 g` (1 spool) | `1× Phanteks T30-120` |
-| **MS-A2 + Switch** | [`msa2_switch_head/`](../dgx_stack/stls/msa2_switch_head/) | Houses `1×` Minisforum MS-A2 + `1×` 8-port switch (with ventilated tray) so all 4 Sparks network into one desk cord. Stacks on the bottom (`Flagship A`) or top (`Flagship B`). | `~920 g` (1 spool) | `1× Phanteks T30-120` |
-| **Solo** | [`solo/`](../dgx_stack/stls/solo/) | Ultra-compact `84 mm` tall single-Spark enclosure. Pick this for a single whisper-quiet (`18.4 dBA`) node. | `~615 g` (1 spool) | `1× ARCTIC P8` |
-| **Quad** *(Optional)* | [`quad/`](../dgx_stack/stls/quad/) | Single-piece `4×` Spark monolith (`246.6 mm` tall). Only pick if you specifically want one solid print — stacking `2× Duo` prints in single spools and runs `2–4°C` cooler. | `~1,535 g` (>1 spool) | `2× Phanteks T30-120` |
-
-### Two Recommended `735 W` 3-Tier Stacks
-
-1. **Flagship A (Weighted Base):** `MS-A2 + Switch` on bottom + `2× Duo Slim` on top (`398.4 mm` tall).
-2. **Flagship B (Flush Monolith):** `2× Duo Classic` on bottom + `MS-A2 + Switch` on top (`401.2 mm` tall).
+**Problem:** *"I want to desk mount my DGX Sparks."*  
+Pick how you want them arranged on your desk below. Each link takes you **straight to that exact build's STL files, print settings, M4 hardware list, and step-by-step build instructions**.
 
 ---
 
-## How to Print (Zero Supports)
+## How Do You Want Them Arranged on Your Desk?
 
-Every STL in [`dgx_stack/stls/`](../dgx_stack/stls/) is **pre-oriented flat on `Z = 0`** and fits a standard `250 × 250 × 250 mm` build plate. Do not rotate before slicing.
+### 1. "I only have 1 DGX Spark — smallest & quietest desk box"
+- **Trade-offs:** Shortest (`84 mm` tall), whisper-quiet (`18.4 dBA`), cheapest (`1× ARCTIC P8`, `~615 g` ASA). Holds only `1×` Spark — if you plan to add a second Spark soon, pick a `Duo` below instead.
+- **👉 [Solo Build Guide, STLs & Print Settings →](builds/SOLO.md)**
 
-- **Material:** **ASA** (recommended, `Tg ≈ 100°C`) or **PETG / PETG-CF** (`Tg ≈ 80°C`). **Do not use PLA** (softens under load).
-- **Slicer settings:** `0.20 mm` layer height · `3` walls · `18–20%` gyroid infill · **Supports OFF** · optional `5 mm` outer brim for tall ASA bodies.
-- **Suggested no-AMS colorway:** Matte Gray or Matte White ASA Body + Signal Orange PETG Filter Guard & Rear Gate + Matte Black or matching ASA Front Bezel.
+### 2. "I want to stand 2 (or 4) Sparks vertically next to each other"
+- **Trade-offs:** Narrowest desk width (`125 mm` per pair), smallest volume (`5.96 L`), and safest if a fan ever stops (`-6.7°C` vertical chimney convection). Uses dedicated **`+X`-gravity** rear locks so it does **not** stack vertically on top of an `MS-A2` base.
+- **👉 [Duo Slim Vert Build Guide, STLs & Print Settings →](builds/DUO_SLIM_VERT.md)**
 
----
+### 3. "I want to stack 2–4 Sparks vertically into a tower — compact & weighted base" *(Recommended)*
+- **Trade-offs:** Best all-around choice. Heavy `MS-A2 + Switch` sits on the bottom for stability while `1–2× Duo Slim` (`~798 g`, `1` spool each) lock on top via `45°` pyramidal pins (zero screws). Also runs standalone without an `MS-A2`. Slight architectural step where the slimmer `Duo Slim` sits on the wider `MS-A2` base.
+- **👉 [Duo Slim Stack Build Guide, STLs & Print Settings →](builds/DUO_SLIM_STACK.md)**
 
-## Step-by-Step Build Instructions
+### 4. "I want a seamless flush vertical tower (all tiers identical footprint)"
+- **Trade-offs:** Perfectly flat vertical walls from desk to top (`241 × 216 mm` on every tier — `2× Duo Classic` on bottom + `MS-A2 + Switch` on top) and runs `~2.4°C` cooler than `Duo Slim`. Uses `+72 g` more filament per Duo (still `1` spool) and places the heavier `MS-A2` on top.
+- **👉 [Duo Classic Stack Build Guide, STLs & Print Settings →](builds/DUO_CLASSIC_STACK.md)**
 
-Full hardware shopping list (exact M4 lengths, foam dimensions, and fan SKUs): [**Desktop Parts List & BOM →**](../dgx_stack/docs/PARTS_LIST_BOM.md)
-
-1. **Seat captive M4 nuts:** Drop standard M4 hex nuts into the body's front U-slots (`6` per Solo/Duo/Head, `11` per Quad). Zero heat-set inserts required.
-2. **Install hardware inside the body:** Slide your DGX Spark blade(s) — or the MS-A2 + ventilated Switch Tray + 8-port switch — cleanly in from the rear bay.
-3. **Mount the front fan, filter & bezel:** Place the `Phanteks T30-120` (or `ARCTIC P8` on Solo) into the front plenum, layer the `40 PPI` reticulated filter foam + `3.4 mm` Filter Guard + Front Bezel, and tighten the M4 socket-head bolts.
-4. **Clip on the rear gate & fan controller:** Hook the rigid Rear Cable Gate into the rear `45°` French cleats (tool-free lift-and-drop). Route the fan PWM wire through the dedicated rear groove.
-   - **Tip for 3-tier stacks:** You only need **one** `Noctua NA-FC1` remote clip on the bottom unit plus a simple 3-way 4-pin PWM splitter to control all three fans together.
-5. **Stack (if building a tower):** Lower upper units vertically onto the `45°` pyramidal stacking pins — they self-center and lock against horizontal shear with zero screws.
-
----
-
-## STL File Directory (`32` Files)
-
-All `32` STLs pass the Rust `dgx-ci` `0.20 mm` zero-support gate (`0` floating islands, `0` cantilevers). Every enclosure folder includes its body, bezel, filter guard, rear gate, and matching `NA-FC1` clip.
-
-| Folder | Count | Included STLs |
-| :--- | :---: | :--- |
-| [`dgx_stack/stls/solo/`](../dgx_stack/stls/solo/) | `5` | Body (`84 mm` H), Bellmouth Bezel, Filter Guard, Rear Gate, `NA-FC1` Clip |
-| [`dgx_stack/stls/duo_slim/`](../dgx_stack/stls/duo_slim/) | `5` | Interlocking `6.24 L` Body (`STACK_PINS_XY`), Bezel, Filter Guard, Rear Gate, `NA-FC1` Clip |
-| [`dgx_stack/stls/duo_slim_vert/`](../dgx_stack/stls/duo_slim_vert/) | `5` | Vertical Fan-Up `5.96 L` Body (`+X` feet), Bezel, Filter Guard, `+X`-Gravity Rear Gate & Vertical `NA-FC1` Clip |
-| [`dgx_stack/stls/duo_classic/`](../dgx_stack/stls/duo_classic/) | `5` | Flush Tower `6.67 L` Body (`128 mm` H), Bezel, Filter Guard, Rear Gate, `NA-FC1` Clip |
-| [`dgx_stack/stls/msa2_switch_head/`](../dgx_stack/stls/msa2_switch_head/) | `6` | Stackable `144 mm` Body, Bezel, Filter Guard, Open-Port Rear Gate, Ventilated Switch Tray, `NA-FC1` Clip |
-| [`dgx_stack/stls/quad/`](../dgx_stack/stls/quad/) | `5` | `4×` Monolith Body (`246.6 mm` H), Dual-Fan Bezel, Filter Guard, Rear Gate, `NA-FC1` Clip |
-| [`dgx_stack/stls/optional/`](../dgx_stack/stls/optional/) | `1` | Standalone Horizontal `45°` French-Cleat `Noctua NA-FC1` Clip (`10.7 g`) |
+### 5. "I want all 4 Sparks in one single solid block (no stacking)"
+- **Trade-offs:** Zero horizontal seam between bays (`249.8 mm` tall). **Honest warning:** Harder to print (`~1,535 g` > `1` spool, maxes out a `250 mm` bed) and runs `2–4°C` warmer than `2× Duo`. Most builders prefer `Duo Slim Stack` or `Duo Classic Stack`.
+- **👉 [Quad Monolith Build Guide, STLs & Print Settings →](builds/QUAD.md)**
 
 ---
 
-## Simulated Thermal & Acoustic Scorecard
+## Side-by-Side Comparison
 
-Measured by Rust `dgx-ci` directly on exported `v2.5` STLs at `24°C` ambient (`dx = 2.0 mm` 3D CHT + `RPM⁵` acoustics — see [`METHODOLOGY.md`](../METHODOLOGY.md)):
+| Build | Arrangement | Capacity | Filament (`ASA`) | Fan(s) | Bare / `+40 PPI` Die | Noise (`1.0 m`) | Build & STLs |
+| :--- | :--- | :---: | :---: | :--- | :---: | :---: | :--- |
+| **Solo** | Horizontal single | `1×` Spark | `615 g` (`1` spool) | `1× P8` | `68.4°C` / `72.9°C` | `18.4 dBA` | [**Build Guide →**](builds/SOLO.md) |
+| **Duo Slim Vert** | Standing vertically side-by-side | `2×` Spark *(or `2` units = `4`)* | `777 g` (`1` spool) | `1× T30` | `63.5°C` / `65.6°C` | `23.3 dBA` | [**Build Guide →**](builds/DUO_SLIM_VERT.md) |
+| **Duo Slim Stack** *(Rec)* | Stacked vertically (weighted base) | `2–4×` Spark `+ MS-A2` | `798 g` / tier (`1` spool) | `1–3× T30` | `64.8°C` / `67.0°C` | `23.3–27.5 dBA` | [**Build Guide →**](builds/DUO_SLIM_STACK.md) |
+| **Duo Classic Stack** | Stacked vertically (flush monolith) | `2–4×` Spark `+ MS-A2` | `870 g` / tier (`1` spool) | `1–3× T30` | `62.4°C` / `64.4°C` | `23.5–27.6 dBA` | [**Build Guide →**](builds/DUO_CLASSIC_STACK.md) |
+| **Quad** *(Optional)* | Single solid 4-bay block | `4×` Spark | `1,534 g` (`2` spools) | `2× T30` | `66.6°C` / `68.8°C` | `26.4 dBA` | [**Build Guide →**](builds/QUAD.md) |
 
-| Configuration | Load | Fan | Bare Die | `+40 PPI` Filter Die | `50%` Dust Die | Noise (`1.0 m`) | Mass |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| Bare `2×` stack (no fan) | `280 W` | None | `85.0°C` *(throttles)* | — | Throttles | Passive | — |
-| **Solo** | `140 W` | `1× P8` (`85%`) | `68.4°C` | `72.9°C` | `75.7°C` | `18.4 dBA` | `615 g` |
-| **Duo Slim** | `280 W` | `1× T30` (`75%`) | `64.8°C` | `67.0°C` | `68.4°C` | `23.3 dBA` | `798 g` |
-| **Duo Slim Vert** | `280 W` | `1× T30` (`75%`) | `63.5°C` | `65.6°C` | `67.0°C` | `23.3 dBA` | `777 g` |
-| **Duo Classic** | `280 W` | `1× T30` (`75%`) | `62.4°C` | `64.4°C` | `65.7°C` | `23.5 dBA` | `870 g` |
-| **MS-A2 + Switch** | `175 W` | `1× T30` (`75%`) | `63.4°C` | `66.3°C` | `68.0°C` | `20.7 dBA` | `920 g` |
-| **Flagship A (`MS-A2 + 2× Duo Slim`)** | `735 W` | `3× T30` (`75%`) | `64.8°C` | `67.0°C` | `68.4°C` | `27.5 dBA` | `3×` 1-spool |
-| **Flagship B (`2× Duo Classic + MS-A2`)** | `735 W` | `3× T30` (`75%`) | `63.4°C` | `66.3°C` | `68.0°C` | `27.6 dBA` | `3×` 1-spool |
-| *Quad (Optional)* | `560 W` | `2× T30` (`75%`) | `66.6°C` | `68.8°C` | `70.2°C` | `26.4 dBA` | `1,534 g` |
+---
+
+## Rules Shared by Every Desk Build
+
+- **Zero supports, no rotation:** All `32` STLs in [`dgx_stack/stls/`](../dgx_stack/stls/) ship pre-oriented flat on `Z = 0` (`0` islands, `0` cantilevers) and fit a `250 × 250 × 250 mm` bed.
+- **Material:** Print in **ASA** (recommended, `Tg ≈ 100°C`) or **PETG / PETG-CF** (`Tg ≈ 80°C`). **Never use PLA.** Baseline: `0.20 mm` layers · `3` walls · `18–20%` gyroid · Supports OFF.
+- **100% M4 fasteners (zero heat-set inserts):** Standard ISO 4032 steel M4 hex nuts drop into captive `+Y` pockets.
+- **One remote per stack:** Even for a 3-tier tower, you only need **1× `Noctua NA-FC1`** clipped to the bottom tier plus a simple `3-way` 4-pin PWM splitter.
+- **Full BOM & Raw STL Folders:** [Desktop Parts List & BOM](../dgx_stack/docs/PARTS_LIST_BOM.md) · [`dgx_stack/stls/`](../dgx_stack/stls/)
 
 <details>
-<summary><strong>View Printability, P-Q Filter Curve & 3D CHT Figures</strong></summary>
+<summary><strong>View Thermal Charts, P-Q Filter Curves & 3D CHT Figures</strong></summary>
 
 <p align="center">
   <img src="../dgx_stack/media/figures/fig1_overhang_and_print_proof.png" alt="Overhang-Angle Distribution and Zero-Support Printability Audit" width="100%">

@@ -6,6 +6,12 @@ Summary of public releases on `main`.
 
 ---
 
+## `v2.5.4` — Problem-First Decision Tree & Dedicated Build Guides
+
+- Rewrote `README.md` to open directly with the user's problem (*"I want to desk mount my DGX Sparks"* vs. *"I want to rack mount my DGX Sparks"*) with plain-English trade-offs and 2–3 click navigation straight to STLs, print settings, and build instructions.
+- Rewrote `docs/DESKTOP_STACK.md` into a desk-arrangement chooser (`1` Spark, standing vertically side-by-side, stacking vertically with a weighted base vs. flush monolith, or single 4-Spark block) and refined `docs/TOWER_12U.md` with immediate trade-offs, direct STL downloads, hardware quick list, and assembly steps.
+- Added 5 self-contained build guides under `docs/builds/` (`SOLO.md`, `DUO_SLIM_VERT.md`, `DUO_SLIM_STACK.md`, `DUO_CLASSIC_STACK.md`, `QUAD.md`) with direct clickable `.stl` links, exact print settings, M4 bolt/nut counts, foam cut sizes, and 5-step build instructions.
+
 ## `v2.5.3` — Documentation Overhaul & Self-Audit
 
 - Rewrote `README.md` into a concise landing page explaining every enclosure model with direct top links to Desktop and 12U Rack build instructions.
